@@ -1,0 +1,33 @@
+{
+  "generic": {
+    "type": "generic_bortarmor",
+    "width": 0.5,
+    "height": 0.5
+  },
+  "collisionGroups": [],
+  "definitions": [
+    {
+      "subName": "",
+      "name": "Additional armor Modification",
+	  "textureName": "bmd_armor",
+      "description": "Increases armor protection against HE-AT|AP Auto cannon projectiles",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "Additional armor Modification",
+    "health": 100,
+    "materialLists": [
+      ["immersiveengineering:metal:39:70","minecraft:gunpowder:0:70","immersiveengineering:material:24:30"]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

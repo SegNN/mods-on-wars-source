@@ -1,0 +1,151 @@
+{
+  "generic": {
+    "type": "generic",
+    "forwardsDamageMultiplier": 1.0,
+    "canBePlacedOnGround": true,
+    "destroyable": true
+  },
+  "parts": [
+    {
+      "pos": [0.01994, 0.2542, -0.0],
+      "rot": [0.0, 0.0, 0.0],
+	  "slotWidth": 1.5,
+      "slotHeight": 0.8,
+      "maxValue": 955.0,
+	  	  "defaultPart": "qmp_s:zu23_turret",
+      "types": ["gun_turret"]
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "",
+	  "textureName": "zu23",
+      "name": "Zu-23-2 Base",
+      "description": "",
+      "extraMaterialLists": [
+	          [
+          "tags:dyes/green:6",
+          "tags:dyes/white:3"
+        ]
+      ]
+    },
+    {
+      "subName": "_greenz",
+	  "hideOnCreativeTab": true,
+	  "textureName": "zu23_1",
+      "name": "Zu-23-2 Base. [Green 1]",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/green:6",
+          "tags:dyes/white:3"
+        ]
+      ]
+    },
+    {
+	  "subName": "_green2",
+	  "hideOnCreativeTab": true,
+	  "textureName": "zu23_2",
+      "name": "Zu-23-2 Base. [Sand]",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/green:6",
+          "tags:dyes/white:1"
+		          ]
+      ]
+    },
+    {
+      "subName": "_green3",
+	  "hideOnCreativeTab": true,
+	  "textureName": "zu23_3",
+      "name": "Zu-23-2 Base. [Green 3]",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/green:6",
+          "tags:dyes/white:3"
+        ]
+      ]
+    }
+  ],
+  "collisionGroups": [
+   {
+	  "collisionTypes": ["bullet", "entity", "click", "block"], 
+      "armorThickness": 25.0,
+      "collisions": [
+	       {
+            "name": "Cube",
+            "pos": [0.0, 0.05086, 1.27209],
+            "width": 0.42819, 
+            "height": 0.12819
+        },
+        {
+            "name": "Cube.001",
+            "pos": [0.88695, 0.05086, -0.72802],
+            "width": 0.42819, 
+            "height": 0.12819
+        },
+        {
+            "name": "Cube.002",
+            "pos": [-0.86591, 0.05086, -0.71109],
+            "width": 0.42819, 
+            "height": 0.12819
+        },
+        {
+            "name": "Cube.003",
+            "pos": [-0.00841, 0.20171, -0.0802],
+            "width": 1.22819, 
+            "height": 0.12819
+        },
+        {
+            "name": "Cube.003",
+            "pos": [-0.00841, 0.20171, -0.0802],
+            "width": 1.22819, 
+            "height": 0.12819
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-0.00841, 0.20171, 0.92531],
+            "width": 0.92819, 
+            "height": 0.12819
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-0.00841, 0.20171, 0.92531],
+            "width": 0.92819, 
+            "height": 0.12819  
+	    }
+      ]
+    }
+  ],
+  "rendering": {
+    "animatedObjects": [
+      {
+		"objectName": "ww",
+        "animations": []
+      },
+      {
+		"objectName": "w2",
+        "animations": []
+      },
+      {
+		"objectName": "w1",
+        "animations": []
+      },
+      {
+		"objectName": "ww2",
+        "animations": []
+      }
+    ],
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "Zu-23-2",
+    "health": 100,
+    "materialLists": [
+      [        "immersiveengineering:metal:33:4"]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

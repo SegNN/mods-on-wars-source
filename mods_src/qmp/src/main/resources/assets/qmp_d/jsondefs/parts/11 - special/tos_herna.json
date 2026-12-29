@@ -1,0 +1,32 @@
+{
+  "general": {
+    "health": 100,
+    "materialLists": [[]]
+  },
+  "generic": {
+    "type": "generic_kubiki1",
+    "width": 0.1,
+    "height": 0.1
+  },
+  "interactable": {
+    "interactionType": "crate",
+    "hasBlowoutPanels": true,
+    "feedsVehicles": true,
+    "inventoryUnits": 1.5
+  },
+  "definitions": [
+    {
+      "subName": "",
+	  	  "hideOnCreativeTab": true,
+	  "textureName": "tos_turret",
+      "name": "tos_herna",
+      "extraMaterialLists": [[]]
+    }
+  ],
+  "rendering": {
+  "animatedObjects": [],
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  }
+}

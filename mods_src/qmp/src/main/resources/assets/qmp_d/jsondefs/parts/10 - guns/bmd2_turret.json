@@ -1,0 +1,1516 @@
+{
+  "general": {
+    "health": 100,
+	"description":"The BMD-2 Combat Module Equipped with a 30mm 2A42 autocannon",
+    "materialLists": [     
+	[
+        "mts:mtsofficialpack.plating:8",
+        "mts:mtsofficialpack.screws:68",
+        "mts:mtsofficialpack.spring:11",
+        "mts:mtsofficialpack.metaltube:3",
+		"mts:mtsofficialpack.copperwire:13",
+	    "mts:mtsofficialpack.circuit:7",
+	    "mts:mtsofficialpack.processor:5",
+		"tags:ingots/iron:11",
+		"tags:dyes/green:6",
+		"tags:dusts/redstone:12",
+		"minecraft:iron_block:2"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  },
+  "generic": {
+    "type": "gun_turret_bmd",
+    "width": 1.0,
+    "height": 1.0,
+    "movementAnimations": [
+      {
+        "animationType": "rotation",
+        "variable": "gun_yaw",
+        "centerPoint": [0.0, 0.0, 0.0],
+        "axis": [0.0, 1.0, 0.0]
+      }
+    ]
+  },
+  "definitions": [
+    {
+      "subName": "",
+	        "hideOnCreativeTab": true,
+      "useVehicleTexture": true,
+      "name": "30mm 2a42",
+      "extraMaterialLists": [[]]
+    }
+  ],
+  "gun": {
+    "lockOnType": "default",
+    "targetType": "all",
+    "autoReload": true,
+    "capacity": 1000,
+    "reloadTime": 20,
+    "muzzleVelocity": 450,
+    "bulletSpreadFactor": 0.5,
+    "fireDelay": 2.7,
+    "minYaw": -180.0,
+    "maxYaw": 180.0,
+    "minPitch": -4.0,
+    "maxPitch": 35.0,
+    "diameter": 30.0,
+    "maxCaseLength": 1000.0,
+    "yawSpeed": 2.7,
+    "pitchSpeed": 2.7,
+    "muzzleGroups": [
+      {
+        "muzzles": [
+          {
+            "pos": [0.00175, 2.17972, 3.60516],
+            "rot": [0.0, 0.0, 0.0],
+            "center": [0.03549, 2.17972, 0.68142]
+          }
+        ]
+      }
+    ]
+  },
+  "parts": [
+    {
+      "pos": [-0.20268, 2.13261, 0.85416],
+      "isPermanent": true,
+	  "isCoAxial": true,
+	  "maxValue": 7.62,
+      "minYaw": -180.0,
+      "maxYaw": 180.0,
+      "minPitch": -4.0,
+      "maxPitch": 35.0,
+	  "yawSpeed": 2.7,
+      "pitchSpeed": 2.7,
+	  "defaultPart": "qmp_d:7mmpkt_t72",
+      "types": ["gun_mounted"],
+      "applyAfter": "tur_bmd2"
+    },
+    {
+      "pos": [-0.35027, 2.32348, -0.39218],
+      "isPermanent": true,
+      "maxValue": 160.0,
+	  	  "defaultPart": "qmp_d:ptrk_konkurs",
+	"isCoAxial": true,
+      "types": ["gun_turret_bmdptrk"]
+    },
+    {
+	  "pos": [-0.0071, 0.96353, -0.06646],
+      "maxValue": 9.0,
+	  "defaultPart": "qmp_d:bmd2_ammo",
+      "types": ["interactable_crate"],
+      "linkedParts": [1, 2, 3],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!turret_active",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+      "pos": [0.2314, 3.19491, -0.19426],
+      "maxValue": 1.5,
+      "types": ["generic_grill_shashlichok"]
+    },
+    {
+      "pos": [0.49456, 1.20743, -0.21246],
+      "playerScale": [0.8, 0.8, 0.8],
+      "isPermanent": true,
+      "canDisableGun": true,
+	  	  "defaultPart": "qmp_d:ma_seat_invis",
+      "interactableVariables": [["luk_bmd2"]],
+      "linkedParts": [1,2,3],
+      "types": ["seat"],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "luk_bmd2",
+          "centerPoint": [0.0, 0.0, 0.0],
+          "axis": [0.0, 0.8, -0.1],
+          "duration": 30,
+          "forwardsEasing": "easeinoutquad",
+          "reverseEasing": "easeinquad",
+          "forwardsDelay": 30
+          }
+        ]
+      }
+    ],
+  "initialVariables": [],
+  "collisionGroups": [
+  	 {
+		 	"collisionTypes": ["bullet", "entity", "click"], 
+	  "isInterior": true,
+      "heatArmorThickness": 665.0,
+	  "health": 100,
+      "collisions": [
+        {
+            "name": "Cube.039",
+            "pos": [1.18419, 3.61824, -1.17348],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.011",
+            "pos": [1.44068, 3.19491, -1.30053],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.001",
+            "pos": [1.44068, 3.19491, -0.96235],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.002",
+            "pos": [1.44068, 3.19491, -0.62372],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.003",
+            "pos": [1.44068, 3.19491, -0.28554],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.004",
+            "pos": [1.44068, 3.19491, 0.39738],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.005",
+            "pos": [1.44068, 3.19491, 0.05921],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.006",
+            "pos": [1.44068, 3.19491, 0.55673],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.007",
+            "pos": [1.44068, 3.19491, 0.8949],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.008",
+            "pos": [-1.39857, 3.19491, -1.30053],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.009",
+            "pos": [-1.39857, 3.19491, 0.8949],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.010",
+            "pos": [-1.39857, 3.19491, 0.55673],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.012",
+            "pos": [-1.39857, 3.19491, 0.05921],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.013",
+            "pos": [-1.39857, 3.19491, 0.39738],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.014",
+            "pos": [-1.39857, 3.19491, -0.28554],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.015",
+            "pos": [-1.39857, 3.19491, -0.62372],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.016",
+            "pos": [-1.39857, 3.19491, -0.96235],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.017",
+            "pos": [-1.30861, 3.19491, -1.51522],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.018",
+            "pos": [-1.05072, 3.19491, -1.82242],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.019",
+            "pos": [-0.75784, 3.19491, -1.96768],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.020",
+            "pos": [-0.41339, 3.19491, -1.96768],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.021",
+            "pos": [-0.07242, 3.19491, -1.96768],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.022",
+            "pos": [0.26492, 3.19491, -1.96768],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.023",
+            "pos": [0.61487, 3.19491, -1.96768],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.024",
+            "pos": [0.94252, 3.19491, -1.80941],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.025",
+            "pos": [1.27215, 3.19491, -1.5444],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.026",
+            "pos": [1.18419, 3.61824, -0.52491],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.026",
+            "pos": [1.18419, 3.61824, -0.52491],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.027",
+            "pos": [1.18419, 3.61824, 0.10326],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.027",
+            "pos": [1.18419, 3.61824, 0.10326],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.028",
+            "pos": [1.18419, 3.61824, 0.75182],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.028",
+            "pos": [1.18419, 3.61824, 0.75182],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.029",
+            "pos": [-1.16597, 3.61824, -1.17348],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.029",
+            "pos": [-1.16597, 3.61824, -1.17348],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.030",
+            "pos": [-1.16597, 3.61824, 0.75182],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.030",
+            "pos": [-1.16597, 3.61824, 0.75182],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.031",
+            "pos": [-1.16597, 3.61824, 0.10326],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.031",
+            "pos": [-1.16597, 3.61824, 0.10326],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.032",
+            "pos": [-1.16597, 3.61824, -0.52491],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.032",
+            "pos": [-1.16597, 3.61824, -0.52491],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.033",
+            "pos": [-0.51636, 3.80842, -0.52491],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.033",
+            "pos": [-0.51636, 3.80842, -0.52491],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.034",
+            "pos": [-0.51636, 3.80842, 0.10326],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.034",
+            "pos": [-0.51636, 3.80842, 0.10326],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.035",
+            "pos": [-0.51636, 3.80842, 0.75182],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.035",
+            "pos": [-0.51636, 3.80842, 0.75182],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.036",
+            "pos": [-0.51636, 3.80842, -1.17348],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.036",
+            "pos": [-0.51636, 3.80842, -1.17348],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.037",
+            "pos": [0.5378, 3.80842, -1.17348],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.037",
+            "pos": [0.5378, 3.80842, -1.17348],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.038",
+            "pos": [0.5378, 3.80842, 0.75182],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.038",
+            "pos": [0.5378, 3.80842, 0.75182],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.040",
+            "pos": [0.5378, 3.80842, 0.10326],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.040",
+            "pos": [0.5378, 3.80842, 0.10326],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.041",
+            "pos": [0.5378, 3.80842, -0.52491],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.041",
+            "pos": [0.5378, 3.80842, -0.52491],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.042",
+            "pos": [0.00902, 3.89023, -0.52491],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.042",
+            "pos": [0.00902, 3.89023, -0.52491],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.043",
+            "pos": [0.00902, 3.89023, 0.10326],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.043",
+            "pos": [0.00902, 3.89023, 0.10326],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.044",
+            "pos": [0.00902, 3.89023, 0.75182],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.044",
+            "pos": [0.00902, 3.89023, 0.75182],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.045",
+            "pos": [0.00902, 3.89023, -1.17348],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.045",
+            "pos": [0.00902, 3.89023, -1.17348],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.046",
+            "pos": [-0.81167, 3.59869, 1.21953],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.046",
+            "pos": [-0.81167, 3.59869, 1.21953],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.047",
+            "pos": [-0.16914, 3.59869, 1.21953],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.047",
+            "pos": [-0.16914, 3.59869, 1.21953],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.048",
+            "pos": [0.44899, 3.59869, 1.21953],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.048",
+            "pos": [0.44899, 3.59869, 1.21953],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.049",
+            "pos": [0.85499, 3.59869, 1.21953],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.049",
+            "pos": [0.85499, 3.59869, 1.21953],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.050",
+            "pos": [0.85499, 3.59869, -1.59913],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.050",
+            "pos": [0.85499, 3.59869, -1.59913],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.051",
+            "pos": [0.44899, 3.59869, -1.59913],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.051",
+            "pos": [0.44899, 3.59869, -1.59913],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.052",
+            "pos": [-0.16914, 3.59869, -1.59913],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.052",
+            "pos": [-0.16914, 3.59869, -1.59913],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.053",
+            "pos": [-0.81167, 3.59869, -1.59913],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.053",
+            "pos": [-0.81167, 3.59869, -1.59913],
+            "width": 0.64277, 
+            "height": 0.24277
+        },
+        {
+            "name": "Cube.054",
+            "pos": [0.61487, 3.19491, 1.58395],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.055",
+            "pos": [0.26492, 3.19491, 1.58395],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.056",
+            "pos": [-0.07242, 3.19491, 1.58395],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.057",
+            "pos": [-0.41339, 3.19491, 1.58395],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.058",
+            "pos": [-0.75784, 3.19491, 1.58395],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.059",
+            "pos": [-1.31155, 3.19491, 1.1593],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.060",
+            "pos": [-1.10635, 3.19491, 1.41324],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.061",
+            "pos": [1.32543, 3.19491, 1.22329],
+            "width": 0.34277, 
+            "height": 0.64277
+        },
+        {
+            "name": "Cube.062",
+            "pos": [0.97655, 3.19491, 1.52445],
+            "width": 0.34277, 
+            "height": 0.64277
+		}
+      ],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "part_present_4",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+		  		 }
+      ]
+    },
+    {	
+  	  "collisionTypes": ["bullet", "entity", "click"], 
+      "armorThickness": 45.0,
+	  "applyAfter": "luk_bmd2",
+      "collisions": [
+	         {
+		     "name": "Cube",
+            "pos": [0.22958, 2.3734, -0.35593],
+            "width": 0.46946, 
+            "height": 0.16946,
+		  "variableName": "luk_bmd2",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.001",
+            "pos": [0.46475, 2.37545, -0.35593],
+            "width": 0.46946, 
+            "height": 0.16946,
+		  "variableName": "luk_bmd2",
+          "variableType": "toggle"
+		}
+      ]
+    },
+    {
+	"collisionTypes": ["bullet", "entity", "click"], 
+      "armorThickness": 65.0,
+      "collisions": [
+		{
+		     "name": "Cube",
+            "pos": [-0.21035, 2.29696, 0.50963],
+            "width": 0.46946, 
+            "height": 0.06946
+        },
+        {
+            "name": "Cube.001",
+            "pos": [0.21245, 2.29696, 0.50963],
+            "width": 0.46946, 
+            "height": 0.06946
+        },
+        {
+            "name": "Cube.002",
+            "pos": [0.50068, 2.04414, 0.69234],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.003",
+            "pos": [0.81445, 2.04414, 0.37143],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-0.81445, 2.04414, 0.37143],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.005",
+            "pos": [-0.50068, 2.04414, 0.69234],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.006",
+            "pos": [0.14287, 2.04414, 0.69234],
+            "width": 0.36946, 
+            "height": 0.5
+        },
+        {
+            "name": "Cube.007",
+            "pos": [-0.2268, 2.04414, 0.69234],
+            "width": 0.36946, 
+            "height": 0.5
+        },
+        {
+            "name": "Cube.008",
+            "pos": [0.46034, 2.29696, 0.10555],
+            "width": 0.46946, 
+            "height": 0.06946
+        },
+        {
+            "name": "Cube.009",
+            "pos": [-0.00106, 2.29696, 0.10555],
+            "width": 0.46946, 
+            "height": 0.06946
+        },
+        {
+            "name": "Cube.010",
+            "pos": [-0.4798, 2.29696, 0.10555],
+            "width": 0.46946, 
+            "height": 0.06946
+        },
+        {
+            "name": "Cube.011",
+            "pos": [-0.76136, 2.29696, 0.10555],
+            "width": 0.46946, 
+            "height": 0.06946
+        },
+        {
+            "name": "Cube.012",
+            "pos": [0.74527, 2.29696, 0.10555],
+            "width": 0.46946, 
+            "height": 0.06946
+        },
+        {
+            "name": "Cube.013",
+            "pos": [0.65713, 2.29696, 0.31401],
+            "width": 0.46946, 
+            "height": 0.06946
+		}
+      ]
+    },
+    {
+	  "collisionTypes": ["bullet", "entity", "click"], 
+      "armorThickness": 45.0,
+      "collisions": [
+		{
+			 "name": "Cube.009",
+            "pos": [-0.56514, 2.29696, -0.34395],
+            "width": 0.46946, 
+            "height": 0.06946
+        },
+        {
+            "name": "Cube.014",
+            "pos": [-0.81445, 2.04414, 0.00498],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.015",
+            "pos": [-0.81445, 2.04414, -0.34254],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.016",
+            "pos": [-0.62366, 2.04414, -0.63372],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.017",
+            "pos": [-0.37308, 2.04414, -0.85554],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.018",
+            "pos": [-0.00899, 2.04414, -0.85554],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.019",
+            "pos": [0.30961, 2.04414, -0.85554],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.020",
+            "pos": [0.63726, 2.04414, -0.76869],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.021",
+            "pos": [0.91102, 2.04414, -0.47509],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.022",
+            "pos": [0.91102, 2.04414, 0.00583],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.023",
+            "pos": [0.91102, 2.04414, -0.21766],
+            "width": 0.36946, 
+            "height": 0.6
+        },
+        {
+            "name": "Cube.001",
+            "pos": [-0.21463, 2.29696, -0.34395],
+            "width": 0.46946, 
+            "height": 0.06946
+        },
+        {
+            "name": "Cube.002",
+            "pos": [-0.21463, 2.29696, -0.7429],
+            "width": 0.46946, 
+            "height": 0.06946
+        },
+        {
+            "name": "Cube.003",
+            "pos": [0.23532, 2.29696, -0.80276],
+            "width": 0.46946, 
+            "height": 0.06946
+        }
+      ]
+    }
+  ],
+  "instruments": [
+    {  
+      "pos": [0.49, 2.41, 0.31],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.006,
+      "defaultInstrument": "qmp_d:scope_mask3",
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "gun_pitch",
+          "centerPoint": [0.49, 2.41, 0.31],
+          "axis": [1.0,0.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [0.49, 2.41, 0.31],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.006,
+      "defaultInstrument": "qmp_d:scope_optick",
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "gun_pitch",
+          "centerPoint": [0.49, 2.41, 0.31],
+          "axis": [1.0,0.0,0.0]
+        }
+      ]
+    }
+  ],
+  "rendering": {
+    "customVariables": ["LIGHT UP", "NIGHT OPTICS"],
+    "animatedObjects": [
+      {
+        "objectName": "luk_bmd2",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "luk_bmd2",
+            "centerPoint": [0.28939, 2.33826, -0.11963],
+            "axis": [100.0, 0.0, 0.0],
+            "duration": 20,
+            "reverseDelay": 15,
+            "forwardsEasing": "easeoutbounce",
+            "reverseEasing": "easeinquad",
+            "forwardsStartSound": "qmp_d:htc/Hatch5_Open",
+            "reverseEndSound": "qmp_d:htc/Hatch4_Close"
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled"
+          }
+        ]
+      },
+      {
+        "objectName": "tur_bmd2",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.04341, 2.15224, 0.76408],
+            "axis": [1.0, 0.0, 0.0]
+          }
+        ]
+      },
+      {
+		"objectName": "#mongol",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "part_present_4",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+		  },
+          {
+            "animationType": "visibility",
+            "variable": "collision_1_damage",
+            "clampMax": 99.9
+		 }
+        ]
+      },
+      {
+        "objectName": "barel_bmd2",
+        "applyAfter": "tur_bmd2",
+        "animations": [
+          {
+            "animationType": "translation",
+            "variable": "gun_cooldown",
+            "axis": [0.0, 0.0, -0.5],
+            "duration": 15,
+            "forwardsEasing": "easeoutquart",
+            "skipReverseMovement": true
+          },
+          {
+            "animationType": "translation",
+            "variable": "gun_cooldown",
+            "axis": [0.0, 0.0, 0.5],
+            "duration": 15,
+            "forwardsDelay": 5,
+            "forwardsEasing": "easeinquart",
+            "skipReverseMovement": true
+          }
+        ]
+      },
+      {
+        "objectName": "#lenta_bmd2",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_reload",
+            "duration": 10,
+            "forwardsDelay": 20
+          }
+        ]
+      },
+      {
+        "objectName": "krtuil3",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.70519, 1.49225, 0.26505], 
+            "axis": [0.0,1.0,0.0]
+		  }
+        ]
+      },
+      {
+        "objectName": "krutil2",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_yaw",
+            "centerPoint": [0.46492, 1.61399, 0.42756],
+            "axis": [0.0,1.0,0.0]
+		 }
+        ]
+      },
+      {
+		"objectName": "gun_breech",
+        "applyAfter": "barel_bmd2",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_controller_firstperson",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "inhibitor",
+            "variable": "seat_occupied_client_2",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "seat_occupied_client_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "inhibitor",
+            "variable": "seat_occupied_client_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "seat_occupied_client_2",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      }
+    ],
+    "cameraObjects": [
+      {
+        "pos": [0.4899, 2.41, 0.23],
+        "fovOverride": 50.0,
+        "mouseSensitivityOverride": 0.05,
+        "isInterior": true,
+        "rot": [0.0, 0.0, 0.0],
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.49, 2.41, 0.31],
+            "axis": [1.0, 0.0, 0.0]
+		  },
+          {
+            "animationType": "rotation",
+            "variable": "gun_fired",
+            "centerPoint": [0.1,-0.01,-0.05],
+            "axis": [-0.04,0.04,0.02],
+            "duration": 7,
+            "forwardsEasing": "easeinoutquad",
+            "reverseEasing": "easeinquad"
+          },
+          {
+            "animationType": "rotation",
+            "variable": "gun_fired",
+            "centerPoint": [0.1,-0.01,-0.05],
+            "axis": [0.06,0.04,0.02],
+            "duration": 7,
+            "forwardsEasing": "easeinoutquad",
+            "reverseEasing": "easeinquad"
+          }
+        ]
+      }
+    ],
+    "lightObjects": [],
+    "sounds": [
+      {
+        "name": "qmp_d:switch1",
+        "soundVariations": [
+          "qmp_d:switch1",
+          "qmp_d:switch2",
+          "qmp_d:switch3"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_active",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 8.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "soundVariations": [
+          "qmp_d:2a42_0"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isExterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 32.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 64.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "qmp_d:2a42_interior_0",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 3.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 6.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "soundVariations": [
+          "qmp_d:big_distant_1_1a"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "forceSound": true,
+        "minDistance": 64.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 96.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 128.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "soundVariations": [
+          "qmp_d:big_distant_2_1a"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "forceSound": true,
+        "minDistance": 128.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 192.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 256.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "qmp_d:reload_37mm_cannon_0",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_reload",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0,
+            "forwardsDelay": 41
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 3.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 6.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "qmp_d:electric_light",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_yawing",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.2,
+        "middleDistance": 3.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 6.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      }
+    ],
+    "particles": [
+      {
+    "type": "generic",
+    "spawnEveryTick": true,
+    "isBright": true,
+    "spawningOrientation": "entity",
+    "renderingOrientation": "fixed",
+    "quantity": 1,
+    "duration": 2,
+    "scale": 2.8,
+    "toScale": 0.5,
+    "hitboxSize": 0.2,
+    "texture": "qmp_d:textures/particles/zov_qaw_muzzleflash.png",
+    "model": "qmp_d:objmodels/particles/awmp_qaw_muzzleflash.obj",
+    "textureDelays": [2,2,2,2,2],
+    "pos": [0.00175, 2.17972, 3.60516],
+    "rotationRandomness": [0.0,0.0,360.0],
+    "initialVelocity": [0.0,0.0,0.0],
+    "spawningAnimations": [
+      {
+        "animationType": "rotation",
+        "variable": "gun_pitch",
+        "centerPoint": [0.03549, 2.17972, 0.68142],
+        "axis": [1.0,0.0,0.0]
+      }
+    ],
+    "activeAnimations": [
+      {
+        "animationType": "visibility",
+        "variable": "!gun_fired"
+      }
+    ]
+  },
+  {
+    "type": "generic",
+    "spawnEveryTick": true,
+    "spawningOrientation": "entity",
+    "renderingOrientation": "player",
+    "quantity": 10,
+    "duration": 80,
+    "transparency": 0.1,
+    "scale": 1.06,
+    "toScale": 10.02,
+    "hitboxSize": 0.2,
+    "textureList": [
+      "mts:textures/particles/big_smoke_0.png",
+      "mts:textures/particles/big_smoke_1.png",
+      "mts:textures/particles/big_smoke_2.png",
+      "mts:textures/particles/big_smoke_3.png",
+      "mts:textures/particles/big_smoke_4.png",
+      "mts:textures/particles/big_smoke_5.png",
+      "mts:textures/particles/big_smoke_6.png",
+      "mts:textures/particles/big_smoke_7.png",
+      "mts:textures/particles/big_smoke_8.png"
+    ],
+    "textureDelays": [9,9,9,9,9,9,9,9,9],
+    "color": "C1C1C1",
+    "pos": [0.00175, 2.17972, 3.60516],
+    "spreadRandomness": [1.0,1.0,5.0],
+    "initialVelocity": [0.0,0.0,1.840062],
+    "spawningAnimations": [
+      {
+        "animationType": "rotation",
+        "variable": "gun_pitch",
+        "centerPoint": [0.03549, 2.17972, 0.68142],
+        "axis": [1.0,0.0,0.0]
+      }
+    ],
+    "activeAnimations": [
+      {
+        "animationType": "visibility",
+        "variable": "!gun_fired"
+      }
+    ]
+  },
+  {
+    "type": "generic",
+    "spawnEveryTick": true,
+    "spawningOrientation": "entity",
+    "renderingOrientation": "player",
+    "quantity": 3,
+    "duration": 40,
+    "transparency": 0.1,
+    "scale": 1.06,
+    "toScale": 2.06,
+    "hitboxSize": 0.2,
+    "textureList": [
+      "mts:textures/particles/big_smoke_0.png",
+      "mts:textures/particles/big_smoke_1.png",
+      "mts:textures/particles/big_smoke_2.png",
+      "mts:textures/particles/big_smoke_3.png",
+      "mts:textures/particles/big_smoke_4.png",
+      "mts:textures/particles/big_smoke_5.png",
+      "mts:textures/particles/big_smoke_6.png",
+      "mts:textures/particles/big_smoke_7.png",
+      "mts:textures/particles/big_smoke_8.png"
+    ],
+    "textureDelays": [4,4,4,4,4,4,4,4,4],
+    "color": "C1C1C1",
+    "pos": [0.00175, 2.17972, 3.60516],
+    "spreadRandomness": [5.0,5.0,10.0],
+    "initialVelocity": [0.0,0.0,1.840062],
+    "spawningAnimations": [
+      {
+        "animationType": "rotation",
+        "variable": "gun_pitch",
+        "centerPoint": [0.03549, 2.17972, 0.68142],
+        "axis": [1.0,0.0,0.0]
+      },
+      {
+        "animationType": "translation",
+        "variable": "gun_cooldown",
+        "centerPoint": [0.03549, 2.17972, 0.68142],
+        "axis": [0.0,0.0,-0.49],
+        "duration": 5,
+        "forwardsEasing": "easeoutcirc",
+        "reverseEasing": "easeincubic"
+      }
+    ],
+    "activeAnimations": [
+      {
+        "animationType": "visibility",
+        "variable": "!gun_fired"
+      }
+    ]
+  },
+  {
+    "type": "generic",
+    "spawnEveryTick": true,
+    "spawningOrientation": "entity",
+    "renderingOrientation": "player",
+    "quantity": 3,
+    "duration": 40,
+    "transparency": 0.1,
+    "scale": 1.06,
+    "toScale": 6.02,
+    "hitboxSize": 0.2,
+    "textureList": [
+      "mts:textures/particles/big_smoke_0.png",
+      "mts:textures/particles/big_smoke_1.png",
+      "mts:textures/particles/big_smoke_2.png",
+      "mts:textures/particles/big_smoke_3.png",
+      "mts:textures/particles/big_smoke_4.png",
+      "mts:textures/particles/big_smoke_5.png",
+      "mts:textures/particles/big_smoke_6.png",
+      "mts:textures/particles/big_smoke_7.png",
+      "mts:textures/particles/big_smoke_8.png"
+    ],
+    "textureDelays": [4,4,4,4,4,4,4,4,4],
+    "color": "C1C1C1",
+    "pos": [0.00175, 2.17972, 3.60516],
+    "spreadRandomness": [5.0,5.0,10.0],
+    "initialVelocity": [0.0,-0.30625,0.025],
+    "spawningAnimations": [
+      {
+        "animationType": "rotation",
+        "variable": "gun_pitch",
+        "centerPoint": [0.03549, 2.17972, 0.68142],
+        "axis": [1.0,0.0,0.0]
+      },
+      {
+        "animationType": "translation",
+        "variable": "gun_cooldown",
+        "centerPoint": [0.03549, 2.17972, 0.68142],
+        "axis": [0.0,0.0,-0.49],
+        "duration": 5,
+        "forwardsEasing": "easeoutcirc",
+        "reverseEasing": "easeincubic"
+      }
+    ],
+    "activeAnimations": [
+      {
+        "animationType": "visibility",
+        "variable": "!gun_fired"
+      }
+    ]
+  },
+  {
+    "type": "generic",
+    "spawnEveryTick": true,
+    "spawningOrientation": "entity",
+    "renderingOrientation": "player",
+    "quantity": 3,
+    "duration": 5,
+    "transparency": 0.1,
+    "scale": 0.060000002,
+    "toScale": 5.1,
+    "hitboxSize": 1.2,
+    "textureList": [
+      "mts:textures/particles/big_smoke_0.png",
+      "mts:textures/particles/big_smoke_1.png",
+      "mts:textures/particles/big_smoke_2.png",
+      "mts:textures/particles/big_smoke_3.png",
+      "mts:textures/particles/big_smoke_4.png",
+      "mts:textures/particles/big_smoke_5.png",
+      "mts:textures/particles/big_smoke_6.png",
+      "mts:textures/particles/big_smoke_7.png",
+      "mts:textures/particles/big_smoke_8.png"
+    ],
+    "color": "C1C1C1",
+    "pos": [0.00175, 2.17972, 3.60516],
+    "spreadRandomness": [5.0,5.0,10.0],
+    "initialVelocity": [0.0,0.0,19.840062],
+    "spawningAnimations": [
+      {
+        "animationType": "rotation",
+        "variable": "gun_pitch",
+        "centerPoint": [0.03549, 2.17972, 0.68142],
+        "axis": [1.0,0.0,0.0]
+      }
+    ],
+    "activeAnimations": [
+      {
+        "animationType": "visibility",
+        "variable": "!gun_cooldown"
+      }
+    ]
+  },
+  {  
+        "spawningOrientation": "entity",
+        "renderingOrientation": "fixed",
+        "type": "generic",
+        "stopsOnGround": true,
+        "groundSounds": ["mtsofficialpack:EmptyShells/20mm/Concrete/shell_20mm_concrete_01"],
+        "texture": "mtsofficialpack:textures/bullets/casing762.png",
+        "model": "mtsofficialpack:objmodels/bullets/casing762.obj",
+        "quantity": 1,
+        "fadeScaleTime": 60,
+        "duration": 200,
+        "scale": 1.0,
+        "hitboxSize": 0.1,
+        "pos": [0.10492, 2.17972, 1.50847],
+        "rot": [0.0, 0.0, 90.0],
+        "rotationRandomness": [15.0, 90.0, 15.0],
+        "spreadRandomness": [0.5, 0.5, 0.7],
+        "rotationVelocity": [0.0, 0.0, 0.0],
+        "initialVelocity": [-0.5, 0.5, 5.5],
+        "movementVelocity": [0.0, -0.1, 0.0],
+        "spawningAnimations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.0, 1.42772, 0.801],
+            "axis": [1.0, 0.0, 0.0]
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "!gun_fired"
+          }
+        ]
+      }
+    ],
+    "modelType": "obj"
+  }
+}

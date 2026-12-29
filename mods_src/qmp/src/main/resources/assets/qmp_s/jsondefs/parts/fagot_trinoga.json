@@ -1,0 +1,95 @@
+{
+  "generic": {
+    "type": "generic_machinegun_tripodf",
+    "canBeRemovedByHand": true,
+    "forwardsDamageMultiplier": 1.0,
+    "canBePlacedOnGround": true,
+    "width": 0.5,
+    "height": 0.5
+  },
+  "parts": [
+    {
+      "pos": [0.70368, 0.0, -0.79119],
+      "dismountPos": [0.0, 0.2, -1.23252],
+      "isPermanent": true,
+      "defaultPart": "qmp_d:ma_seat_invis",
+      "types": [
+        "seat"
+      ],
+      "linkedParts": [2]
+    },
+    {
+      "pos": [0.00415, 0.30823, -0.1569],
+      "rot": [0.0,0.0,0.0],
+      "maxValue": 990.0,
+      "types": [
+        "gun_tripodf"
+      ]
+    }
+  ],
+  "collisionGroups": [],
+  "definitions": [
+    {
+      "subName": "",
+	  	  	  "textureName": "fagot",
+      "name": "Fagot Tripod",
+      "description": "",
+      "extraMaterialLists": [
+	          [
+          "tags:dyes/green:6",
+          "tags:dyes/white:3"
+        ]
+      ]
+    },
+    {
+      "subName": "_greenz",
+	  "hideOnCreativeTab": true,
+	  "textureName": "fagot_2",
+      "name": "Fagot Tripod. [Green 1]",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/green:6",
+          "tags:dyes/white:3"
+        ]
+      ]
+    },
+    {
+	  "subName": "_green2",
+	  "hideOnCreativeTab": true,
+	  "textureName": "fagot_1",
+      "name": "Fagot Tripod. [Light Green]",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/green:6",
+          "tags:dyes/white:1"
+		          ]
+      ]
+    },
+    {
+      "subName": "_greenz",
+	  "hideOnCreativeTab": true,
+	  "textureName": "fagot_3",
+      "name": "Fagot Tripod. [Green 3]",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/green:6",
+          "tags:dyes/white:3"
+        ]
+      ]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "flag",
+    "health": 100,
+    "materialLists": [
+      [        "immersiveengineering:metal:33:4"]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

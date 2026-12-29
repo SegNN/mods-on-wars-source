@@ -1,0 +1,340 @@
+{
+  "general": {
+    "name": "Состояние техники",
+			  	        "hideOnCreativeTab": true,
+    "description": "Показывает текущее состояние техники (состояние деталей)",
+    "materialLists": [[]]
+  },
+  "textureName": "instrument_vehicle_status_translucent.png",
+  "components": [
+    {
+      "scale": 0.5, // turret heading
+      "xCenter": 0,
+      "yCenter": -5,
+      "textureXCenter": 58,
+      "textureYCenter": 83,
+      "textureWidth": 20,
+      "textureHeight": 38,
+      "lightUpTexture": true,
+      "overlayTexture": true,
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "gun_yaw_1",
+          "centerPoint": [0.0, 3.5, 0.0],
+          "axis": [0.0, 0.0, -1.0]
+        },
+        {
+          "animationType": "rotation",
+          "variable": "heading",
+          "centerPoint": [0.0, 4.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        },
+        {
+          "animationType": "rotation",
+          "variable": "seat_rider_yaw",
+          "centerPoint": [0.0, 4.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        }
+      ]
+    },
+    {
+      "scale": 1.0, // current gear
+      "textObject": {
+        "pos": [-20.0, -13.0, 0.0],
+        "rot": [0.0, 0.0, 0.0],
+        "scale": 0.35,
+        "variableName": "engine_gear",
+        "variableFormat": "GEAR",
+        "defaultText": "NaN",
+        "color": "FFFFFF",
+        "lightsUp": true
+      },
+      "lightUpTexture": true,
+      "overlayTexture": true
+    },
+    {
+      "scale": 0.25,
+      "xCenter": -14,
+      "yCenter": 14,
+      "textureXCenter": 39,
+      "textureYCenter": 216,
+      "textureWidth": 14,
+      "textureHeight": 11,
+      "lightUpTexture": true,
+      "overlayTexture": true,
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "engine_gear",
+          "axis": [14.0, 0.0, 0.0],
+          "clampMin": -14.0,
+          "clampMax": 126.0
+        }
+      ]
+    },
+    {
+      "scale": 1.0, // engine rpm
+      "textObject": {
+        "pos": [-23.9, -17.0, 0.0],
+        "rot": [0.0, 0.0, 0.0],
+        "scale": 0.35,
+        "variableName": "engine_rpm_1",
+        "variableFactor": 1.0,
+        "variableFormat": "RPM %1.0f",
+        "defaultText": "NaN",
+        "renderPosition": 1,
+        "color": "FFFFFF",
+        "lightsUp": true
+      },
+      "lightUpTexture": true,
+      "overlayTexture": true
+    },
+    {
+      "scale": 1.0, // speed
+      "textObject": {
+        "pos": [-23.9, -21.0, 0.0],
+        "rot": [0.0, 0.0, 0.0],
+        "scale": 0.35,
+        "variableName": "speed",
+        "variableFactor": 3.6,
+        "variableFormat": "SPD %1.0f km/h",
+        "defaultText": "NaN",
+        "renderPosition": 1,
+        "color": "FFFFFF",
+        "lightsUp": true
+      },
+      "lightUpTexture": true,
+      "overlayTexture": true
+    },
+    {
+      "scale": 0.25, // engine durability panel
+      "xCenter": -19,
+      "yCenter": -8,
+      "textureXCenter": 71,
+      "textureYCenter": 25,
+      "textureWidth": 26,
+      "textureHeight": 18,
+      "lightUpTexture": true,
+      "overlayTexture": true,
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "damage_totaled_6",
+          "axis": [62.0, 0.0, 0.0],
+          "clampMin": 0.0,
+          "clampMax": 62.0
+        }
+      ]
+    },
+    {
+      "scale": 0.25, // tracks durability panel
+      "xCenter": -12,
+      "yCenter": -16,
+      "textureXCenter": 102,
+      "textureYCenter": 25,
+      "textureWidth": 21,
+      "textureHeight": 18,
+      "lightUpTexture": true,
+      "overlayTexture": true,
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "damage_totaled_2",
+          "axis": [63.0, 0.0, 0.0],
+          "clampMin": 0.0,
+          "clampMax": 63.0
+        }
+      ]
+    },
+    {
+      "scale": 0.49, // left track durability
+      "xCenter": -6,
+      "yCenter": 0,
+      "textureXCenter": 96,
+      "textureYCenter": 81,
+      "textureWidth": 3,
+      "textureHeight": 40,
+      "lightUpTexture": true,
+      "overlayTexture": true,
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "heading",
+          "centerPoint": [6.0, 0.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        },
+        {
+          "animationType": "rotation",
+          "variable": "seat_rider_yaw",
+          "centerPoint": [6.0, 0.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        }
+      ]
+    },
+    {
+      "scale": 0.49, // right track durability
+      "xCenter": 6,
+      "yCenter": 0,
+      "textureXCenter": 107,
+      "textureYCenter": 81,
+      "textureWidth": 3,
+      "textureHeight": 40,
+      "lightUpTexture": true,
+      "overlayTexture": true,
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "heading",
+          "centerPoint": [-6.0, 0.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        },
+        {
+          "animationType": "rotation",
+          "variable": "seat_rider_yaw",
+          "centerPoint": [-6.0, 0.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        }
+      ]
+    },
+    {
+      "scale": 0.5, // engine hull durability 100%
+      "xCenter": 0,
+      "yCenter": 7,
+      "textureXCenter": 81,
+      "textureYCenter": 81,
+      "textureWidth": 10,
+      "textureHeight": 11,
+      "lightUpTexture": true,
+      "overlayTexture": true,
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "heading",
+          "centerPoint": [0.0, -7.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        },
+        {
+          "animationType": "rotation",
+          "variable": "seat_rider_yaw",
+          "centerPoint": [0.0, -7.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        },
+        {
+          "animationType": "visibility",
+          "variable": "damage_percent_6",
+          "clampMin": 0.0,
+          "clampMax": 0.1
+        }
+      ]
+    },
+    {
+      "scale": 0.5, // engine hull durability 90% > 1%
+      "xCenter": 0,
+      "yCenter": 7,
+      "textureXCenter": 81,
+      "textureYCenter": 131,
+      "textureWidth": 10,
+      "textureHeight": 11,
+      "lightUpTexture": true,
+      "overlayTexture": true,
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "heading",
+          "centerPoint": [0.0, -7.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        },
+        {
+          "animationType": "rotation",
+          "variable": "seat_rider_yaw",
+          "centerPoint": [0.0, -7.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        },
+        {
+          "animationType": "visibility",
+          "variable": "damage_percent_6",
+          "clampMin": 0.1,
+          "clampMax": 0.99
+        }
+      ]
+    },
+    {
+      "scale": 0.5, // engine hull durability 1% > 0%
+      "xCenter": 0,
+      "yCenter": 7,
+      "textureXCenter": 81,
+      "textureYCenter": 181,
+      "textureWidth": 10,
+      "textureHeight": 11,
+      "lightUpTexture": true,
+      "overlayTexture": true,
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "heading",
+          "centerPoint": [0.0, -7.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        },
+        {
+          "animationType": "rotation",
+          "variable": "seat_rider_yaw",
+          "centerPoint": [0.0, -7.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        },
+        {
+          "animationType": "visibility",
+          "variable": "damage_percent_6",
+          "clampMin": 0.99,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+      "scale": 0.5, // hull heading
+      "textureXCenter": 25,
+      "textureYCenter": 81,
+      "textureWidth": 30,
+      "textureHeight": 46,
+      "lightUpTexture": true,
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "heading",
+          "centerPoint": [0.0, 0.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        },
+        {
+          "animationType": "rotation",
+          "variable": "seat_rider_yaw",
+          "centerPoint": [0.0, 0.0, 0.0],
+          "axis": [0.0, 0.0, 1.0]
+        }
+      ]
+    },
+    {
+      "scale": 1.0, // background hud
+      "textureXCenter": 25,
+      "textureYCenter": 25,
+      "textureWidth": 50,
+      "textureHeight": 50,
+      "lightUpTexture": true
+    },
+    {
+      "scale": 1.0, // turret speed
+      "textObject": {
+        "pos": [23.9, -17.0, 0.0],
+        "rot": [0.0, 0.0, 0.0],
+        "scale": 0.35,
+        "variableName": "gun_yawing_speed_1",
+        "variableFactor": 1.0,
+        "variableFormat": "TURRET SPEED: %.2f",
+        "defaultText": "NaN",
+        "renderPosition": 1,
+        "color": "FFFFFF",
+        "lightsUp": true
+      },
+      "lightUpTexture": true
+    }
+  ]
+}

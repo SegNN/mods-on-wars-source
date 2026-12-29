@@ -1,0 +1,168 @@
+{
+  "generic": {
+    "type": "gun_turret_smoke_6normal",
+    "forwardsDamageMultiplier": 0.0,
+    "width": 0.25,
+    "height": 0.25,
+    "movementAnimations": [
+      {
+        "animationType": "rotation",
+        "variable": "gun_yaw",
+        "centerPoint": [0,0.0625,-0.6875],
+        "axis": [0.0,1.0,0.0]
+      }
+    ]
+  },
+  "gun": {
+    "lockOnType": "default",
+    "targetType": "all",
+    "autoReload": true,
+    "capacity": 6,
+    "reloadTime": 20,
+    "muzzleVelocity": 400,
+    "fireDelay": 7.6,
+    "minYaw": -45.0,
+    "maxYaw": 45.0,
+    "minPitch": 0,
+    "maxPitch": 0,
+    "diameter": 1.0,
+    "yawSpeed": 100,
+    "pitchSpeed": 0,
+    "lockMaxAngle": 0.0,
+    "muzzleGroups": [
+      {
+        "muzzles": [
+          {
+            "pos": [0.0,-1,0],
+            "rot": [0.0,0.0,0.0],
+            "center": [0.0,0,0]
+          }
+        ]
+      }
+    ]
+  },
+  "parts": [],
+  "collisionGroups": [
+  ],
+  "definitions": [
+    {
+      "subName": "",
+	   "hideOnCreativeTab": true,
+      "name": "Look around [4T]",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
+  "initialVariables": [],
+  "rendering": {
+    "animatedObjects": [
+      {
+        "objectName": "cuboid",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_yaw",
+            "centerPoint": [0,0.0625,-0.6875],
+            "axis": [0.0,-1.0,0.0]
+          },
+          {
+            "animationType": "visibility",
+            "variable": "gun_active",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      }
+    ],
+    "lightObjects": [],
+    "cameraObjects": [
+      {
+        "pos": [0,0.0625,-0.15625],
+        "fovOverride": 63,
+        "rot": [0.0,0.0,0.0],
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "yaw",
+            "centerPoint": [0,0.0625,-0.15625],
+            "axis": [0.0,0.0,0.0]
+          },
+          {
+            "animationType": "visibility",
+            "variable": "gun_active",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "qmp_d:gun_reloading",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_reload",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "qmp_d:smokelauncher_veh_fire_close_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 30.0,
+        "middleDistanceVolume": -1.0,
+        "maxDistance": 30.0,
+        "maxDistanceVolume": -1.0
+      },
+      {
+        "name": "qmp_d:smokelauncher_veh_fire_mid_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 30.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 29.9,
+        "middleDistanceVolume": -1.0,
+        "maxDistance": 100.0,
+        "maxDistanceVolume": -1.0
+      }
+    ],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "",
+    "description": "",
+    "health": 100,
+    "materialLists": [
+      [
+        ""
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

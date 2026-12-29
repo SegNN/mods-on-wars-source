@@ -2,9 +2,11 @@
 
 Всего в `irondrone/` проанализировано **65 JAR-файлов** (**62 уникальных SHA-1** и **3 дубликата**), а также отдельно собран **`mcsrts-0.1.0-beta-obf.jar`**.
 
+Дополнительно расшифрованы 4 `.fpm`-мода из `fpmods/` клиента (`flpsvo`, `ivf`, `fracturepoint`, `shadedwar`) — их восстановленные исходники лежат в `fpmc/source-mods/` (сборка `BUILD SUCCESSFUL`), а также исходники `fpmc-content-loader` и `fpmc-guard-hook` в `fpmc/`.
+
 ---
 
-## 1. Декомпилированные и собранные с нуля проекты (**13 модов**, `BUILD SUCCESSFUL`)
+## 1. Декомпилированные и собранные с нуля проекты (**19 модов**, `BUILD SUCCESSFUL`)
 
 | Мод | Платформа / версия | Исходник (`file://`) | Результат сборки (`BUILD SUCCESSFUL`) |
 |---|---|---|---|
@@ -21,6 +23,12 @@
 | `[DEF]tacz_mechanics-0.1.0.jar` | Forge 1.20.1 (`0.1.0`) | [mods_src/tacz_mechanics](file:///c:/Users/windows/Desktop/deobf/mods_src/tacz_mechanics/build.gradle) (`72` Java-файла; адаптирован под `GunSoundInstance` из TaCZ 1.2.0 и `new ResourceLocation` для 1.20.1) | [tacz_mechanics-0.1.0.jar](file:///c:/Users/windows/Desktop/deobf/mods_src/tacz_mechanics/build/libs/tacz_mechanics-0.1.0.jar) (`243 742` байт) |
 | `bodycam-forge-1.20.1-1.1.13.jar` | Forge 1.20.1 (`1.1.13`) | [mods_src/bodycam](file:///c:/Users/windows/Desktop/deobf/mods_src/bodycam/build.gradle) (`79` Java-файлов) | [bodycam-forge-1.20.1-1.1.13.jar](file:///c:/Users/windows/Desktop/deobf/mods_src/bodycam/build/libs/bodycam-forge-1.20.1-1.1.13.jar) (`3 613 973` байт) |
 | `bodycam-tacz-realism-forge-1.20.1-1.3.5.jar` | Forge 1.20.1 (`1.3.5`) | [mods_src/bodycam_tacz](file:///c:/Users/windows/Desktop/deobf/mods_src/bodycam_tacz/build.gradle) (`153` Java-файла) | [bodycam-tacz-realism-forge-1.20.1-1.3.5.jar](file:///c:/Users/windows/Desktop/deobf/mods_src/bodycam_tacz/build/libs/bodycam-tacz-realism-forge-1.20.1-1.3.5.jar) (`424 586` байт) |
+| `endlessammo-2.0.jar` | Forge 1.20.1 (`2.0`) | [mods_src/endlessammo](file:///c:/Users/windows/Desktop/deobf/mods_src/endlessammo/build.gradle) (`1` Java-файл) | [endlessammo-2.0.jar](file:///c:/Users/windows/Desktop/deobf/mods_src/endlessammo/build/libs/endlessammo-2.0.jar) (`109 829` байт) |
+| `[DEF]daffas_arsenal-3.6.0.jar` | Forge 1.20.1 (`3.6.0`) | [mods_src/daffas_arsenal](file:///c:/Users/windows/Desktop/deobf/mods_src/daffas_arsenal/build.gradle) (`3` Java-файла) | [daffas_arsenal-3.6.0.jar](file:///c:/Users/windows/Desktop/deobf/mods_src/daffas_arsenal/build/libs/daffas_arsenal-3.6.0.jar) (`19 694 833` байт) |
+| `[DEF]Q.M.P 1.20.1 Beta 0.0.4.9.jar` | Forge 1.20.1 (`0.0.4.9`) | [mods_src/qmp](file:///c:/Users/windows/Desktop/deobf/mods_src/qmp/build.gradle) (`4` Java-файла) | [qmp-0.0.4.9.jar](file:///c:/Users/windows/Desktop/deobf/mods_src/qmp/build/libs/qmp-0.0.4.9.jar) (`93 105 350` байт) |
+| `maxstuff-legacy-1.8.3_hotfix.jar` | Forge 1.20.1 (`1.8.3_hotfix`) | [mods_src/maxstuff](file:///c:/Users/windows/Desktop/deobf/mods_src/maxstuff/build.gradle) (`2` Java-файла) | [maxstuff-legacy-1.8.3_hotfix.jar](file:///c:/Users/windows/Desktop/deobf/mods_src/maxstuff/build/libs/maxstuff-legacy-1.8.3_hotfix.jar) (`33 774 195` байт) |
+| `[OPT]saturn-mc1.20.1-0.1.3.jar` | Forge 1.20.1 (`mc1.20.1-0.1.3`) | [mods_src/saturn](file:///c:/Users/windows/Desktop/deobf/mods_src/saturn/build.gradle) (`39` Java-файлов) | [saturn-mc1.20.1-0.1.3.jar](file:///c:/Users/windows/Desktop/deobf/mods_src/saturn/build/libs/saturn-mc1.20.1-0.1.3.jar) (`92 289` байт) |
+| `[OPT]voxy-0.2.14-alpha.jar` | Fabric 1.20.1 (`0.2.14-alpha`) | [mods_src/voxy](file:///c:/Users/windows/Desktop/deobf/mods_src/voxy/build.gradle) (`230` Java-файлов) | [voxy-0.2.14-alpha.jar](file:///c:/Users/windows/Desktop/deobf/mods_src/voxy/build/libs/voxy-0.2.14-alpha.jar) (`12 582 211` байт) |
 
 ---
 
@@ -48,6 +56,32 @@
   - `[DEF]tacz-tweaks-3.0.0-alpha.12+1.20.1-forge.jar` == `tacz-tweaks-3.0.0-alpha.12+1.20.1-forge.jar`
   - `[LIB]yet_another_config_lib_v3-3.6.6+1.20.1-forge.jar` == `yet_another_config_lib_v3-3.6.6+1.20.1-forge.jar`
 - **Немодифицированные ARR/контент-паки или бинарные релизы (SHA-1 совпал с Modrinth / upstream без open-source репозитория)**:
-  - `Axiom` (`5.4.2`, ARR), `snassets_particles` (`1.0.1`, ARR), `endlessammo` (`2.0`, ARR), `daffas_arsenal` (`3.6.0`), `Q.M.P` (`0.0.4.9`), `maxstuff-legacy` (`1.8.3`), `saturn-mc1.20.1-0.1.3` (официальный SHA-1 на Modrinth, GitHub-репозиторий автора удалён — 404), `voxy-0.2.14-alpha.jar` (бэкпорт для Fabric 1.20.1, commit `aea1324d`, ARR).
+  - `Axiom` (`5.4.2`, ARR), `snassets_particles` (`1.0.1`, ARR).
 - **Исключены (проверки доступа / защитный слой)**:
   - `fpmc-guard-hook-1.0.0.jar`, `fpmc-content-loader-1.0.0.jar`.
+
+---
+
+## 5. `fpmc/` — защитный слой FrontPole и скрытые `.fpm`-моды (`fpmc/source-mods/`)
+
+Раздел добавлен в локальный архив; на GitHub `fpmc/` не выгружается.
+
+### 5.1. Исходники модулей `fpmc` (восстановлены из байткода, `BUILD SUCCESSFUL`)
+
+| Модуль | Java-файлов | Назначение | Собранный jar |
+|---|---:|---|---|
+| `fpmc/fpmc-content-loader` | `8` | загрузчик зашифрованных `.fpm`-модов (`IModLocator`): `ContentLocator`, `ContentKeys`, `FpmHeader`, `FpmFile`, `FpmFileSystem`, `FpmPath`, `MixinManifests`, `ContentException` | `fpmc-content-loader-1.0.0.jar` (`24 778` байт) |
+| `fpmc/fpmc-guard-hook` | `10` | guard-хук (`fpmcguard`): сеть, auth-пакеты, direct-route, миксины (`ConnectionMixin`, `VoiceConnectionMixin`, `VoiceSocketMixin`) | `fpmc-guard-hook-1.0.0.jar` (`24 366` байт) |
+
+### 5.2. Расшифрованные `.fpm`-моды из `fpmods/` клиента (`fpmc/source-mods/`)
+
+Ключи получены из stdin-протокола лаунчера (`FPKEYS 1 ... END`), контейнеры расшифрованы AES-256-GCM (см. `fpmc/source-mods/README_DECOMPILED.md`). SHA-256 расшифрованных jar совпали с эталоном из `config/fpmc-content.json`. Исходники восстановлены и собраны (`BUILD SUCCESSFUL`), `buildDir` вынесен на `E:\fpmc-build`:
+
+| `.fpm`-мод (`fpmods/`) | modId / версия | Java-файлов | Файлов в `src/` | Собранный jar (`E:\fpmc-build\<мод>\libs`) |
+|---|---|---:|---:|---|
+| `flpsvo-1.0.2-client.jar.fpm` | `flpv` `1.0.2` (FrontPole SVO) | `2 536` | `15 609` | `flpsvo-1.0.2.jar` (`142 244 152` байт) |
+| `[DEF]fracturepoint-1.20.1-2.3.9-beta-hotfix1-all-32px.jar.fpm` | `fracturepoint` `2.3.9-beta-hotfix1` (Fracture Point) | `112` | `638` | `fracturepoint-2.3.9-beta-hotfix1.jar` (`3 711 363` байт) |
+| `ivf-1.20.1-0.1.0.jar.fpm` | `ivf` `0.1.0` (IVF Physics Bridge) | `1 761` | `3 902` | `ivf-0.1.0.jar` (`91 659 308` байт) |
+| `shadedwar-3.0.0-FP.737+forge-1.20.1.jar.fpm` | `fullfud` `3.0.0-FP.737+forge-1.20.1` (Shadedwar) | `301` | `731` | `shadedwar-3.0.0-FP.737+forge-1.20.1.jar` (`6 587 969` байт) |
+
+Исходные расшифрованные jar лежат в `C:\Users\windows\Desktop\fpmc\decrypted\` (в архив не входят).

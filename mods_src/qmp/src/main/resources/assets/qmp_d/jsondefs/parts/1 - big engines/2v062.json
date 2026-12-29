@@ -1,0 +1,586 @@
+{
+  "generic": {
+    "type": "engine_2v062",
+	"destroyable": true,
+    "width": 1.3,
+    "height": 0.8,
+    "forwardsDamageMultiplier": 1.0
+  },
+  "engine": {
+    "type": "normal",
+    "isAutomatic": true,
+    "clutchTime": 25,
+    "starterPower": 65,
+    "shiftSpeed": 6,
+    "revResistance": 16,
+    "maxRPM": 11000,
+    "maxSafeRPM": 7500,
+    "idleRPM": 850,
+    "startRPM": 950,
+    "revlimitRPM": -1,
+    "stallRPM": 485,
+    "engineWinddownRate": 15,
+    "heatingCoefficient": 1.0,
+    "coolingCoefficient": 8.0,
+    "engineWearFactor": 1.0,
+    "fuelConsumption": 0.67,
+    "gearRatios": [-2.2,0.0,3.0,1.55,1.0,0.7],
+    "fuelType": "diesel"
+  },
+  "definitions": [
+    {
+      "subName": "",
+      "useVehicleTexture": true,
+      "name": "2V-06-2",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
+  "variableModifiers": [
+    {
+      "variable": "fuelConsumption",
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "TDA",
+          "axis": [0.0,5,0.0]
+        }
+      ]
+    }
+  ], 
+    	"parts": [
+	{
+      "pos": [0.18861, -1.07204, -0.79638],
+	  			"types": ["propeller"],
+	  			"turnsWithSteer": true,
+	  "defaultPart": "qmp_d:bmdpropeler",
+			"minValue": 10,
+			"maxValue": 10
+		}
+	],
+  "rendering": {
+    "animatedObjects": [
+      {
+        "objectName": "cuboid",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "engine_rotation",
+            "centerPoint": [0.0,0.001,0.0],
+            "axis": [0.0,0.0,1.0]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "engine_rotation",
+            "centerPoint": [0.0,-0.001,0.0],
+            "axis": [0.0,0.0,-1.0]
+          }
+        ]
+      }
+    ],
+    "lightObjects": [],
+    "sounds": [
+      {
+         "name": "qmp_d:bmd/BDM1_engine_stop_ext_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "!engine_running",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 0.0, 0.0],
+            "offset": 0.5
+          },
+          {
+            "animationType": "translation",
+            "variable": "engine_running",
+            "axis": [0.0, -0.8, 0.0],
+            "duration": 5,
+            "skipReverseMovement": true
+          }
+        ],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 12.0, 0.0],
+            "clampMin": 0.85
+          }
+        ],
+        "isExterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "qmp_d:bmd/BDM1_engine_start_int_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "!engine_running",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 0.0, 0.0],
+            "offset": 0.5
+          },
+          {
+            "animationType": "translation",
+            "variable": "engine_running",
+            "axis": [0.0, -0.8, 0.0],
+            "duration": 5,
+            "skipReverseMovement": true
+          }
+        ],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 12.0, 0.0],
+            "clampMin": 0.85
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "qmp_d:bmd/BDM1_engine_idle_ext_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_running",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 0.0, 0.0],
+            "offset": 0.5
+          },
+          {
+            "animationType": "translation",
+            "variable": "engine_running",
+            "axis": [0.0, -0.8, 0.0],
+            "duration": 5,
+            "skipReverseMovement": true
+          }
+        ],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 12.0, 0.0],
+            "clampMin": 0.85
+          }
+        ],
+        "isExterior": true,
+       "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 30.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 150.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "qmp_d:bmd/BDM1_engine_start_int_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_running",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 0.0, 0.0],
+            "offset": 0.5
+          },
+          {
+            "animationType": "translation",
+            "variable": "engine_running",
+            "axis": [0.0, -0.8, 0.0],
+            "duration": 5,
+            "skipReverseMovement": true
+          }
+        ],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 12.0, 0.0],
+            "clampMin": 0.85
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "qmp_d:bmd/BDM1_engine_throttle_ext_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_powered",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "throttle",
+            "axis": [0.0, 0.6, 0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 1.0, 0.0],
+            "offset": -0.1
+          }
+        ],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 1.15, 0.0]
+          }
+        ],
+        "looping": true,
+        "isExterior": true,
+       "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 30.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 150.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+		"name": "qmp_d:bmd/BDM1_engine_idle2_ext_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_powered",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "rotation",
+            "variable": "engine_rpm_percent_safe",
+            "centerPoint": [0.0, 0.0, 0.0],
+            "axis": [-4.0, 0.75, 0.2],
+            "offset": 0.5
+          },
+          {
+            "animationType": "translation",
+            "variable": "throttle",
+            "axis": [0.0, 0.65, 0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "engine_clutch_downshift",
+            "axis": [0.0, 0.5, 0.0],
+            "duration": 3
+          }
+        ],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 2.15, 0.0]
+          }
+        ],
+        "looping": true,
+        "isExterior": true,
+       "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 30.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 150.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "qmp_d:bmd/BDM1_engine_idle2_ext_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_powered",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, -2.5, 0.0],
+            "offset": 1.3
+          }
+        ],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 3.0, 0.0],
+            "offset": 0.5
+          }
+        ],
+        "looping": true,
+        "isExterior": true,
+       "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 30.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 150.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "qmp_d:bmd/BDM1_engine_idle_int_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_powered",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "throttle",
+            "axis": [0.0, 0.6, 0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 1.0, 0.0],
+            "offset": -0.1
+          }
+        ],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 1.15, 0.0]
+          }
+        ],
+        "looping": true,
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "qmp_d:bmd/BDM1_engine_idle_int_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_powered",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "rotation",
+            "variable": "engine_rpm_percent_safe",
+            "centerPoint": [0.0, 0.0, 0.0],
+            "axis": [-4.0, 0.75, 0.2],
+            "offset": 0.5
+          },
+          {
+            "animationType": "translation",
+            "variable": "throttle",
+            "axis": [0.0, 0.65, 0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "engine_clutch_downshift",
+            "axis": [0.0, 0.5, 0.0],
+            "duration": 3
+          }
+        ],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 2.15, 0.0]
+          }
+        ],
+        "looping": true,
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "qmp_d:bmd/BDM1_engine_idle_int_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_powered",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, -2.5, 0.0],
+            "offset": 1.3
+          }
+        ],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 3.0, 0.0],
+            "offset": 0.5
+          }
+        ],
+        "looping": true,
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "mtsofficialpack:generic_crank",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_starter",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 0.0, 0.0],
+            "offset": 0.5
+          },
+          {
+            "animationType": "translation",
+            "variable": "engine_running",
+            "axis": [0.0, -0.8, 0.0],
+            "duration": 5,
+            "skipReverseMovement": true
+          }
+        ],
+        "pitchAnimations": [],
+        "looping": true,
+        "isExterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "mtsofficialpack:generic_crank_int",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_starter",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "engine_rpm_percent_safe",
+            "axis": [0.0, 0.0, 0.0],
+            "offset": 0.5
+          },
+          {
+            "animationType": "translation",
+            "variable": "engine_running",
+            "axis": [0.0, -0.8, 0.0],
+            "duration": 5,
+            "skipReverseMovement": true
+          }
+        ],
+        "pitchAnimations": [],
+        "looping": true,
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "2V-06-2",
+    "health": 250,
+    "materialLists": [
+      [
+        "immersiveengineering:material:2:6",
+        "immersiveengineering:metal:8:6",
+        "immersiveengineering:connector:0:2",
+        "minecraft:dye:1:2",
+        "immersiveengineering:storage:8:1",
+        "immersiveengineering:metal:31:2",
+        "mts:mtsofficialpack.sparkplug:4",
+        "mts:mtsofficialpack.piston:4",
+        "mts:mtsofficialpack.metaltube:4",
+        "minecraft:obsidian:4",
+        "minecraft:iron_block:1"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

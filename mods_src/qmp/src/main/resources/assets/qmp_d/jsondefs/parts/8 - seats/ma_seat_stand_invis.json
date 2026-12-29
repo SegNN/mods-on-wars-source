@@ -1,0 +1,38 @@
+{
+  "generic": {
+    "type": "seat",
+    "forwardsDamageMultiplier": 1.0,
+    "width": 0.5,
+    "height": 1.1
+  },
+  "seat": {
+    "standing": true
+  },
+  "definitions": [
+    {
+      "subName": "",
+	  	        "hideOnCreativeTab": true,
+      "modelName": "ma_seat_invis_stand",
+      "name": "Invisible seat stand",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "Invisible seat stand",
+    "health": 100,
+    "materialLists": [
+      [
+        ""
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

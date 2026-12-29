@@ -1,0 +1,389 @@
+{
+  "generic": {
+    "type": "generic_grill_real",
+	    "health": 300,
+    "width": 0.5,
+    "height": 0.5
+  },
+  	  		  "collisionGroups": [
+     {
+	  "collisionTypes": ["bullet", "entity", "click"], 
+      "armorThickness": 455.0,
+	  	    "health": 300,
+      "collisions": [
+		{
+            "name": "Cube",
+            "pos": [-0.10566, 1.44067, -1.42395],
+            "width": 5.0, 
+            "height": 0.5
+        },
+        {
+            "name": "Cube.001",
+            "pos": [-0.10566, 1.44067, 1.65714],
+            "width": 5.0, 
+            "height": 0.5
+        },
+        {
+            "name": "Cube.002",
+            "pos": [-2.57216, 0.4227, 3.92487],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.003",
+            "pos": [-2.57216, 0.4227, 3.43826],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-2.57216, 0.4227, 2.48062],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.005",
+            "pos": [-2.57216, 0.4227, 2.96723],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.006",
+            "pos": [-2.57216, 0.4227, 2.00299],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.007",
+            "pos": [-2.57216, 0.4227, 1.51638],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.008",
+            "pos": [-2.57216, 0.4227, 0.52695],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.009",
+            "pos": [-2.57216, 0.4227, 1.01356],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.010",
+            "pos": [-2.57216, 0.4227, 0.02957],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.011",
+            "pos": [-2.57216, 0.4227, -0.45704],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.012",
+            "pos": [-2.57216, 0.4227, -1.44214],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.013",
+            "pos": [-2.57216, 0.4227, -0.95553],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.014",
+            "pos": [-2.57216, 0.4227, -1.93443],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.015",
+            "pos": [-2.57216, 0.4227, -2.42104],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.016",
+            "pos": [-2.57216, 0.4227, -3.65041],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.017",
+            "pos": [-2.57216, 0.4227, -3.1638],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.018",
+            "pos": [-2.57216, 0.4227, -2.78933],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.019",
+            "pos": [2.23944, 0.4227, -2.78933],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.020",
+            "pos": [2.23944, 0.4227, -3.1638],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.021",
+            "pos": [2.23944, 0.4227, -3.65041],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.022",
+            "pos": [2.23944, 0.4227, -2.42104],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.023",
+            "pos": [2.23944, 0.4227, -1.93443],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.024",
+            "pos": [2.23944, 0.4227, -0.95553],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.025",
+            "pos": [2.23944, 0.4227, -1.44214],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.026",
+            "pos": [2.23944, 0.4227, -0.45704],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.027",
+            "pos": [2.23944, 0.4227, 0.02957],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.028",
+            "pos": [2.23944, 0.4227, 1.01356],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.029",
+            "pos": [2.23944, 0.4227, 0.52695],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.030",
+            "pos": [2.23944, 0.4227, 1.51638],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.031",
+            "pos": [2.23944, 0.4227, 2.00299],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.032",
+            "pos": [2.23944, 0.4227, 2.96723],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.033",
+            "pos": [2.23944, 0.4227, 2.48062],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.034",
+            "pos": [2.23944, 0.4227, 3.43826],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.035",
+            "pos": [2.23944, 0.4227, 3.92487],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.036",
+            "pos": [1.74868, 0.4227, -3.65041],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.037",
+            "pos": [1.24954, 0.4227, -3.65041],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.038",
+            "pos": [0.77353, 0.4227, -3.65041],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.039",
+            "pos": [0.27798, 0.4227, -3.65041],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.040",
+            "pos": [-0.22893, 0.4227, -3.65041],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.041",
+            "pos": [-0.70929, 0.4227, -3.65041],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.042",
+            "pos": [-1.17658, 0.4227, -3.65041],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.043",
+            "pos": [-1.65963, 0.4227, -3.65041],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.044",
+            "pos": [-2.04896, 0.4227, -3.65041],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.045",
+            "pos": [-2.35067, 0.4227, -3.65041],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.046",
+            "pos": [-2.35067, 0.4227, 3.93193],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.047",
+            "pos": [-2.04896, 0.4227, 3.93193],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.048",
+            "pos": [-1.65963, 0.4227, 3.93193],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.049",
+            "pos": [-1.17658, 0.4227, 3.93193],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.050",
+            "pos": [-0.70929, 0.4227, 3.93193],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.051",
+            "pos": [-0.22893, 0.4227, 3.93193],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.052",
+            "pos": [0.27798, 0.4227, 3.93193],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.053",
+            "pos": [0.77353, 0.4227, 3.93193],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.054",
+            "pos": [1.24954, 0.4227, 3.93193],
+            "width": 0.5, 
+            "height": 2.4
+        },
+        {
+            "name": "Cube.055",
+            "pos": [1.74868, 0.4227, 3.93193],
+            "width": 0.5, 
+            "height": 2.4
+			        }
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "",
+      "name": "Factory Protection Mangal",
+        "textureName": "t64_1",
+      "description": "Factory Protection Mangal against HE-AT projectiles",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+	    "animatedObjects": [
+      {
+			  "objectName": "mangal1",
+        "animations": [
+          {
+			"animationType": "visibility",
+            "variable": "collision_1_damage",
+            "clampMax": 299.0
+	         }
+        ]
+      }
+    ],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "Factory Protection Mangal",
+    "materialLists": [
+      ["immersiveengineering:metal:39:70","minecraft:gunpowder:0:70","immersiveengineering:material:24:30"]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

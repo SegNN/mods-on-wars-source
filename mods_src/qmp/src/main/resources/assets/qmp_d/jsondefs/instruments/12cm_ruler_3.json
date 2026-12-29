@@ -1,0 +1,36 @@
+{
+  "components": [
+    {
+      "scale": 1.0,
+      "textureXCenter": 24,
+      "textureYCenter": 532,
+      "textureWidth": 25,
+      "textureHeight": 261,
+      "overlayTexture": true,
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "gun_pitch",
+          "axis": [0.0,3.2,0.0]
+        }
+      ]
+    }
+  ],
+  "textureName": "mortar1.png",
+  "general": {
+    "name": "12cm ruler",
+		        "hideOnCreativeTab": true,
+    "description": "You can use this to measure distance for mortar, or...",
+    "stackSize": 64,
+    "materialLists": [
+      [
+        "mts:mtsofficialpack.plating:1",
+        "mts:mtsofficialpack.screws:1",
+        "tags:dyes/white:1",
+        "minecraft:glass_pane:1"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

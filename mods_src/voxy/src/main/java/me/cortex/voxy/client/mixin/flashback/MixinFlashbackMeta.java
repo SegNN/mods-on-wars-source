@@ -1,0 +1,53 @@
+package me.cortex.voxy.client.mixin.flashback;
+
+import com.google.gson.JsonObject;
+import java.io.File;
+import me.cortex.voxy.client.compat.IFlashbackMeta;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+@Pseudo
+@Mixin(
+   targets = {"com.moulberry.flashback.record.FlashbackMeta"},
+   remap = false
+)
+public class MixinFlashbackMeta implements IFlashbackMeta {
+   @Unique
+   private File voxyPath;
+
+   @Override
+   public void setVoxyPath(File path) {
+      this.voxyPath = path;
+   }
+
+   @Override
+   public File getVoxyPath() {
+      return this.voxyPath;
+   }
+
+   @Inject(
+      method = {"toJson"},
+      at = {@At("RETURN")}
+   )
+   private void voxy$injectSaveVoxyPath(CallbackInfoReturnable<JsonObject> cir) {
+      JsonObject val = (JsonObject)cir.getReturnValue();
+      if (val != null && this.voxyPath != null) {
+         val.addProperty("voxy_storage_path", this.voxyPath.getAbsoluteFile().getPath());
+      }
+   }
+
+   @Inject(
+      method = {"fromJson"},
+      at = {@At("RETURN")}
+   )
+   private static void voxy$injectGetVoxyPath(JsonObject meta, CallbackInfoReturnable<Object> cir) {
+      Object val = cir.getReturnValue();
+      if (val != null && meta != null && meta.has("voxy_storage_path")) {
+         ((IFlashbackMeta)val).setVoxyPath(new File(meta.get("voxy_storage_path").getAsString()));
+      }
+   }
+}

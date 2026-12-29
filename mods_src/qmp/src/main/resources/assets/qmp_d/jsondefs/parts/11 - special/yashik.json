@@ -1,0 +1,33 @@
+{
+  "generic": {
+    "type": "generic_govno_vkorobke",
+    "width": 0.5,
+    "height": 0.5
+  },
+  "collisionGroups": [],
+  "definitions": [
+    {
+      "subName": "",
+      "name": "BOX",
+	  "textureName": "bmd_armor",
+      "description": "Govno v yashike",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "BOX",
+    "health": 100,
+    "materialLists": [
+      ["immersiveengineering:metal:39:70","minecraft:gunpowder:0:70","immersiveengineering:material:24:30"]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "generic": {
+    "type": "generic_grill_real",
+	    "health": 300,
+    "width": 0.5,
+    "height": 0.5
+  },
+  	  "collisionGroups": [
+     {
+	  "collisionTypes": ["bullet", "entity", "click"], 
+      "armorThickness": 455.0,
+	  	    "health": 300,
+      "collisions": [
+		{
+            "name": "Cube",
+            "pos": [0.18609, 0.67691, -1.64743],
+            "width": 5.0, 
+            "height": 0.8
+        },
+        {
+            "name": "Cube.001",
+            "pos": [-0.63062, 0.33833, 1.85198],
+            "width": 3.5, 
+            "height": 0.8
+        },
+        {
+            "name": "Cube.002",
+            "pos": [1.01481, 0.33833, 1.85198],
+            "width": 3.5, 
+            "height": 0.8
+			        }
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "",
+      "name": "Factory Protection Mangal",
+        "textureName": "t84_oplot",
+      "description": "Factory Protection Mangal against HE-AT projectiles",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+		    "animatedObjects": [
+      {
+			  "objectName": "mangal",
+        "animations": [
+          {
+			"animationType": "visibility",
+            "variable": "collision_1_damage",
+            "clampMax": 299.0
+	         }
+        ]
+      }
+    ],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "Factory Protection Mangal",
+    "materialLists": [
+      ["immersiveengineering:metal:39:70","minecraft:gunpowder:0:70","immersiveengineering:material:24:30"]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

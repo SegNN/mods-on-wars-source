@@ -1,0 +1,184 @@
+{
+  "general": {
+    "health": 100,
+    "materialLists": [
+      [
+        "mts:mtsofficialpack.plating:4",
+        "mts:mtsofficialpack.screws:2",
+        "mts:mtsofficialpack.spring:2",
+        "mts:mtsofficialpack.metaltube:1",
+		"mts:mtsofficialpack.copperwire:5",
+	    "mts:mtsofficialpack.circuit:2",
+	    "mts:mtsofficialpack.processor:1",
+		"tags:ingots/iron:7",
+		"tags:dyes/yellow:6",
+		"tags:dusts/redstone:12"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  },
+  "generic": {
+    "type": "gun_turret_bmdptrk",
+    "width": 0.3,
+    "height": 0.3,
+    "movementAnimations": [
+      {
+        "animationType": "rotation",
+        "variable": "gun_yaw",
+        "centerPoint": [0.0, 0.0, 0.0],
+        "axis": [0.0, 1.0, 0.0]
+      }
+    ]
+  },
+  "definitions": [
+    {
+      "subName": "",
+	        "hideOnCreativeTab": true,
+      "name": "9K135 Kornet",
+	  	  "textureName": "none",
+      "extraMaterialLists": [[]]
+    }
+  ],
+  "gun": {
+    "lockOnType": "manual",
+    "targetType": "all",
+    "fireSolo": true,
+    "capacity": 1,
+    "reloadTime": 10,
+	    "autoReload": true,
+    "muzzleVelocity": 65,
+    "fireDelay": 35.0,
+    "diameter": 152.2,
+	"minYaw": -180.0,
+    "maxYaw": 180.0,
+    "minCaseLength": 9.0,
+    "maxCaseLength": 9.0,
+    "yawSpeed": 2.7,
+    "pitchSpeed": 2.7,
+    "lockMaxAngle": 0.0,
+    "minPitch": -10.0,
+    "maxPitch": 45.0,
+    "muzzleGroups": [
+      {
+        "muzzles": [
+          {
+            "pos": [0.0, 0.0, -0.0],
+            "rot": [0.0,0.0,0.0],
+            "center": [0.0, 0.0, -0.0]
+          }
+        ]
+      }
+    ]
+  },
+  "parts": [],
+  "collisionGroups": [],
+  "initialVariables": [],
+  "variableModifiers": [],
+  "instruments": [],
+  "rendering": {
+	"customVariables": [],
+    "cameraObjects": [],
+    "animatedObjects": [],
+    "lightObjects": [],
+ "sounds": [
+      {
+        "name": "qmp_d:switch1",
+        "soundVariations": [
+          "qmp_d:switch1",
+          "qmp_d:switch2",
+          "qmp_d:switch3"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_active",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 8.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+	 },
+      {
+		 "soundVariations": ["qmp_d:9m37_001"],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isExterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 4.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 8.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "soundVariations": ["qmp_d:Missile_small_close_2"],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 4.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 8.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "soundVariations": ["qmp_d:Missile_small_dist_2"],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isExterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 64.0,
+        "middleDistanceVolume": 1.0,
+        "maxDistance": 256.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "qmp_d:kornet_reload_boltback_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_reload",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isExterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 3.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 6.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "particles": [],
+    "modelType": "obj"
+  }
+}

@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Specification-Title: endlessammo
+Specification-Vendor: maxinablender, barquitotoxico
+Specification-Version: 1
+Implementation-Title: taczaddontemplate
+Implementation-Version: 1.2.0
+Implementation-Vendor: maxinablender, barquitotoxico
+Implementation-Timestamp: 2025-06-06T21:52:54+0100
+

@@ -1,0 +1,4284 @@
+{
+  "general": {
+    "health": 200,
+    "description":" The International MaxxPro is an armored personnel carrier manufactured by Navistar International, adopted by the United States in 2007",
+    "materialLists": [
+      [
+        "mts:mtsofficialpack.plating:80",
+        "mts:mtsofficialpack.screws:120",
+        "mts:mtsofficialpack.spring:12",
+        "mts:mtsofficialpack.metaltube:4",
+		"mts:mtsofficialpack.copperwire:18",
+	    "mts:mtsofficialpack.circuit:2",
+	    "mts:mtsofficialpack.processor:1",
+		"tags:ingots/iron:21",
+		"tags:dyes/green:6",
+		"tags:dusts/redstone:12",
+        "minecraft:iron_block:6"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  },
+  "motorized": {
+    "hasAutopilot": true,
+    "hasHeadlights": true,
+    "hasTurnSignals": true,
+    "emptyMass": 12200,
+    "fuelCapacity": 66200,
+    "axleRatio": 3.55,
+    "brakingFactor": 6.2,
+    "dragCoefficient": 0.6,
+	"steeringForceFactor": 0.2,
+    "litVariable": "running_light",
+    "panel": "mts:default_car",
+    "panelTextColor": "FFFAFA",
+    "panelLitTextColor": "FFE2A8"
+  },
+  "parts": [
+    {
+      "pos": [1.19631, 0.31579, -1.60241],
+      "maxValue": 999.0,
+	  	  "defaultPart": "qmp_d:maxpro_wheel",
+      "types": ["ground_maxpro_wheel"]
+    },
+    {
+		      "pos": [-1.19631, 0.31579, -1.60241],
+			        "rot": [0.0, 180.0, 0.0],
+      "maxValue": 999.0,
+	  					      "isMirrored": true,
+	  	  "defaultPart": "qmp_d:maxpro_wheel",
+      "types": ["ground_maxpro_wheel"]
+    },
+    {
+		      "pos": [1.19631, 0.31579, 2.74816],
+      "maxValue": 999.0,
+	        "turnsWithSteer": true,
+	  	  "defaultPart": "qmp_d:maxpro_wheel",
+      "types": ["ground_maxpro_wheel"],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [1.19631, 0.31579, 2.74816],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+		      "pos": [-1.19631, 0.31579, 2.74816],
+			        "rot": [0.0, 180.0, 0.0],
+      "maxValue": 999.0,
+	  					      "isMirrored": true,
+	        "turnsWithSteer": true,
+	  	  "defaultPart": "qmp_d:maxpro_wheel",
+      "types": ["ground_maxpro_wheel"],
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [-1.19631, 0.31579, 2.74816],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+	  "pos": [0.60289, 1.68633, 0.93322],
+      "isController": true,
+      "types": ["seat"],
+      "applyAfter": "body",
+	  "defaultPart": "qmp_d:ma_seat_invis",
+	  "playerScale": [0.8,0.8,0.8],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "damage",
+          "clampMax": 99.0
+        }
+      ]
+    },
+    {
+			  "pos": [-0.60289, 1.58633, 0.93322],
+			  			       
+      "types": ["seat"],
+      "applyAfter": "body",
+	  "defaultPart": "qmp_d:ma_seat_invis",
+	  "playerScale": [0.8,0.8,0.8],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "damage",
+          "clampMax": 99.0
+        }
+      ]
+    },
+    {
+			  "pos": [-0.7783, 1.65916, -1.62002],
+			       "rot": [0.0,90.0,0.0],
+      "types": ["seat"],
+      "applyAfter": "body",
+	  "defaultPart": "qmp_d:ma_seat_invis",
+	  "playerScale": [0.8,0.8,0.8],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "damage",
+          "clampMax": 99.0
+        }
+      ]
+    },
+    {
+			  "pos": [0.7783, 1.65916, -0.74383],
+			  			       "rot": [0.0,-90.0,0.0],
+      "types": ["seat"],
+	      "applyAfter": "body",
+	  "defaultPart": "qmp_d:ma_seat_invis",
+	  "playerScale": [0.8,0.8,0.8],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "damage",
+          "clampMax": 99.0
+        }
+      ]
+    },
+    {
+			  "pos": [0.7783, 1.65916, -1.62002],
+			  			       "rot": [0.0,-90.0,0.0],
+      "types": ["seat"],
+      "applyAfter": "body",
+	  "defaultPart": "qmp_d:ma_seat_invis",
+	  "playerScale": [0.8,0.8,0.8],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "damage",
+          "clampMax": 99.0
+        }
+      ]
+    },
+    {
+					  "pos": [-0.7783, 1.65916, -0.74383],
+					  "rot": [0.0,90.0,0.0],
+      "types": ["seat"],
+	      "applyAfter": "body",
+	  "defaultPart": "qmp_d:ma_seat_invis",
+	  "playerScale": [0.8,0.8,0.8],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "damage",
+          "clampMax": 99.0
+        }
+      ]
+    },
+    {
+	  "pos": [-0.01597, 2.21586, -0.09762],
+      "types": ["seat"],
+	        "isPermanent": true,
+      "applyAfter": "body",
+	  	        "interactableVariables": [["turr_hact"]],
+	  "defaultPart": "qmp_d:ma_seat_stand_invis",
+	  "playerScale": [0.8,0.8,0.8],
+	        "linkedParts": [13],
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "turr_hact",
+          "centerPoint": [0.0, 0.0, 0.0],
+          "axis": [0.0, 0.0, 0.0],
+          "duration": 30,
+          "forwardsEasing": "easeinoutquad",
+          "reverseEasing": "easeinquad",
+          "forwardsDelay": 30
+        }
+      ]
+    },
+    {
+      "pos": [-0.01597, 1.39702, 2.80583],
+      "maxValue": 999.0,
+	  "intakeOffset": 0.75,
+	        "applyAfter": "body",
+      "types": ["engine_maxforce"],
+	  	  "defaultPart": "qmp_d:maxxforce",
+      "linkedParts": [1, 2, 3, 4, 5]
+	 },
+    {
+	 "pos": [0.0, 3.19653, -0.0],
+      "maxValue": 125.0,
+      "types": ["gun_turret_maxpro"],
+	  	  	  "defaultPart": "qmp_d:dshk_mrap",
+      "applyAfter": "body",
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!turret_active",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+      "pos": [0.0, 2.2742, 3.08821],
+      "maxValue": 1.5,
+      "types": ["generic_kustararmor"]
+    },
+    {
+      "pos": [-1.15516, 1.2278, 0.587302],
+      "rot": [0.0, 180.0, 0.0],
+      "isMirrored": true,
+      "maxValue": 999.0,
+      "types": ["ground_sprutb_wheel"],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!damage_totaled",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "",
+      "name": "International MaxxPro 2007 DSHK [Green]",
+	  "textureName": "maxxg",
+	  	  	  "modelName": "maxxpro",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/green:6"
+        ]
+      ]
+    },
+    {
+	      "subName": "_green",
+		  			  	  "hideOnCreativeTab": true,
+      "name": "International MaxxPro 2007 DSHK [Green 2]",
+	  "textureName": "maxxg2",
+	  	  	  	  "modelName": "maxxpro",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/green:6"
+        ]
+      ]
+    },
+    {	
+	      "subName": "_sand",
+		  			  	  "hideOnCreativeTab": true,
+      "name": "International MaxxPro 2007 DSHK [Sand]",
+	  "textureName": "maxxg3",
+	  	  	  	  "modelName": "maxxpro",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/green:6"
+        ]
+      ]
+    },
+    {	
+	      "subName": "_vsy",
+		  			  	  "hideOnCreativeTab": true,
+      "name": "International MaxxPro 2007 DSHK [VSY]",
+	  "textureName": "mrapvsy",
+	  	  	  	  "modelName": "maxxpro",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/green:6"
+        ]
+      ]
+    },
+    {	
+	      "subName": "_greenz",
+		  			  	  "hideOnCreativeTab": true,
+      "name": "International MaxxPro 2007 DSHK [Z]",
+	  "textureName": "mrap_z",
+	  	  	  	  "modelName": "maxxpro",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/green:6"
+        ]
+      ]	
+    }
+  ],
+   "collisionGroups": [
+   {
+	   	        "isInterior": true,
+      "armorThickness": 65.0,
+      "collisions": [
+	       {
+            "name": "Cube.027",
+            "pos": [0.68073, 1.9203, -2.71171],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.001",
+            "pos": [0.99388, 1.9203, -2.71171],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.002",
+            "pos": [-1.07267, 1.9203, -2.71171],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.003",
+            "pos": [-0.75953, 1.9203, -2.71171],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.004",
+            "pos": [1.12609, 1.9203, -2.49778],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.005",
+            "pos": [1.12609, 1.9203, -2.18972],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.006",
+            "pos": [1.12609, 1.9203, -1.56648],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.007",
+            "pos": [1.12609, 1.9203, -1.87455],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.008",
+            "pos": [1.12609, 1.9203, -0.62669],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.009",
+            "pos": [1.12609, 1.9203, -0.31862],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.010",
+            "pos": [1.12609, 1.9203, -0.94185],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.011",
+            "pos": [1.12609, 1.9203, -1.24992],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.012",
+            "pos": [1.12609, 1.9203, 0.30375],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.013",
+            "pos": [1.12609, 1.9203, -0.00431],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.014",
+            "pos": [1.12609, 1.9203, 0.61586],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.015",
+            "pos": [-1.20641, 1.9203, 0.61586],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.016",
+            "pos": [-1.20641, 1.9203, -0.00431],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.017",
+            "pos": [-1.20641, 1.9203, 0.30375],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.018",
+            "pos": [-1.20641, 1.9203, -1.24992],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.019",
+            "pos": [-1.20641, 1.9203, -0.94185],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.020",
+            "pos": [-1.20641, 1.9203, -0.31862],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.021",
+            "pos": [-1.20641, 1.9203, -0.62669],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.022",
+            "pos": [-1.20641, 1.9203, -1.87455],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.023",
+            "pos": [-1.20641, 1.9203, -1.56648],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.024",
+            "pos": [-1.20641, 1.9203, -2.18972],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.025",
+            "pos": [-1.20641, 1.9203, -2.49778],
+            "width": 0.31555, 
+            "height": 1.91555
+        },
+        {
+            "name": "Cube.026",
+            "pos": [1.12609, 1.73533, 1.92239],
+            "width": 0.31555, 
+            "height": 1.40199
+        },
+        {
+            "name": "Cube.028",
+            "pos": [-1.20319, 1.73533, 1.92239],
+            "width": 0.31555, 
+            "height": 1.40199
+        },
+        {
+            "name": "Cube.029",
+            "pos": [0.44551, 2.8529, -2.17201],
+            "width": 1.41555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.029",
+            "pos": [0.44551, 2.8529, -2.17201],
+            "width": 1.41555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.030",
+            "pos": [-0.53932, 2.8529, -2.17201],
+            "width": 1.41555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.030",
+            "pos": [-0.53932, 2.8529, -2.17201],
+            "width": 1.41555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.031",
+            "pos": [-0.53932, 2.8529, -1.39314],
+            "width": 1.41555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.031",
+            "pos": [-0.53932, 2.8529, -1.39314],
+            "width": 1.41555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.032",
+            "pos": [0.44551, 2.8529, -1.39314],
+            "width": 1.41555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.032",
+            "pos": [0.44551, 2.8529, -1.39314],
+            "width": 1.41555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.033",
+            "pos": [0.8465, 2.8529, -0.35001],
+            "width": 0.81555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.033",
+            "pos": [0.8465, 2.8529, -0.35001],
+            "width": 0.81555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.034",
+            "pos": [0.8465, 2.8529, 0.43993],
+            "width": 0.81555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.034",
+            "pos": [0.8465, 2.8529, 0.43993],
+            "width": 0.81555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.035",
+            "pos": [-0.85897, 2.8529, 0.43993],
+            "width": 0.81555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.035",
+            "pos": [-0.85897, 2.8529, 0.43993],
+            "width": 0.81555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.036",
+            "pos": [-0.89883, 2.8529, -0.35001],
+            "width": 0.81555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.036",
+            "pos": [-0.89883, 2.8529, -0.35001],
+            "width": 0.81555, 
+            "height": 0.11555
+        },
+        {
+            "name": "Cube.037",
+            "pos": [0.8465, 2.75754, 1.23564],
+            "width": 0.81555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.037",
+            "pos": [0.8465, 2.75754, 1.23564],
+            "width": 0.81555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.038",
+            "pos": [-0.82555, 2.75754, 1.23564],
+            "width": 0.81555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.038",
+            "pos": [-0.82555, 2.75754, 1.23564],
+            "width": 0.81555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.039",
+            "pos": [0.00901, 2.75071, 1.18428],
+            "width": 0.91555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.039",
+            "pos": [0.00901, 2.75071, 1.18428],
+            "width": 0.91555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.040",
+            "pos": [0.37962, 2.64468, -2.71171],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.041",
+            "pos": [0.07127, 2.64468, -2.71171],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.042",
+            "pos": [-0.24391, 2.64468, -2.71171],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.043",
+            "pos": [-0.44536, 2.64468, -2.71171],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.044",
+            "pos": [-0.44536, 0.96821, -2.50835],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.045",
+            "pos": [-0.24391, 0.96821, -2.50835],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.046",
+            "pos": [0.07127, 0.96821, -2.50835],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.047",
+            "pos": [0.37962, 0.96821, -2.50835],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.048",
+            "pos": [0.37962, 0.65018, -2.50835],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.049",
+            "pos": [0.07127, 0.65018, -2.50835],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.050",
+            "pos": [-0.24391, 0.65018, -2.50835],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.051",
+            "pos": [-0.44536, 0.65018, -2.50835],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.052",
+            "pos": [0.55562, 3.05074, -0.70056],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.053",
+            "pos": [0.24106, 3.05074, -0.70056],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.054",
+            "pos": [-0.0679, 3.05074, -0.70056],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.055",
+            "pos": [-0.38127, 3.05074, -0.70056],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.056",
+            "pos": [-0.67082, 3.05074, -0.70056],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.057",
+            "pos": [-0.67082, 3.05074, 0.59265],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.058",
+            "pos": [-0.38127, 3.05074, 0.59265],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.059",
+            "pos": [-0.0679, 3.05074, 0.59265],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.060",
+            "pos": [0.24106, 3.05074, 0.59265],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.061",
+            "pos": [0.55562, 3.05074, 0.59265],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.062",
+            "pos": [-0.67082, 3.05074, 0.2746],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.063",
+            "pos": [-0.67082, 3.05074, -0.04024],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.064",
+            "pos": [-0.67082, 3.05074, -0.34893],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.065",
+            "pos": [-0.67082, 3.05074, -0.45922],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.066",
+            "pos": [0.58231, 3.05074, -0.45922],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.067",
+            "pos": [0.58231, 3.05074, -0.34893],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.068",
+            "pos": [0.58231, 3.05074, -0.04024],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.069",
+            "pos": [0.58231, 3.05074, 0.2746],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.070",
+            "pos": [0.96132, 2.63945, 1.78494],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.071",
+            "pos": [0.64677, 2.63945, 1.78494],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.072",
+            "pos": [0.3378, 2.63945, 1.78494],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.073",
+            "pos": [0.02443, 2.63945, 1.78494],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.074",
+            "pos": [-0.26512, 2.63945, 1.78494],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.075",
+            "pos": [-0.56147, 2.63945, 1.78494],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.076",
+            "pos": [-1.08806, 2.63945, 1.78494],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.077",
+            "pos": [-0.83189, 2.63945, 1.78494],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.078",
+            "pos": [-0.83189, 2.31706, 1.89474],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.079",
+            "pos": [-1.08806, 2.31706, 1.89474],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.080",
+            "pos": [-0.56147, 2.31706, 1.89474],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.081",
+            "pos": [-0.26512, 2.31706, 1.89474],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.082",
+            "pos": [0.02443, 2.31706, 1.89474],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.083",
+            "pos": [0.3378, 2.31706, 1.89474],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.084",
+            "pos": [0.64677, 2.31706, 1.89474],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.085",
+            "pos": [0.96132, 2.31706, 1.89474],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.086",
+            "pos": [0.96132, 2.13214, 2.12123],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.087",
+            "pos": [0.64677, 2.13214, 2.12123],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.088",
+            "pos": [0.3378, 2.13214, 2.12123],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.089",
+            "pos": [0.02443, 2.13214, 2.12123],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.090",
+            "pos": [-0.26512, 2.13214, 2.12123],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.091",
+            "pos": [-0.56147, 2.13214, 2.12123],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.092",
+            "pos": [-1.08806, 2.13214, 2.12123],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.093",
+            "pos": [-0.83189, 2.13214, 2.12123],
+            "width": 0.31555, 
+            "height": 0.31555
+        },
+        {
+            "name": "Cube.094",
+            "pos": [0.82728, 0.75287, -0.54811],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.095",
+            "pos": [0.82728, 0.75287, 0.34704],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.096",
+            "pos": [-0.89541, 0.75287, 0.34704],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.097",
+            "pos": [-0.89541, 0.75287, -0.54811],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.098",
+            "pos": [-0.06552, 0.75287, -0.54811],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.099",
+            "pos": [-0.06552, 0.75287, 0.34704],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.100",
+            "pos": [-0.06552, 0.75287, -1.46766],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.101",
+            "pos": [-0.89541, 0.75287, -1.46766],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.102",
+            "pos": [0.82728, 0.75287, -1.46766],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.103",
+            "pos": [0.82728, 0.75287, -2.15732],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.104",
+            "pos": [-0.89541, 0.75287, -2.15732],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.105",
+            "pos": [-0.06552, 0.75287, -2.15732],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.106",
+            "pos": [0.82728, 0.75287, 3.04488],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.107",
+            "pos": [-0.89541, 0.75287, 3.04488],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.108",
+            "pos": [-0.06552, 0.75287, 3.04488],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.109",
+            "pos": [-0.06552, 0.75287, 2.16183],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.110",
+            "pos": [-0.89541, 0.75287, 2.16183],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.111",
+            "pos": [0.82728, 0.75287, 2.16183],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.112",
+            "pos": [0.82728, 0.75287, 1.20588],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.113",
+            "pos": [-0.89541, 0.75287, 1.20588],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.114",
+            "pos": [-0.06552, 0.75287, 1.20588],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.115",
+            "pos": [-0.06552, 0.75287, 0.78749],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.116",
+            "pos": [-0.89541, 0.75287, 0.78749],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.117",
+            "pos": [0.82728, 0.75287, 0.78749],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.118",
+            "pos": [-0.06552, 0.75287, 3.79685],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.119",
+            "pos": [-0.89541, 0.75287, 3.79685],
+            "width": 0.91555, 
+            "height": 0.41555
+        },
+        {
+            "name": "Cube.120",
+            "pos": [0.82728, 0.75287, 3.79685],
+            "width": 0.91555, 
+            "height": 0.41555 
+	    }
+      ]
+    },
+    {
+	  "armorThickness": 85.0,
+	  	   	        "isInterior": true,
+	  "applyAfter": "body",
+      "collisions": [
+	            {
+		    "name": "Cube.120",
+            "pos": [0.82728, 1.44563, 3.15916],
+            "width": 0.91555, 
+            "height": 1.11555
+        },
+        {
+            "name": "Cube.001",
+            "pos": [-0.05873, 1.44563, 3.15916],
+            "width": 0.91555, 
+            "height": 1.11555
+        },
+        {
+            "name": "Cube.002",
+            "pos": [-0.95762, 1.44563, 3.15916],
+            "width": 0.91555, 
+            "height": 1.11555
+        },
+        {
+            "name": "Cube.003",
+            "pos": [0.82728, 1.44563, 2.27596],
+            "width": 0.91555, 
+            "height": 1.11555
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-0.95762, 1.44563, 2.27596],
+            "width": 0.91555, 
+            "height": 1.11555
+        },
+        {
+            "name": "Cube.005",
+            "pos": [-0.05873, 1.44563, 2.27596],
+            "width": 0.91555, 
+            "height": 1.11555
+	    }
+      ]
+    },
+    {
+	  "applyAfter": "body",
+      "collisions": [
+        {
+            "name": "Cube.005",
+            "pos": [0.70761, 1.91478, 0.32515],
+            "width": 0.51161, 
+            "height": 1.32338
+        },
+        {
+            "name": "Cube.001",
+            "pos": [0.70761, 1.91478, -0.19678],
+            "width": 0.51161, 
+            "height": 1.32338
+        },
+        {
+            "name": "Cube.002",
+            "pos": [0.70761, 1.91478, -2.28418],
+            "width": 0.51161, 
+            "height": 1.32338
+        },
+        {
+            "name": "Cube.003",
+            "pos": [-0.8309, 1.91478, -2.28418],
+            "width": 0.51161, 
+            "height": 1.32338
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-0.65823, 1.91478, -0.26582],
+            "width": 0.51161, 
+            "height": 1.32338
+        }
+      ]
+    },
+    {
+	 "collisionTypes": ["bullet", "entity", "click"], 
+      "heatArmorThickness": 555.0,
+	  "health": 100,
+	  "applyAfter": "body",
+      "collisions": [
+        {
+            "name": "Cube.001",
+            "pos": [1.26154, 0.89993, 4.06147],
+            "width": 0.51161, 
+            "height": 1.32338
+        },
+        {
+            "name": "Cube.002",
+            "pos": [0.77839, 0.89993, 4.24231],
+            "width": 0.51161, 
+            "height": 1.32338
+        },
+        {
+            "name": "Cube.003",
+            "pos": [0.32656, 0.89993, 4.4223],
+            "width": 0.51161, 
+            "height": 1.32338
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-0.1642, 0.89993, 4.4223],
+            "width": 0.51161, 
+            "height": 1.32338
+        },
+        {
+            "name": "Cube.005",
+            "pos": [-0.66095, 0.89993, 4.27717],
+            "width": 0.51161, 
+            "height": 1.32338
+        },
+        {
+            "name": "Cube.006",
+            "pos": [-1.18997, 0.89993, 4.14728],
+            "width": 0.51161, 
+            "height": 1.32338
+	    }
+      ],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "part_present_14",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+			 "collisionTypes": ["bullet", "entity", "click"], 
+      "heatArmorThickness": 555.0,
+	  "health": 100,
+	  "applyAfter": "body",
+      "collisions": [
+        {
+            "name": "Cube.001",
+            "pos": [0.88987, 1.89262, 3.85664],
+            "width": 0.81161, 
+            "height": 0.62338
+        },
+        {
+            "name": "Cube.002",
+            "pos": [0.13326, 1.89262, 3.85664],
+            "width": 0.81161, 
+            "height": 0.62338
+        },
+        {
+            "name": "Cube.003",
+            "pos": [-1.00447, 1.89262, 3.85664],
+            "width": 0.81161, 
+            "height": 0.62338
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-0.49498, 1.89262, 3.85664],
+            "width": 0.81161, 
+            "height": 0.62338
+        },
+        {
+            "name": "Cube.005",
+            "pos": [-0.49498, 2.31293, 3.18574],
+            "width": 0.81161, 
+            "height": 0.62338
+        },
+        {
+            "name": "Cube.006",
+            "pos": [-1.00447, 2.31293, 3.18574],
+            "width": 0.81161, 
+            "height": 0.62338
+        },
+        {
+            "name": "Cube.007",
+            "pos": [0.13326, 2.31293, 3.18574],
+            "width": 0.81161, 
+            "height": 0.62338
+        },
+        {
+            "name": "Cube.008",
+            "pos": [0.88987, 2.31293, 3.18574],
+            "width": 0.81161, 
+            "height": 0.62338
+        },
+        {
+            "name": "Cube.009",
+            "pos": [0.88987, 2.70396, 2.37113],
+            "width": 0.81161, 
+            "height": 0.62338
+        },
+        {
+            "name": "Cube.010",
+            "pos": [0.13326, 2.70396, 2.37113],
+            "width": 0.81161, 
+            "height": 0.62338
+        },
+        {
+            "name": "Cube.011",
+            "pos": [-1.00447, 2.70396, 2.37113],
+            "width": 0.81161, 
+            "height": 0.62338
+        },
+        {
+            "name": "Cube.012",
+            "pos": [-0.49498, 2.70396, 2.37113],
+            "width": 0.81161, 
+            "height": 0.62338
+	    }
+      ],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "part_present_14",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+			 "collisionTypes": ["bullet", "entity", "click"], 
+      "heatArmorThickness": 555.0,
+	  "health": 100,
+	  "applyAfter": "body",
+      "collisions": [
+        {
+            "name": "Cube.001",
+            "pos": [-1.48233, 1.9264, -0.56756],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.002",
+            "pos": [-1.48233, 1.9264, -1.06486],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.003",
+            "pos": [-1.48233, 1.9264, -2.0471],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-1.48233, 1.9264, -1.5498],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.005",
+            "pos": [-1.48233, 1.9264, -2.39192],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.006",
+            "pos": [-1.48233, 1.9264, -2.88922],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.007",
+            "pos": [-0.97794, 1.9264, -2.88922],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.008",
+            "pos": [-1.48233, 1.6912, -0.04118],
+            "width": 0.51161, 
+            "height": 2.62337
+        },
+        {
+            "name": "Cube.009",
+            "pos": [-1.48233, 1.6912, 0.47528],
+            "width": 0.51161, 
+            "height": 2.62337
+	    }
+      ],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "part_present_14",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+					 "collisionTypes": ["bullet", "entity", "click"], 
+      "heatArmorThickness": 555.0,
+	  "health": 100,
+	  "applyAfter": "body",
+      "collisions": [
+        {
+            "name": "Cube.001",
+            "pos": [1.48233, 1.9264, -0.56756],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.002",
+            "pos": [1.48233, 1.9264, -1.06486],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.003",
+            "pos": [1.48233, 1.9264, -2.0471],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.004",
+            "pos": [1.48233, 1.9264, -1.5498],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.005",
+            "pos": [1.48233, 1.9264, -2.39192],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.006",
+            "pos": [1.48233, 1.9264, -2.88922],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.007",
+            "pos": [0.97794, 1.9264, -2.88922],
+            "width": 0.51161, 
+            "height": 2.12338
+        },
+        {
+            "name": "Cube.008",
+            "pos": [1.48233, 1.6912, -0.04118],
+            "width": 0.51161, 
+            "height": 2.62337
+        },
+        {
+            "name": "Cube.009",
+            "pos": [1.48233, 1.6912, 0.47528],
+            "width": 0.51161, 
+            "height": 2.62337
+	    }
+      ],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "part_present_14",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+							 "collisionTypes": ["bullet", "entity", "click"], 
+      "heatArmorThickness": 555.0,
+	  "health": 100,
+	  "applyAfter": "body",
+      "collisions": [
+        {
+            "name": "Cube.001",
+            "pos": [-1.03057, 3.00625, -1.46838],
+            "width": 1.01161, 
+            "height": 0.12337
+        },
+        {
+            "name": "Cube.002",
+            "pos": [-0.0269, 3.00625, -1.46838],
+            "width": 1.01161, 
+            "height": 0.12337
+        },
+        {
+            "name": "Cube.003",
+            "pos": [0.96391, 3.00625, -1.46838],
+            "width": 1.01161, 
+            "height": 0.12337
+        },
+        {
+            "name": "Cube.004",
+            "pos": [0.96391, 3.00625, -2.48668],
+            "width": 1.01161, 
+            "height": 0.12337
+        },
+        {
+            "name": "Cube.005",
+            "pos": [-0.0269, 3.00625, -2.48668],
+            "width": 1.01161, 
+            "height": 0.12337
+        },
+        {
+            "name": "Cube.006",
+            "pos": [-1.03057, 3.00625, -2.48668],
+            "width": 1.01161, 
+            "height": 0.12337
+	    }
+      ],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "part_present_14",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+	  "collisionTypes": ["bullet", "entity", "click"], 
+      "armorThickness": 55.0,
+	  "applyAfter": "hatch_grive",
+      "collisions": [
+	  {
+            "name": "Cube",
+            "pos": [1.12659, 2.05949, 0.94364],
+            "width": 0.30587, 
+            "height": 1.30587,
+		  "variableName": "hatch_grive",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.001",
+            "pos": [1.12659, 2.05949, 1.23793],
+            "width": 0.30587, 
+            "height": 1.30587,
+		  "variableName": "hatch_grive",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.002",
+            "pos": [1.12659, 1.9712, 1.66499],
+            "width": 0.30587, 
+            "height": 1.50587,
+		  "variableName": "hatch_grive",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.003",
+            "pos": [1.12659, 1.9725, 1.50476],
+            "width": 0.30587, 
+            "height": 1.50587,
+		  "variableName": "hatch_grive",
+          "variableType": "toggle"
+         }
+      ]
+    },
+    {
+	  "collisionTypes": ["bullet", "entity", "click"], 
+      "armorThickness": 55.0,
+	  "applyAfter": "hatch2",
+      "collisions": [
+	  {
+            "name": "Cube",
+            "pos": [-1.12659, 2.05949, 0.94364],
+            "width": 0.30587, 
+            "height": 1.30587,
+		  "variableName": "hatch2",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.001",
+            "pos": [-1.12659, 2.05949, 1.23793],
+            "width": 0.30587, 
+            "height": 1.30587,
+		  "variableName": "hatch2",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.002",
+            "pos": [-1.12659, 1.9712, 1.66499],
+            "width": 0.30587, 
+            "height": 1.50587,
+		  "variableName": "hatch2",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.003",
+            "pos": [-1.12659, 1.9725, 1.50476],
+            "width": 0.30587, 
+            "height": 1.50587,
+		  "variableName": "hatch2",
+          "variableType": "toggle"
+         }
+      ]
+    },
+    {
+	  "collisionTypes": ["bullet", "entity", "click"], 
+      "armorThickness": 55.0,
+	  "applyAfter": "hatch_des",
+      "collisions": [
+	  {
+           "name": "Cube.008",
+            "pos": [0.48453, 1.20325, -2.62018],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.001",
+            "pos": [0.20594, 1.20325, -2.62018],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.002",
+            "pos": [-0.07696, 1.20325, -2.62018],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+
+            "name": "Cube.003",
+            "pos": [-0.35555, 1.20325, -2.62018],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-0.5625, 1.20325, -2.62018],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.005",
+            "pos": [0.48453, 1.46968, -2.64966],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.006",
+            "pos": [-0.5625, 1.46968, -2.64966],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.007",
+            "pos": [-0.35555, 1.46968, -2.64966],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.009",
+            "pos": [-0.07696, 1.46968, -2.64966],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.010",
+            "pos": [0.20594, 1.46968, -2.64966],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.011",
+            "pos": [0.20594, 1.74942, -2.70237],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.012",
+            "pos": [-0.07696, 1.74942, -2.70237],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.013",
+            "pos": [-0.35555, 1.74942, -2.70237],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.014",
+            "pos": [-0.5625, 1.74942, -2.70237],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.015",
+            "pos": [0.48453, 1.74942, -2.70237],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.016",
+            "pos": [0.48453, 2.01924, -2.74481],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.017",
+            "pos": [-0.5625, 2.01924, -2.74481],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.018",
+            "pos": [-0.35555, 2.01924, -2.74481],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.019",
+            "pos": [-0.07696, 2.01924, -2.74481],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.020",
+            "pos": [0.20594, 2.01924, -2.74481],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.021",
+            "pos": [0.20594, 2.29357, -2.78489],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.022",
+            "pos": [-0.07696, 2.29357, -2.78489],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.023",
+            "pos": [-0.35555, 2.29357, -2.78489],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.024",
+            "pos": [-0.5625, 2.29357, -2.78489],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.025",
+            "pos": [0.48453, 2.29357, -2.78489],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.026",
+            "pos": [0.48453, 2.51149, -2.81778],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.027",
+            "pos": [-0.5625, 2.51149, -2.81778],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.028",
+            "pos": [-0.35555, 2.51149, -2.81778],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.029",
+            "pos": [-0.07696, 2.51149, -2.81778],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.030",
+            "pos": [0.20594, 2.51149, -2.81778],
+            "width": 0.28385, 
+            "height": 0.27834,
+		  "variableName": "hatch_des",
+          "variableType": "toggle"
+         }
+      ]
+    },
+    {
+			  "collisionTypes": ["bullet", "entity", "click"], 
+      "armorThickness": 55.0,
+	  "applyAfter": "turr_hact",
+      "collisions": [
+	  {
+            "name": "Cube.004",
+            "pos": [0.18138, 3.18287, -0.29169],
+            "width": 0.60587, 
+            "height": 0.20587,
+		  "variableName": "turr_hact",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.001",
+            "pos": [-0.30615, 3.18287, -0.29169],
+            "width": 0.60587, 
+            "height": 0.20587,
+		  "variableName": "turr_hact",
+          "variableType": "toggle"
+         }
+      ]
+    },
+    {
+					  "collisionTypes": ["bullet", "entity", "click"], 
+      "armorThickness": 55.0,
+	  "applyAfter": "turr_hact1",
+      "collisions": [
+	  {
+            "name": "Cube.004",
+            "pos": [0.18138, 3.18287, 0.2734],
+            "width": 0.60587, 
+            "height": 0.20587,
+		  "variableName": "turr_hact1",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.001",
+            "pos": [-0.30615, 3.18287, 0.2734],
+            "width": 0.60587, 
+            "height": 0.20587,
+		  "variableName": "turr_hact1",
+          "variableType": "toggle"
+	    }
+      ]
+    }
+  ],
+  "instruments": [
+      {
+        "pos": [0.90625,0.75,2.121875],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.0234375,
+      "hudX": 104,
+      "hudY": 40,
+      "hudScale": 0.5,
+      "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.375],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [7.0,0.0,0.0],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+    },
+    {
+      "pos": [0.71875,0.75,2.121875],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.0234375,
+      "hudX": 169,
+      "hudY": 40,
+      "hudScale": 0.5,
+      "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.375],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [7.0,0.0,0.0],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+    },
+    {
+      "pos": [0.53125,0.75,2.121875],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.0234375,
+      "hudX": 234,
+      "hudY": 40,
+      "hudScale": 0.5,
+      "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.375],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [7.0,0.0,0.0],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+    },
+    {
+      "pos": [0.34375,0.75,2.121875],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.0234375,
+      "hudX": 299,
+      "hudY": 40,
+      "hudScale": 0.5,
+      "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [0.0,0.0,-0.375],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,1.625],
+            "axis": [7.0,0.0,0.0],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+    }
+  ],
+  "variableModifiers": [
+    {
+      "variable": "axleRatio",
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "slip",
+          "clampMin": 8.0,
+          "clampMax": 32767.0,
+          "absolute": true
+        },
+        {
+          "animationType": "translation",
+          "variable": "slip",
+          "axis": [0.0625, 0.0, 0.0],
+          "offset": 0.5,
+          "clampMin": 1.0,
+          "clampMax": 3.125,
+          "absolute": true
+        },
+        {
+          "animationType": "translation",
+          "variable": "throttle",
+          "axis": [1.5, 0.0, 0.0],
+          "offset": -0.5,
+          "clampMin": 0.0125,
+          "clampMax": 1.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "engine_rpm_percent_revlimit_1",
+          "axis": [-8.0, 0.0, 0.0],
+          "offset": 8.5,
+          "clampMin": 0.125,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+      "variable": "dragCoefficient",
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "damage_totaled",
+          "axis": [0.0, 0.86215, 0.0]
+        }
+      ]
+    },
+    {
+      "variable": "overSteer",
+      "animations": [
+        {
+          "animationType": "inhibitor",
+          "variable": "p_brake",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        },
+        {
+          "animationType": "inhibitor",
+          "variable": "gun_windup_time_1",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        },
+        {
+          "animationType": "visibility",
+          "variable": "p_brake",
+          "clampMin": 3.0,
+          "clampMax": 3.0
+        }
+      ]
+    },
+    {
+      "variable": "underSteer",
+      "animations": [
+        {
+          "animationType": "inhibitor",
+          "variable": "p_brake",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        },
+        {
+          "animationType": "inhibitor",
+          "variable": "gun_windup_time_1",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        },
+        {
+          "animationType": "visibility",
+          "variable": "p_brake",
+          "clampMin": 3.0,
+          "clampMax": 3.0
+        }
+      ]
+    },
+    {
+      "variable": "downForce",
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "input_rudder",
+          "axis": [0.022222222, 0.0, 0.0],
+          "offset": 0.75,
+          "clampMin": 0.25,
+          "clampMax": 1.0,
+          "absolute": true
+        },
+        {
+          "animationType": "translation",
+          "variable": "slip",
+          "axis": [-0.005, 0.0, 0.0],
+          "offset": 1.12,
+          "clampMin": 0.0625,
+          "clampMax": 1.0,
+          "absolute": true
+        }
+      ]
+    },
+    {
+      "variable": "brakingFactor",
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "speed",
+          "axis": [-0.004166667, 0.0, 0.0],
+          "offset": 1.0,
+          "clampMin": 0.25,
+          "clampMax": 32767.0
+        },
+        {
+          "animationType": "inhibitor",
+          "variable": "p_brake",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "brake",
+          "axis": [1.0, 0.0, 0.0]
+        }
+      ]
+    },
+    {
+      "variable": "dragCoefficient",
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "speed",
+          "axis": [0.0125, 0.0, 0.0],
+          "clampMax": 1.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "damage_percent",
+          "axis": [9.0, 0.0, 0.0],
+          "offset": 1.0
+        }
+      ]
+    },
+    {
+      "variable": "mudAcc",
+      "minValue": 0,
+      "maxValue": 100,
+      "animations": [
+        {
+          "animationType": "inhibitor",
+          "variable": "speed",
+          "clampMin": 0,
+          "clampMax": 5
+        },
+        {
+          "animationType": "translation",
+          "variable": "rain_strength",
+          "axis": [0.0,0.025,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "terrain_blockmaterial_grass",
+          "axis": [0.0,0.01,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "terrain_blockmaterial_dirt",
+          "axis": [0.0,0.02,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "terrain_blockmaterial_clay",
+          "axis": [0.0,0.05,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "blockmaterial_water",
+          "axis": [0.0,-0.8,0.0]
+        },
+        {
+          "animationType": "inhibitor",
+          "variable": "speed",
+          "clampMin": 5,
+          "clampMax": 100
+        },
+        {
+          "animationType": "activator",
+          "variable": "speed",
+          "clampMin": 0,
+          "clampMax": 5
+        },
+        {
+          "animationType": "translation",
+          "variable": "rain_strength",
+          "axis": [0.0,-0.01,0.0]
+        },
+        {
+          "animationType": "translation",
+          "variable": "blockmaterial_water",
+          "axis": [0.0,-0.5,0.0]
+        },
+        {
+          "animationType": "inhibitor",
+          "variable": "mudAcc",
+          "clampMin": 0,
+          "clampMax": 50
+        },
+        {
+          "animationType": "translation",
+          "variable": "!piss",
+          "axis": [0.0,-0.00185,0.0]
+        }
+      ]
+    },
+    {
+      "variable": "acceleration_modified",
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "acceleration",
+          "axis": [0.0,0.75,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "acceleration_modified",
+          "axis": [0.0,-0.75,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "variable": "acceleration_math",
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "acceleration_modified",
+          "axis": [0.0,0.0,1.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "engine_reversed_1",
+          "axis": [-2.0,0.0,0.0],
+          "offset": 1.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "variable": "sideways_movement_math",
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "slip_degreesnt",
+          "axis": [0.0,0.0,0.011],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "lateral_acceleration",
+          "axis": [0.0,-0.5,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "turn_indicator",
+          "axis": [0.0,0.005,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "variable": "body_roll",
+      "minValue": -12,
+      "maxValue": 12,
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "body_roll",
+          "axis": [0.0,-0.25,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "sideways_movement_math",
+          "axis": [0.0,-0.25,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+            "animationType": "visibility",
+            "variable": "connection_1_1_connected",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+        },
+        {
+            "animationType": "visibility",
+            "variable": "connection_1_2_connected",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+        }
+      ]
+    },
+    {
+      "variable": "body_pitch",
+      "minValue": -12,
+      "maxValue": 12,
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "body_pitch",
+          "axis": [0.0,-0.25,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+          "animationType": "translation",
+          "variable": "acceleration_math",
+          "axis": [0.0,-2,0.0],
+          "offset": 0.0,
+          "clampMin": 0.0,
+          "clampMax": 0.0
+        },
+        {
+            "animationType": "visibility",
+            "variable": "connection_1_1_connected",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+        },
+        {
+            "animationType": "visibility",
+            "variable": "connection_1_2_connected",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+        }
+      ]
+    }
+  ],
+  "rendering": {
+    "animatedObjects": [
+      {
+		  		  		 "objectName": "#govnosuka",
+		"applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "part_present_22",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+		 "objectName": "#herna1",
+		"applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "part_present_14",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+		  },
+          {
+            "animationType": "visibility",
+            "variable": "collision_4_damage",
+            "clampMax": 99.9
+          }
+        ]
+      },
+      {
+		  		 "objectName": "#herna2",
+		"applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "part_present_14",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+		  },
+          {
+            "animationType": "visibility",
+            "variable": "collision_5_damage",
+            "clampMax": 99.9
+          }
+        ]
+      },
+      {
+		  		 "objectName": "#herna3",
+		"applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "part_present_14",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+		  },
+          {
+            "animationType": "visibility",
+            "variable": "collision_6_damage",
+            "clampMax": 99.9
+          }
+        ]
+      },
+      {
+		  		  		 "objectName": "#herna4",
+		"applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "part_present_14",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+		  },
+          {
+            "animationType": "visibility",
+            "variable": "collision_7_damage",
+            "clampMax": 99.9
+          }
+        ]
+      },
+      {
+		  		 "objectName": "#herna5",
+		"applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "part_present_14",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+		  },
+          {
+            "animationType": "visibility",
+            "variable": "collision_8_damage",
+            "clampMax": 99.9
+          }
+        ]
+      },
+      {
+	   "objectName": "body",
+       "animations": [
+	            {
+            "animationType": "rotation",
+            "variable": "body_roll",
+            "centerPoint": [0.0,0.0625,0.625],
+            "axis": [0.0,0.0,-0.375],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "body_pitch",
+            "centerPoint": [0.0,0.0625,0.625],
+            "axis": [7.0,0.0,0.0],
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      },
+    {
+		"objectName": "hatch2",
+		 "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "hatch2",
+            "centerPoint": [-1.22643, 1.65212, 1.78783],
+            "axis": [0.0,94.0,0.0],
+            "duration": 20,
+            "reverseDelay": 15,
+            "forwardsEasing": "easeoutbounce",
+            "reverseEasing": "easeinquad",
+            "forwardsStartSound": "qmp_d:htc/Hatch5_Open",
+            "reverseEndSound": "qmp_d:htc/Hatch3_Close"
+		  },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled"
+          }
+        ]
+      },
+      {
+		  		"objectName": "hatch_des",
+		 "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "hatch_des",
+            "centerPoint": [-0.05663, 1.14031, -2.58779],
+            "axis": [-140.0,0.0,0.0],
+            "duration": 20,
+            "reverseDelay": 15,
+            "forwardsEasing": "easeoutbounce",
+            "reverseEasing": "easeinquad",
+            "forwardsStartSound": "qmp_d:htc/Hatch5_Open",
+            "reverseEndSound": "qmp_d:htc/Hatch3_Close"
+		  },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled"
+          }
+        ]
+      },
+      {
+		 "objectName": "hatch_grive",
+		 "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "hatch_grive",
+            "centerPoint": [1.08816, 1.81516, 1.78406],
+            "axis": [0.0,-94.0,0.0],
+            "duration": 20,
+            "reverseDelay": 15,
+            "forwardsEasing": "easeoutbounce",
+            "reverseEasing": "easeinquad",
+            "forwardsStartSound": "qmp_d:htc/Hatch5_Open",
+            "reverseEndSound": "qmp_d:htc/Hatch3_Close"
+		  },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled"
+          }
+        ]
+      },
+      {
+		  		 "objectName": "turr_hact1",
+		 "applyAfter": "turr_hact",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "turr_hact1",
+            "centerPoint": [-0.04348, 3.1318, -0.00686],
+            "axis": [94.0,0.0,0.0],
+            "duration": 20,
+            "reverseDelay": 15,
+            "forwardsEasing": "easeoutbounce",
+            "reverseEasing": "easeinquad",
+            "forwardsStartSound": "qmp_d:htc/Hatch5_Open",
+            "reverseEndSound": "qmp_d:htc/Hatch3_Close"
+		  },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled"
+          }
+        ]
+      },
+      {
+		 "objectName": "pedal2",
+		"applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "brake",
+            "centerPoint": [0.6197, 1.58318, 1.96744],
+            "axis": [-20.0,0.0,0.0],
+            "duration": 2
+          }
+        ]
+      },
+      {
+		  		"objectName": "rul",
+		"applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "rudder",
+            "centerPoint": [0.64202, 1.99099, 1.64788],
+            "axis": [0.0,-0.2,0.2]
+          }
+        ]
+      },
+      {
+		"objectName": "pedal",
+		"applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "throttle",
+            "centerPoint": [0.26971, 1.33422, 1.96744],
+            "axis": [-20.0,0.0,0.0],
+            "duration": 2
+          }
+        ]
+      },
+      {
+		  		"objectName": "fara_1",
+        "applyAfter": "body",
+        "animations": []
+      },
+      {
+		"objectName": "fara_2",
+        "applyAfter": "body",
+        "animations": []
+      },
+      {
+		 "objectName": "fara_3",
+        "applyAfter": "body",
+        "animations": []
+      },
+      {
+		 "objectName": "fara_4",
+        "applyAfter": "body",
+        "animations": []
+	  },
+      {
+		  		"objectName": "fara_5",
+        "applyAfter": "body",
+        "animations": []
+      },
+      {
+		"objectName": "fara_6",
+        "applyAfter": "body",
+        "animations": []
+      },
+      {
+		 "objectName": "fara_7",
+        "applyAfter": "body",
+        "animations": []
+      },
+      {
+		 "objectName": "fara_8",
+        "applyAfter": "body",
+        "animations": []
+	  },
+      {
+		  		 "objectName": "turr_hact",
+		 "applyAfter": "body",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "turr_hact",
+            "centerPoint": [-0.04348, 3.1318, -0.57707],
+            "axis": [94.0,0.0,0.0],
+            "duration": 20,
+            "reverseDelay": 15,
+            "forwardsEasing": "easeoutbounce",
+            "reverseEasing": "easeinquad",
+            "forwardsStartSound": "qmp_d:htc/Hatch5_Open",
+            "reverseEndSound": "qmp_d:htc/Hatch3_Close"
+		  },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled" 
+          }
+        ]
+      }
+    ],
+    "lightObjects": [
+	          {
+				  	     "objectName": "fara_4",
+        "emissive": true,
+        "covered": true,
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "headlight",
+            "axis": [0.0,0.8,0.0],
+            "duration": 13,
+            "forwardsEasing": "easeoutelastic",
+            "reverseEasing": "easeoutexpo"
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [1.16035, 0.80327, 3.92419],
+            "axis": [0.0,0.0,1.0],
+            "flareHeight": 1.65,
+            "flareWidth": 1.65,
+            "beamDiameter": 30.0,
+            "beamLength": 42.0
+		}
+        ]
+      },
+      {
+		  	     "objectName": "fara_3",
+        "emissive": true,
+        "covered": true,
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "headlight",
+            "axis": [0.0,0.8,0.0],
+            "duration": 13,
+            "forwardsEasing": "easeoutelastic",
+            "reverseEasing": "easeoutexpo"
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [1.00599, 1.27447, 3.399],
+            "axis": [0.0,0.0,1.0],
+            "flareHeight": 1.65,
+            "flareWidth": 1.65,
+            "beamDiameter": 30.0,
+            "beamLength": 42.0
+		}
+        ]
+      },
+      {
+		  	     "objectName": "fara_2",
+        "emissive": true,
+        "covered": true,
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "headlight",
+            "axis": [0.0,0.8,0.0],
+            "duration": 13,
+            "forwardsEasing": "easeoutelastic",
+            "reverseEasing": "easeoutexpo"
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [-1.09541, 1.27447, 3.399],
+            "axis": [0.0,0.0,1.0],
+            "flareHeight": 1.65,
+            "flareWidth": 1.65,
+            "beamDiameter": 30.0,
+            "beamLength": 42.0
+		}
+        ]
+      },
+      {
+		  	     "objectName": "fara_1",
+        "emissive": true,
+        "covered": true,
+        "isElectric": true,
+        "color": "FFFFFF",
+        "brightnessAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "headlight",
+            "axis": [0.0,0.8,0.0],
+            "duration": 13,
+            "forwardsEasing": "easeoutelastic",
+            "reverseEasing": "easeoutexpo"
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [-1.24977, 0.80327, 3.92419],
+            "axis": [0.0,0.0,1.0],
+            "flareHeight": 1.65,
+            "flareWidth": 1.65,
+            "beamDiameter": 30.0,
+            "beamLength": 42.0
+		}
+        ]
+      },
+      {
+			          "objectName": "fara_5",
+        "isElectric": true,
+        "color": "FF0000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 0.01,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [1.01779, 0.95639, -2.64031],
+            "axis": [0.0, 0.0, -1.0],
+            "flareHeight": 0.6,
+            "flareWidth": 0.6
+          }
+        ]
+      },
+      {
+		  		          "objectName": "fara_8",
+        "isElectric": true,
+        "color": "FF0000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 0.01,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [-1.10721, 0.95639, -2.6403],
+            "axis": [0.0, 0.0, -1.0],
+            "flareHeight": 0.6,
+            "flareWidth": 0.6
+          }
+        ]
+      }
+    ],
+	"customVariables": [],
+	  "sounds": [
+      {
+	    "name": "qmp_d:explosion_vehicle_05",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 32.0,
+        "middleDistanceVolume": 0.8,
+        "maxDistance": 64.0,
+        "maxDistanceVolume": 0.7
+      },
+      {
+        "name": "qmp_d:fire_vehicle_burning_2",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 8.0,
+        "middleDistanceVolume": 0.6,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "qmp_d:bkg_explosion_vehicle_05",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 64.0,
+        "middleDistanceVolume": 0.7,
+        "maxDistance": 128.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+    "name": "qmp_d:comm_him/smokegenerator_abrams_engine_rel_int_01",
+    "activeAnimations": [
+      {
+        "animationType": "visibility",
+        "variable": "!engines_running"
+      },
+      {
+        "animationType": "visibility",
+        "variable": "TDA"
+      }
+    ],
+    "isInterior": true,
+    "minDistance": 0.0,
+    "minDistanceVolume": 0.0,
+    "middleDistance": 0.0,
+    "middleDistanceVolume": 0.0,
+    "maxDistance": 0.0,
+    "maxDistanceVolume": 0.0
+  },
+  {
+    "name": "qmp_d:comm_him/smokegenerator_abrams_press_int_01",
+    "activeAnimations": [
+      {
+        "animationType": "visibility",
+        "variable": "!engines_running"
+      },
+      {
+        "animationType": "visibility",
+        "variable": "!TDA"
+      }
+    ],
+    "isInterior": true,
+    "minDistance": 0.0,
+    "minDistanceVolume": 0.0,
+    "middleDistance": 0.0,
+    "middleDistanceVolume": 0.0,
+    "maxDistance": 0.0,
+    "maxDistanceVolume": 0.0
+  },
+  {
+    "name": "qmp_d:comm_him/smokegenerator_abrams_loop_int_01",
+    "activeAnimations": [
+      {
+        "animationType": "visibility",
+        "variable": "!engines_running"
+      },
+      {
+        "animationType": "visibility",
+        "variable": "!TDA"
+      }
+    ],
+    "isInterior": true,
+    "looping": true,
+    "minDistance": 0.0,
+    "minDistanceVolume": 0.0,
+    "middleDistance": 0.0,
+    "middleDistanceVolume": 0.0,
+    "maxDistance": 0.0,
+    "maxDistanceVolume": 0.0
+  },
+  {
+    "name": "qmp_d:comm_him/smoke_loop",
+    "activeAnimations": [
+      {
+        "animationType": "visibility",
+        "variable": "!engines_running"
+      },
+      {
+        "animationType": "visibility",
+        "variable": "!TDA"
+      }
+    ],
+    "looping": true,
+    "minDistance": 0.0,
+    "minDistanceVolume": 0.0,
+    "middleDistance": 0.0,
+    "middleDistanceVolume": 0.0,
+    "maxDistance": 0.0,
+    "maxDistanceVolume": 0.0
+	  },
+      {
+        "name": "mtsofficialpack:crashfire",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water"
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "forwardsDelay": 1400
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": -1.0,
+            "clampMax": 3.0
+          }
+        ],
+        "volumeAnimations": [],
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 24.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 64.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "mtsofficialpack:debrissettle_water1",
+        "soundVariations": [
+          "mtsofficialpack:waterimpact0",
+          "mtsofficialpack:waterimpact1",
+          "mtsofficialpack:waterimpact2"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -1000.5,
+            "clampMax": -5.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": -1.0,
+            "clampMax": 5.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 40.0,
+        "middleDistanceVolume": 0.3,
+        "maxDistance": 100.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "mtsofficialpack:waterimpact_add",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -1000.5,
+            "clampMax": -10.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": -1.0,
+            "clampMax": 5.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 40.0,
+        "middleDistanceVolume": 0.3,
+        "maxDistance": 100.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "mtsofficialpack:debrissettle_water1",
+        "soundVariations": [
+          "mtsofficialpack:debrissettle_water0",
+          "mtsofficialpack:debrissettle_water1"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -1000.5,
+            "clampMax": -5.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": -1.0,
+            "clampMax": 5.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 40.0,
+        "middleDistanceVolume": 0.3,
+        "maxDistance": 100.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "mtsofficialpack:crashfire",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water"
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "forwardsDelay": 1400
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": -1.0,
+            "clampMax": 3.0
+          }
+        ],
+        "volumeAnimations": [],
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 8.0,
+        "middleDistanceVolume": 1.0,
+        "maxDistance": 35.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "mtsofficialpack:carhandbrakeup",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "p_brake",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "mtsofficialpack:carhandbrakedown",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "p_brake"
+          }
+        ],
+        "isInterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "mtsofficialpack:rain_inside",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "rain_strength",
+            "clampMin": 1.0,
+            "clampMax": 2.0
+          }
+        ],
+        "looping": true,
+        "isInterior": true,
+        "pos": [0.0,3.0,1.0],
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 0.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "mtsofficialpack:rain_outside",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "rain_strength",
+            "clampMin": 1.0,
+            "clampMax": 2.0
+          }
+        ],
+        "looping": true,
+        "isExterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 4.0,
+        "middleDistanceVolume": 0.4,
+        "maxDistance": 12.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      }
+    ],
+    "particles": [
+      {
+		                "type": "generic",
+			   "ignoreCollision": true,
+              "spawnEveryTick": true,
+              "spawningOrientation": "entity",
+              "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 125,
+              "transparency": 1.0,
+              "toTransparency": 0.001,
+              "scale": 2.4,
+              "toScale": 4.0,
+              "hitboxSize": 0.2,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "textureDelays": [13,14,15,12,14,13,16,11,13,15,19,13],
+        "randomTexture": true,
+        "colorList": [       
+		"2A2D31",
+          "2A2D31",
+          "2A2D31"
+		  ],
+        "randomColor": true,
+        "pos": [-0.01597, 1.39702, 2.80583],
+        "spreadRandomness": [0.2,0.2,0.2],
+        "initialVelocity": [0.001,0.5,0.0],
+        "movementVelocity": [0.0,-1.0E-4,-0.0015],
+        "terminalVelocity": [0.2,5.0,3.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "0_3_5_cycle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage",
+            "clampMin": 70.0,
+            "clampMax": 130.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "part_present_3",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+		  	    "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+        "quantity": 6,
+        "duration": 30,
+        "movementDuration": 25,
+        "transparency": 1.0,
+        "toTransparency": 0.0,
+        "fadeTransparencyTime": 15,
+        "scale": 5.8,
+        "toScale": 10.5,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/watermist0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/watermist1_translucent.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0,1.1,0.0],
+        "spreadRandomness": [2.4,8.0,2.4],
+        "initialVelocity": [0.0,8.5,0.0],
+        "movementVelocity": [0.0,-0.025,0.0],
+        "terminalVelocity": [5700.0,6000.0,6200.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -32767.0,
+            "clampMax": -7.5
+          },
+          
+          {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+        "quantity": 5,
+        "duration": 50,
+        "movementDuration": 35,
+        "transparency": 1.0,
+        "toTransparency": 0.0,
+        "fadeTransparencyTime": 25,
+        "scale": 4.8,
+        "toScale": 10.5,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/watermist0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/watermist1_translucent.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0,1.1,0.0],
+        "spreadRandomness": [1.8,11.0,1.8],
+        "initialVelocity": [0.0,11.5,0.0],
+        "movementVelocity": [0.0,-0.025,0.0],
+        "terminalVelocity": [5700.0,6000.0,6200.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -32767.0,
+            "clampMax": -14.5
+          },
+          {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "fixed",
+        "quantity": 2,
+        "duration": 100,
+        "transparency": 0.8,
+        "toTransparency": 0.001,
+        "scale": 12.2,
+        "toScale": 30,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/waterfoam0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/waterfoam1_translucent.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0,0.0,0.0],
+        "rot": [-90.0,0.0,0.0],
+        "rotationRandomness": [0.0,0,50.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "terminalVelocity": [0.0,0.0,0.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-0.99,0.0]
+          }
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -999.0,
+            "clampMax": -2.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "fixed",
+        "quantity": 1,
+        "duration": 80,
+        "transparency": 0.6,
+        "toTransparency": 0.001,
+        "scale": 5.2,
+        "toScale": 40,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/ripple0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/ripple1_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/ripple2_translucent.png",
+          "mtsofficialpack:textures/bullets/shockwave_translucent.png"
+        ],
+        "randomTexture": true,
+         "pos": [0.0,-0.05,0.0],
+        "rot": [-90.0,0.0,0.0],
+        "rotationRandomness": [0.0,0.0,50.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "terminalVelocity": [0.0,0.0,0.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-0.99,0.0]
+          }
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "vertical_speed",
+            "clampMin": -999.0,
+            "clampMax": -2.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "fixed",
+        "quantity": 1,
+        "duration": 50,
+        "transparency": 1.0,
+        "toTransparency": 0.001,
+        "scale": 5.2,
+        "toScale": 20,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/waterfoam0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/waterfoam1_translucent.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0,-0.02,0.0],
+        "rot": [-90.0,0.0,0.0],
+        "rotationRandomness": [0.0,0,50.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "terminalVelocity": [0.0,0.0,0.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-0.99,0.0]
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "fixed",
+        "quantity": 1,
+        "duration": 50,
+        "transparency": 0.8,
+        "toTransparency": 0.001,
+        "scale": 2.2,
+        "toScale": 20,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/ripple0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/ripple1_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/ripple2_translucent.png",
+          "mtsofficialpack:textures/bullets/shockwave_translucent.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0,-0.02,0.0],
+        "rot": [-90.0,0.0,0.0],
+        "rotationRandomness": [0.0,0.0,50.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "terminalVelocity": [0.0,0.0,0.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-0.99,0.0]
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "terrain_blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "terrain_distance",
+            "clampMin": 0.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "fixed",
+        "distance": 2,
+        "quantity": 1,
+        "duration": 100,
+        "transparency": 0.5,
+        "fadeTransparencyTime": 50,
+        "scale": 3.2,
+        "toScale": 15,
+        "ignoreCollision": true,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/waterfoam0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/waterfoam1_translucent.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0,0.01,0.0],
+        "rot": [-90.0,0.0,0.0],
+        "rotationRandomness": [0.0,0,50.0],
+        "rotationVelocity": [0.0,0.0,0.0],
+        "initialVelocity": [0.0,0.0001,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "terminalVelocity": [1.0,0.0,1.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-1,0.0]
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "spawnEveryTick": true,
+        "quantity": 1,
+        "duration": 15,
+        "transparency": 1.0,
+        "toTransparency": 0.001,
+        "scale": 2.0,
+        "toScale": 4.0,
+        "hitboxSize": 0.2,
+        "relativeInheritedVelocityFactor": [0.4,0.4,0.4],
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/watermist0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/watermist1_translucent.png"
+        ],
+        "randomTexture": true,
+        "color": "ffffff",
+        "pos": [0.3,0.0,3.1],
+        "spreadRandomness": [1.0,1.5,1.0],
+        "initialVelocity": [2.0,2.5,0.0],
+        "movementVelocity": [0.0,-0.08,0.0],
+        "terminalVelocity": [100.0,10,100.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-0.99,0.0]
+          }
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "speed",
+            "clampMin": 4,
+            "clampMax": 100.5
+          }
+        ]
+      },
+      	{
+        "type": "generic",
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "spawnEveryTick": true,
+        "quantity": 1,
+        "duration": 15,
+        "transparency": 1.0,
+        "toTransparency": 0.001,
+        "scale": 2.0,
+        "toScale": 4.0,
+        "hitboxSize": 0.2,
+        "relativeInheritedVelocityFactor": [0.4,0.4,0.4],
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/watermist0_translucent.png",
+          "mtsofficialpack:textures/bullets/ground/watermist1_translucent.png"
+        ],
+        "randomTexture": true,
+        "color": "ffffff",
+        "pos": [-0.3,0.0,3.1],
+        "spreadRandomness": [1.0,1.5,1.0],
+        "initialVelocity": [-2.0,2.5,0.0],
+        "movementVelocity": [0.0,-0.08,0.0],
+        "terminalVelocity": [100.0,10,100.0],
+        "spawningAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "terrain_distance",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,-0.99,0.0]
+          }
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "blockmaterial_water",
+            "clampMin": 1.0,
+            "clampMax": 1
+          },
+          {
+            "animationType": "visibility",
+            "variable": "speed",
+            "clampMin": 4,
+            "clampMax": 100.5
+		  }
+        ]
+      },
+      	{
+		  		"type": "generic",
+        "spawnEveryTick": true,
+        "ignoreCollision": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 7,
+        "movementDuration": 6,
+        "transparency": 0.4,
+        "toTransparency": 1.0E-6,
+        "scale": 0.1,
+        "toScale": 2.0,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "color": "2A2D31",
+        "pos": [1.24041, 0.68922, -2.48131],
+        "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [1.0,0.0,0.0],
+        "movementVelocity": [0.0,1.0E-4,-0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "engine_piston_1_1_cam_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "throttle"
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "ignoreCollision": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 5,
+        "movementDuration": 6,
+        "transparency": 0.7,
+        "toTransparency": 1.0E-6,
+        "scale": 0.1,
+        "toScale": 3.0,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "color": "2A2D31",
+        "pos": [1.24041, 0.68922, -2.48131],
+        "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [1.0,0.0,0.0],
+        "movementVelocity": [0.0,1.0E-4,-0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "throttle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 88,
+        "movementDuration": 64,
+        "transparency": 0.02,
+        "toTransparency": 1.0E-6,
+        "scale": 1.0,
+        "toScale": 16.0,
+        "hitboxSize": 0.2,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "textureDelays": [8,8,8,8,8,8,8,8,8,8,8,8,8],
+        "randomTexture": true,
+        "color": "2A2D31",
+        "pos": [1.24041, 0.68922, -2.48131],
+        "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [1.0,0.0,0.0],
+        "movementVelocity": [0.0,1.0E-4,-0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "engine_piston_1_1_cam_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+			          }
+        ]
+      },
+      {
+        "type": "generic",
+        "isBright": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 12,
+        "transparency": 0.7,
+        "scale": 25.0,
+        "hitboxSize": 1.0,
+        "textureList": ["mtsofficialpack:textures/bullets/sparkclusters/spark0.png", "mtsofficialpack:textures/bullets/sparkclusters/spark1.png", "mtsofficialpack:textures/bullets/sparkclusters/spark2.png", "mtsofficialpack:textures/bullets/sparkclusters/spark3.png"],
+        "textureDelays": [2, 2, 2, 2],
+        "pos": [0.0, 0.5, 0.0],
+        "initialVelocity": [0.0, 0.0, 0.0],
+        "movementVelocity": [0.0, 0.0, 0.0],
+        "terminalVelocity": [0.0, 0.0, 0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "isBright": true,
+        "ignoreCollision": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 15,
+        "duration": 120,
+        "scale": 1.6,
+        "hitboxSize": 0.5,
+        "texture": "qmp_d:textures/particles/fireball3.png",
+        "pos": [0.0, -1.1, 0.0],
+        "spreadRandomness": [4.8, 6.0, 4.8],
+        "initialVelocity": [0.0, 18.0, 0.0],
+        "movementVelocity": [0.0, -0.05, 0.0],
+        "terminalVelocity": [5700.0, 6000.0, 6200.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "subParticles": [
+          {
+            "particle": {
+              "type": "smoke",
+              "spawnEveryTick": true,
+              "ignoreCollision": true,
+              "spawningOrientation": "entity",
+              "renderingOrientation": "player",
+              "quantity": 1,
+              "duration": 60,
+              "transparency": 0.5,
+              "toTransparency": 0.1,
+              "scale": 1.5,
+              "hitboxSize": 0.5,
+              "color": "757575",
+              "pos": [0.0, 0.0, 0.0],
+              "spreadRandomness": [0.0, 0.0, 0.0],
+              "initialVelocity": [0.0, 0.0, 0.0],
+              "movementVelocity": [0.0, 0.0, 0.0],
+              "terminalVelocity": [5700.0, 6000.0, 6200.0],
+              "activeAnimations": []
+            },
+            "time": 120
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "isBright": true,
+        "ignoreCollision": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 25,
+        "duration": 30,
+        "scale": 0.1,
+        "fadeScaleTime": 5,
+        "hitboxSize": 0.1,
+        "textureList": ["mtsofficialpack:textures/bullets/debris1.png", "mtsofficialpack:textures/bullets/debris2.png", "mtsofficialpack:textures/bullets/debris3.png", "mtsofficialpack:textures/bullets/debris4.png"],
+        "randomTexture": true,
+        "pos": [0.0, 1.0, 0.0],
+        "rotationVelocity": [0.0, 0.0, 2.0],
+        "spreadRandomness": [3.8, 3.0, 3.8],
+        "initialVelocity": [0.0, 4.5, 0.0],
+        "movementVelocity": [0.0, -0.03, 0.0],
+        "terminalVelocity": [5700.0, 6000.0, 6200.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "stopsOnGround": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 80,
+        "duration": 120,
+        "transparency": 0.1,
+        "fadeTransparencyTime": 20,
+        "scale": 5.0,
+        "toScale": 10.0,
+        "hitboxSize": 0.3,
+		        "ignoreCollision": true,
+        "textureList": ["mts:textures/particles/big_smoke_0.png", "mts:textures/particles/big_smoke_1.png", "mts:textures/particles/big_smoke_2.png", "mts:textures/particles/big_smoke_3.png", "mts:textures/particles/big_smoke_4.png", "mts:textures/particles/big_smoke_5.png", "mts:textures/particles/big_smoke_6.png", "mts:textures/particles/big_smoke_7.png", "mts:textures/particles/big_smoke_8.png"],
+        "textureDelays": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+        "color": "757575",
+        "pos": [0.0, 1.0, 0.0],
+        "rotationVelocity": [0.0, 0.0, 100.0],
+        "spreadRandomness": [0.8, 0.3, 0.8],
+        "initialVelocity": [0.0, 0.0, 0.0],
+        "movementVelocity": [0.0, 0.0, 0.0],
+        "terminalVelocity": [1.0, 4.0, 1.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 80,
+        "duration": 120,
+        "transparency": 0.1,
+        "fadeTransparencyTime": 20,
+        "scale": 5.0,
+        "toScale": 10.0,
+		        "ignoreCollision": true,
+        "hitboxSize": 0.3,
+        "textureList": ["mts:textures/particles/big_smoke_0.png", "mts:textures/particles/big_smoke_1.png", "mts:textures/particles/big_smoke_2.png", "mts:textures/particles/big_smoke_3.png", "mts:textures/particles/big_smoke_4.png", "mts:textures/particles/big_smoke_5.png", "mts:textures/particles/big_smoke_6.png", "mts:textures/particles/big_smoke_7.png", "mts:textures/particles/big_smoke_8.png"],
+        "textureDelays": [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10],
+        "color": "757575",
+        "pos": [0.0, 1.0, 0.0],
+        "rotationVelocity": [0.0, 0.0, 100.0],
+        "spreadRandomness": [1.2, 1.0, 1.2],
+        "initialVelocity": [0.0, 0.1, 0.0],
+        "movementVelocity": [0.0, 0.0, 0.0],
+        "terminalVelocity": [1.0, 3.0, 1.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+        "quantity": 8,
+		        "ignoreCollision": true,
+        "duration": 470,
+        "movementDuration": 20,
+        "transparency": 0.5,
+        "toTransparency": -0.001,
+        "scale": 10.0,
+        "toScale": 18.0,
+        "hitboxSize": 0.2,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "colorList": [
+          "4E4C49",
+          "3A3733",
+          "43413D",
+          "4D4942",
+          "676259",
+          "494641",
+          "53504B",
+          "363432",
+          "2e2a28",
+          "7a7772",
+          "58544d"
+        ],
+        "randomColor": true,
+        "pos": [0.0,2.0,0.0],
+        "spreadRandomness": [1.0,9.0,1.0],
+        "initialVelocity": [0.0,10.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+        "quantity": 20,
+		        "ignoreCollision": true,
+        "duration": 220,
+        "movementDuration": 20,
+        "transparency": 0.6,
+        "toTransparency": 0.001,
+        "scale": 10.0,
+        "toScale": 25.0,
+        "hitboxSize": 0.2,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png"
+        ],
+        "randomTexture": true,
+        "color": "4E4C49",
+        "pos": [0.0,2.0,0.0],
+        "spreadRandomness": [15.0,0.0,15.0],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "isBright": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 10,
+        "duration": 400,
+        "transparency": 1.0,
+        "scale": 6.0,
+        "toScale": 0.01,
+        "hitboxSize": 0.8,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/fire0.png",
+          "mtsofficialpack:textures/bullets/fire1.png",
+          "mtsofficialpack:textures/bullets/fire2.png",
+          "mtsofficialpack:textures/bullets/fire3.png",
+          "mtsofficialpack:textures/bullets/fire4.png",
+          "mtsofficialpack:textures/bullets/fire5.png",
+          "mtsofficialpack:textures/bullets/fire6.png"
+        ],
+        "textureDelays": [4,4,4,4,4,4,4],
+        "randomTexture": true,
+        "pos": [0,4,0],
+        "spreadRandomness": [5.0,3.0,5.0],
+        "initialVelocity": [0.0,5.0,0.0],
+        "movementVelocity": [0.0,-0.08,0.0],
+        "terminalVelocity": [20.0,20,20.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "stopsOnGround": true,
+        "spawningOrientation": "world",
+        "renderingOrientation": "fixed",
+        "quantity": 4,
+        "duration": 520,
+        "fadeOutTransparencyTime": 100,
+        "scale": 1.4,
+        "hitboxSize": 0.23,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/3dscrap/groundscrap1.png",
+          "mtsofficialpack:textures/bullets/3dscrap/groundscrap2.png",
+          "mtsofficialpack:textures/bullets/3dscrap/groundscrap3.png"
+        ],
+        "randomTexture": true,
+        "model": "mtsofficialpack:objmodels/bullets/3dscrap/groundglass.obj",
+        "rot": [0.0,0.0,0.0],
+        "rotationRandomness": [0.0,60.0,0.0],
+        "rotationVelocity": [0.0,20.0,0.0],
+        "pos": [0.0,0.0,2.0],
+        "initialVelocity": [0.0,2.0,0.0],
+        "spreadRandomness": [5.0,1.0,5.0],
+        "movementVelocity": [0.0,-0.08,0.0],
+        "terminalVelocity": [20.0,20.0,20.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "stopsOnGround": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "fixed",
+        "quantity": 20,
+        "duration": 420,
+        "fadeOutTransparencyTime": 100,
+        "scale": 1.7,
+        "fadeOutScaleTime": 100,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/3dscrap/metalscrap1.png",
+          "mtsofficialpack:textures/bullets/3dscrap/metalscrap2.png",
+          "mtsofficialpack:textures/bullets/3dscrap/metalscrap3.png",
+          "mtsofficialpack:textures/bullets/3dscrap/metalscrap4.png",
+          "mtsofficialpack:textures/bullets/3dscrap/metalscrap5.png",
+          "mtsofficialpack:textures/bullets/3dscrap/metalscrap6.png",
+          "mtsofficialpack:textures/bullets/3dscrap/metalscrap7.png",
+          "mtsofficialpack:textures/bullets/3dscrap/metalscrap8.png",
+          "mtsofficialpack:textures/bullets/3dscrap/metalscrap9.png",
+          "mtsofficialpack:textures/bullets/3dscrap/metalscrap10.png"
+        ],
+        "randomTexture": true,
+        "model": "mtsofficialpack:objmodels/bullets/3dscrap/metalscrap1.obj",
+        "rot": [0.0,0.0,0.0],
+        "rotationRandomness": [60.0,60.0,60.0],
+        "rotationVelocity": [20.0,20.0,20.0],
+        "pos": [0.0,3.5,0.0],
+        "initialVelocity": [0.0,2.0,0.0],
+        "spreadRandomness": [3.0,1.0,5.0],
+        "movementVelocity": [0.0,-0.08,0.0],
+        "terminalVelocity": [20.0,20.0,20.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+	    "isBright": true,
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+		"ignoreCollision": true,
+	    "spawnEveryTick": true,
+        "quantity": 1,
+        "duration": 80,
+        "fadeOutTransparencyTime": 100,
+        "transparency": 0.1,
+        "toTransparency": 0.08,
+        "scale": 7.4,
+        "hitboxSize": 1.0,
+		        "fadeOutScaleTime": 100,
+		"color": "332E2B",
+        "textureList": ["mts:textures/particles/big_smoke_0.png", "mts:textures/particles/big_smoke_1.png", "mts:textures/particles/big_smoke_2.png", "mts:textures/particles/big_smoke_3.png", "mts:textures/particles/big_smoke_4.png", "mts:textures/particles/big_smoke_5.png", "mts:textures/particles/big_smoke_6.png", "mts:textures/particles/big_smoke_7.png", "mts:textures/particles/big_smoke_8.png"],
+        "textureDelays": [5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+        "pos": [0.0, 0.5, 0.0],
+        "initialVelocity": [0.0, 2.0, 0.0],
+        "movementVelocity": [-0.001, 0.0, -0.002],
+        "terminalVelocity": [9000.0, 9000.0, 9000.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "forwardsDelay": 2400
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawningOrientation": "world",
+        "renderingOrientation": "player",
+						      "ignoreCollision": true,
+		        "spawnEveryTick": true,
+        "quantity": 1,
+        "duration": 21,
+        "transparency": 1.0,
+		"scale": 3.0,
+        "hitboxSize": 1.0,
+        "textureList": ["mtsofficialpack:textures/bullets/fire0.png", "mtsofficialpack:textures/bullets/fire1.png", "mtsofficialpack:textures/bullets/fire2.png", "mtsofficialpack:textures/bullets/fire3.png", "mtsofficialpack:textures/bullets/fire4.png", "mtsofficialpack:textures/bullets/fire5.png", "mtsofficialpack:textures/bullets/fire6.png"],
+        "textureDelays": [6, 6, 6, 6, 6, 6, 6],
+        "pos": [0.0, 2.0, 0.0],
+        "rotationVelocity": [0.0, 0.0, -15.0],
+        "spreadRandomness": [1.2, 0.05, 1.2],
+        "initialVelocity": [0.0, 1.0, 0.0],
+        "movementVelocity": [-0.004, 0.01, -0.006],
+        "terminalVelocity": [9000.0, 9000.0, 9000.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "forwardsDelay": 2400
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      }
+    ],
+    "modelType": "obj"
+  }
+}

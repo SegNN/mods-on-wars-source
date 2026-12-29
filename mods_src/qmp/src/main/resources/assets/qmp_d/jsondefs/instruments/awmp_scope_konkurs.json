@@ -1,0 +1,119 @@
+{
+  "components": [
+ {
+      //osnova
+      "scale": 1.0,
+      "textureXCenter": 513,
+      "textureYCenter": 510,
+      "textureWidth": 512,
+      "textureHeight": 276
+    },
+    {
+      //norm optika
+      "scale": 1.0,
+      "textureXCenter": 634,
+      "textureYCenter": 888,
+      "textureWidth": 226,
+      "textureHeight": 226,
+      "lightUpTexture": true,
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "qawsed_range",
+          "axis": [0.0,1.0,0.0]
+        },
+        {
+          "animationType": "visibility",
+          "variable": "LIGHT UP"
+        },
+        {
+          "animationType": "visibility",
+          "variable": "NIGHT OPTICS"
+        }
+      ]
+    },
+    {
+      //podsvet
+      "scale": 1.0,
+      "textureXCenter": 380,
+      "textureYCenter": 888,
+      "textureWidth": 229,
+      "textureHeight": 229,
+      "lightUpTexture": true,
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "qawsed_range",
+          "axis": [0.0,1.0,0.0]
+        },
+        {
+          "animationType": "visibility",
+          "variable": "!LIGHT UP"
+        },
+        {
+          "animationType": "visibility",
+          "variable": "NIGHT OPTICS"
+        }
+      ]
+    },
+    {
+      //optika
+      "scale": 1.0,
+      "textureXCenter": 895,
+      "textureYCenter": 891,
+      "textureWidth": 232,
+      "textureHeight": 232,
+      "overlayTexture": true,
+      "animations": [
+      ]
+    },
+    {
+      "scale": 1.0,
+      "textureXCenter": 547,
+      "textureYCenter": 126,
+      "textureWidth": 226,
+      "textureHeight": 226,
+      "lightUpTexture": true,
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "LIGHT UP"
+        },
+        {
+          "animationType": "visibility",
+          "variable": "NIGHT OPTICS"
+        }
+      ]
+    },
+    {
+      "scale": 1.0,
+      "textureXCenter": 131,
+      "textureYCenter": 125,
+      "textureWidth": 229,
+      "textureHeight": 229,
+      "lightUpTexture": true,
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!LIGHT UP"
+        },
+        {
+          "animationType": "visibility",
+          "variable": "NIGHT OPTICS"
+        }
+      ]
+    }
+  ],
+  "textureName": "sight1.png",
+  "general": {
+    "name": "le thing",
+    "description": "do not use",
+		  	        "hideOnCreativeTab": true,
+    "stackSize": 64,
+    "materialLists": [
+      []
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

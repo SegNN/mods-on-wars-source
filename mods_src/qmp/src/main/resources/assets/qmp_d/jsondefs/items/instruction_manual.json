@@ -1,0 +1,169 @@
+{
+  "item": {
+    "type": "booklet"
+  },
+  "booklet": {
+    "textureWidth": 467,
+    "textureHeight": 180,
+    "coverTexture": "mts:textures/guis/manual_car_cover.png",
+    "titleText": [
+      {
+        "pos": [330.0,56.0,0.0],
+        "rot": [0.0,0.0,0.0],
+        "scale": 1.5,
+        "fieldName": "",
+        "defaultText": "What and how?",
+        "color": "000000"
+      }
+    ],
+    "pages": [
+      {
+        "pageTexture": "mts:textures/guis/manual_car_pages.png",
+        "title": "Input",
+        "pageText": [
+          {
+            "pos": [111.0,25.0,0.0],
+            "rot": [0.0,0.0,0.0],
+            "scale": 1.0,
+            "fieldName": "",
+            "defaultText": "Input",
+            "color": "000000"
+          },
+          {
+            "pos": [27.0, 40.0, 0.0],
+            "rot": [0.0, 0.0, 0.0],
+            "scale": 0.8,
+            "fieldName": "",
+            "defaultText":"
+Instructions for dummies and the especially gifted, but how and what?. 
+
+Author (Rit_Pennachio) All copyrights belong to Qawsed, Rit_Pennachio, Mister Meow, Help Intermediaries Liko and Roncvit Special thanks for the sponsorship of Rldacas(Teuchi|Militronix) for the help of Wartich and dl_dev",
+            "color": "000000",
+            "wrapWidth": 180,
+            "renderPosition": 1
+        },
+        {
+          "pos": [261.0, 40.0, 0.0],
+          "rot": [0.0, 0.0, 0.0],
+          "scale": 0.8,
+          "fieldName": "",
+          "defaultText": "
+There is no restriction on the package, except for selling and issuing authorship for your own (Sale - if you sell equipment on your server for real money/sinking and everything related, for such use you need to contact me )
+
+The pack uses the practices of IV and OCRpack, as well as for a full-fledged game, you need to download OCRpack, without it the pack simply  will not work",
+          "color": "000000",
+          "wrapWidth": 180,
+          "renderPosition": 1
+      },
+      {
+          "pos": [345.0, 25.0, 0.0],
+          "rot": [0.0, 0.0, 0.0],
+          "scale": 1.0,
+          "fieldName": "",
+          "defaultText": "Copyright",
+          "color": "000000"
+      }
+        ]
+      },
+      {
+        "pageTexture": "mts:textures/guis/manual_car_pages.png",
+        "title": "What why where?",
+        "pageText": [
+            {
+                "pos": [111.0, 25.0, 0.0],
+                "rot": [0.0, 0.0, 0.0],
+                "scale": 1.0,
+                "fieldName": "",
+                "defaultText": "What why where?",
+                "color": "000000"
+            },
+            {
+                "pos": [27.0, 40.0, 0.0],
+                "rot": [0.0, 0.0, 0.0],
+                "scale": 0.8,
+                "fieldName": "",
+                "defaultText": "
+The control of the equipment depends on which pack you downloaded From the control of 1 player or from the Control of two players.  
+From controlling 1 player, you control 1 tank entirely, there is no division into teams, from 2 players each is responsible for his place, the driver Mechanic controls the tank, the Gunner - Shooting
+From 1 player, control takes place entirely from the gunner's seat in the turret",
+                "color": "000000",
+                "wrapWidth": 180,
+                "renderPosition": 1
+            },
+            {
+                "pos": [261.0, 25.0, 0.0],
+                "rot": [0.0, 0.0, 0.0],
+                "scale": 0.8,
+                "fieldName": "",
+                "defaultText": "
+The pack also has upgrades for equipment, grilles, factory armor, and a mask.the grid, and so on
+There are Pipes and RPGs, pipes are a disposable item
+Also, to Fire with MANPADS, you need to wait for the squeak sound when the target is captured (It also works on Javelin)
+There is a ammo in technology, it is usually located where it should be in real life, you can view the hitboxes through the F3+B buttons",
+                "color": "000000",
+                "wrapWidth": 180,
+                "renderPosition": 1
+            }
+        ]
+      },
+      {
+      "pageTexture": "mts:textures/guis/manual_car_pages.png",
+      "title": "Buttons and where to press",
+      "pageText": [
+          {
+              "pos": [111.0, 25.0, 0.0],
+              "rot": [0.0, 0.0, 0.0],
+              "scale": 1.0,
+              "fieldName": "",
+              "defaultText": "Buttons and where to press:",
+              "color": "000000"
+          },
+          {
+              "pos": [27.0, 40.0, 0.0],
+              "rot": [0.0, 0.0, 0.0],
+              "scale": 0.8,
+              "fieldName": "",
+              "defaultText": "
+X - Scope/optics (if it doesn't work, make sure you have the latest IV version)
+
+V - Changing the type of weapon / switching weapons / choosing a suspension
+
+Space - Shooting with weapons (To shoot with ATGM/SAM/ATGM/RPG, hold down the space bar)",
+              "color": "000000",
+              "wrapWidth": 180,
+              "renderPosition": 1
+			 },
+            {
+                "pos": [261.0, 25.0, 0.0],
+                "rot": [0.0, 0.0, 0.0],
+                "scale": 0.8,
+                "fieldName": "",
+                "defaultText": "
+U - Panel with additional equipment functionality
+//Aviation //
+I - Increase Thrust (Set of thrust for aircraft take-off)
+
+K - Reduce Thrust (Reducing thrust for landing aircraft)
+
+L - Turn to the right
+
+J - Turn to the Left
+
+B - Brake",
+                "color": "000000",
+                "wrapWidth": 180,
+                "renderPosition": 1
+          }
+      ]
+      }
+    ]
+  },
+  "general": {
+    "name": "Instruction",
+    "materialLists": [
+      []
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

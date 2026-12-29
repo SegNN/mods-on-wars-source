@@ -1,0 +1,392 @@
+{
+  "general": {
+    "health": 100,
+    "materialLists": [[]]
+  },
+    "collisionGroups": [
+    {
+      "collisions": [
+        {
+            "name": "Cube",
+            "pos": [-0.32594, 0.19274, 0.55687],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.001",
+            "pos": [-0.32594, 0.68256, 0.55687],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.002",
+            "pos": [-0.32594, 0.47008, 0.55687],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.003",
+            "pos": [-0.6095, 0.47008, 0.28838],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-0.6095, 0.68256, 0.28838],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.005",
+            "pos": [-0.6095, 0.19274, 0.28838],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.006",
+            "pos": [-0.6095, 0.19274, -0.07573],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.007",
+            "pos": [-0.6095, 0.68256, -0.07573],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.008",
+            "pos": [-0.6095, 0.47008, -0.07573],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.009",
+            "pos": [-0.49796, 0.47008, -0.43868],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.010",
+            "pos": [-0.49796, 0.68256, -0.43868],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.011",
+            "pos": [-0.49796, 0.19274, -0.43868],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.012",
+            "pos": [0.12867, 0.19274, -0.65067],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.013",
+            "pos": [0.12867, 0.68256, -0.65067],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.014",
+            "pos": [0.12867, 0.47008, -0.65067],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.015",
+            "pos": [-0.21713, 0.47008, -0.65067],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.016",
+            "pos": [-0.21713, 0.68256, -0.65067],
+            "width": 0.36868, 
+            "height": 0.36868
+        },
+        {
+            "name": "Cube.017",
+            "pos": [-0.21713, 0.19274, -0.65067],
+            "width": 0.36868, 
+            "height": 0.36868
+        }
+      ]
+    }
+  ],
+  "generic": {
+    "type": "interactable_crate",
+    "width": 0.5,
+    "height": 0.8,
+    "forwardsDamage": true,
+    "destroyable": true,
+    "forwardsDamageMultiplier": 1.0
+  },
+  "interactable": {
+    "interactionType": "crate",
+    "hasBlowoutPanels": true,
+    "feedsVehicles": true,
+    "inventoryUnits": 1.5
+  },
+  "definitions": [
+    {
+      "subName": "",
+	  	  "hideOnCreativeTab": true,
+	  "textureName": "bmd1_turret1",
+      "name": "ammorack",
+      "extraMaterialLists": [[]]
+    }
+  ],
+  "rendering": {
+  "animatedObjects": [
+  {
+        "objectName": "bk_1",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.07,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_2",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.11,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_3",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.14,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_4",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.17,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_5",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.19,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_6",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.22,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_7",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.25,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_8",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.29,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_9",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.33,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_10",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.36,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_11",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.39,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_12",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.42,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_13",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.45,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_14",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.5,
+            "clampMax": 1
+		  }
+        ]
+      },
+      {
+        "objectName": "bk_15",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.55,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_16",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.6,
+            "clampMax": 1
+	     }
+        ]
+      },
+      {
+        "objectName": "bk_17",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.65,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_18",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.7,
+            "clampMax": 1
+		  }
+        ]
+      },
+      {
+        "objectName": "bk_19",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.75,
+            "clampMax": 1
+	     }
+        ]
+      },
+      {
+        "objectName": "bk_20",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.8,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_21",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.86,
+            "clampMax": 1
+		 }
+        ]
+      },
+      {
+        "objectName": "bk_22",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.92,
+            "clampMax": 1
+          }
+        ]
+      }
+    ],
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  }
+}

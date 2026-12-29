@@ -1,0 +1,464 @@
+{
+  "generic": {
+    "type": "gun_gsh30",
+    "forwardsDamageMultiplier": 0.0,
+    "width": 0.25,
+    "height": 0.25
+  },
+  "gun": {
+    "lockOnType": "default",
+    "targetType": "all",
+    "autoReload": true,
+    "capacity": 255,
+    "reloadTime": 20,
+    "muzzleVelocity": 350,
+    "fireDelay": 2.5,
+    "bulletSpreadFactor": 0.01,
+    "minYaw": 0.0,
+    "maxYaw": 0.0,
+    "minPitch": 0.0,
+    "maxPitch": 0.0,
+    "diameter": 30.2,
+    "yawSpeed": 0.0,
+    "pitchSpeed": 0.0,
+    "lockMaxAngle": 0.0,
+    "muzzleGroups": [
+      {
+        "muzzles": [
+          {
+            "pos": [-0.2,0.0,0],
+            "rot": [0.0,0.0,0.0],
+            "center": [0.0,0.0,0.0]
+		}
+        ]
+      },
+      {
+        "muzzles": [
+          {
+            "pos": [0.2,0.0,0],
+            "rot": [0.0,0.0,0.0],
+            "center": [0.0,0.0,0.0]
+          }
+        ]
+      }
+    ]
+  },
+  "parts": [],
+  "collisionGroups": [
+    {
+      "collisions": [
+        {
+          "pos": [0.0,0.0,-0.5],
+          "width": 0.3,
+          "height": 0.5
+        }
+      ],
+      "animations": []
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "",
+      "hideOnCreativeTab": true,
+	  "modelName": "invisible",
+      "textureName": "none", 
+      "name": "GSH-30-2",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
+  "initialVariables": [],
+  "rendering": {
+    "animatedObjects": [
+      {
+        "objectName": "#flame",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      }
+    ],
+    "lightObjects": [
+      {
+        "objectName": "#flame",
+        "color": "FFFFE7"
+      }
+    ],
+    "sounds": [
+      {
+        "name": "qmp_d:switch1",
+        "soundVariations": [
+          "qmp_d:switch1",
+          "qmp_d:switch2",
+          "qmp_d:switch3"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_active",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 8.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+	 },
+      {
+        "name": "mtsofficialpack:gun_reloading",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_reload",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 3.0,
+        "middleDistanceVolume": 0.3,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "qmp_d:su_guns/30mmgunloop",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_ammo_count",
+            "offset": 0.0,
+            "clampMin": 0.01,
+            "clampMax": 3000000.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "gun_firing",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 350.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "qmp_d:su_guns/30mmgunlast",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_ammo_count",
+            "offset": 0.0,
+            "clampMin": 0.01,
+            "clampMax": 3000000.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 350.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "qmp_d:su_guns/30mmgunfar",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_firing",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "looping": true,
+        "minDistance": 100.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 350.0,
+        "middleDistanceVolume": 1.0,
+        "maxDistance": 1250.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      },
+      {
+        "name": "qmp_d:su_guns/30mmgunfarlast",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 100.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 350.0,
+        "middleDistanceVolume": 1.0,
+        "maxDistance": 1250.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+      }
+    ],
+    "particles": [
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "isBright": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "fixed",
+        "quantity": 1,
+        "duration": 2,
+        "scale": 1.0,
+        "toScale": 0.5,
+        "hitboxSize": 0.2,
+    "texture": "qmp_d:textures/particles/zov_qaw_muzzleflash.png",
+    "model": "qmp_d:objmodels/particles/awmp_qaw_muzzleflash.obj",
+        "textureDelays": [2,2,2,2,2],
+        "pos": [0.0,-0.0,-0.0],
+        "initialVelocity": [0.0,0.0,0.0],
+        "rotationRandomness": [5.0, 5.0, 360.0],
+        "spawningAnimations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.0,0.0,0],
+            "axis": [1.0,0.0,0.0]
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "!gun_fired"
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png"
+        ],
+        "textureDelays": [9,9,9,9,  9,9,9,9,9],
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 3,
+        "duration": 80,
+        "transparency": 0.1,
+        "toTransparency": 0.0,
+        "scale": 1.06,
+        "spreadRandomness": [1.0,1.0,5.0],
+        "toScale": 10.02,
+        "hitboxSize": 0.2,
+        "color": "C1C1C1",
+        "pos": [0.0,-0.1,-0.0],
+        "initialVelocity": [0.0,0.0,1.840062],
+        "spawningAnimations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.0,0.0,0],
+            "axis": [1.0,0.0,0.0]
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "!gun_fired"
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png"
+        ],
+        "textureDelays": [4,4,4,4,  4,4,4,4,4],
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 3,
+        "duration": 40,
+        "transparency": 0.1,
+        "toTransparency": 0.0,
+        "scale": 1.06,
+        "spreadRandomness": [1.0,1.0,5.0],
+        "toScale": 2.06,
+        "hitboxSize": 0.2,
+        "color": "C1C1C1",
+        "pos": [0.0,-0.1,-0.0],
+        "initialVelocity": [0.0,0.0,1.840062],
+        "spawningAnimations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.0,0.0,-0.5],
+            "axis": [1.0,0.0,0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "gun_cooldown",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,0.0,-0.49],
+            "duration": 5,
+            "forwardsEasing": "easeoutcirc",
+            "reverseEasing": "easeincubic"
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "!gun_fired"
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 3,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png"
+        ],
+        "textureDelays": [4,4,4,4,  4,4,4,4,4],
+        "duration": 40,
+        "spreadRandomness": [1.0,1.0,5.0],
+        "transparency": 0.1,
+        "toTransparency": 0.0,
+        "scale": 1.06,
+        "toScale": 3.02,
+        "hitboxSize": 0.2,
+        "color": "C1C1C1",
+        "pos": [0.0,-0.1,-0.0],
+        "initialVelocity": [0.0,-0.30625,0.025],
+        "spawningAnimations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.0,0.0,-0.5],
+            "axis": [1.0,0.0,0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "gun_cooldown",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,0.0,-0.49],
+            "duration": 5,
+            "forwardsEasing": "easeoutcirc",
+            "reverseEasing": "easeincubic"
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "!gun_fired"
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 3,
+        "duration": 5,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png"
+        ],
+        "transparency": 0.1,
+        "toTransparency": 0.0,
+        "scale": 0.060000002,
+        "spreadRandomness": [1.0,1.0,5.0],
+        "toScale": 2.1,
+        "hitboxSize": 1.2,
+        "color": "C1C1C1",
+        "pos": [0.0,0.0,-0.5],
+        "initialVelocity": [0.0,0.0,19.840062],
+        "spawningAnimations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.0,0.0,0],
+            "axis": [1.0,0.0,0.0]
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "!gun_cooldown"
+          }
+        ]
+      }
+    ],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "",
+    "description": "",
+    "health": 100,
+    "materialLists": [
+      [
+        ""
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

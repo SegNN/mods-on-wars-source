@@ -1,0 +1,33 @@
+{
+  "generic": {
+    "type": "generic_cumshot2",
+    "width": 0.5,
+    "height": 0.5
+  },
+  "collisionGroups": [],
+  "definitions": [
+    {
+      "subName": "",
+      "name": "Additional Barracuda Net",
+	  "textureName": "bmd_armor",
+      "description": "Increases Barracuda Net",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "Barracuda Net",
+    "health": 100,
+    "materialLists": [
+      ["immersiveengineering:metal:39:70","minecraft:gunpowder:0:70","immersiveengineering:material:24:30"]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

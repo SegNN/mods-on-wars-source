@@ -1,0 +1,53 @@
+{
+  "general": {
+    "health": 120,
+    "materialLists": [[]]
+  },
+      "collisionGroups": [
+    {
+      "collisions": [
+        {
+            "name": "Cube.002",
+            "pos": [0.15341, 0.20989, -0.24956],
+            "width": 0.4753, 
+            "height": 0.5753
+        },
+        {
+            "name": "Cube.003",
+            "pos": [0.15341, 0.6427, -0.24956],
+            "width": 0.4753, 
+            "height": 0.5753
+        }
+      ]
+    }
+  ],
+  "generic": {
+    "type": "interactable_crate",
+    "width": 0.6,
+    "height": 0.9,
+    "forwardsDamage": true,
+    "destroyable": true,
+    "forwardsDamageMultiplier": 1.0
+  },
+  "interactable": {
+    "interactionType": "crate",
+    "hasBlowoutPanels": true,
+    "feedsVehicles": true,
+    "inventoryUnits": 1.0
+  },
+  "definitions": [
+    {
+      "subName": "",
+	  "hideOnCreativeTab": true,
+      "modelName": "invisible",
+      "textureName": "none",
+      "name": "ammorack",
+      "extraMaterialLists": [[]]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  }
+}

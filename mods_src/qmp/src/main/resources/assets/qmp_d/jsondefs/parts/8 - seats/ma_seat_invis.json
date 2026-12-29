@@ -1,0 +1,43 @@
+{
+  "generic": {
+    "type": "seat",
+    "forwardsDamageMultiplier": 1.0
+  },
+  "seat": {},
+  "parts": [
+    {
+      "pos": [0.0,0.001,0.0],
+      "maxValue": 1.0,
+      "types": [
+        "generic_npc"
+      ]
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "",
+	  	        "hideOnCreativeTab": true,
+      "modelName": "ma_seat_invis",
+      "name": "None Seat",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "None Seat",
+    "health": 100,
+    "materialLists": [
+      [
+        ""
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

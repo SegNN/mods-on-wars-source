@@ -1,0 +1,35 @@
+{
+  "general": {
+    "health": 240,
+    "materialLists": [[]]
+  },
+  "generic": {
+    "type": "interactable_crate",
+    "width": 0.5,
+    "height": 0.5,
+    "forwardsDamage": true,
+    "destroyable": true,
+    "forwardsDamageMultiplier": 1.0
+  },
+  "interactable": {
+    "interactionType": "crate",
+    "hasBlowoutPanels": true,
+    "feedsVehicles": true,
+    "inventoryUnits": 1.5
+  },
+  "definitions": [
+    {
+      "subName": "",
+	  "hideOnCreativeTab": true,
+      "modelName": "invisible",
+      "textureName": "none",
+      "name": "ammorack",
+      "extraMaterialLists": [[]]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  }
+}

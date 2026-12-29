@@ -1,0 +1,397 @@
+{
+  "general": {
+    "health": 100,
+    "materialLists": [[]]
+  },
+  "generic": {
+    "type": "gun_turret_roof",
+    "width": 0.01,
+    "height": 0.01,
+    "movementAnimations": [
+      {
+        "animationType": "rotation",
+        "variable": "gun_yaw",
+        "centerPoint": [0.0, 0.0, 0.0],
+        "axis": [0.0, 1.0, 0.0]
+      }
+    ]
+  },
+  "definitions": [
+    {
+      "subName": "",
+	        "hideOnCreativeTab": true,
+      "useVehicleTexture": true,
+      "name": "Comander Vizor",
+      "extraMaterialLists": [[]]
+    }
+  ],
+  "gun": {
+    "lockOnType": "default",
+    "targetType": "all",
+    "autoReload": true,
+    "capacity": 250,
+    "reloadTime": 80,
+    "muzzleVelocity": 360,
+    "fireDelay": 2.95,
+    "bulletSpreadFactor": 1.5,
+    "maxCaseLength": 1000.0,
+    "minYaw": -180.0,
+    "maxYaw": 180.0,
+    "minPitch": -10.0,
+    "maxPitch": 45.0,
+    "diameter": 12.7,
+    "yawSpeed": 3.0,
+    "pitchSpeed": 2.0,
+    "lockMaxAngle": 0.0,
+    "muzzleGroups": [
+      {
+        "muzzles": [
+          {
+            "pos": [0.0, 0.0, 0.0],
+            "rot": [0.0, 0.0, 0.0],
+            "center": [0.00, 0.0, 0.0]
+          }
+        ]
+      }
+    ]
+  },
+  "parts": [],
+  "collisionGroups": [
+    {
+  	  "collisionTypes": ["bullet", "entity", "click"], 
+      "armorThickness": 45.0,
+	  "applyAfter": "hatchcom",
+      "collisions": [
+		{
+			 "name": "Cube",
+            "pos": [0.24559, 0.17317, 0.00088],
+            "width": 0.14749, 
+            "height": 0.14749,
+		  "variableName": "hatchcom",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.001",
+            "pos": [0.10096, 0.17317, 0.00088],
+            "width": 0.14749, 
+            "height": 0.14749,
+		  "variableName": "hatchcom",
+          "variableType": "toggle",
+		  "variableName": "hatchcom",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.002",
+            "pos": [-0.04134, 0.17317, 0.00088],
+            "width": 0.14749, 
+            "height": 0.14749,
+		  "variableName": "hatchcom",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.003",
+            "pos": [-0.24106, 0.17317, 0.00088],
+            "width": 0.14749, 
+            "height": 0.14749,
+		  "variableName": "hatchcom",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-0.16252, 0.17317, 0.00088],
+            "width": 0.14749, 
+            "height": 0.14749,
+		  "variableName": "hatchcom",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.005",
+            "pos": [-0.16252, 0.17317, -0.13174],
+            "width": 0.14749, 
+            "height": 0.14749,
+		  "variableName": "hatchcom",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.006",
+            "pos": [-0.24106, 0.17317, -0.13174],
+            "width": 0.14749, 
+            "height": 0.14749,
+		  "variableName": "hatchcom",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.007",
+            "pos": [-0.04134, 0.17317, -0.13174],
+            "width": 0.14749, 
+            "height": 0.14749,
+		  "variableName": "hatchcom",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.008",
+            "pos": [0.10096, 0.17317, -0.13174],
+            "width": 0.14749, 
+            "height": 0.14749,
+		  "variableName": "hatchcom",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.009",
+            "pos": [0.24559, 0.17317, -0.13174],
+            "width": 0.14749, 
+            "height": 0.14749,
+		  "variableName": "hatchcom",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.010",
+            "pos": [0.10096, 0.17317, -0.25435],
+            "width": 0.14749, 
+            "height": 0.14749,
+		  "variableName": "hatchcom",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.011",
+            "pos": [-0.04134, 0.17317, -0.25435],
+            "width": 0.14749, 
+            "height": 0.14749,
+		  "variableName": "hatchcom",
+          "variableType": "toggle"
+        },
+        {
+            "name": "Cube.012",
+            "pos": [-0.16252, 0.17317, -0.25435],
+            "width": 0.14749, 
+            "height": 0.14749,
+		  "variableName": "hatchcom",
+          "variableType": "toggle"
+		}
+      ]
+    },
+    {
+	  "collisionTypes": ["bullet", "entity", "click"], 
+      "armorThickness": 35.0,
+      "collisions": [
+		{
+		              "name": "Cube",
+            "pos": [0.24559, 0.17317, 0.10099],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.001",
+            "pos": [0.10096, 0.17317, 0.10099],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.002",
+            "pos": [-0.04134, 0.17317, 0.10099],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.003",
+            "pos": [-0.24106, 0.17317, 0.10099],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-0.16252, 0.17317, 0.10099],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.005",
+            "pos": [-0.16252, 0.17317, 0.24624],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.007",
+            "pos": [-0.04134, 0.17317, 0.24624],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.008",
+            "pos": [0.10096, 0.17317, 0.24624],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.010",
+            "pos": [0.10096, 0.0496, 0.37315],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.011",
+            "pos": [-0.04134, 0.0496, 0.37315],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.012",
+            "pos": [-0.16252, 0.0496, 0.37315],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.006",
+            "pos": [-0.27087, 0.0496, 0.29996],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.009",
+            "pos": [-0.36698, 0.0496, 0.18492],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.013",
+            "pos": [-0.36698, 0.0496, 0.04683],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.014",
+            "pos": [-0.36698, 0.0496, -0.09487],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.015",
+            "pos": [-0.29356, 0.0496, -0.22369],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.016",
+            "pos": [-0.16346, 0.0496, -0.36419],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.017",
+            "pos": [-0.01804, 0.0496, -0.36419],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.018",
+            "pos": [0.11728, 0.0496, -0.36419],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.019",
+            "pos": [0.24627, 0.0496, -0.27174],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.020",
+            "pos": [0.35141, 0.0496, -0.13046],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.021",
+            "pos": [0.37963, 0.0496, -0.00605],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.022",
+            "pos": [0.37963, 0.0496, 0.12195],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.023",
+            "pos": [0.28857, 0.0496, 0.27482],
+            "width": 0.14749, 
+            "height": 0.14749
+        },
+        {
+            "name": "Cube.024",
+            "pos": [0.1958, 0.0496, 0.39194],
+            "width": 0.14749, 
+            "height": 0.14749
+        }
+      ]
+    }
+  ],
+  "initialVariables": [],
+  "variableModifiers": [],
+  "rendering": {
+    "cameraObjects": [],
+    "animatedObjects": [
+      {
+		"objectName": "hatchcom",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "hatchcom",
+            "centerPoint": [0.0, 0.22482, 0.07971],
+            "axis": [90.0, 0.0, 0.0],
+            "duration": 30,
+            "reverseDelay": 20,
+            "forwardsEasing": "easeoutbounce",
+            "reverseEasing": "easeinquad",
+            "forwardsStartSound": "qmp_d:htc/Hatch5_Open",
+            "reverseEndSound": "qmp_d:htc/Hatch4_Close"
+          },
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled"
+          }
+        ]
+      }
+    ],
+	 "cameraObjects": [
+      {
+        "pos": [0.0, 0.68912, 0.66652],
+        "fovOverride": 0.0,
+        "mouseSensitivityOverride": 0.05,
+        "isInterior": true,
+        "rot": [0.0, 0.0, 0.0],
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.0, 0.68912, 0.66652],
+            "axis": [1.0, 0.0, 0.0]
+		  },
+          {
+            "animationType": "rotation",
+            "variable": "gun_fired",
+            "centerPoint": [0.1,-0.01,-0.05],
+            "axis": [-0.04,0.04,0.02],
+            "duration": 7,
+            "forwardsEasing": "easeinoutquad",
+            "reverseEasing": "easeinquad"
+          },
+          {
+            "animationType": "rotation",
+            "variable": "gun_fired",
+            "centerPoint": [0.1,-0.01,-0.05],
+            "axis": [0.06,0.04,0.02],
+            "duration": 7,
+            "forwardsEasing": "easeinoutquad",
+            "reverseEasing": "easeinquad"
+          }
+        ]
+      }
+    ],
+    "lightObjects": [],
+    "sounds": [],
+    "particles": [],
+    "modelType": "obj"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "generic": {
+    "type": "generic_machinegun_tripodf",
+    "canBeRemovedByHand": true,
+    "forwardsDamageMultiplier": 1.0,
+    "canBePlacedOnGround": true,
+    "width": 0.8,
+    "height": 1.5
+  },
+  "parts": [
+    {
+      "pos": [0.57856, 0.13347, -0.89481],
+      "dismountPos": [0.0, 0.2, -1.23252],
+      "isPermanent": true,
+      "defaultPart": "qmp_d:ma_seat_invis",
+      "types": [
+        "seat"
+      ],
+      "linkedParts": [2]
+    },
+    {
+      "pos": [0.0, 0.88141, -0.0],
+      "rot": [0.0,0.0,0.0],
+      "maxValue": 990.0,
+      "types": [
+        "gun_tripodf1"
+      ]
+    }
+  ],
+  "collisionGroups": [],
+  "definitions": [
+    {
+      "subName": "",
+	  	  	  	  "textureName": "bgmtow",
+      "name": "BGM-71 ТOW Tripod",
+      "description": "",
+      "extraMaterialLists": [
+	          [
+          "tags:dyes/green:6",
+          "tags:dyes/white:3"
+        ]
+      ]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "BGM-71 ТOW Tripod",
+    "health": 100,
+    "materialLists": [
+      [        "immersiveengineering:metal:33:4"]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

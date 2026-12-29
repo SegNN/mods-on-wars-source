@@ -1,0 +1,265 @@
+{
+  "general": {
+    "health": 100,
+	"description":"9K31 Strela-1",
+    "materialLists": [     
+	[
+        "mts:mtsofficialpack.plating:8",
+        "mts:mtsofficialpack.screws:68",
+        "mts:mtsofficialpack.spring:11",
+        "mts:mtsofficialpack.metaltube:3",
+		"mts:mtsofficialpack.copperwire:14",
+	    "mts:mtsofficialpack.circuit:7",
+	    "mts:mtsofficialpack.processor:7",
+		"tags:ingots/iron:11",
+		"tags:dyes/green:6",
+		"tags:dusts/redstone:18",
+		"minecraft:iron_block:2"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  },
+  "generic": {
+    "type": "gun_turret_btr",
+    "width": 1.0,
+    "height": 1.0,
+    "movementAnimations": [
+      {
+        "animationType": "rotation",
+        "variable": "gun_yaw",
+        "centerPoint": [0.0, 0.0, 0.0],
+        "axis": [0.0, 1.0, 0.0]
+      }
+    ]
+  },
+  "definitions": [
+    {
+      "subName": "",
+	  	        "hideOnCreativeTab": true,
+      "useVehicleTexture": true,
+      "extraMaterialLists": [[]]
+    }
+  ],
+  "gun": {
+	"lockRange": 1024,
+    "reloadTime": 80,
+    "muzzleVelocity": 450,
+    "bulletSpreadFactor": 0.75,
+    "fireDelay": 15.0,
+    "minYaw": -180.0,
+    "maxYaw": 180.0,
+    "minPitch": -8.0,
+    "maxPitch": 96.0,
+    "maxCaseLength": 1000.0,
+    "yawSpeed": 3.2,
+    "pitchSpeed": 3.2,
+    "muzzleGroups": [
+      {
+        "muzzles": [
+          {
+            "pos": [0.0, 0.0, 0.0],
+            "rot": [0.0, 0.0, 0.0],
+            "center": [0.0, 0.0, 0.0]
+          }
+        ]
+      }
+    ]
+  },
+  "parts": [  
+    {
+      "pos": [0.46297, 1.26294, 1.07252],
+      "maxValue": 990.0,
+      "types": ["gun_turret_btr"],
+	  	  	   "isCoAxial": true,
+		         "isPermanent": true,
+	  "defaultPart": "qmp_d:strela",
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!turret_active",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+      "pos": [0.88544, 1.26294, 1.07252],
+      "maxValue": 990.0,
+      "types": ["gun_turret_btr"],
+	  	   "isCoAxial": true,
+		         "isPermanent": true,
+	  "defaultPart": "qmp_d:strela",
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!turret_active",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+      "pos": [-0.49088, 1.26294, 1.07252],
+      "maxValue": 990.0,
+      "types": ["gun_turret_btr"],
+	  	  	   "isCoAxial": true,
+		         "isPermanent": true,
+	  "defaultPart": "qmp_d:strela",
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!turret_active",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+      "pos": [-0.91335, 1.26294, 1.07252],
+      "maxValue": 990.0,
+      "types": ["gun_turret_btr"],
+	  	  	   "isCoAxial": true,
+		         "isPermanent": true,
+	  "defaultPart": "qmp_d:strela",
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!turret_active",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+         }
+        ]
+      }
+    ],
+  "initialVariables": [],
+  "collisionGroups": [],
+"instruments": [
+      { 
+      "pos": [-0.01322, 0.54515, 0.90],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.006,
+      "defaultInstrument": "qmp_d:scope_mask5",
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "gun_pitch",
+          "centerPoint": [-0.02868, 1.23951, -0.10309],
+          "axis": [1.0,0.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [-0.01322, 0.54515, 0.90],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.006,
+      "defaultInstrument": "qmp_d:scope_optick",
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "gun_pitch",
+          "centerPoint": [-0.02868, 1.23951, -0.10309],
+          "axis": [1.0,0.0,0.0]
+        }
+      ]
+    }
+  ],
+  "rendering": {
+    "customVariables": [],
+    "animatedObjects": [
+      {		
+        "objectName": "tubus_strela4",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [-0.02868, 1.23951, -0.10309],
+            "axis": [1.0, 0.0, 0.0]
+          }
+        ]
+      }
+    ],
+    "cameraObjects": [
+      {
+        "pos": [-0.01322, 0.54515, 0.84],
+        "fovOverride": 0.0,
+        "mouseSensitivityOverride": 0.05,
+        "isInterior": true,
+        "rot": [0.0, 0.0, 0.0],
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [-0.02868, 1.23951, -0.10309],
+            "axis": [1.0, 0.0, 0.0]
+		  },
+          {
+            "animationType": "rotation",
+            "variable": "gun_fired",
+            "centerPoint": [0.1,-0.01,-0.05],
+            "axis": [-0.04,0.04,0.02],
+            "duration": 7,
+            "forwardsEasing": "easeinoutquad",
+            "reverseEasing": "easeinquad"
+          },
+          {
+            "animationType": "rotation",
+            "variable": "gun_fired",
+            "centerPoint": [0.1,-0.01,-0.05],
+            "axis": [0.06,0.04,0.02],
+            "duration": 7,
+            "forwardsEasing": "easeinoutquad",
+            "reverseEasing": "easeinquad"
+          }
+        ]
+      }
+    ],
+    "lightObjects": [],
+    "sounds": [
+      {
+	   "name": "qmp_d:switch1",
+        "soundVariations": [
+          "qmp_d:switch1",
+          "qmp_d:switch2",
+          "qmp_d:switch3"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_active",
+            "offset": 0.0,
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 8.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0,
+        "conicalAngle": 0.0
+		      },
+      {
+        "name": "qmp_d:electric_light",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_yawing",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.2,
+        "middleDistance": 3.0,
+        "middleDistanceVolume": 0.2,
+        "maxDistance": 6.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "particles": [],
+    "modelType": "obj"
+  }
+}

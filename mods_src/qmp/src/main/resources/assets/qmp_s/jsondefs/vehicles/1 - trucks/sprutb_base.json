@@ -1,0 +1,541 @@
+{
+  "general": {
+    "health": 100,
+    "materialLists": [[]]
+  },
+  "motorized": {
+    "hasRunningLights": true,
+    "emptyMass": 3200,
+    "downForce": 0.2,
+    "overSteer": 1.0,
+    "underSteer": 1.0,
+    "axleRatio": 2.36,
+    "brakingFactor": 1.0,
+    "dragCoefficient": 0.443,
+    "litVariable": "running_light",
+    "panel": "mts:default_car",
+    "panelTextColor": "FFFAFA",
+    "panelLitTextColor": "FFE2A8",
+    "hookupVariables": ["electric_power", "running_light"]
+  },
+  "parts": [
+    {
+      "pos": [-0.09733, 0.31001, 0.30161],
+      "rot": [0.0, 0.0, 0.0],
+      "maxValue": 955.0,
+	  				  		 
+	  	  	  "defaultPart": "qmp_d:sprutb_hotwiz",
+      "types": ["gun_sprutb"],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!damage_totaled",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+	  "pos": [0.63179, 0.5783, 0.98919],
+      "isController": true,
+      "types": ["seat"],
+	  "applyAfter": "base2",
+	  "defaultPart": "qmp_d:ma_seat_invis",
+	  "playerScale": [0.8,0.8,0.8],
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "damage",
+          "clampMax": 99.0
+        }
+      ]
+    },
+    {
+      "pos": [-1.20849, 0.74661, 0.83501],
+      "rot": [0.0, 0.0, 0.0],
+	        "rot": [0.0,180.0,0.0],
+      "maxValue": 999.0,
+	  	  "defaultPart": "qmp_d:sprutb_wheel",
+      "types": ["ground_sprutb_wheel"],
+      "applyAfter": "herna",
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!damage_totaled",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+		      "pos": [1.20747, 0.74661, 0.83501],
+      "rot": [0.0, 0.0, 0.0],
+      "maxValue": 999.0,
+	  	  "defaultPart": "qmp_d:sprutb_wheel",
+      "types": ["ground_sprutb_wheel"],
+      "applyAfter": "herna",
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!damage_totaled",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    },
+    {
+	  "pos": [0.52424, 0.41202, 3.72163],
+      "rot": [0.0, 0.0, 90.0],
+      "maxValue": 999.0,
+	  	  "defaultPart": "qmp_d:sprutb_wheels",
+	        "turnsWithSteer": true,
+      "isMirrored": true,
+      "types": ["ground_sprutb_wheel"],
+      "applyAfter": "1488",
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [0.52424, 0.21202, 3.72163],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+	  "pos": [1.20747, 1.94661, 3.72163],
+      "maxValue": 999.0,
+	  	  "defaultPart": "qmp_d:fake_wheel",
+	        "turnsWithSteer": true,
+      "isMirrored": true,
+      "types": ["ground_sprutb_wheel"],
+      "applyAfter": "herna",
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [1.20747, 1.94661, 3.72163],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+			  "pos": [-1.20747, 1.94661, 3.72163],
+      "maxValue": 999.0,
+	  	  "defaultPart": "qmp_d:fake_wheel",
+	        "turnsWithSteer": true,
+      "isMirrored": true,
+      "types": ["ground_sprutb_wheel"],
+      "applyAfter": "herna",
+      "animations": [
+        {
+          "animationType": "rotation",
+          "variable": "rudder",
+          "centerPoint": [-1.20747, 1.94661, 3.72163],
+          "axis": [0.0,-1.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [-0.711, 0.71455, 1.46841],
+      "maxValue": 999.0,
+	  "intakeOffset": 0.75,
+	  "applyAfter": "base2",
+      "types": ["engine_5d30"],
+	  	  "defaultPart": "qmp_d:5d30",
+      "linkedParts": [1, 2, 3, 4, 5]
+	 },
+    {
+      "pos": [-1.15516, 1.2278, 0.587302],
+      "rot": [0.0, 180.0, 0.0],
+      "isMirrored": true,
+      "maxValue": 999.0,
+      "types": ["ground_sprutb_wheel"],
+      "groundDevicePosition": "front_right",
+      "applyAfter": "wheel_stand",
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!damage_totaled",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        }
+      ]
+    }
+  ],
+  "instruments": [],
+  "collisionGroups": [],
+  "definitions": [
+    {
+      "subName": "",
+	  	  	  "textureName": "sprutb_base_green",
+      "name": "2A45M Sprut-B [Green]",
+      "description": "",
+      "extraMaterialLists": [[]]
+    }
+  ],
+   "collisionGroups": [
+   {
+	  "collisionTypes": ["bullet", "entity", "click", "block"], 
+      "armorThickness": 45.0,
+      "collisions": [
+	       {
+		    "name": "Cube",
+            "pos": [-0.06151, 0.18295, 0.03837],
+            "width": 0.88425, 
+            "height": 0.28425   
+	    }
+      ]
+    }
+  ],
+  "rendering": {
+    "animatedObjects": [
+      {
+        "objectName": "herna",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "ZMI NA PEDAL SUKA",
+            "centerPoint": [-0.09397, 0.46576, -0.01891],
+            "axis": [52.47, 0.0, 0.0],
+            "forwardsEasing": "easeInQuad",
+            "reverseEasing": "easeOutQuad",
+            "duration": 20
+          },
+          {
+            "animationType": "rotation",
+            "variable": "gun_yaw_1",
+            "centerPoint": [-0.09733, 0.31001, 0.30161],
+            "axis": [0.0, 1.0, 0.0]
+          }
+        ]
+      },
+      {
+		  		"objectName": "rul",
+								  		 "applyAfter": "base2",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "rudder",
+            "centerPoint": [0.66222, 0.87819, 1.4818],
+            "axis": [0.0,-0.2,0.2]
+          }
+        ]
+      },
+      {
+		          "objectName": "1488",
+				  		 "applyAfter": "zalupa",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "ZMI NA PEDAL SUKA",
+            "centerPoint": [-0.15278, 0.19885, 3.72003],
+            "axis": [0.0, 0.0, -90.0],
+            "forwardsEasing": "easeInQuad",
+            "reverseEasing": "easeOutQuad",
+            "duration": 20
+          }
+        ]
+      },
+      {
+		          "objectName": "base2",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_yaw_1",
+            "centerPoint": [-0.09733, 0.31001, 0.30161],
+            "axis": [0.0, 1.0, 0.0]
+          }
+        ]
+      },
+      {
+        "objectName": "zalupa2",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "ZMI NA PEDAL SUKA",
+            "centerPoint": [0.28687, 0.20256, 0.11248],
+            "axis": [-5.6, -129.26, 0.0],
+            "forwardsEasing": "easeInQuad",
+            "reverseEasing": "easeOutQuad",
+            "duration": 60
+          }
+        ]
+      },
+      {
+        "objectName": "zalupa1",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "ZMI NA PEDAL SUKA",
+            "centerPoint": [-0.41776, 0.20256, 0.14111],
+            "axis": [-5.6, 129.26, 0.0],
+            "forwardsEasing": "easeInQuad",
+            "reverseEasing": "easeOutQuad",
+            "duration": 60
+          }
+        ]
+      },
+      {
+		"objectName": "fara2",
+        "applyAfter": "base2",
+        "animations": []
+      },
+      {
+		  		"objectName": "fara3",
+        "applyAfter": "base2",
+        "animations": []
+      },
+      {
+		  		"objectName": "fara4",
+        "applyAfter": "base2",
+        "animations": []
+      },
+      {
+		  		"objectName": "fara1",
+        "applyAfter": "base2",
+        "animations": []
+      },
+      {
+        "objectName": "zalupa",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "ZMI NA PEDAL SUKA",
+            "centerPoint": [-0.031434, 0.617829, -0.187088],
+            "axis": [-2.3, 0.0, 0.0],
+            "forwardsEasing": "easeInQuad",
+            "reverseEasing": "easeOutQuad",
+            "duration": 60
+          }
+        ]
+      }
+    ],
+    "lightObjects": [
+	          {
+			          "objectName": "fara2",
+        "isElectric": true,
+        "color": "FF0000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 0.01,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [-1.08979, 0.52022, -5.91547],
+            "axis": [0.0, 0.0, -1.0],
+            "flareHeight": 0.6,
+            "flareWidth": 0.6
+          }
+        ]
+      },
+      {
+		  		          "objectName": "fara4",
+        "isElectric": true,
+        "color": "FF0000",
+        "brightnessAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "brake",
+            "clampMin": 0.01,
+            "clampMax": 1.0
+          }
+        ],
+        "blendableComponents": [
+          {
+            "pos": [1.02729, 0.52022, -5.91547],
+            "axis": [0.0, 0.0, -1.0],
+            "flareHeight": 0.6,
+            "flareWidth": 0.6
+          }
+        ]
+      }
+    ],
+	"customVariables": [],
+    "particles": [
+      {
+		  		"type": "generic",
+        "spawnEveryTick": true,
+        "ignoreCollision": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 7,
+        "movementDuration": 6,
+        "transparency": 0.4,
+        "toTransparency": 1.0E-6,
+        "scale": 0.1,
+        "toScale": 2.0,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "color": "2A2D31",
+        "pos": [-0.90484, 0.56444, 1.86435],
+        "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [-1.0,0.0,0.0],
+        "movementVelocity": [0.0,1.0E-4,-0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "engine_piston_1_1_cam_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "throttle"
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawnEveryTick": true,
+        "ignoreCollision": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 5,
+        "movementDuration": 6,
+        "transparency": 0.7,
+        "toTransparency": 1.0E-6,
+        "scale": 0.1,
+        "toScale": 3.0,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "randomTexture": true,
+        "color": "2A2D31",
+        "pos": [-0.90484, 0.56444, 1.86435],
+        "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [-1.0,0.0,0.0],
+        "movementVelocity": [0.0,1.0E-4,-0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "throttle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 88,
+        "movementDuration": 64,
+        "transparency": 0.02,
+        "toTransparency": 1.0E-6,
+        "scale": 1.0,
+        "toScale": 16.0,
+        "hitboxSize": 0.2,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png",
+          "mts:textures/particles/big_smoke_9.png",
+          "mts:textures/particles/big_smoke_10.png",
+          "mts:textures/particles/big_smoke_11.png"
+        ],
+        "textureDelays": [8,8,8,8,8,8,8,8,8,8,8,8,8],
+        "randomTexture": true,
+        "color": "2A2D31",
+        "pos": [-0.90484, 0.56444, 1.86435],
+        "spreadRandomness": [0.8,0.8,2.0],
+        "initialVelocity": [-1.0,0.0,0.0],
+        "movementVelocity": [0.0,1.0E-4,-0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "engine_running_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "engine_piston_1_1_cam_1",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "spawningOrientation": "entity",
+        "renderingOrientation": "fixed",
+        "type": "generic",
+        "stopsOnGround": true,
+        "groundSounds": ["qmp_d:turret_fall"],
+        "texture": "qmp_d:textures/vehicles/sprutb_base.png",
+        "model": "qmp_d:objmodels/parts/sprutb_hotwiz.obj",
+        "quantity": 1,
+        "duration": 600,
+        "scale": 1.0,
+        "hitboxSize": 1.0,
+        "fadeTransparencyTime": 100,
+        "pos": [0.010075, 0.595538, 0.0],
+        "rot": [0.0, 0.0, 0.0],
+        "spreadRandomness": [0.5, 0.0, 0.1],
+        "rotationVelocity": [-0.4, 0.0, 15.7],
+        "initialVelocity": [-1.4, 6.0, 0.7],
+        "movementVelocity": [0.0, -0.08, 0.0],
+        "terminalVelocity": [9000.0, 9000.0, 9000.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "damage_totaled",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      }
+    ],
+    "modelType": "obj"
+  }
+}

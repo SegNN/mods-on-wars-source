@@ -1,0 +1,6 @@
+{
+  "parent": "mts:item/basic",
+  "textures": {
+    "layer0": "qmp_a:item/bullets/sov_ammo_125mm_9k119m"
+  }
+}

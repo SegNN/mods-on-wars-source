@@ -1,0 +1,33 @@
+{
+  "generic": {
+    "type": "generic_kustararmor",
+    "width": 0.5,
+    "height": 0.5
+  },
+  "collisionGroups": [],
+  "definitions": [
+    {
+      "subName": "",
+      "name": "Additional Kustar armor",
+	  "textureName": "bmd_armor",
+      "description": "Increases Kustar armor protection against HE-AT projectiles",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "Kustar Armor",
+    "health": 100,
+    "materialLists": [
+      ["immersiveengineering:metal:39:70","minecraft:gunpowder:0:70","immersiveengineering:material:24:30"]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

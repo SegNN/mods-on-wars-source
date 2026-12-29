@@ -1,0 +1,56 @@
+{
+  "generic": {
+    "type": "generic_machinegun_tripod",
+    "canBeRemovedByHand": true,
+    "forwardsDamageMultiplier": 1.0,
+    "canBePlacedOnGround": true,
+    "width": 1.0,
+    "height": 1.0
+  },
+  "parts": [
+    {
+      "pos": [0.0, 0.0, -1.23252],
+      "dismountPos": [0.0, 0.2, -1.23252],
+      "isPermanent": true,
+      "defaultPart": "qmp_d:ma_seat_invis",
+      "types": [
+        "seat"
+      ],
+      "linkedParts": [2]
+    },
+    {
+      "pos": [0.0, 0.69337, 0.17982],
+      "rot": [0.0,0.0,0.0],
+      "maxValue": 70.0,
+      "types": [
+        "gun_tripod"
+      ]
+    }
+  ],
+  "collisionGroups": [],
+  "definitions": [
+    {
+      "subName": "",
+	  	  	  "textureName": "ags17",
+      "name": "AGS-17 Tripod",
+      "description": "",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "flag",
+    "health": 100,
+    "materialLists": [
+      [        "immersiveengineering:metal:33:4"]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

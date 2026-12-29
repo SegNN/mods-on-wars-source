@@ -1,0 +1,122 @@
+{
+  "general": {
+    "health": 100,
+    "materialLists": [[]]
+  },
+    "collisionGroups": [
+    {
+      "collisions": [
+        {
+            "name": "Cube",
+            "pos": [0.74457, 0.97495, 0.33451],
+            "width": 0.6778, 
+            "height": 0.6778
+        },
+        {
+            "name": "Cube.001",
+            "pos": [0.74457, 1.5006, 0.33451],
+            "width": 0.6778, 
+            "height": 0.6778
+        },
+        {
+            "name": "Cube.002",
+            "pos": [0.76226, 0.7772, 1.77683],
+            "width": 0.6778, 
+            "height": 0.6778
+        },
+        {
+            "name": "Cube.003",
+            "pos": [0.76226, 0.63949, 2.36193],
+            "width": 0.6778, 
+            "height": 0.6778
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-0.82223, 0.63949, 2.36193],
+            "width": 0.6778, 
+            "height": 0.6778
+        },
+        {
+            "name": "Cube.005",
+            "pos": [-0.82223, 0.7772, 1.77683],
+            "width": 0.6778, 
+            "height": 0.6778
+        }
+      ]
+    }
+  ],
+  "generic": {
+    "type": "interactable_crate",
+    "width": 0.5,
+    "height": 0.8,
+    "forwardsDamage": true,
+    "destroyable": true,
+    "forwardsDamageMultiplier": 1.0
+  },
+  "interactable": {
+    "interactionType": "crate",
+    "hasBlowoutPanels": true,
+    "feedsVehicles": true,
+    "inventoryUnits": 1.5
+  },
+  "definitions": [
+    {
+      "subName": "",
+	  	  "hideOnCreativeTab": true,
+      "useVehicleTexture": true,
+      "name": "ammorack",
+      "extraMaterialLists": [[]]
+    }
+  ],
+  "rendering": {
+  "animatedObjects": [
+  {
+        "objectName": "bk_1",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.3,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_2",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.6,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk_3",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.7,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+		          "objectName": "bk_4",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 1.0,
+            "clampMax": 1
+          }
+        ]
+      }
+    ],
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  }
+}

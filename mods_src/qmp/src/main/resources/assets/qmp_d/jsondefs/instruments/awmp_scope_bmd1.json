@@ -1,0 +1,155 @@
+{
+  "components": [
+ {
+      //hudnvg
+      "scale": 1.0,
+      "textureXCenter": 802,
+      "textureYCenter": 128,
+      "textureWidth": 256,
+      "textureHeight": 256,
+      "overlayTexture": true,
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!NIGHT OPTICS"
+        },
+        {
+          "animationType": "rotation",
+          "variable": "3_3_00_cycle",
+          "centerPoint": [0.0,0.0,0.0],
+          "axis": [0.0,0.0,90.0]
+        }
+      ]
+    },
+    {
+      //osnova
+      "scale": 1.0,
+      "textureXCenter": 513,
+      "textureYCenter": 510,
+      "textureWidth": 512,
+      "textureHeight": 276
+    },
+    {
+      //norm optika
+      "scale": 1.0,
+      "textureXCenter": 634,
+      "textureYCenter": 888,
+      "textureWidth": 226,
+      "textureHeight": 226,
+      "lightUpTexture": true,
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "qawsed_range",
+          "axis": [0.0,1.0,0.0]
+        },
+        {
+          "animationType": "visibility",
+          "variable": "LIGHT UP"
+        },
+        {
+          "animationType": "visibility",
+          "variable": "NIGHT OPTICS"
+        }
+      ]
+    },
+    {
+      //podsvet
+      "scale": 1.0,
+      "textureXCenter": 380,
+      "textureYCenter": 888,
+      "textureWidth": 229,
+      "textureHeight": 229,
+      "lightUpTexture": true,
+      "animations": [
+        {
+          "animationType": "translation",
+          "variable": "qawsed_range",
+          "axis": [0.0,1.0,0.0]
+        },
+        {
+          "animationType": "visibility",
+          "variable": "!LIGHT UP"
+        },
+        {
+          "animationType": "visibility",
+          "variable": "NIGHT OPTICS"
+        }
+      ]
+    },
+    {
+      //optika
+      "scale": 1.0,
+      "textureXCenter": 895,
+      "textureYCenter": 891,
+      "textureWidth": 232,
+      "textureHeight": 232,
+      "overlayTexture": true,
+      "animations": [
+      ]
+    },
+    {
+      //nvgoptiks
+      "scale": 1.0,
+      "textureXCenter": 128,
+      "textureYCenter": 906,
+      "textureWidth": 229,
+      "textureHeight": 229,
+      "lightUpTexture": true,
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!NIGHT OPTICS"
+        }
+      ]
+    },
+    {
+      "scale": 1.0,
+      "textureXCenter": 547,
+      "textureYCenter": 126,
+      "textureWidth": 226,
+      "textureHeight": 226,
+      "lightUpTexture": true,
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "LIGHT UP"
+        },
+        {
+          "animationType": "visibility",
+          "variable": "NIGHT OPTICS"
+        }
+      ]
+    },
+    {
+      "scale": 1.0,
+      "textureXCenter": 131,
+      "textureYCenter": 125,
+      "textureWidth": 229,
+      "textureHeight": 229,
+      "lightUpTexture": true,
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "!LIGHT UP"
+        },
+        {
+          "animationType": "visibility",
+          "variable": "NIGHT OPTICS"
+        }
+      ]
+    }
+  ],
+  "textureName": "bmp1sight_translucent.png",
+  "general": {
+    "name": "le thing",
+    "description": "do not use",
+    "stackSize": 64,
+		  	        "hideOnCreativeTab": true,
+    "materialLists": [
+      []
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

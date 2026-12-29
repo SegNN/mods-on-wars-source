@@ -1,0 +1,344 @@
+{
+  "generic": {
+    "type": "gun_tripodf1",
+	    "canBeRemovedByHand": true,
+    "destroyable": true,
+    "forwardsDamageMultiplier": 0.0,
+    "width": 0.65,
+    "height": 0.65,
+    "movementAnimations": [
+      {
+        "animationType": "rotation",
+        "variable": "gun_yaw",
+        "centerPoint": [0.0,0.0,0.0],
+        "axis": [0.0,1.0,0.0]
+      }
+    ]
+  },
+  "gun": {
+    "lockOnType": "manual",
+    "targetType": "all",
+    "fireSolo": true,
+    "capacity": 1,
+    "reloadTime": 46,
+    "muzzleVelocity": 65,
+    "fireDelay": 35.0,
+	"minYaw": -75.0,
+    "maxYaw": 75.0,
+    "diameter": 130.2,
+    "minCaseLength": 2.0,
+    "maxCaseLength": 2.0,
+    "yawSpeed": 2.0,
+    "pitchSpeed": 2.0,
+    "lockMaxAngle": 0.0,
+    "minPitch": -10.0,
+    "maxPitch": 35.0,
+    "muzzleGroups": [
+      {
+        "muzzles": [
+          {
+            "pos": [0.0, 0.34704, 1.57815],
+            "rot": [0.0,0.0,0.0],
+            "center": [0.0, 0.34704, 0.03049]
+          }
+        ]
+      }
+    ]
+  },
+  "parts": [],
+  "collisionGroups": [
+    {
+      "collisions": [
+        {
+          "pos": [0.0,0.0,0.0],
+          "width": 0.5,
+          "height": 0.5
+        }
+      ],
+      "animations": []
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "",
+	        "hideOnCreativeTab": true,
+	  	  	  	  "textureName": "bgmtow",
+      "name": "BGM-71 ТOW",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/green:6",
+          "tags:dyes/white:3"
+        ]
+      ]
+    }
+  ],
+  "initialVariables": [],
+    "instruments": [
+    {  
+      "pos": [0.41304, 0.45909, 0.592],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.006,
+      "defaultInstrument": "qmp_d:scope_mask8",
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "gun_controller_firstperson",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        },
+        {
+          "animationType": "rotation",
+          "variable": "gun_pitch",
+          "centerPoint": [0.0, 0.34704, 0.03049],
+          "axis": [1.0,0.0,0.0]
+        }
+      ]
+    },
+    {
+      "pos": [0.41304, 0.45909, 0.592],
+      "rot": [0.0,0.0,0.0],
+      "scale": 0.006,
+      "defaultInstrument": "qmp_d:scope_optick",
+      "animations": [
+        {
+          "animationType": "visibility",
+          "variable": "gun_controller_firstperson",
+          "clampMin": 1.0,
+          "clampMax": 1.0
+        },
+        {
+          "animationType": "rotation",
+          "variable": "gun_pitch",
+          "centerPoint": [0.0, 0.34704, 0.03049],
+          "axis": [1.0,0.0,0.0]
+        }
+      ]
+    }
+  ],
+  "rendering": {
+    "animatedObjects": [
+      {
+        "objectName": "tubus",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.0, 0.34704, 0.03049],
+            "axis": [1.0,0.0,0.0]
+          }
+        ]
+      },
+      {
+        "objectName": "#ammo",
+        "applyAfter": "tubus",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_reload",
+            "centerPoint": [0.0,0.0,0.0],
+            "axis": [0.0,0.0,-0.2],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0,
+            "duration": 20,
+            "reverseEasing": "easeinquad",
+            "skipReverseMovement": true
+          }
+        ]
+      }
+    ],
+    "lightObjects": [],
+    "cameraObjects": [
+      {
+        "pos": [0.41304, 0.45909, 0.5356],
+        "fovOverride": 80.0,
+        "mouseSensitivityOverride": 0.05,
+        "rot": [0.0,0.0,0.0],
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.0, 0.34704, 0.03049],
+            "axis": [1.0, 0.0, 0.0]
+          }
+        ]
+      }
+    ],
+    "sounds": [
+	      {
+	 "soundVariations": ["qmp_d:9m37_001"],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 4.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 8.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "soundVariations": ["qmp_d:Missile_small_close_2"],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 4.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 8.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "soundVariations": ["qmp_d:Missile_small_dist_2"],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 64.0,
+        "middleDistanceVolume": 1.0,
+        "maxDistance": 256.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "qmp_d:kornet_reload_boltback_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_reload",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 3.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 6.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "particles": [
+      {
+        "type": "generic",
+        "isBright": true,
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 8,
+        "duration": 4,
+        "transparency": 1.0,
+        "scale": 1.0,
+        "toScale": 2.0000001E-4,
+        "hitboxSize": 0.2,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/bang0.png",
+          "mtsofficialpack:textures/bullets/bang0d.png",
+          "mtsofficialpack:textures/bullets/bang0b.png",
+          "mtsofficialpack:textures/bullets/bang0a.png",
+          "mtsofficialpack:textures/bullets/bang0c.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0, 0.34704, 1.57815],
+        "spreadRandomness": [6.0,9.0,9.0],
+        "initialVelocity": [0.0,0.0,25.0],
+        "spawningAnimations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.0, 0.34704, 0.03049],
+            "axis": [1.0,0.0,0.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "!gun_fired",
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "stopsOnGround": true,
+        "groundSounds": [
+          "qmp_d:tubetow"
+        ],
+        "spawningOrientation": "entity",
+        "renderingOrientation": "fixed",
+        "quantity": 1,
+        "duration": 400,
+        "transparency": 1.0,
+        "fadeOutTransparencyTime": 65,
+        "scale": 1.0,
+        "fadeOutScaleTime": 65,
+        "hitboxSize": 0.185,
+        "texture": "qmp_n:textures/parts/bgmtow.png",
+        "model": "qmp_d:objmodels/tubetow.obj",
+        "pos": [0.0, 0.51048, -0.0],
+        "rot": [180.0,0.0,0.0],
+        "rotationRandomness": [70.0,50.0,50.0],
+        "rotationVelocity": [0.0,0.0,10.0],
+        "spreadRandomness": [1.0,2.0,1.0],
+        "initialVelocity": [0.7,0.5,-2.0],
+        "movementVelocity": [0.0,-0.03,0.0],
+        "terminalVelocity": [3.0,3.0,3.0],
+        "spawningAnimations": [
+          {
+            "animationType": "rotation",
+            "variable": "gun_pitch",
+            "centerPoint": [0.0, 0.34704, 0.03049],
+            "axis": [-1.0,0.0,0.0],
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "!gun_reload",
+            "offset": 0.0,
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      }
+    ],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "BGM-71 ТOW",
+    "description": "",
+    "health": 100,
+    "materialLists": [
+      [
+        "immersiveengineering:metal:38:10",
+        "immersiveengineering:wirecoil:0:1",
+        "immersiveengineering:metal:39:13"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

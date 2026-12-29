@@ -1,0 +1,82 @@
+# File required to load packs as Forge mods.
+# Find more information on toml format v0.5.0 here:  https://github.com/toml-lang/toml
+
+# Forge settings, don't touch!
+modLoader="javafml"
+loaderVersion="[36,)"
+
+# The license for your pack. This is mandatory metadata and allows for easier comprehension of your redistributive properties.
+# Review your options at https://choosealicense.com/. All rights reserved is the default copyright stance, and is thus the default here.
+license="All rights reserved"
+
+[[mods]] 
+# The ID of your pack.
+modId="qmp_a"
+# Version number.  Must start with a number or Forge complains.
+version="4"
+ # Display name for the pack in the in-game mods list.
+displayName="Immersive Vehicles (MTS/IV) - Qawsed Military Pack"
+# A URL for the "homepage" for this pack, displayed in the mod UI.
+displayURL=""
+# Pack logo.
+logoFile="vingette.png"
+# The description text for the pack (multi line!)
+description='''
+The Qawsed Military Pack. A vanilla styled immersive content pack adding tons of western and eastern war machines, rangin from tanks to IFVs, helicopters and APCs.
+Credits go to Qawsed obviously, Rit and other muscular attractive men in the dev-group.
+'''
+[[mods]] 
+# The ID of your pack.
+modId="qmp_d"
+# Version number.  Must start with a number or Forge complains.
+version="4"
+ # Display name for the pack in the in-game mods list.
+displayName="Immersive Vehicles (MTS/IV) - Qawsed Military Pack"
+# A URL for the "homepage" for this pack, displayed in the mod UI.
+displayURL=""
+# Pack logo.
+logoFile="vingette.png"
+# The description text for the pack (multi line!)
+description='''
+The Qawsed Military Pack. A vanilla styled immersive content pack adding tons of western and eastern war machines, rangin from tanks to IFVs, helicopters and APCs.
+Credits go to Qawsed obviously, Rit and other muscular attractive men in the dev-group.
+'''
+[[mods]] 
+# The ID of your pack.
+modId="qmp_s"
+# Version number.  Must start with a number or Forge complains.
+version="4"
+ # Display name for the pack in the in-game mods list.
+displayName="Immersive Vehicles (MTS/IV) - Qawsed Military Pack"
+# A URL for the "homepage" for this pack, displayed in the mod UI.
+displayURL=""
+# Pack logo.
+logoFile="vingette.png"
+# The description text for the pack (multi line!)
+description='''
+The Qawsed Military Pack. A vanilla styled immersive content pack adding tons of western and eastern war machines, rangin from tanks to IFVs, helicopters and APCs.
+Credits go to Qawsed obviously, Rit and other muscular attractive men in the dev-group.
+'''
+[[mods]] 
+# The ID of your pack.
+modId="qmp_n"
+# Version number.  Must start with a number or Forge complains.
+version="4"
+ # Display name for the pack in the in-game mods list.
+displayName="Immersive Vehicles (MTS/IV) - Qawsed Military Pack"
+# A URL for the "homepage" for this pack, displayed in the mod UI.
+displayURL=""
+# Pack logo.
+logoFile="vingette.png"
+# The description text for the pack (multi line!)
+description='''
+The Qawsed Military Pack. A vanilla styled immersive content pack adding tons of western and eastern war machines, rangin from tanks to IFVs, helicopters and APCs.
+Credits go to Qawsed obviously, Rit and other muscular attractive men in the dev-group.
+'''
+
+[[dependencies.mtsofficialpack]]
+    modId="mts"
+    mandatory=true
+    versionRange="[22.6.0,)"
+    ordering="NONE"
+    side="BOTH"

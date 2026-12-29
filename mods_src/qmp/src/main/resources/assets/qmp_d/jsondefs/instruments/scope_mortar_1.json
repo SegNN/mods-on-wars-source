@@ -1,0 +1,24 @@
+{
+  "components": [
+    {
+      "scale": 1.0,
+      "textureXCenter": 513,
+      "textureYCenter": 510,
+      "textureWidth": 512,
+      "textureHeight": 276
+    }
+  ],
+  "textureName": "mortar1.png",
+  "general": {
+    "name": "le thing",
+		        "hideOnCreativeTab": true,
+    "description": "do not use",
+    "stackSize": 64,
+    "materialLists": [
+      [
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}

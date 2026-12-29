@@ -1,0 +1,232 @@
+{
+  "general": {
+    "health": 100,
+    "materialLists": [[]]
+  },
+    "collisionGroups": [
+    {
+      "collisions": [
+        {
+             "name": "Cube",
+            "pos": [1.28304, -0.20253, 1.03537],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.001",
+            "pos": [1.28304, -0.20253, 0.67453],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.002",
+            "pos": [1.28304, -0.20253, -0.04663],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.003",
+            "pos": [1.28304, -0.20253, 0.31421],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.004",
+            "pos": [1.28304, -0.20253, -0.40731],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.005",
+            "pos": [1.28304, -0.20253, -0.76815],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.007",
+            "pos": [1.28304, -0.20253, -1.12894],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.006",
+            "pos": [-1.29732, -0.20253, -1.12894],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.008",
+            "pos": [-1.29732, -0.20253, -0.76815],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.009",
+            "pos": [-1.29732, -0.20253, -0.40731],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.010",
+            "pos": [-1.29732, -0.20253, 0.31421],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.011",
+            "pos": [-1.29732, -0.20253, -0.04663],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.012",
+            "pos": [-1.29732, -0.20253, 0.67453],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.013",
+            "pos": [-1.29732, -0.20253, 1.03537],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.014",
+            "pos": [0.87739, -0.56738, -1.12894],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.015",
+            "pos": [0.87739, -0.56738, -0.76815],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.016",
+            "pos": [0.87739, -0.56738, -0.40731],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.017",
+            "pos": [0.87739, -0.56738, 0.31421],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.018",
+            "pos": [0.87739, -0.56738, -0.04663],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.019",
+            "pos": [0.87739, -0.56738, 0.67453],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.020",
+            "pos": [0.87739, -0.56738, 1.03537],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.021",
+            "pos": [-0.88486, -0.56738, 1.03537],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.022",
+            "pos": [-0.88486, -0.56738, 0.67453],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.023",
+            "pos": [-0.88486, -0.56738, -0.04663],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.024",
+            "pos": [-0.88486, -0.56738, 0.31421],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.025",
+            "pos": [-0.88486, -0.56738, -0.40731],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.026",
+            "pos": [-0.88486, -0.56738, -0.76815],
+            "width": 0.36033, 
+            "height": 0.36033
+        },
+        {
+            "name": "Cube.027",
+            "pos": [-0.88486, -0.56738, -1.12894],
+            "width": 0.36033, 
+            "height": 0.36033
+        }
+      ]
+    }
+  ],
+  "generic": {
+    "type": "interactable_crate",
+    "width": 0.5,
+    "height": 0.8,
+    "forwardsDamage": true,
+    "destroyable": true,
+    "forwardsDamageMultiplier": 1.0
+  },
+  "interactable": {
+    "interactionType": "crate",
+    "hasBlowoutPanels": true,
+    "feedsVehicles": true,
+    "inventoryUnits": 1.0
+  },
+  "definitions": [
+    {
+      "subName": "",
+	  	  "hideOnCreativeTab": true,
+      "useVehicleTexture": true,
+      "name": "ammorack",
+      "extraMaterialLists": [[]]
+    }
+  ],
+  "rendering": {
+  "animatedObjects": [
+  {
+        "objectName": "bk1",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.1,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "bk2",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "interactable_percent",
+            "clampMin": 0.2,
+            "clampMax": 1
+          }
+        ]
+      }
+    ],
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  }
+}

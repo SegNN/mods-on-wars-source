@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Specification-Title: maxstuff
+Specification-Vendor: Maxinablender, Corrinedev
+Specification-Version: 1
+Implementation-Title: maxstuff
+Implementation-Version: 1.8.1
+Implementation-Vendor: Maxinablender, Corrinedev
+Implementation-Timestamp: 2025-06-07T09:02:21+0100
+MixinConfigs: maxstuff.mixins.json
+

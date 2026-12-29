@@ -1,0 +1,92 @@
+package me.cortex.voxy.commonImpl;
+
+import me.cortex.voxy.common.Logger;
+import me.cortex.voxy.common.config.Serialization;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.ModContainer;
+
+public class VoxyCommon implements ModInitializer {
+   public static final String MOD_VERSION;
+   public static final boolean IS_DEDICATED_SERVER;
+   public static final boolean IS_IN_MINECRAFT;
+   private static VoxyInstance INSTANCE;
+   private static VoxyCommon.IInstanceFactory FACTORY;
+   public static final boolean IS_MINE_IN_ABYSS = false;
+
+   public static boolean isVerificationFlagOn(String name) {
+      return isVerificationFlagOn(name, false);
+   }
+
+   public static boolean isVerificationFlagOn(String name, boolean defaultOn) {
+      return System.getProperty("voxy." + name, defaultOn ? "true" : "false").equals("true");
+   }
+
+   public static void breakpoint() {
+      int breakpoint = 0;
+   }
+
+   public void onInitialize() {
+   }
+
+   public static void setInstanceFactory(VoxyCommon.IInstanceFactory factory) {
+      if (FACTORY != null) {
+         throw new IllegalStateException("Cannot set instance factory more than once");
+      } else {
+         FACTORY = factory;
+      }
+   }
+
+   public static VoxyInstance getInstance() {
+      return INSTANCE;
+   }
+
+   public static void shutdownInstance() {
+      if (INSTANCE != null) {
+         VoxyInstance instance = INSTANCE;
+         INSTANCE = null;
+         instance.shutdown();
+      }
+   }
+
+   public static void createInstance() {
+      if (FACTORY != null) {
+         if (INSTANCE != null) {
+            throw new IllegalStateException("Cannot create multiple instances");
+         } else {
+            VoxyInstance instance = FACTORY.create();
+            if (instance != null) {
+               INSTANCE = instance;
+            }
+         }
+      }
+   }
+
+   public static boolean isAvailable() {
+      return FACTORY != null;
+   }
+
+   static {
+      ModContainer mod = (ModContainer)FabricLoader.getInstance().getModContainer("voxy").orElse(null);
+      if (mod == null) {
+         IS_IN_MINECRAFT = false;
+         Logger.error("Running voxy without minecraft");
+         MOD_VERSION = "<UNKNOWN>";
+         IS_DEDICATED_SERVER = false;
+      } else {
+         IS_IN_MINECRAFT = true;
+         String version = mod.getMetadata().getVersion().getFriendlyString();
+         String commit = mod.getMetadata().getCustomValue("commit").getAsString();
+         MOD_VERSION = version + "-" + commit.substring(0, 7);
+         IS_DEDICATED_SERVER = FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER;
+         Serialization.init();
+      }
+
+      FACTORY = null;
+   }
+
+   public interface IInstanceFactory {
+      VoxyInstance create();
+   }
+}

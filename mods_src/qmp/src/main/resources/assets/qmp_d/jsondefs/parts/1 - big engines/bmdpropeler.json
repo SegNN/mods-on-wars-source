@@ -1,0 +1,24 @@
+{
+	"definitions": [
+		{
+			"name": "ammorack",
+			"subName": "",
+				  	        "hideOnCreativeTab": true,
+			      "modelName": "invisible",
+      "textureName": "none",
+			"extraMaterialLists": [[],[]]
+		}
+	],
+	"general": {
+		"type": "propeller",
+		
+		"stackSize": 3,
+		"materialLists": [["minecraft:iron_ingot:0:4"],["minecraft:iron_ingot:4"]]
+	},
+	"propeller": {
+		"numberBlades": 3,
+		"pitch": 20,
+		"diameter": 10,
+		"startingHealth": 1000
+	}
+}

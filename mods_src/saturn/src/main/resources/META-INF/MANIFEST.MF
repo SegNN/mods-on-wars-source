@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Specification-Title: saturn
+Specification-Vendor: AbdElAziz
+Specification-Version: 1
+Implementation-Title: Saturn
+Implementation-Version: 0.1.3
+Implementation-Vendor: AbdElAziz
+Implementation-Timestamp: 2024-02-07T20:05:39+0200
+MixinConfigs: saturn.mixins.json
+

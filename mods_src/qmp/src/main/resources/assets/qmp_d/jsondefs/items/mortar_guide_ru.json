@@ -1,0 +1,343 @@
+{
+   "item": {
+        "type": "booklet"
+    },
+    "booklet": {
+        "textureWidth": 467,
+        "textureHeight": 180,
+        "coverTexture": "mts:textures/guis/manual_car_cover.png",
+        "titleText": [
+            {
+                "pos": [330.0, 56.0, 0.0],
+                "rot": [0.0, 0.0, 0.0],
+                "scale": 1.5,
+                "fieldName": "",
+                "defaultText": "МИНОМЕТНАЯ КНИГА",
+                "color": "000000"
+            },
+            {
+                "pos": [300.0, 155.0, 0.0],
+                "rot": [0.0, 0.0, 0.0],
+                "scale": 1.0,
+                "fieldName": "",
+                "defaultText": "by Maksim Kazovsky",
+                "color": "FFFFFF"
+            }
+        ],
+        "pages": [
+            {
+                "pageTexture": "mts:textures/guis/manual_car_pages.png",
+                "title": "Вступление",
+                "pageText": [
+                    {
+                        "pos": [111.0, 25.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 1.0,
+                        "fieldName": "",
+                        "defaultText": "Вступление",
+                        "color": "000000"
+                    },
+                    {
+                        "pos": [27.0, 40.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 0.85,
+                        "fieldName": "",
+                        "defaultText": "Привет, мой маленький артиллерист, это руководство о том, как бомбить гражданские города или деревни.",
+                        "color": "000000",
+                        "wrapWidth": 180,
+                        "renderPosition": 1
+                    },
+                    {
+                        "pos": [261.0, 40.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 0.85,
+                        "fieldName": "",
+                        "defaultText": "Сначала вам понадобится любой мод на карту или, может быть, разведчики, которые сообщат вам координаты, в противном случае это не имеет значения. о, чуть не забыл, вам также понадобится любой калькулятор, и на этом подготовка заканчивается, ура!!!",
+                        "color": "000000",
+                        "wrapWidth": 180,
+                        "renderPosition": 1
+                    },
+                    {
+                        "pos": [345.0, 25.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 1.0,
+                        "fieldName": "",
+                        "defaultText": "Подготовка",
+                        "color": "000000"
+                    }
+                ]
+            },
+            {
+                "pageTexture": "mts:textures/guis/manual_car_pages.png",
+                "title": "Как  Прицелиться и узнать дальность стрельбы",
+                "pageText": [
+                    {
+                        "pos": [111.0, 25.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 1.0,
+                        "fieldName": "",
+                        "defaultText": "Как 2 Прицелиться",
+                        "color": "000000"
+                    },
+                    {
+                        "pos": [27.0, 40.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 0.8,
+                        "fieldName": "",
+                        "defaultText": "
+Шаг 1: Рассчитайте расстояние до цели (Ваши координаты - Координаты цели)
+Шаг 2: Выбирете мину-снаряд которая соотвествует дальности полёта
+Шаг 3: Посмотрите на дальность полёта мины-снаряда (следующая страница) 
+Шаг 4: Прицельтесь по линейке на прицеле
+Шаг 5: Профит",
+                        "color": "000000",
+                        "wrapWidth": 180,
+                        "renderPosition": 1
+                    },
+                    {
+                        "pos": [261.0, 40.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 0.7,
+                        "fieldName": "",
+                        "defaultText": "
+        -1 cm - ~170м
+        0 cm - ~180м
+        1 cm - ~195м
+        2 cm - ~210м
+        3 cm - ~220м
+        4 cm - ~230м
+        5 cm - ~240м
+        6 cm - ~250м
+        7 cm - ~250м
+        8 cm - ~260м
+        9 cm - ~260м
+        10 cm - ~265м
+        11 cm - ~265м",
+                        "color": "000000",
+                        "wrapWidth": 180,
+                        "renderPosition": 1
+                    },
+                    {
+                        "pos": [345.0, 25.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 1.0,
+                        "fieldName": "",
+                        "defaultText": "Низкая дальность полёта мины",
+                        "color": "000000"
+                    }
+                ]
+            },
+            {
+                "pageTexture": "mts:textures/guis/manual_car_pages.png",
+                "title": "Дальность полёта",
+                "pageText": [
+                    {
+                        "pos": [111.0, 25.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 1.0,
+                        "fieldName": "",
+                        "defaultText": "Средняя дальность полёта мины",
+                        "color": "000000"
+                    },
+                    {
+                        "pos": [27.0, 40.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 0.7,
+                        "fieldName": "",
+                        "defaultText": "
+        -1 cm - ~330
+        0 cm -  ~355
+        1 cm - ~375
+        2 cm - ~400
+        3 cm - ~420
+        4 cm - ~440
+        5 cm - ~460
+        6 cm - ~470
+        7 cm - ~480
+        8 cm - ~490
+        9 cm - ~500
+        10 cm - ~505
+        11 cm - ~510",
+                        "color": "000000",
+                        "wrapWidth": 180,
+                        "renderPosition": 1
+                    },
+                    {
+                        "pos": [261.0, 40.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 0.7,
+                        "fieldName": "",
+                        "defaultText": "
+        -1 cm - ~720m
+        0 cm - ~770m
+        1 cm - ~840m
+        2 cm - ~890m
+        3 cm - ~930m
+        4 cm - ~975m
+        5 cm - ~1010m
+        6 cm - ~1040m
+        7 cm - ~1065m
+        8 cm - ~1090m
+        9 cm - ~1100m
+        10 cm - ~1115m
+        11 cm - ~1120m",
+                        "color": "000000",
+                        "wrapWidth": 180,
+                        "renderPosition": 1
+                    },
+                    {
+                        "pos": [345.0, 25.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 1.0,
+                        "fieldName": "",
+                        "defaultText": "Высокая дальность полёта мины",
+                        "color": "000000"
+						                   }
+                ]
+            },
+            {
+                "pageTexture": "mts:textures/guis/manual_car_pages.png",
+                "title": "Прицелиться и узнать дальность стрельбы 2C9 Нона-С",
+                "pageText": [
+                    {
+                        "pos": [111.0, 25.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 1.0,
+                        "fieldName": "",
+                        "defaultText": "Как 2 Прицелиться",
+                        "color": "000000"
+                    },
+                    {
+                        "pos": [27.0, 40.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 0.8,
+                        "fieldName": "",
+                        "defaultText": "
+Шаг 1: Рассчитайте расстояние до цели (Ваши координаты - Координаты цели)
+Шаг 2: Выбирете мину-снаряд которая соотвествует дальности полёта
+Шаг 3: Посмотрите на дальность полёта мины-снаряда (следующая страница) 
+Шаг 4: Прицельтесь по линейке на прицеле
+Шаг 5: Профит",
+                        "color": "000000",
+                        "wrapWidth": 180,
+                        "renderPosition": 1
+                    },
+                    {
+                        "pos": [261.0, 40.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 0.7,
+                        "fieldName": "",
+                        "defaultText": "
+	   -0 cm - ~1190m
+        0 cm - ~1300m
+        1 cm - ~1550m
+        2 cm - ~2000m
+        3 cm - ~2000m
+        4 cm - ~2004m
+        5 cm - ~2121m
+        6 cm - ~1985m
+        7 cm - ~1619m
+        8 cm - ~1272m
+        9 cm - ~804m
+        10 cm - ~329m
+        11 cm - ~25m
+        12 cm - ~8m",
+                        "color": "000000",
+                        "wrapWidth": 180,
+                        "renderPosition": 1
+                    },
+                    {
+                        "pos": [345.0, 25.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 1.0,
+                        "fieldName": "",
+                        "defaultText": "Низкая дальность полёта мины",
+                        "color": "000000"
+                    }
+                ]
+            },
+            {
+                "pageTexture": "mts:textures/guis/manual_car_pages.png",
+                "title": "Дальность полёта",
+                "pageText": [
+                    {
+                        "pos": [111.0, 25.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 1.0,
+                        "fieldName": "",
+                        "defaultText": "Средняя дальность полёта мины",
+                        "color": "000000"
+                    },
+                    {
+                        "pos": [27.0, 40.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 0.7,
+                        "fieldName": "",
+                        "defaultText": "
+	   -0 cm - ~1390m
+        0 cm - ~1600m
+        1 cm - ~1950m
+        2 cm - ~2200m
+        3 cm - ~2300m
+        4 cm - ~2304m
+        5 cm - ~2121m
+        6 cm - ~1985m
+        7 cm - ~1619m
+        8 cm - ~1272m
+        9 cm - ~804m
+        10 cm - ~329m
+        11 cm - ~25m
+        12 cm - ~10m",
+                        "color": "000000",
+                        "wrapWidth": 180,
+                        "renderPosition": 1
+                    },
+                    {
+                        "pos": [261.0, 40.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 0.7,
+                        "fieldName": "",
+                        "defaultText": "
+	   -0 cm - ~5590m
+        0 cm - ~7390m
+        1 cm - ~8650m
+        2 cm - ~9650m
+        3 cm - ~10000m
+        4 cm - ~10040m
+        5 cm - ~9621m
+        6 cm - ~8516m
+        7 cm - ~7193m
+        8 cm - ~5535m
+        9 cm - ~3510m
+        10 cm - ~1448m
+        11 cm - ~63m
+        12 cm - ~17m",
+                        "color": "000000",
+                        "wrapWidth": 180,
+                        "renderPosition": 1
+                    },
+                    {
+                        "pos": [345.0, 25.0, 0.0],
+                        "rot": [0.0, 0.0, 0.0],
+                        "scale": 1.0,
+                        "fieldName": "",
+                        "defaultText": "Высокая дальность полёта мины",
+                        "color": "000000"
+                    }
+                ]
+            }
+        ]
+    },
+    "general": {
+        "name": "Mortar guide [RU]",
+        "materials": [],
+        "materialLists": [
+            [
+              "mts:mtsofficialpack.fuzeimpact:1",
+              "mts:mtsofficialpack.explosives:1",
+              "minecraft:gunpowder:1",
+              "mts:mtsofficialpack.basecartridge:1"
+            ]
+          ]
+    }
+}

@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Specification-Title: daffas_arsenal
+Specification-Vendor: DaffaTheOne
+Specification-Version: 1
+Implementation-Title: taczaddontemplate
+Implementation-Version: 3.6.0
+Implementation-Vendor: DaffaTheOne
+Implementation-Timestamp: 2026-07-04T08:45:22+0700
+

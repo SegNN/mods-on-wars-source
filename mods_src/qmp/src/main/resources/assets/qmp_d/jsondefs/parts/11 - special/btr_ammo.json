@@ -1,0 +1,89 @@
+{ 
+ "general": {
+    "health": 100,
+    "materialLists": [[]]
+  },
+    "collisionGroups": [
+    {
+      "collisions": [
+        {
+            "name": "Cube.003",
+            "pos": [-0.52451, 0.4666, 0.23044],
+            "width": 0.24709, 
+            "height": 0.94709
+        },
+        {
+            "name": "Cube.001",
+            "pos": [-0.52451, 0.4666, -0.00042],
+            "width": 0.24709, 
+            "height": 0.94709
+        },
+        {
+            "name": "Cube.002",
+            "pos": [-0.52451, 0.4666, -0.24761],
+            "width": 0.24709, 
+            "height": 0.94709
+        },
+        {
+            "name": "Cube.004",
+            "pos": [-0.39698, 0.4666, -0.47847],
+            "width": 0.24709, 
+            "height": 0.94709
+        },
+        {
+            "name": "Cube.005",
+            "pos": [-0.14983, 0.4666, -0.47847],
+            "width": 0.24709, 
+            "height": 0.94709
+        },
+        {
+            "name": "Cube.006",
+            "pos": [0.09699, 0.4666, -0.47847],
+            "width": 0.24709, 
+            "height": 0.94709
+        },
+        {
+            "name": "Cube.007",
+            "pos": [0.30929, 0.4666, -0.47847],
+            "width": 0.24709, 
+            "height": 0.94709
+        },
+        {
+            "name": "Cube.008",
+            "pos": [0.59427, 0.4666, -0.32889],
+            "width": 0.24709, 
+            "height": 0.94709
+        }
+      ]
+    }
+  ],
+  "generic": {
+    "type": "interactable_crate",
+    "width": 0.5,
+    "height": 0.4,
+    "forwardsDamage": true,
+    "destroyable": true,
+    "forwardsDamageMultiplier": 1.0
+  },
+  "interactable": {
+    "interactionType": "crate",
+    "hasBlowoutPanels": true,
+    "feedsVehicles": true,
+    "inventoryUnits": 1.5
+  },
+  "definitions": [
+    {
+      "subName": "",
+	  "hideOnCreativeTab": true,
+      "modelName": "invisible",
+      "textureName": "none",
+      "name": "ammorack",
+      "extraMaterialLists": [[]]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "particles": [],
+    "modelType": "obj"
+  }
+}

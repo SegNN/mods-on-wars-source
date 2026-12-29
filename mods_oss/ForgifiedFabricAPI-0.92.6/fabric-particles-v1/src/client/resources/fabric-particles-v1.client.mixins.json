@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.client.particle",
+  "compatibilityLevel": "JAVA_16",
+  "client": [
+    "BlockDustParticleMixin",
+    "ParticleManagerMixin",
+    "ParticleManagerAccessor",
+    "ParticleManagerAccessor$SimpleSpriteProviderAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.5"
+}

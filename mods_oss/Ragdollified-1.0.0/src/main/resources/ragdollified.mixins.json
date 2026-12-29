@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "package": "com.raiiiden.ragdollified.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "ragdollified.refmap.json",
+  "client": [
+    "ClientLevelBlockChangeMixin",
+    "HideDeadEntityMixin",
+    "CameraAccessor",
+    "ModelPartCaptureMixin"
+  ],
+  "minVersion": "0.8.5"
+}

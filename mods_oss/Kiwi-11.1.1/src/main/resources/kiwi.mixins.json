@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "snownee.kiwi.mixin",
+  "compatibilityLevel": "JAVA_16",
+  "refmap": "kiwi.refmap.json",
+  "mixins": [
+    "AxeItemAccess",
+    "FireBlockAccess",
+    "GameDataMixin",
+    "HoeItemAccess",
+    "RecipeManagerAccess",
+    "RecipeManagerMixin",
+    "ReloadableServerResourcesMixin",
+    "ShapedRecipeAccess",
+    "ShovelItemAccess",
+    "TagsProviderAccess",
+    "VillagerAccess",
+    "WorkAtComposterAccess"
+  ],
+  "client": [
+    "client.ClientTelemetryManagerMixin",
+    "client.ScreenMixin",
+    "client.WorldOpenFlowsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

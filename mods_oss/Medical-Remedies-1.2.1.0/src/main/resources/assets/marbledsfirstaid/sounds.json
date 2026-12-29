@@ -1,0 +1,50 @@
+{
+  "stopped_using_item": {
+    "subtitle": "sounds.marbledsfirstaid.stopped_using_item",
+    "sounds": [
+      "marbledsfirstaid:stopped_using_item"
+    ]
+  },
+  "medkit": {
+    "subtitle": "sounds.marbledsfirstaid.medkit",
+    "sounds": [
+      "marbledsfirstaid:medkit"
+    ]
+  },
+  "medical_bag": {
+    "subtitle": "sounds.marbledsfirstaid.medical_bag",
+    "sounds": [
+      "marbledsfirstaid:medical_bag"
+    ]
+  },
+  "syringe": {
+    "subtitle": "sounds.marbledsfirstaid.syringe",
+    "sounds": [
+      "marbledsfirstaid:syringe"
+    ]
+  },
+  "bandages": {
+    "subtitle": "sounds.marbledsfirstaid.bandages",
+    "sounds": [
+      "marbledsfirstaid:bandages"
+    ]
+  },
+  "bandaid": {
+    "subtitle": "sounds.marbledsfirstaid.bandaid",
+    "sounds": [
+      "marbledsfirstaid:bandaid"
+    ]
+  },
+  "eye_drops": {
+    "subtitle": "sounds.marbledsfirstaid.eye_drops",
+    "sounds": [
+      "marbledsfirstaid:eye_drops"
+    ]
+  },
+  "pills": {
+    "subtitle": "sounds.marbledsfirstaid.pills",
+    "sounds": [
+      "marbledsfirstaid:pills"
+    ]
+  }
+}

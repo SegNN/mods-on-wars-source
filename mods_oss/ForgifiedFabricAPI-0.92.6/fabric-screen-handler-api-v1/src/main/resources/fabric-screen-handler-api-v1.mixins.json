@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.screenhandler",
+  "compatibilityLevel": "JAVA_16",
+  "mixins": [
+    "NamedScreenHandlerFactoryMixin",
+    "ServerPlayerEntityMixin",
+    "SimpleNamedScreenHandlerFactoryAccessor",
+    "NetworkHooksMixin"
+  ],
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.5"
+}

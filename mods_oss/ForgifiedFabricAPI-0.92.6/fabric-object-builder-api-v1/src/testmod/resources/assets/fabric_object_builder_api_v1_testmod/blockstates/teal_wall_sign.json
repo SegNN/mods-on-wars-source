@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "fabric_rendering_v1_testmod:block/teal_sign"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.datagen",
+  "compatibilityLevel": "JAVA_16",
+  "mixins": [
+    "loot.BlockLootTableGeneratorMixin",
+    "ModelProviderMixin",
+    "DataGeneratorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.5"
+}

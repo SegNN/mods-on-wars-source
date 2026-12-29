@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.transfer",
+  "compatibilityLevel": "JAVA_16",
+  "mixins": [
+    "AbstractFurnaceBlockEntityMixin",
+    "BucketItemMixin",
+    "ChiseledBookshelfBlockEntityMixin",
+    "DoubleInventoryAccessor",
+    "FluidMixin",
+    "ItemMixin",
+    "JukeboxBlockEntityMixin",
+    "LootableContainerBlockEntityMixin",
+    "SimpleInventoryMixin"
+  ],
+  "minVersion": "0.8.5"
+}

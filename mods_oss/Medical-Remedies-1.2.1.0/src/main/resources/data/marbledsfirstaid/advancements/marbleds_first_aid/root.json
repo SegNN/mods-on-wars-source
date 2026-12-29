@@ -1,0 +1,60 @@
+{
+  "criteria": {
+    "root": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "marbledsfirstaid:medkit",
+              "marbledsfirstaid:medical_bag",
+              "marbledsfirstaid:first_aid_kit",
+              "marbledsfirstaid:bandages",
+              "marbledsfirstaid:bandaid_box",
+              "marbledsfirstaid:bandaid",
+              "marbledsfirstaid:cloth",
+              "marbledsfirstaid:medicine_bottle",
+              "marbledsfirstaid:syringe",
+              "marbledsfirstaid:awkward_medicine_bottle",
+              "marbledsfirstaid:awkward_syringe",
+              "marbledsfirstaid:morphine",
+              "marbledsfirstaid:eye_drops",
+              "marbledsfirstaid:tonic",
+              "marbledsfirstaid:antidote",
+              "marbledsfirstaid:elixir",
+              "marbledsfirstaid:pain_pills",
+              "marbledsfirstaid:curative_pills",
+              "marbledsfirstaid:panacea_pills",
+              "marbledsfirstaid:adrenaline_syringe",
+              "marbledsfirstaid:morphine_syringe",
+              "marbledsfirstaid:stimpack"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "background": "minecraft:textures/block/red_wool.png",
+    "description": {
+      "translate": "advancements.marbleds_first_aid.root.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "marbledsfirstaid:medkit",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.marbleds_first_aid.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "root"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

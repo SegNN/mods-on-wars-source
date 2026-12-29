@@ -1,0 +1,35 @@
+{
+  "type": "crafting_shapeless",
+  "conditions": [
+    {
+      "type": "forge:not",
+      "value": {
+        "type": "passablefoliage:always_leaf_walking"
+      }
+    },
+    {
+      "type": "kiwi:is_loaded",
+      "module": "passablefoliage:enchantment"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "enchanted_book"
+    },
+    {
+      "tag": "leaves"
+    }
+  ],
+  "result": {
+    "type": "forge:nbt",
+    "item": "enchanted_book",
+    "nbt": {
+      "StoredEnchantments": [
+        {
+          "lvl": 1,
+          "id": "passablefoliage:leaf_walker"
+        }
+      ]
+    }
+  }
+}

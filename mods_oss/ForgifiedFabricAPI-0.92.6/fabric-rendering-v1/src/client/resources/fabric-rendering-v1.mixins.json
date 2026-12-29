@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.client.rendering",
+  "compatibilityLevel": "JAVA_16",
+  "client": [
+    "ArmorFeatureRendererMixin",
+    "BlockColorsMixin",
+    "ItemColorsMixin",
+    "BuiltinModelItemRendererMixin",
+    "WorldRendererMixin",
+    "EntityRenderersMixin",
+    "DimensionEffectsAccessor",
+    "EntityModelLayersAccessor",
+    "ClientTooltipComponentManagerMixin",
+    "shader.ShaderProgramMixin",
+    "shader.ShaderProgramMixin$ShaderProgramGlslProcessorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.5"
+}

@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.registry.sync",
+  "compatibilityLevel": "JAVA_16",
+  "mixins": [
+    "BootstrapMixin",
+    "ChunkSerializerMixin",
+    "LevelStorageSessionMixin",
+    "RegistriesAccessor",
+    "RegistryLoaderMixin",
+    "SerializableRegistriesMixin",
+    "SimpleRegistryMixin",
+    "NamespacedWrapperMixin",
+    "RegistryManagerMixin",
+    "DebugChunkGeneratorAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.5"
+}

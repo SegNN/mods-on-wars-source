@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.client.entity.event",
+  "compatibilityLevel": "JAVA_16",
+  "client": [
+    "elytra.ClientPlayerEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1,
+    "maxShiftBy": 3
+  },
+  "minVersion": "0.8.5"
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "marbledsfirstaid:marbleds_first_aid/root",
+  "criteria": {
+    "used_item": {
+      "conditions": {
+        "items": [
+          {
+            "tag": [
+              "#marbledsfirstaid:firstaiditems",
+              "#marbledsfirstaid:medicines",
+              "#marbledsfirstaid:pills",
+              "#marbledsfirstaid:syringes",
+              "#marbledsfirstaid:ingredients"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.marbleds_first_aid.tis_but_a_scratch.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "marbledsfirstaid:bandages",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.marbleds_first_aid.tis_but_a_scratch.title"
+    }
+  },
+  "requirements": [
+    [
+      "used_item"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

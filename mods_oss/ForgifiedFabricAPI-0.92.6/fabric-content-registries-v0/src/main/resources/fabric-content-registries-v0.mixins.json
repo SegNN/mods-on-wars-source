@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.content.registry",
+  "compatibilityLevel": "JAVA_16",
+  "mixins": [
+    "AxeItemAccessor",
+    "FarmerWorkTaskAccessor",
+    "GiveGiftsToHeroTaskAccessor",
+    "HoneycombItemMixin",
+    "LandPathNodeMakerMixin",
+    "FireBlockMixin",
+    "ShovelItemAccessor",
+    "VillagerEntityAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.5"
+}

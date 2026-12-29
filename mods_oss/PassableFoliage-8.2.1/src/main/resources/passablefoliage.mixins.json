@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "package": "snownee.passablefoliage.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "passablefoliage.refmap.json",
+  "mixins": [
+    "BlockMixin",
+    "BlocksMixin",
+    "BlockStateCacheMixin",
+    "BlockStateMixin",
+    "FlowingFluidMixin",
+    "VineBlockMixin",
+    "forge.BlockStateMixin"
+  ],
+  "client": [
+    "CherryLeavesBlockMixin",
+    "EntityRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8"
+}

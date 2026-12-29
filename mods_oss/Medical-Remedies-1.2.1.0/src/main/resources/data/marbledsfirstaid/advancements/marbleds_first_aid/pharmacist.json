@@ -1,0 +1,49 @@
+{
+  "parent": "marbledsfirstaid:marbleds_first_aid/root",
+  "criteria": {
+    "pharmacist": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "marbledsfirstaid:pain_pills"
+            ]
+          },
+          {
+            "items": [
+              "marbledsfirstaid:curative_pills"
+            ]
+          },
+          {
+            "items": [
+              "marbledsfirstaid:panacea_pills"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.marbleds_first_aid.pharmacist.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "marbledsfirstaid:curative_pills",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.marbleds_first_aid.pharmacist.title"
+    }
+  },
+  "requirements": [
+    [
+      "pharmacist"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

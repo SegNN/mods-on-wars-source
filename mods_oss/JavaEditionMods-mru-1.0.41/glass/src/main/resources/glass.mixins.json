@@ -1,0 +1,45 @@
+{
+    "required": true,
+    "minVersion": "0.8",
+    "package": "dev.imb11.mixins",
+    "compatibilityLevel": "JAVA_25",
+    "mixins": [
+        "ChunkMapAccessor",
+        "ChunkMapMixin",
+        "TrackedEntityAccessor",
+        "TrackedEntityMixin",
+        "ServerChunkCacheMixin"
+    ],
+    "client": [
+        "ClientChunkCacheMixin",
+        "ClientLevelMixin",
+        "ClientPacketListenerMixin",
+        "compat.IrisPipelineManagerMixin",
+        "compat.IrisHandRendererMixin",
+        "compat.IrisCameraUniformsMixin",
+        "compat.IrisRenderingPipelineMixin",
+        "compat.IrisShadowRendererMixin",
+        "compat.IrisWorldRenderingSettingsMixin",
+        "compat.SodiumWorldRendererMixin",
+        "compat.SodiumClonedSectionMixin",
+        "compat.SodiumMeshingTaskMixin",
+        "compat.SodiumChunkBuilderMixin",
+        "GameRendererMixin",
+        "GameRendererResourceAccessor",
+        "LevelRendererBufferAccessor",
+        "LevelExtractorMixin",
+        "MinecraftRendererAccessor",
+        "OptionsMixin",
+        "GameRenderStateMixin",
+        "RenderChunkRegionMixin",
+        "RenderRegionCacheMixin",
+        "SectionCompilerMixin",
+        "SkyRendererMixin",
+        "TextureAtlasMixin",
+        "ViewAreaAccessor",
+        "ProjectionRendererAccessor"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

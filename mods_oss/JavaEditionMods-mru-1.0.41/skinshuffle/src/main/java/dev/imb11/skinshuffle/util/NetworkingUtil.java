@@ -1,0 +1,54 @@
+package dev.imb11.skinshuffle.util;
+
+import dev.imb11.skinshuffle.client.config.SkinPresetManager;
+import dev.imb11.skinshuffle.mixin.accessor.MinecraftClientAccessor;
+import dev.imb11.skinshuffle.mixin.accessor.YggdrasilUserApiServiceAccessor;
+import dev.imb11.skinshuffle.networking.ClientSkinHandling;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.GenericMessageScreen;
+import net.minecraft.client.quickplay.QuickPlay;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.storage.LevelResource;
+
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
+
+public class NetworkingUtil {
+    public static boolean isLoggedIn() {
+        Minecraft client = Minecraft.getInstance();
+        return ((MinecraftClientAccessor) client).getUserApiService() instanceof YggdrasilUserApiServiceAccessor;
+    }
+
+    public static void handleReconnect(Minecraft client) {
+        ClientSkinHandling.setReconnectRequired(false);
+        SkinPresetManager.setApiPreset(null);
+
+        boolean isSingleplayer = client.isLocalServer();
+        String folderName, serverAddress;
+
+        if (isSingleplayer) {
+            serverAddress = null;
+            folderName = client.getSingleplayerServer().getWorldPath(LevelResource.ROOT).toFile().getName();
+//            client.world.disconnect(Text.literal("Rejoining world."));
+            client.disconnect(new GenericMessageScreen(Component.translatable("skinshuffle.reconnect.rejoining")), false);
+        } else {
+            folderName = null;
+            if (!client.getConnection().getConnection().isMemoryConnection()) {
+                serverAddress = client.getConnection().getServerData().ip;
+            } else {
+                serverAddress = null;
+            }
+//            client.world.disconnect(Text.literal("Rejoining world."));
+            client.disconnect(new GenericMessageScreen(Component.translatable("skinshuffle.reconnect.reconnecting")), false);
+        }
+
+
+        Executor rejoin = CompletableFuture.delayedExecutor(250, TimeUnit.MILLISECONDS, client);
+        if (isSingleplayer) {
+            rejoin.execute(() -> QuickPlay.joinSingleplayerWorld(client, folderName));
+        } else {
+            rejoin.execute(() -> QuickPlay.joinMultiplayerWorld(client, serverAddress));
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.resource.loader.client",
+  "compatibilityLevel": "JAVA_16",
+  "client": [
+    "DefaultClientResourcePackProviderMixin",
+    "FontManagerMixin",
+    "KeyedResourceReloadListenerClientMixin",
+    "GameOptionsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.5"
+}

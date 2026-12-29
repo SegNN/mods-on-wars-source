@@ -1,0 +1,8 @@
+{
+    "multipart": [
+        {   "apply": { "model": "block/acacia_fence_post" }},
+        {   "when": { "half": "bottom" },
+            "apply": { "model": "kiwi:block/first_block", "uvlock": true }
+        }
+    ]
+}

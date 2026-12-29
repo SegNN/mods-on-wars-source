@@ -1,0 +1,6 @@
+{
+  "parent": "marbledsfirstaid:item/syringeitem",
+  "textures": {
+    "layer0": "marbledsfirstaid:item/morphine_syringe"
+  }
+}

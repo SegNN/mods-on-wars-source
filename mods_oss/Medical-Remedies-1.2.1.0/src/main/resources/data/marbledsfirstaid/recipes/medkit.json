@@ -1,0 +1,26 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "#B#",
+        "BWP",
+        "#P#"
+    ],
+    "key": {
+        "#": {
+            "item": "minecraft:leather"
+        },
+        "P": {
+            "item": "marbledsfirstaid:bandaid"
+        },
+        "B": {
+            "item": "marbledsfirstaid:bandages"
+        },
+        "W": {
+            "item": "marbledsfirstaid:morphine"
+        }
+    },
+    "result": {
+        "item": "marbledsfirstaid:medkit",
+        "count": 1
+    }
+}

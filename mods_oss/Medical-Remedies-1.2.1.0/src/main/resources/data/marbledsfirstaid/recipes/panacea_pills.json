@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EI",
+    "JF"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:milk_bucket"
+    },
+    "J": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "minecraft:golden_apple"
+    },
+    "F": {
+      "item": "marbledsfirstaid:pill_bottle"
+    }
+  },
+  "result": {
+    "item": "marbledsfirstaid:panacea_pills",
+    "count": 1
+  }
+}

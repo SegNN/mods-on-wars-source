@@ -1,0 +1,51 @@
+{
+  "parent": "marbledsfirstaid:marbleds_first_aid/tis_but_a_scratch",
+  "criteria": {
+    "used_item": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              { "tag": "marbledsfirstaid:firstaiditems" }
+            ]
+          },
+          {
+            "items": [
+              "marbledsfirstaid:panacea_pills",
+              "marbledsfirstaid:stimpack",
+              "marbledsfirstaid:morphine",
+              "marbledsfirstaid:morphine_syringe",
+              "marbledsfirstaid:pain_pills"
+            ],
+            "durability": {
+              "min": 0
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.marbleds_first_aid.medic.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "item": "marbledsfirstaid:first_aid_kit",
+      "nbt": "{Damage:0}"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.marbleds_first_aid.medic.title"
+    }
+  },
+  "requirements": [
+    [
+      "used_item"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

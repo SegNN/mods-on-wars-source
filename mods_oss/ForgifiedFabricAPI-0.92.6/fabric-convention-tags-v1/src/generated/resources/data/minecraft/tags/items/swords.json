@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:swords",
+      "required": false
+    },
+    {
+      "id": "#fabric:swords",
+      "required": false
+    }
+  ]
+}

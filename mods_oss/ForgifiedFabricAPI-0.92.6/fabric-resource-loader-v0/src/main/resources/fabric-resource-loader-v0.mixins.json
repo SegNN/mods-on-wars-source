@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "net.fabricmc.fabric.mixin.resource.loader",
+  "compatibilityLevel": "JAVA_16",
+  "mixins": [
+    "KeyedResourceReloadListenerMixin",
+    "NamespaceResourceManagerMixin",
+    "ReloadableResourceManagerImplMixin",
+    "LifecycledResourceManagerImplMixin",
+    "SimpleResourceReloadMixin",
+    "MinecraftServerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.5"
+}

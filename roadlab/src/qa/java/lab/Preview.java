@@ -108,7 +108,14 @@ public class Preview {
         if (ticks==24 && scene.startsWith("car")) run("setup");
         if (ticks>90) ready=true;
     }
+    private static double serverVehicle(Minecraft mc){
+        try {
+            var v=Class.forName("lab.Cars").getMethod("centre").invoke(null);
+            return (double)v;
+        }catch(ReflectiveOperationException error){throw new RuntimeException(error);}
+    }
     long zero;
+    double followed=-2;
     void draw(TickEvent.RenderTickEvent e){
         if(!ready)return;
         if(e.phase==TickEvent.Phase.START){
@@ -129,6 +136,18 @@ public class Preview {
             }else if(scene.startsWith("recoil")){
                 com.tacz.guns.resource.pojo.data.gun.ImpulseCheck.update(Minecraft.getInstance(),frames);
             } else if(scene.startsWith("car")){
+                if(scene.contains("offset")){
+                    var mc=Minecraft.getInstance();
+                    double zCar=serverVehicle(mc);
+                    followed+=.23*(zCar-followed);
+                    double t=Math.min(1,Math.max(0,(followed+2)/12));
+                    double a=-.77-1.42*t,dist=8.91;
+                    double x=.5+Math.sin(a)*dist,z=followed+Math.cos(a)*dist,y=.58+.41*Math.cos(a*2);
+                    mc.player.setPos(x,y,z);
+                    mc.player.xo=x;mc.player.yo=y;mc.player.zo=z;
+                    mc.player.setYRot(180-(float)Math.toDegrees(a));mc.player.yRotO=mc.player.getYRot();
+                    mc.player.setXRot((float)Math.toDegrees(Math.atan2(y+.63,dist)));mc.player.xRotO=mc.player.getXRot();
+                }
                 if(frames==5 || (scene.contains("ramp") || scene.contains("tank")) && frames>42 && frames%2==0)run("inspect");
                 if(frames==42 && !scene.contains("body"))run("hit");
                 if(frames==94 || frames==210)run("inspect");

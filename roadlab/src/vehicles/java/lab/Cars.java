@@ -18,7 +18,7 @@ public class Cars {
     static final class Run {
         final EntityVehicleF_Physics v;
         final double x;
-        double maxPitch,maxY,minY=50;
+        double maxPitch,maxY,minY=50,maxRoll;
         Run(EntityVehicleF_Physics v,double x){this.v=v;this.x=x;}
     }
     static int time;
@@ -36,7 +36,7 @@ public class Cars {
             System.out.println("PARADE CATALOG "+catalog.size());
             for(int x=-23;x<=23;x++)for(int z=-14;z<=19;z++){
                 l.setBlockAndUpdate(new net.minecraft.core.BlockPos(x,-1,z),net.minecraft.world.level.block.Blocks.GRAY_CONCRETE.defaultBlockState());
-                for(int y=0;y<4;y++)l.setBlockAndUpdate(new net.minecraft.core.BlockPos(x,y,z),(y==0&&z==3?net.minecraft.world.level.block.Blocks.STONE_SLAB:net.minecraft.world.level.block.Blocks.AIR).defaultBlockState());
+                for(int y=0;y<4;y++)l.setBlockAndUpdate(new net.minecraft.core.BlockPos(x,y,z),(y==0 && (Preview.scene.contains("Offset") ? ((z==2&&Math.floorMod(x+4,9)<=3) || (z==6&&Math.floorMod(x+4,9)>=5)) : z==3)?net.minecraft.world.level.block.Blocks.STONE_SLAB:net.minecraft.world.level.block.Blocks.AIR).defaultBlockState());
             }
         }
         int batch=time/135,index=time%135;
@@ -67,19 +67,21 @@ public class Cars {
             if(index==35){v.motion.set(0,0,.34);v.addToServerDeltas(new Point3D(),null,0);}
             if(index>=35){
                 test.minY=Math.min(test.minY,v.position.y);test.maxY=Math.max(test.maxY,v.position.y);
+                test.maxRoll=Math.max(test.maxRoll,Math.abs(v.orientation.angles.z));
                 test.maxPitch=Math.max(test.maxPitch,Math.abs(v.orientation.angles.x));
             }
             if(index==134){
                 long sides=v.allParts.stream().filter(p->p instanceof PartGroundDevice g && !g.isFake() && g.definition.ground.isTread).count();
-                System.out.printf(java.util.Locale.ROOT,"PARADE %s %s z=%.2f pitch=%.2f travel=%.3f sides=%d damage=%.1f%n",
+                System.out.printf(java.util.Locale.ROOT,"PARADE %s %s z=%.2f pitch=%.2f travel=%.3f sides=%d damage=%.1f bank=%.2f%n",
                         v.isValid && v.position.z>6.25 && test.maxPitch<9 && sides>=2 && v.damageVar.currentValue==0?"PASS":"CHECK",
-                        v.definition.systemName,v.position.z,test.maxPitch,test.maxY-test.minY,sides,v.damageVar.currentValue);
+                        v.definition.systemName,v.position.z,test.maxPitch,test.maxY-test.minY,sides,v.damageVar.currentValue,test.maxRoll);
                 v.remove();
             }
         }
         if(index==134)active.clear();
     }
     static EntityVehicleF_Physics car;
+    public static double centre(){return car==null?-2:car.position.z;}
     static boolean track=Preview.scene.contains("tank");
     static boolean ramp=Preview.scene.contains("ramp");
     static boolean collide=Preview.scene.contains("drive");
@@ -198,7 +200,11 @@ public class Cars {
         for(String key: new String[]{"door_l","door_r","door_hood","door_trunk","door_mainHatch"})car.getOrCreateVariable(key).setTo(0,true);
         if((track || collide) && !Preview.scene.contains("body")){
             car.parkingBrakeVar.setTo(0,true);
-            if(ramp){
+            if(Preview.scene.contains("offset")){
+                for(int x=-3;x<=3;x++)for(int z:new int[]{2,6})
+                    if((x<0 && z==2) || (x>0 && z==6))
+                        level.setBlockAndUpdate(new net.minecraft.core.BlockPos(x,0,z),net.minecraft.world.level.block.Blocks.STONE_SLAB.defaultBlockState());
+            }else if(ramp){
                 for (int x=-3;x<=3;x++)for (int z=2;z<8;z++)for(int y=0;y<=(z-2)/2;y++)
                     level.setBlockAndUpdate(new net.minecraft.core.BlockPos(x,y,z), (z%2==0 && y==(z-2)/2?
                             net.minecraft.world.level.block.Blocks.STONE_SLAB:net.minecraft.world.level.block.Blocks.STONE).defaultBlockState());

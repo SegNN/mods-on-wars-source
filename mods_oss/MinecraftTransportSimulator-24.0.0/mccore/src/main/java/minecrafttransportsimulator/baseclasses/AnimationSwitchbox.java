@@ -54,6 +54,17 @@ public class AnimationSwitchbox {
 
             if (applyAfter != null) {
                 AnimationSwitchbox switchbox = entity.animatedObjectSwitchboxes.get(applyAfter);
+                // QMP 0.0.4.9 kept several names from earlier models. Resolve only
+                // known missing pivots; prefer the pack's own target if it exists.
+                if (switchbox == null && entity.definition.packID.startsWith("qmp_")) {
+                    String target = switch (entity.definition.systemName + "/" + applyAfter) {
+                        case "m60a1_turr/gun" -> "maskcannon";
+                        case "cv9035/wheel1l" -> "w1";
+                        case "bmd1_p_turret/barrel_cobra", "bmd1_turret1/barrel_cobra" -> "puska_bmd1";
+                        default -> applyAfter;
+                    };
+                    switchbox = entity.animatedObjectSwitchboxes.get(target);
+                }
                 if (switchbox == null) {
                     throw new IllegalArgumentException("Was told to applyAfter the object " + applyAfter + " on " + entity + ", but there aren't any animations to applyAfter!");
                 }

@@ -497,6 +497,12 @@ public class VehicleGroundDeviceCollection {
         double angleApplied = 0;
         for (; heightDeltaAttempted > PartGroundDevice.groundDetectionOffset.y; heightDeltaAttempted -= vehicle.climbSpeedVar.currentValue / 4) {
             angleApplied = Math.toDegrees(Math.asin(heightDeltaAttempted / furthestDelta));
+            // The strongest tread contact can move to the middle of the vehicle in
+            // one tick. Keep the angular step bounded before building its transform.
+            if (pitch && (testBox1.isLongTread || testBox2.isLongTread)) {
+                boolean movingTowardLevel = clockwiseRotation == (vehicle.orientation.angles.x < 0);
+                angleApplied = Math.min(angleApplied, movingTowardLevel ? 1.65 : .79);
+            }
             if (!clockwiseRotation) {
                 angleApplied = -angleApplied;
             }

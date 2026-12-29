@@ -207,8 +207,11 @@ public abstract class AEntityVehicleE_Powered extends AEntityVehicleD_Moving {
         world.endProfiling();
     }
 
+    private boolean wreckStarted;
     @Override
     public void destroy(BoundingBox box) {
+        if (wreckStarted || !isValid || world.isClient()) return;
+        wreckStarted=true;
         //Spawn instruments in the world.
         for (ItemInstrument instrument : instruments) {
             if (instrument != null) {
@@ -226,7 +229,18 @@ public abstract class AEntityVehicleE_Powered extends AEntityVehicleD_Moving {
                     explosivePower += ((PartInteractable) part).getExplosiveContribution();
                 }
             }
-            world.spawnExplosion(box.globalCenter, explosivePower + fuelTank.getExplosiveness() + 1D, ConfigSystem.settings.damage.vehicleBlockBreaking.value, ConfigSystem.settings.damage.vehicleBlockBreaking.value);
+            wreckPower=explosivePower+fuelTank.getExplosiveness()+1D;
+            for (EntityVehicleF_Physics target : world.getEntitiesOfType(EntityVehicleF_Physics.class)) {
+                if (target==this || !target.isValid || target.towedByConnection!=null
+                        || target.ignoreExplosiveDamage()) continue;
+                Point3D radial=target.position.copy().subtract(box.globalCenter);
+                double force=RoadDynamics.impulse(wreckPower,radial.length(),target.currentMass);
+                if (force<=.005) continue;
+                radial.y=Math.max(.35,radial.y+.45);
+                radial.normalize();
+                target.motion.addScaled(radial,force);
+            }
+            world.spawnExplosion(box.globalCenter, wreckPower, ConfigSystem.settings.damage.vehicleBlockBreaking.value, ConfigSystem.settings.damage.vehicleBlockBreaking.value);
         }
 
         //Now call super, since super might modify parts.

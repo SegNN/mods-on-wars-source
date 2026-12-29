@@ -400,6 +400,12 @@ public class LanguageSystem {
     public static final LanguageEntry INTERACT_FUELHOSE_TOOFAR = new LanguageEntry("interact.fuelhose.toofar", "The two tanks are too far away.  They should be no further than 16 blocks apart.");
     public static final LanguageEntry INTERACT_FUELHOSE_DIFFERENTFLUIDS = new LanguageEntry("interact.fuelhose.differentfluids", "The source and destination tanks do not contain the same fluid and cannot be linked.");
 
+    public static final LanguageEntry INTERACT_ROAD_DAMAGE = new LanguageEntry("interact.road.damage", "Радиатор повреждён. Заглушите мотор и проверьте охлаждение.");
+    public static final LanguageEntry INTERACT_ROAD_STALL = new LanguageEntry("interact.road.stall", "Утечка охлаждающей жидкости. Запуск заблокирован до ремонта.");
+    public static final LanguageEntry INTERACT_ROAD_WHEEL = new LanguageEntry("interact.road.wheel", "Сорвало колесо. Подберите его и установите в свободное крепление.");
+    public static final LanguageEntry INTERACT_ROAD_WORK = new LanguageEntry("interact.road.work", "Устраняете течь радиатора. Осталось действий: %s.");
+    public static final LanguageEntry INTERACT_ROAD_FIXED = new LanguageEntry("interact.road.fixed", "Радиатор исправен. Можно запускать двигатель.");
+    public static final LanguageEntry INTERACT_ROAD_STOP = new LanguageEntry("interact.road.stop", "Для ремонта остановите машину.");
     public static final LanguageEntry INTERACT_REPAIR_PASS = new LanguageEntry("interact.repair.pass", "Repaired HP by %s.  HP is now at %s of %s.");
     public static final LanguageEntry INTERACT_REPAIR_NONEED = new LanguageEntry("interact.repair.noneed", "This thing is already at full health and doesn't need to be repaired.");
     public static final LanguageEntry INTERACT_REPAIR_TOTALED = new LanguageEntry("interact.repair.fail", "This thing is totaled and cannot be repaired with this repair pack.  Only special repair packs can repair totaled things.");

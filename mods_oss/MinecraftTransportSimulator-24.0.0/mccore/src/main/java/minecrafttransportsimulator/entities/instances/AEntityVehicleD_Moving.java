@@ -60,6 +60,143 @@ abstract class AEntityVehicleD_Moving extends AEntityVehicleC_Colliding {
     public boolean lockedOnRoad;
     private boolean updateGroundDevicesRequest;
     private int lastBlockCollisionBoxesCount;
+
+    // These are saved with the vehicle and replicated by MTS just like the brake variable.
+    public final ComputedVariable roadHits, roadWear, roadFault;
+    private boolean supportedLastTick;
+    private double rampRise, crestPitchRate;
+    private long launchLock;
+    private void updateRamp() {
+        if (definition.motorized.isAircraft || towedByConnection!=null || speedFactor<=0 || ticksExisted<25) return;
+        boolean supported=!groundDeviceCollective.groundedGroundDevices.isEmpty();
+        double run=Math.hypot(motion.x,motion.z)*speedFactor;
+        double rise=motionApplied.y;
+        if(supported && run>.13) {
+            double grade=Math.min(.56,Math.max(0,rise/Math.max(.15,run)));
+            rampRise=rampRise*.60+grade*.40;
+        } else if(!supported && supportedLastTick && ticksExisted>launchLock && run>.22 && rampRise>.06){
+            // Preserve the vertical component on leaving a slope, never add it repeatedly in flight.
+            motion.y=Math.max(motion.y,Math.min(.46,run*rampRise)/speedFactor);
+            // The last axle is still rising when the front leaves the lip.
+            // Carry that small pitching moment into the airborne phase.
+            crestPitchRate = Math.max(-.96,Math.min(.96,-orientation.angles.x*.047));
+            rampRise=0;
+            launchLock=ticksExisted+12;
+        } else rampRise*=.55;
+        if(supported) crestPitchRate=0;
+        supportedLastTick=supported;
+    }
+
+    private long roadNextImpact, roadNextRepair;
+    private long lastRoadContact = -100;
+
+    public boolean engineDisabled() {
+        return roadFault.isActive;
+    }
+
+    private boolean roadEnabled() {
+        return isValid && !world.isClient() && !definition.motorized.isAircraft && towedByConnection == null
+                && ticksExisted > 25 && ConfigSystem.settings.damage.vehicleDestruction.value;
+    }
+
+    private void roadHit(double normalSpeed, Point3D point) {
+        if (!roadEnabled() || ticksExisted < roadNextImpact) return;
+        var hit = RoadDynamics.resolve(normalSpeed, definition.motorized.crashSpeedMin,
+                definition.motorized.crashSpeedMax, roadHits.currentValue);
+        if (hit.damage()==0) return;
+        roadNextImpact = ticksExisted + 14;
+        roadHits.setTo(Math.min(24,roadHits.currentValue+1),true);
+        roadWear.setTo(Math.min(120,roadWear.currentValue+hit.wear()),true);
+        if (roadWear.currentValue>=100 && !roadFault.isActive) {
+            roadFault.setTo(1,true);
+            warnDriver(minecrafttransportsimulator.systems.LanguageSystem.INTERACT_ROAD_STALL);
+        } else if (roadWear.currentValue>=60 && !roadFault.isActive) {
+            warnDriver(minecrafttransportsimulator.systems.LanguageSystem.INTERACT_ROAD_DAMAGE);
+        }
+        if (definition.general.health>0) attack(new Damage(definition.general.health*hit.damage(),null,null,null,null));
+        if (!isValid || Math.random()>=hit.chance()) return;
+        PartGroundDevice wheel=null;
+        double nearest=Double.MAX_VALUE;
+        for (APart part: allParts) {
+            if (!(part instanceof PartGroundDevice device) || !part.isValid || part.isPermanent || part.isSpare || part.isFake()
+                    || !part.definition.ground.isWheel || part.definition.ground.isTread
+                    || !part.parts.isEmpty()) continue;
+            double distance=part.position.distanceTo(point);
+            if (distance<nearest) { nearest=distance; wheel=device; }
+        }
+        if (wheel!=null) {
+            var stack=wheel.getStack();
+            Point3D start=wheel.position.copy();
+            var kick=start.copy().subtract(position);
+            kick.y=0;
+            kick.normalize().scale(.24).addScaled(motion,.32);
+            kick.y=.21;
+            wheel.entityOn.removePart(wheel,true,true);
+            world.spawnItemStack(stack,start,kick);
+            warnDriver(minecrafttransportsimulator.systems.LanguageSystem.INTERACT_ROAD_WHEEL);
+        }
+    }
+
+    private void warnDriver(minecrafttransportsimulator.systems.LanguageSystem.LanguageEntry message) {
+        if (getController() instanceof IWrapperPlayer driver)
+            driver.sendPacket(new minecrafttransportsimulator.packets.instances.PacketPlayerChatMessage(driver,message));
+    }
+
+    /** Stationary, unlocked and attended from outside. This does not regenerate chassis HP or lost wheels. */
+    public boolean serviceRoadDamage(IWrapperPlayer player) {
+        if (world.isClient() || lockedVar.isActive || roadWear.currentValue<=0 || allParts.contains(player.getEntityRiding())) return false;
+        if (ticksExisted<roadNextRepair) return true;
+        roadNextRepair=ticksExisted+15;
+        if (motion.length()>.045) {
+            player.sendPacket(new minecrafttransportsimulator.packets.instances.PacketPlayerChatMessage(player,
+                    minecrafttransportsimulator.systems.LanguageSystem.INTERACT_ROAD_STOP));
+            return true;
+        }
+        double remaining=RoadDynamics.repair(roadWear.currentValue);
+        roadWear.setTo(remaining,true);
+        if (remaining==0) {
+            roadHits.setTo(0,true);
+            roadFault.setTo(0,true);
+            player.sendPacket(new minecrafttransportsimulator.packets.instances.PacketPlayerChatMessage(player,
+                    minecrafttransportsimulator.systems.LanguageSystem.INTERACT_ROAD_FIXED));
+        } else {
+            player.sendPacket(new minecrafttransportsimulator.packets.instances.PacketPlayerChatMessage(player,
+                    minecrafttransportsimulator.systems.LanguageSystem.INTERACT_ROAD_WORK,(int)Math.ceil(remaining/40)));
+        }
+        return true;
+    }
+
+    private void checkRoadTraffic() {
+        if (!roadEnabled() || motion.length()<.10 || ticksExisted<roadNextImpact) return;
+        for (EntityVehicleF_Physics candidate : world.getEntitiesOfType(EntityVehicleF_Physics.class)) {
+            AEntityVehicleD_Moving other=candidate;
+            if (other==this || !other.roadEnabled() || other.ticksExisted<other.roadNextImpact
+                    || !encompassingBox.intersects(other.encompassingBox)) continue;
+            Point3D normal=other.position.copy().subtract(position);
+            normal.y=0;
+            if (normal.length()<.001) continue;
+            normal.normalize();
+            double closing=motion.copy().subtract(other.motion).dotProduct(normal,false);
+            if (closing<=.20) continue;
+            Point3D contact=null;
+            outer: for (BoundingBox box:allBlockCollisionBoxes) {
+                for (BoundingBox rhs:other.allBlockCollisionBoxes) {
+                    if (box.intersects(rhs)) {
+                        contact=box.globalCenter.copy().add(rhs.globalCenter).scale(.5);
+                        break outer;
+                    }
+                }
+            }
+            if (contact==null) continue;
+            double share=Math.max(1,other.currentMass)/(Math.max(1,currentMass)+Math.max(1,other.currentMass));
+            double impact=closing*1.14;
+            motion.addScaled(normal,-share*impact);
+            other.motion.addScaled(normal,(1-share)*impact);
+            roadHit(20*closing*share,contact);
+            other.roadHit(20*closing*(1-share),contact);
+            return;
+        }
+    }
     private int crashDebounce;
     private int blockBreakDelay;
     public double groundVelocity;
@@ -136,6 +273,9 @@ abstract class AEntityVehicleD_Moving extends AEntityVehicleC_Colliding {
         this.clientDeltaP = serverDeltaP;
         this.groundDeviceCollective = new VehicleGroundDeviceCollection((EntityVehicleF_Physics) this);
         this.placingPlayer = placingPlayer;
+        addVariable(this.roadHits = new ComputedVariable(this, "road_impacts", data));
+        addVariable(this.roadWear = new ComputedVariable(this, "road_cooling_wear", data));
+        addVariable(this.roadFault = new ComputedVariable(this, "road_coolant_leak", data));
         this.blockBreakDelay = 500;
         
         addVariable(this.leftTurnLightVar = new ComputedVariable(this, "left_turn_signal", data));
@@ -224,6 +364,7 @@ abstract class AEntityVehicleD_Moving extends AEntityVehicleC_Colliding {
                 slipping = false;
             }
             world.beginProfiling("TotalMovement", false);
+            checkRoadTraffic();
             moveVehicle();
             if (!world.isClient()) {
                 adjustControlSurfaces();
@@ -787,8 +928,9 @@ abstract class AEntityVehicleD_Moving extends AEntityVehicleC_Colliding {
                 //whichever is the lower of the two.  If we apply boost, update our collision boxes before the next step.
                 //Note that this logic is not applied on trailers, as they use special checks with only rotations for movement.
                 world.beginProfiling("GroundBoostCheck", false);
-                groundMotion.y = groundDeviceCollective.getMaxCollisionDepth() / speedFactor;
-                if (groundMotion.y > 0) {
+                boolean supportedByTracks = mcinterface1201.RoadTrackBed.support((EntityVehicleF_Physics)this, groundMotion);
+                if (!supportedByTracks) groundMotion.y = groundDeviceCollective.getMaxCollisionDepth() / speedFactor;
+                if (!supportedByTracks && groundMotion.y > 0) {
                     world.beginProfiling("GroundBoostApply", false);
                     //Make sure boost doesn't exceed the config value.
                     groundMotion.y = Math.min(groundMotion.y, climbSpeedVar.currentValue / speedFactor);
@@ -816,7 +958,7 @@ abstract class AEntityVehicleD_Moving extends AEntityVehicleC_Colliding {
                 if (crashDebounce > 0) {
                     --crashDebounce;
                 }
-                if (isCollisionBoxCollided()) {
+                if (isCollisionBoxCollided(supportedByTracks)) {
                     world.beginProfiling("CollisionHandling", false);
                     if (towedByConnection != null) {
                         Point3D initalMotion = motion.copy();
@@ -831,7 +973,7 @@ abstract class AEntityVehicleD_Moving extends AEntityVehicleC_Colliding {
                     }
                     groundDeviceCollective.updateCollisions(false);
                 }
-                if (!groundDeviceCollective.isBlockedVertically() && (fallingDown || towedByConnection != null)) {
+                if (!supportedByTracks && !groundDeviceCollective.isBlockedVertically() && (fallingDown || towedByConnection != null)) {
                     world.beginProfiling("GroundHandlingPitch", false);
                     groundDeviceCollective.performPitchCorrection(groundMotion);
                     //Don't do roll correction if we don't have roll.
@@ -892,6 +1034,11 @@ abstract class AEntityVehicleD_Moving extends AEntityVehicleC_Colliding {
             world.beginProfiling("ApplyMotions", false);
             motionApplied.set(motion).scale(speedFactor).add(groundMotion);
             rotationApplied.angles.set(rotation.angles);
+            if (crestPitchRate != 0 && !lockedOnRoad && groundDeviceCollective.groundedGroundDevices.isEmpty()) {
+                rotationApplied.angles.x += crestPitchRate;
+                crestPitchRate *= .981;
+                if (Math.abs(crestPitchRate)<.01) crestPitchRate=0;
+            }
 
             //Add road contributions.
             if (lockedOnRoad) {
@@ -917,6 +1064,9 @@ abstract class AEntityVehicleD_Moving extends AEntityVehicleC_Colliding {
 
             //All contributions done, add calculated motions.
             position.add(motionApplied);
+            // Capture the solved displacement before client network correction. prevPosition
+            // is reset by the base entity at the beginning of every update.
+            if (!lockedOnRoad && lastCollidedEntity == null) updateRamp();
             if (!rotationApplied.angles.isZero()) {
                 rotationApplied.updateToAngles();
                 orientation.multiply(rotationApplied).convertToAngles();
@@ -1003,11 +1153,12 @@ abstract class AEntityVehicleD_Moving extends AEntityVehicleC_Colliding {
     /**
      * Checks if we have a collided collision box.  If so, true is returned.
      */
-    private boolean isCollisionBoxCollided() {
+    private boolean isCollisionBoxCollided(boolean trackSupport) {
         if (!ConfigSystem.settings.general.noclipVehicles.value && motion.length() > 0.001) {
             boolean clearedCache = false;
             for (BoundingBox box : allBlockCollisionBoxes) {
                 tempBoxPosition.set(box.globalCenter).subtract(position).rotate(rotation).subtract(box.globalCenter).add(position).addScaled(motion, speedFactor);
+                if (trackSupport) tempBoxPosition.add(groundMotion);
                 if (!box.collidesWithLiquids && world.checkForCollisions(box, tempBoxPosition, !clearedCache, !world.isClient() && ConfigSystem.settings.damage.vehicleBlockBreaking.value)) {
                     return true;
                 }
@@ -1028,6 +1179,8 @@ abstract class AEntityVehicleD_Moving extends AEntityVehicleC_Colliding {
      * be done on it as states may be un-defined.
      */
     private boolean correctCollidingMovement() {
+        double strongest=0;
+        BoundingBox roadBox=null;
         double hardnessHitThisTick = 0;
         Point3D collisionMotion = motion.copy().scale(speedFactor);
         for (BoundingBox box : allBlockCollisionBoxes) {
@@ -1040,6 +1193,14 @@ abstract class AEntityVehicleD_Moving extends AEntityVehicleC_Colliding {
                 for (Point3D blockPosition : box.collidingBlockPositions) {
                     float blockHardness = world.getBlockHardness(blockPosition);
                     if (!world.isBlockLiquid(blockPosition)) {
+                        if (roadEnabled() && (blockHardness>=.25 || blockHardness<0)) {
+                            double normal=Math.hypot(box.currentCollisionDepth.x!=0 ? motion.x : 0,
+                                    box.currentCollisionDepth.z!=0 ? motion.z : 0)*20;
+                            if (normal>strongest) {
+                                strongest=normal;
+                                roadBox=box;
+                            }
+                        }
                         if (blockBreakDelay == 0 && blockHardness >= 0) {
                             hitBlock = true;
                             if (blockHardness <= velocity * currentMass / 250F) {
@@ -1068,7 +1229,7 @@ abstract class AEntityVehicleD_Moving extends AEntityVehicleC_Colliding {
                 //If we didn't, reduce health if applicable.
                 //Use crash speed if defined, otherwise use default auto-hardness logic.
                 if (!world.isClient()) {
-                    if (ConfigSystem.settings.damage.vehicleDestruction.value) {
+                    if (definition.motorized.isAircraft && ConfigSystem.settings.damage.vehicleDestruction.value) {
                         boolean destroyThisHit = false;
                         if (definition.motorized.crashSpeedMax > 0) {
                             if (hitBlock) {
@@ -1110,6 +1271,18 @@ abstract class AEntityVehicleD_Moving extends AEntityVehicleC_Colliding {
                     collisionMotion.set(motion.copy().scale(speedFactor));
                 }
             }
+        }
+
+        // Defer removal until after all collision boxes have been visited.
+        if (roadBox!=null) {
+            if (ticksExisted-lastRoadContact>4 && ticksExisted>=roadNextImpact) {
+                if (definition.motorized.crashSpeedDestroyed>0 && strongest>definition.motorized.crashSpeedDestroyed) {
+                    destroy(roadBox);
+                    return true;
+                }
+                roadHit(strongest,roadBox.globalCenter);
+            }
+            lastRoadContact=ticksExisted;
         }
 
         //Check the rotation.

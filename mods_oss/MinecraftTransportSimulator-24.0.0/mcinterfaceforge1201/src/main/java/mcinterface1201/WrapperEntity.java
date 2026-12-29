@@ -440,7 +440,16 @@ public class WrapperEntity implements IWrapperEntity {
         if (damage.ignoreCooldown && entity instanceof LivingEntity) {
             entity.invulnerableTime = 0;
         }
-        entity.hurt(newSource, (float) damage.amount);
+        // Keep MTS's own health loss. Tag only the synchronous wheel/crash hit for first aid.
+        boolean roadInjury = entity instanceof net.minecraft.server.level.ServerPlayer &&
+                (damage.damgeSource instanceof minecrafttransportsimulator.entities.instances.PartGroundDevice
+                || damage.damgeSource instanceof minecrafttransportsimulator.entities.instances.EntityVehicleF_Physics);
+        if (roadInjury) entity.getPersistentData().putBoolean("mts_road_contact",true);
+        try {
+            entity.hurt(newSource, (float) damage.amount);
+        } finally {
+            if (roadInjury) entity.getPersistentData().remove("mts_road_contact");
+        }
 
         if (damage.effects != null) {
             damage.effects.forEach(effect -> addPotionEffect(effect));

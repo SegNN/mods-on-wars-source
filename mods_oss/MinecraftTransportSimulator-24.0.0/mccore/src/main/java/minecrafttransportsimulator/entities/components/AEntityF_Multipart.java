@@ -104,6 +104,15 @@ public abstract class AEntityF_Multipart<JSONDefinition extends AJSONPartProvide
         super(world, placingPlayer, item, data);
         //Init part slots.
         if (definition.parts != null) {
+            // In QMP 0.0.4.9 the M60A1's interior crate hangs 0.32 below the belly.
+            // Keep the collider and the rendered part together. Leave custom slots alone.
+            if ("qmp_d".equals(definition.packID) && "m60a1_turr".equals(definition.systemName)) {
+                for (JSONPartDefinition slot : definition.parts) {
+                    if ("qmp_d:m60_ammo".equals(slot.defaultPart) && Math.abs(slot.pos.y + .75656) < .00001) {
+                        slot.pos.y = -.398;
+                    }
+                }
+            }
             while (partsInSlots.size() < definition.parts.size()) {
                 partsInSlots.add(null);
             }

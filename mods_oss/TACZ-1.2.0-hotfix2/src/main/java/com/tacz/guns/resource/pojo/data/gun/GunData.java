@@ -259,6 +259,7 @@ public class GunData {
     }
 
     public GunRecoil getRecoil() {
+        if (recoil != null) recoil.configure(ammoId == null ? "" : ammoId.getPath(), roundsPerMinute);
         return recoil;
     }
 

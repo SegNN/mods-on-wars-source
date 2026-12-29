@@ -1,0 +1,78 @@
+buildscript {
+    repositories { maven { url='https://maven.minecraftforge.net' }; mavenCentral() }
+    dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.36' }
+}
+apply plugin: 'java'
+apply plugin: 'net.minecraftforge.gradle'
+java.toolchain.languageVersion=JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel:'official',version:'1.20.1'
+    runs {
+        client {
+            workingDirectory file('run')
+            environment 'ALSOFT_DRIVERS','null'
+            property 'forge.logging.console.level','info'
+            property 'forge.enabledGameTestNamespaces','roadtest'
+            args '--width','1120','--height','630'
+            property 'mixin.env.remapRefMap','true'
+            property 'mixin.env.refMapRemappingFile',file('build/createSrgToMcp/output.srg').absolutePath
+            property 'road.scene',project.findProperty('scene') ?: 'garage'
+            mods { roadtest { source sourceSets.main } }
+        }
+        gameTestServer {
+            workingDirectory file('server')
+            property 'forge.enabledGameTestNamespaces','roadtest'
+            mods { roadtest { source sourceSets.main } }
+        }
+    }
+}
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+    if(!project.hasProperty('qa')) compileOnly fileTree('deps') { include '*.jar' }
+    compileOnly 'org.jetbrains:annotations:24.0.1'
+}
+sourceSets.main.java {
+    srcDir '../mods_src/allah/src/main/java'
+    srcDir '../mods_oss/MinecraftTransportSimulator-24.0.0/mccore/src/main/java'
+    srcDir '../mods_oss/TACZ-1.2.0-hotfix2/src/main/java'
+    include 'com/example/remotec4/client/road/**'
+    if (project.hasProperty('qa')) {
+        srcDir 'src/qa/java'
+        if(project.hasProperty('vehicles')) srcDir 'src/vehicles/java'
+        include 'lab/**','com/tacz/guns/resource/pojo/data/gun/Impulse*.java','com/tacz/guns/resource/pojo/data/gun/GunRecoilKeyFrame.java'
+        if(!project.hasProperty('vehicles')) include 'minecrafttransportsimulator/entities/instances/Road*.java'
+    } else {
+    srcDir '../mods_oss/Medical-Remedies-1.2.1.0/src/main/java'
+    srcDir '../mods_oss/MinecraftTransportSimulator-24.0.0/mcinterfaceforge1201/src/main/java'
+    include 'net/marblednull/marbledsfirstaid/trauma/**'
+    include 'net/marblednull/marbledsfirstaid/init/firstaiditems/BandagesItem.java','net/marblednull/marbledsfirstaid/init/firstaiditems/MedkitItem.java','net/marblednull/marbledsfirstaid/init/firstaiditems/FirstAidKitItem.java'
+    include 'mcinterface1201/ABuilderEntityBase.java','mcinterface1201/BuilderEntityExisting.java','mcinterface1201/WrapperEntity.java','mcinterface1201/Road*.java','minecrafttransportsimulator/rendering/RenderableModelObject.java','minecrafttransportsimulator/rendering/RoadGear.java','minecrafttransportsimulator/rendering/RoadContactProfile.java'
+    include 'com/example/remotec4/item/C4Explosion.java'
+    include 'minecrafttransportsimulator/entities/components/AEntityF_Multipart.java','minecrafttransportsimulator/entities/instances/AEntityVehicleC_Colliding.java','minecrafttransportsimulator/baseclasses/AnimationSwitchbox.java','minecrafttransportsimulator/baseclasses/VehicleGroundDeviceBox.java','minecrafttransportsimulator/baseclasses/VehicleGroundDeviceCollection.java'
+    include 'minecrafttransportsimulator/entities/instances/Road*.java','minecrafttransportsimulator/entities/instances/AEntityVehicleD_Moving.java'
+    include 'minecrafttransportsimulator/entities/instances/AEntityVehicleE_Powered.java','minecrafttransportsimulator/entities/instances/PartEngine.java'
+    include 'minecrafttransportsimulator/items/instances/ItemItem.java','minecrafttransportsimulator/systems/LanguageSystem.java'
+    include 'com/tacz/guns/resource/pojo/data/gun/GunData.java','com/tacz/guns/resource/pojo/data/gun/GunRecoil.java','com/tacz/guns/resource/pojo/data/gun/Impulse*.java'
+    }
+}
+sourceSets.main.resources {
+    if(project.hasProperty('qa')) srcDir 'src/qa/resources'
+    srcDir '../mods_src/allah/src/main/resources'
+    include 'assets/allah/shaders/road/*.glsl'
+    if(project.hasProperty('qa')) { include 'META-INF/mods.toml','pack.mcmeta' }
+}
+if(project.hasProperty('vehicles')) {
+    repositories { flatDir { dirs 'runtime' } }
+    dependencies {
+        implementation fg.deobf('preview:medical:0.11')
+        implementation fg.deobf('preview:vehicle:0.11')
+        // The pack scanner needs the rebuilt official pack in run/mods.
+    }
+}
+if(project.hasProperty('qa')) {
+    dependencies { minecraftLibrary files('deps/math.jar') }
+}
+processResources { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
+tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8'; options.compilerArgs.add('-proc:none') }
+jar.finalizedBy('reobfJar')

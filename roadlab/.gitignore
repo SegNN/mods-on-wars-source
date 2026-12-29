@@ -1,0 +1,10 @@
+build/
+deps/
+.gradle/
+run/
+server/
+runtime/
+*.bak-*
+__pycache__/
+src/main/java/lab/Probe.java
+check/src/main/java/lab/Cars.java

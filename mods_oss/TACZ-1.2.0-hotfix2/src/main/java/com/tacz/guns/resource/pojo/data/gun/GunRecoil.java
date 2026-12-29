@@ -1,13 +1,16 @@
 package com.tacz.guns.resource.pojo.data.gun;
 
 import com.google.gson.annotations.SerializedName;
-import org.apache.commons.math3.analysis.interpolation.SplineInterpolator;
 import org.apache.commons.math3.analysis.polynomials.PolynomialSplineFunction;
 
 import javax.annotation.Nullable;
 
 public class GunRecoil {
-    private static final SplineInterpolator INTERPOLATOR = new SplineInterpolator();
+    private transient ImpulseCurve.Family family = ImpulseCurve.Family.OTHER;
+
+    void configure(String ammo, int rpm) {
+        family = ImpulseCurve.select(ammo, rpm);
+    }
 
     @SerializedName("pitch")
     @Nullable
@@ -41,7 +44,7 @@ public class GunRecoil {
      */
     @Nullable
     public PolynomialSplineFunction genPitchSplineFunction(float modifier) {
-        return getSplineFunction(pitch, modifier);
+        return ImpulseCurve.sample(pitch, modifier, family, false);
     }
 
     /**
@@ -52,24 +55,7 @@ public class GunRecoil {
      */
     @Nullable
     public PolynomialSplineFunction genYawSplineFunction(float modifier) {
-        return getSplineFunction(yaw, modifier);
+        return ImpulseCurve.sample(yaw, modifier, family, true);
     }
 
-    private PolynomialSplineFunction getSplineFunction(GunRecoilKeyFrame[] keyFrames, float modifier) {
-        if (keyFrames == null || keyFrames.length == 0) {
-            return null;
-        }
-        double[] values = new double[keyFrames.length + 1];
-        double[] times = new double[keyFrames.length + 1];
-        times[0] = 0;
-        values[0] = 0;
-        for (int i = 0; i < keyFrames.length; i++) {
-            times[i + 1] = keyFrames[i].getTime() * 1000 + 30;
-        }
-        for (int i = 0; i < keyFrames.length; i++) {
-            float[] value = keyFrames[i].getValue();
-            values[i + 1] = (value[0] + Math.random() * (value[1] - value[0])) * modifier;
-        }
-        return INTERPOLATOR.interpolate(times, values);
-    }
 }

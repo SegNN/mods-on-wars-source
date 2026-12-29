@@ -137,6 +137,7 @@ public class ItemItem extends AItemPack<JSONItem> implements IItemEntityInteract
                         if (rightClick) {
                             //Right-clicking opens GUIs.
                             if (player.isSneaking()) {
+                                if (vehicle != null && vehicle.serviceRoadDamage(player)) return CallbackType.NONE;
                                 //If we clicked a part without text, use the master entity instead.  This allows players to click wheels and engines.
                                 if (entity instanceof APart && entity.text.isEmpty()) {
                                     player.sendPacket(new PacketEntityGUIRequest(((APart) entity).masterEntity, player, PacketEntityGUIRequest.EntityGUIType.TEXT_EDITOR));

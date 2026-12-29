@@ -26,8 +26,9 @@ public class VehicleGroundDeviceBox {
     private final EntityVehicleF_Physics vehicle;
     private final boolean isFront;
     private final boolean isLeft;
-    private boolean isLongTread;
+    boolean isLongTread;
     private double treadZBestOffset;
+    private double treadCompression;
     private float climbHeight;
     private static final Set<CollisionType> groundBoxCollisionTypes = new HashSet<>(Arrays.asList(CollisionType.BLOCK));
     private final BoundingBox solidBox = new BoundingBox(new Point3D(), new Point3D(), 0D, 0D, 0D, false, groundBoxCollisionTypes);
@@ -169,6 +170,7 @@ public class VehicleGroundDeviceBox {
         solidBox.widthRadius = 0;
         solidBox.heightRadius = 0;
         isLongTread = false;
+        treadCompression = 0;
         for (APart groundDevice : groundDevices) {
             solidBox.localCenter.x += groundDevice.localOffset.x;
             solidBox.localCenter.z += groundDevice.localOffset.z;
@@ -250,6 +252,7 @@ public class VehicleGroundDeviceBox {
                 treadZBestOffset = solidBoxNormalPos.z;
 
                 boolean foundCollidingBlock = false;
+                double minDepth = Double.POSITIVE_INFINITY;
                 for (int currentStep = 0; currentStep <= treadSteps; ++currentStep) {
                     solidBox.localCenter.set(solidBoxNormalPos);
                     solidBox.localCenter.z = treadZCurrentOffset;
@@ -271,6 +274,7 @@ public class VehicleGroundDeviceBox {
                         //Check the collisions at this solid block area to see if it's more collided than others.
                         //Use a debounce of 0.02 here to prevent small collisions from changing the boxes constantly.
                         vehicle.world.updateBoundingBoxCollisions(solidBox, vehicleMotionOffset, false);
+                        minDepth = Math.min(minDepth, Math.max(0, -solidBox.currentCollisionDepth.y));
                         if (-solidBox.currentCollisionDepth.y > collisionDepth) {
                             foundCollidingBlock = true;
                             collisionDepth = -solidBox.currentCollisionDepth.y;
@@ -278,20 +282,28 @@ public class VehicleGroundDeviceBox {
                         }
                     }
 
+                    if (airAtPosition) minDepth = 0;
                     //Adjust offset and try again, if applicable.
                     treadZCurrentOffset -= solidBoxNormalPos.z / treadSteps;
                 }
 
-                //If we never found a colliding block to have a good offset, re-do some calculations since these won't have been done before.
-                if (!foundCollidingBlock) {
+                // Let the lower run take a local ridge. A broad, level surface carries the
+                // full weight with no offset. Never shift the solid chassis or its hit boxes.
+                double relief = foundCollidingBlock ? Math.max(0, collisionDepth - minDepth) : 0;
+                treadCompression = Math.max(0, Math.min(.205, relief * .55));
+                // The scan ends at the middle of the vehicle. Restore the selected contact
+                // before solving pitch, including when a block was found away from the centre.
+                {
                     solidBox.localCenter.set(solidBoxNormalPos);
                     solidBox.localCenter.z = treadZBestOffset;
+                    solidBox.localCenter.y += treadCompression;
                     contactPoint.set(solidBox.localCenter);
                     contactPoint.add(0D, -solidBox.heightRadius, 0D);
                     solidBox.globalCenter.set(solidBox.localCenter).rotate(vehicle.orientation).rotate(vehicle.rotation).add(vehicle.position).add(vehicleMotionOffset);
                     vehicle.world.updateBoundingBoxCollisions(solidBox, vehicleMotionOffset, false);
                 }
 
+                collisionDepth = -solidBox.currentCollisionDepth.y;
                 //Always check for entities here since we don't in the above loop.
                 contactedEntity = checkEntityCollisions(vehicleMotionOffset);
                 isCollided = contactedEntity || !solidBox.collidingBlockPositions.isEmpty();
@@ -303,6 +315,7 @@ public class VehicleGroundDeviceBox {
                 //Just use current best offset.  For wheels, this will just be 0 and won't matter.
                 solidBox.localCenter.set(solidBoxNormalPos);
                 solidBox.localCenter.z = treadZBestOffset;
+                if (isLongTread) solidBox.localCenter.y += treadCompression;
                 contactPoint.set(solidBox.localCenter);
                 contactPoint.add(0D, -solidBox.heightRadius, 0D);
                 solidBox.globalCenter.set(solidBox.localCenter).rotate(vehicle.orientation).rotate(vehicle.rotation).add(vehicle.position).add(vehicleMotionOffset);

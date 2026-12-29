@@ -60,7 +60,7 @@ public class BuilderEntityExisting extends ABuilderEntityBase {
     /**
      * Last saved explosion position (used for damage calcs).
      **/
-    private static Point3D lastExplosionPosition;
+    private Point3D lastExplosionPosition;
     /**
      * Collective for collision boxes.  These are used by this entity to make things collide with it.
      **/
@@ -180,10 +180,20 @@ public class BuilderEntityExisting extends ABuilderEntityBase {
                 //it's a player firing a gun that had a bullet, or a random TNT lighting in the world.
                 //Explosions, unlike other damage sources, can hit multiple collision boxes on an entity at once.
                 BoundingBox explosiveBounds = new BoundingBox(lastExplosionPosition, amount, amount, amount);
+                // Multiple body panels share one health bar. A single explosion should hit
+                // each part and the chassis only once, regardless of the model's box count.
+                java.util.Map<Object,BoundingBox> targets = new java.util.IdentityHashMap<>();
                 for (BoundingBox box : interactAttackBoxes.getBoxes()) {
-                    if (box.intersects(explosiveBounds)) {
-                        multipart.attack(new Damage(amount, box, null, playerSource, null).setExplosive());
-                    }
+                    if (!box.intersects(explosiveBounds)) continue;
+                    Object part = multipart.getPartWithBox(box);
+                    BoundingBox other = targets.get(part);
+                    if (other == null || box.globalCenter.distanceTo(lastExplosionPosition)
+                            < other.globalCenter.distanceTo(lastExplosionPosition)) targets.put(part,box);
+                }
+                for (var entry : targets.entrySet()) {
+                    if (entry.getKey() instanceof AEntityB_Existing part && !part.isValid) continue;
+                    if (!multipart.isValid) break;
+                    multipart.attack(new Damage(amount, entry.getValue(), null, playerSource, null).setExplosive());
                 }
                 lastExplosionPosition = null;
             } else if (attacker != null) {
@@ -250,7 +260,10 @@ public class BuilderEntityExisting extends ABuilderEntityBase {
     @SubscribeEvent
     public static void onIVExplode(ExplosionEvent.Detonate event) {
         if (!event.getLevel().isClientSide) {
-            lastExplosionPosition = new Point3D(event.getExplosion().getPosition().x, event.getExplosion().getPosition().y, event.getExplosion().getPosition().z);
+            Vec3 pos=event.getExplosion().getPosition();
+            for(Entity e : event.getAffectedEntities()) {
+                if(e instanceof BuilderEntityExisting builder)builder.lastExplosionPosition=new Point3D(pos.x,pos.y,pos.z);
+            }
         }
     }
 }

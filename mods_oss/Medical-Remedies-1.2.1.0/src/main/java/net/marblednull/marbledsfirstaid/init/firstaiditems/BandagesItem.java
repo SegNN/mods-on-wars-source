@@ -74,6 +74,7 @@ public class BandagesItem extends Item {
                 if (targetEntityUUID.isEmpty()) {
                     if (!level.isClientSide) {
                         player.heal(healAmount);
+                        net.marblednull.marbledsfirstaid.trauma.Injuries.treat(player, false);
                         player.getCooldowns().addCooldown(this, itemCooldown);
                         player.awardStat(Stats.ITEM_USED.get(this));
                         if (!player.getAbilities().instabuild) {
@@ -93,6 +94,7 @@ public class BandagesItem extends Item {
                 } else if (targetEntityUUID.equals(entityCurrentlyLookedAtUUID)) {
                     if (targetEntity instanceof LivingEntity livingEntity) {
                         livingEntity.heal(healAmount);
+                        net.marblednull.marbledsfirstaid.trauma.Injuries.treat(livingEntity, false);
                         if (!level.isClientSide) {
                             player.getCooldowns().addCooldown(this, itemCooldown);
                             player.awardStat(Stats.ITEM_USED.get(this));

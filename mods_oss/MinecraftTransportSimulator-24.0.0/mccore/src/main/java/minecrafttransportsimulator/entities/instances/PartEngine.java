@@ -297,7 +297,7 @@ public class PartEngine extends APart {
 
             //Check to see if electric or hand starter can keep running.
             if (electricStarterVar.isActive) {
-                if ((outOfHealth || vehicleOn.outOfHealth) && !world.isClient()) {
+                if ((outOfHealth || vehicleOn.outOfHealth || vehicleOn.engineDisabled()) && !world.isClient()) {
                     electricStarterVar.toggle(true);
                     starterLevel = 0;
                     autoStarterEngaged = false;
@@ -406,7 +406,7 @@ public class PartEngine extends APart {
                     if (!isActiveVar.isActive) {
                         stallEngine(Signal.INACTIVE);
                         InterfaceManager.packetInterface.sendToAllClients(new PacketPartEngine(this, Signal.INACTIVE));
-                    } else if (outOfHealth || vehicleOn.outOfHealth) {
+                    } else if (outOfHealth || vehicleOn.outOfHealth || vehicleOn.engineDisabled()) {
                         stallEngine(Signal.OUT_OF_HEALTH);
                         InterfaceManager.packetInterface.sendToAllClients(new PacketPartEngine(this, Signal.OUT_OF_HEALTH));
                     } else if (isInvalidDimension()) {
@@ -516,7 +516,7 @@ public class PartEngine extends APart {
                         //Start engine if the RPM is high enough to cause it to start by itself.
                         //Used for drowned engines that come out of the water, or engines that don't
                         //have the ability to engage a starter.
-                        if (rpm >= startRPMVar.currentValue && !world.isClient() && !outOfHealth && !vehicleOn.outOfHealth && !isInvalidDimension()) {
+                        if (rpm >= startRPMVar.currentValue && !world.isClient() && !outOfHealth && !vehicleOn.outOfHealth && !vehicleOn.engineDisabled() && !isInvalidDimension()) {
                             if (vehicleOn.isCreative || ConfigSystem.settings.general.fuelUsageFactor.value == 0 || vehicleOn.fuelTank.getFluidLevel() > 0) {
                                 if (isActiveVar.isActive && !isInLiquid() && magnetoVar.isActive) {
                                     startEngine();
@@ -563,7 +563,7 @@ public class PartEngine extends APart {
                         }
                     } else {
                         //Turn on engine if the magneto is on and we have fuel.
-                        if (!world.isClient() && !outOfHealth && !vehicleOn.outOfHealth) {
+                        if (!world.isClient() && !outOfHealth && !vehicleOn.outOfHealth && !vehicleOn.engineDisabled()) {
                             if (isActiveVar.isActive && (vehicleOn.isCreative || ConfigSystem.settings.general.fuelUsageFactor.value == 0 || vehicleOn.fuelTank.getFluidLevel() > 0)) {
                                 if (magnetoVar.isActive) {
                                     startEngine();
@@ -581,7 +581,7 @@ public class PartEngine extends APart {
                         vehicleOn.electricUsageVar.adjustBy(-0.05 * rpm / maxRPMVar.currentValue, false);
                     } else {
                         //Turn on engine if the magneto is onl.
-                        if (!world.isClient() && !outOfHealth && !vehicleOn.outOfHealth) {
+                        if (!world.isClient() && !outOfHealth && !vehicleOn.outOfHealth && !vehicleOn.engineDisabled()) {
                             if (isActiveVar.isActive) {
                                 if (magnetoVar.isActive){
                                     startEngine();
@@ -956,6 +956,7 @@ public class PartEngine extends APart {
 
     //--------------------START OF ENGINE STATE CHANGE METHODS--------------------
     public void startEngine() {
+        if (vehicleOn != null && vehicleOn.engineDisabled()) return;
         running = true;
 
         //Set oil pressure for normal engines.
@@ -979,7 +980,7 @@ public class PartEngine extends APart {
             if (world.isClient()) {
                 InterfaceManager.clientInterface.getClientPlayer().displayChatMessage(LanguageSystem.INTERACT_VEHICLE_NOFUEL);
             }
-        } else if (!running && !outOfHealth && !vehicleOn.outOfHealth) {
+        } else if (!running && !outOfHealth && !vehicleOn.outOfHealth && !vehicleOn.engineDisabled()) {
         	magnetoVar.setTo(1, false);
             if (definition.engine.type == JSONPart.EngineType.NORMAL) {
                 autoStarterEngaged = true;

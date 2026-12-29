@@ -67,6 +67,9 @@ public class RenderableModelObject {
     private static final String ERROR_TEXTURE_NAME = "ERROR";
     private static final Map<String, String> erroredTextures = new HashMap<>();
     private static boolean errorTextureBound;
+    private Point3D rollerContact;
+    private double rollerRadius;
+    private final boolean detailedGear;
 
     public RenderableModelObject(AEntityD_Definable<?> entity, RenderableVertices vertexObject) {
         super();
@@ -75,7 +78,32 @@ public class RenderableModelObject {
         this.objectDef = entity.animatedObjectDefinitions.get(vertexObject.name);
         this.lightDef = entity.lightObjectDefinitions.get(vertexObject.name);
         this.switchbox = entity.animatedObjectSwitchboxes.get(vertexObject.name);
+        boolean loopWheel=false;
+        // Only road wheels in an explicitly defined tread loop compress. Use their
+        // actual unrotated bounds, not a hard-coded index or a model-specific scale.
+        if (entity instanceof EntityVehicleF_Physics vehicle && vehicle.definition.parts != null) {
+            for (var slot : vehicle.definition.parts) {
+                if (slot.treadPath == null || !slot.treadPath.contains(vertexObject.name)) continue;
+                loopWheel=true;
+                TreadRoller roller = new TreadRoller(vertexObject);
+                rollerRadius=roller.radius;
+                double rest=Double.POSITIVE_INFINITY;
+                for(var element:AModelParser.parseModel(entity.definition.getModelLocation(entity.subDefinition),true)) {
+                    if(slot.treadPath.contains(element.name)){
+                        var neighbour=new TreadRoller(element);
+                        rest=Math.min(rest,neighbour.centerPoint.y-neighbour.radius);
+                    }
+                }
+                if (roller.radius > 0 && roller.centerPoint.y-roller.radius-rest<.105) {
+                    rollerContact = new Point3D(slot.pos.x, rest, roller.centerPoint.z);
+                }
+                break;
+            }
+        }
 
+        var fitted=RoadGear.fit(entity,vertexObject,loopWheel,rollerContact!=null);
+        detailedGear=fitted!=vertexObject;
+        vertexObject=fitted;
         //If we are a window, split the model into two parts.  The first will be the exterior which will
         //be our normal model, the second will be a new, inverted, interior model.
         if (isWindow) {
@@ -209,7 +237,7 @@ public class RenderableModelObject {
             } else if (!isWindow) {
                 //Set our standard texture, provided we're not a window.
                 //This allows the entity to dynamically change its texture.
-                renderable.setTexture(entity.getTexture());
+                renderable.setTexture(detailedGear ? RoadGear.SKIN : entity.getTexture());
             }
 
             //Now set dynamic alpha if we have it, since this dictates translucent state.
@@ -252,6 +280,10 @@ public class RenderableModelObject {
 
             //Apply transforms.
             renderable.transform.set(transform);
+            if (rollerContact != null) {
+                var support=RoadContactProfile.lookup(entity,rollerContact.x,rollerContact.y,partialTicks);
+                renderable.transform.applyTranslation(0,support.axle(rollerContact.z,rollerRadius),0);
+            }
             if (switchbox != null) {
                 renderable.transform.multiply(switchbox.netMatrix);
             }
@@ -375,6 +407,63 @@ public class RenderableModelObject {
         return true;
     }
 
+    // Each model keeps its own scratch space. Redistribute the existing links along
+    // the deformed arc, avoiding both gaps on the up-slope and overlaps at its crest.
+    private double[] ry, rz, rdist, bent;
+    private static double clip(double d,double a,double b){return Math.max(a,Math.min(b,d));}
+
+    private boolean conform(PartGroundDevice tread,float partial,double phase,boolean[] pattern){
+        int n=treadPoints.size()-1;
+        if(n<12 || tread.entityOn instanceof APart)return false;
+        if(ry==null || ry.length!=n+1){
+            ry=new double[n+1];rz=new double[n+1];rdist=new double[n+1];
+            bent=new double[n+1];
+        }
+        var parent=tread.entityOn;
+        double bottom=Double.POSITIVE_INFINITY,top=Double.NEGATIVE_INFINITY;
+        for(Double[] p:treadPoints){bottom=Math.min(bottom,p[0]);top=Math.max(top,p[0]);}
+        double drop=clip(.43*(top-bottom),.22,.56);
+        var support=RoadContactProfile.lookup(parent,tread.placementDefinition.pos.x,bottom,partial);
+        double max=0;
+        for(int i=0;i<n;++i){
+            Double[] p=treadPoints.get(i);
+            ry[i]=p[0];rz[i]=p[1];
+            double strength=clip(1-(ry[i]-bottom)/drop,0,1);
+            double bend=strength>0?support.at(rz[i])*strength:0;
+            if (bend<0) bend*=strength;
+            bent[i]=bend;
+            max=Math.max(max,Math.abs(bend));
+        }
+        if(max<.006)return false;
+        for(int i=0;i<n;++i)ry[i]+=bent[i];
+        ry[n]=ry[0];rz[n]=rz[0];rdist[0]=0;
+        for(int i=1;i<=n;++i)rdist[i]=rdist[i-1]+Math.hypot(ry[i]-ry[i-1],rz[i]-rz[i-1]);
+        if(rdist[n]<=.01 || !Double.isFinite(rdist[n]))return false;
+        int j=0;
+        treadPathBaseTransform.set(renderable.transform);
+        for(int i=0;i<n;++i){
+            if(pattern!=null && !pattern[i%pattern.length])continue;
+            double distance=rdist[n]*(i+phase)/n;
+            while(j+1<n && rdist[j+1]<distance)j++;
+            double f=clip((distance-rdist[j])/Math.max(.00001,rdist[j+1]-rdist[j]),0,1);
+            double y=ry[j]+f*(ry[j+1]-ry[j]),z=rz[j]+f*(rz[j+1]-rz[j]);
+            // Retain every original roller tangent, adding only the angle of flexure.
+            int back=(j+n-1)%n, next=(j+1)%n, ahead=(j+2)%n;
+            double before=Math.atan2(bent[next]-bent[back],Math.max(.01,Math.abs(rz[next]-rz[back])));
+            double after=Math.atan2(bent[ahead]-bent[j],Math.max(.01,Math.abs(rz[ahead]-rz[j])));
+            double angle=treadPoints.get(j)[2],diff=treadPoints.get(next)[2]-angle;
+            if(diff>180)diff-=360;if(diff< -180)diff+=360;
+            double tilt=-Math.signum(rz[j+1]-rz[j])*Math.toDegrees(before*(1-f)+after*f);
+            renderable.transform.set(treadPathBaseTransform);
+            renderable.transform.applyTranslation(0,y,z);
+            treadRotation.setToAxisAngle(1,0,0,angle+diff*f+tilt);
+            renderable.transform.applyRotation(treadRotation);
+            renderable.render();
+        }
+        renderable.transform.set(treadPathBaseTransform);
+        return true;
+    }
+
     private void doTreadRendering(PartGroundDevice tread, float partialTicks) {
         //Render the treads along their points.
         //We manually set point 0 here due to the fact it's a joint between two differing angles.
@@ -397,10 +486,6 @@ public class RenderableModelObject {
             renderable.transform.applyTranslation(0, -tread.localOffset.y / tread.entityOn.scale.y, -tread.localOffset.z / tread.entityOn.scale.z);
         }
 
-        //Add initial translation for the first point
-        point = treadPoints.get(0);
-        renderable.transform.applyTranslation(0, point[0], point[1]);
-
         //Get cycle index for later.
         boolean[] renderIndexes = null;
         if (tread.definition.ground.treadOrder != null) {
@@ -418,6 +503,9 @@ public class RenderableModelObject {
             }
         }
 
+        if(conform(tread,partialTicks,treadMovementPercentage,renderIndexes))return;
+        point=treadPoints.get(0);
+        renderable.transform.applyTranslation(0,point[0],point[1]);
         //Now transform all points.
         for (int i = 0; i < treadPoints.size() - 1; ++i) {
             //Update variables.

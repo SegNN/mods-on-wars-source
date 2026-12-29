@@ -1,0 +1,38 @@
+buildscript {
+    repositories { maven { url='https://maven.minecraftforge.net' }; mavenCentral() }
+    dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:6.0.36' }
+}
+apply plugin: 'java'
+apply plugin: 'net.minecraftforge.gradle'
+java.toolchain.languageVersion=JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel:'official',version:'1.20.1'
+    runs {
+        client {
+            workingDirectory file('run')
+            environment 'ALSOFT_DRIVERS','null'
+            property 'forge.logging.console.level','info'
+            property 'forge.enabledGameTestNamespaces','roadtest'
+            args '--width','1120','--height','630'
+            property 'mixin.env.remapRefMap','true'
+            property 'mixin.env.refMapRemappingFile',file('../build/createSrgToMcp/output.srg').absolutePath
+            property 'road.scene',project.findProperty('scene') ?: 'carfrontlive'
+            mods { roadtest { source sourceSets.main } }
+        }
+        gameTestServer {
+            workingDirectory file('server')
+            property 'forge.enabledGameTestNamespaces','roadtest'
+            mods { roadtest { source sourceSets.main } }
+        }
+    }
+}
+repositories { mavenCentral(); flatDir {dirs 'runtime'} }
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+    def buildId=(file('../build.gradle').text =~ /preview:vehicle:([.0-9]+)/)[0][1]
+    for (name in ["medical","vehicle","effects","snassets","gecko","guns"])
+        implementation fg.deobf('preview:'+name+':'+buildId)
+}
+sourceSets.main.java.srcDir '../src/vehicles/java'
+sourceSets.main.java.exclude { it.file.canonicalFile == file('src/main/java/lab/Cars.java').canonicalFile }
+tasks.withType(JavaCompile).configureEach { options.encoding='UTF-8'; options.compilerArgs.add('-proc:none') }

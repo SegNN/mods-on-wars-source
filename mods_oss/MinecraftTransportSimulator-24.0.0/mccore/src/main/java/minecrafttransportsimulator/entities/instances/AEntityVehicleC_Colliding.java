@@ -32,6 +32,7 @@ abstract class AEntityVehicleC_Colliding extends AEntityG_Towable<JSONVehicle> {
 
     //Internal states.
     public double currentMass;
+    protected double wreckPower;
     public double axialVelocity;
     public final Point3D headingVector = new Point3D();
 
@@ -104,7 +105,18 @@ abstract class AEntityVehicleC_Colliding extends AEntityG_Towable<JSONVehicle> {
 
         //Now call super and spawn drops.
         super.destroy(box);
-        drops.forEach(stack -> world.spawnItemStack(stack, box.globalCenter, null));
+        // Preserve the actual drops. Throw them clear of the wreck in different directions.
+        double angle = Math.random()*Math.PI*2;
+        for (IWrapperItemStack stack : drops) {
+            Point3D launch = null;
+            if (wreckPower>0) {
+                angle+=2.399963;
+                double speed=Math.min(.65,.12+.065*wreckPower)*(.55+.55*Math.random());
+                launch=new Point3D(Math.cos(angle)*speed,.12+speed*Math.random(),Math.sin(angle)*speed);
+                launch.addScaled(motion,.15);
+            }
+            world.spawnItemStack(stack,box.globalCenter,launch);
+        }
     }
 
     @Override

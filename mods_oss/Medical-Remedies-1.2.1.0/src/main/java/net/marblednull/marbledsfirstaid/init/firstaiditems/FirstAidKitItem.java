@@ -76,6 +76,7 @@ public class FirstAidKitItem extends Item {
                 if (targetEntityUUID.isEmpty()) {
                     if (!level.isClientSide) {
                         player.heal(healAmount);
+                        net.marblednull.marbledsfirstaid.trauma.Injuries.treat(player, true);
                         player.getCooldowns().addCooldown(this, itemCooldown);
                         player.awardStat(Stats.ITEM_USED.get(this));
                         if (!player.getAbilities().instabuild) {
@@ -98,6 +99,7 @@ public class FirstAidKitItem extends Item {
                 } else if (targetEntityUUID.equals(entityCurrentlyLookedAtUUID)) {
                     if (targetEntity instanceof LivingEntity livingEntity) {
                         livingEntity.heal(healAmount);
+                        net.marblednull.marbledsfirstaid.trauma.Injuries.treat(livingEntity, true);
                         if (!level.isClientSide) {
                             player.getCooldowns().addCooldown(this, itemCooldown);
                             player.awardStat(Stats.ITEM_USED.get(this));

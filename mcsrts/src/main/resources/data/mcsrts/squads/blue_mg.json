@@ -1,0 +1,9 @@
+// RTS squad: blue mg. The weapon decides the role.
+{
+  "Side": "blue",
+  "Members": [
+    {"Weapon": "mcsp:xm250", "Skin": "mcsp:textures/entity/squad/british_soldier.png", "Count": 2, "AimErrorDeg": 2.0},
+    {"Weapon": "mcsp:m4", "Skin": "mcsp:textures/entity/squad/british_soldier.png", "Count": 1},
+    {"Weapon": "mcsp:mk18", "Skin": "mcsp:textures/entity/squad/british_soldier.png", "Count": 1}
+  ]
+}

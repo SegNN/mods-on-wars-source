@@ -1,0 +1,10 @@
+// RTS squad: blue rifle. The weapon decides the role.
+{
+  "Side": "blue",
+  "Members": [
+    {"Weapon": "mcsp:m4", "Skin": "mcsp:textures/entity/squad/british_soldier.png", "Count": 3},
+    {"Weapon": "mcsp:mk18", "Skin": "mcsp:textures/entity/squad/british_soldier.png", "Count": 2},
+    {"Weapon": "mcsp:xm250", "Skin": "mcsp:textures/entity/squad/british_soldier.png", "Count": 2, "AimErrorDeg": 2.0},
+    {"Weapon": "mcsp:dvl10", "Skin": "mcsp:textures/entity/squad/british_soldier.png", "Count": 1, "AimErrorDeg": 0.5, "ReactionTicks": 14}
+  ]
+}

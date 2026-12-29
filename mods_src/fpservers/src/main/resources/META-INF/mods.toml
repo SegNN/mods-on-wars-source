@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="fpservers"
+version="${file.jarVersion}"
+displayName="FrontPole Servers"
+description="В списке серверов доступен FrontPole (Москва) — playru.frontpole.ru. Список обновляется при запуске игры и при каждом открытии. Если DNS провайдера не находит адрес сервера, мод запрашивает DNS через HTTPS у Cloudflare, Google и Яндекса по очереди. Только для клиента."
+# Мод нужен только клиенту: серверу он не нужен, сетевых каналов нет.
+displayTest="IGNORE_ALL_VERSION"
+
+[[dependencies.fpservers]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.fpservers]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="CLIENT"

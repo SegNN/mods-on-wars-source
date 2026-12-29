@@ -1,0 +1,153 @@
+{
+	"loader": "neoforge:separate_transforms",
+	"gui_light": "front",
+	"base": {
+		"parent": "builtin/entity",
+		"display": {
+			"thirdperson_righthand": {
+				"rotation": [
+					0,
+					0,
+					0
+				],
+				"translation": [
+					-0.8,
+					-0.731,
+					1.49
+				],
+				"scale": [
+					0.6,
+					0.6,
+					0.6
+				]
+			},
+			"thirdperson_lefthand": {
+				"rotation": [
+					0,
+					0,
+					0
+				],
+				"translation": [
+					-0.8,
+					-0.731,
+					1.49
+				],
+				"scale": [
+					0.6,
+					0.6,
+					0.6
+				]
+			},
+			"firstperson_righthand": {
+				"rotation": [
+					0,
+					0,
+					0
+				],
+				"translation": [
+					3.5,
+					2.0,
+					-2.0
+				],
+				"scale": [
+					0.32,
+					0.32,
+					0.32
+				]
+			},
+			"firstperson_lefthand": {
+				"rotation": [
+					0,
+					0,
+					0
+				],
+				"translation": [
+					-3.5,
+					2.0,
+					-2.0
+				],
+				"scale": [
+					0.32,
+					0.32,
+					0.32
+				]
+			},
+			"gui": {
+				"rotation": [
+					90,
+					45,
+					-90
+				],
+				"translation": [
+					-3.9,
+					1.5,
+					0.0
+				],
+				"scale": [
+					0.258,
+					0.258,
+					0.258
+				]
+			},
+			"ground": {
+				"rotation": [
+					0,
+					0,
+					0
+				],
+				"translation": [
+					0,
+					2,
+					0
+				],
+				"scale": [
+					0.26,
+					0.26,
+					0.26
+				]
+			},
+			"fixed": {
+				"rotation": [
+					90,
+					45,
+					-90
+				],
+				"translation": [
+					-3.9,
+					1.5,
+					0.0
+				],
+				"scale": [
+					0.258,
+					0.258,
+					0.258
+				]
+			},
+			"head": {
+				"rotation": [
+					0,
+					0,
+					0
+				],
+				"translation": [
+					0,
+					0,
+					0
+				],
+				"scale": [
+					0.3,
+					0.3,
+					0.3
+				]
+			}
+		}
+	},
+	"perspectives": {
+		"gui": {
+			"parent": "minecraft:item/generated",
+			"textures": {
+				"layer0": "irondrone:item/stinger_icon"
+			}
+		}
+	}
+}

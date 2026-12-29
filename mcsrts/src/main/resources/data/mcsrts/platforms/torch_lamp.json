@@ -1,0 +1,43 @@
+{
+  "DisplayName": "item.mcsrts.torch_lamp",
+  "PlatformName": "RTS TORCH",
+  "MapVisible": false,
+  "Model": "bedrock/torch_lamp.json",
+  "Texture": "textures/entity/torch_lamp.png",
+  "BaseWeightGrams": 100,
+  "Physics": {
+    "Mass": 0.1
+  },
+  "Hitbox": {
+    "Width": 0.1,
+    "Height": 0.1
+  },
+  "Collision": {
+    "Model": "bedrock/collision/torch_lamp.json"
+  },
+  "Hull": {
+    "Hp": 1000
+  },
+  "Use": [],
+  "Cues": [
+    {
+      "While": {
+        "engine_on": false
+      },
+      "Bone": "lens",
+      "Light": {
+        "Color": "#FFF4E4",
+        "Intensity": 1.2,
+        "Radius": 18,
+        "Cone": {
+          "Angle": 40,
+          "Soft": 0.6
+        },
+        "Beam": 0.35,
+        "Flare": 0.05,
+        "Pattern": "round",
+        "Clearance": 0.01
+      }
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.geran5",
+    "texture_width": 256,
+    "texture_height": 256,
+    "visible_bounds_width": 6,
+    "visible_bounds_height": 3,
+    "visible_bounds_offset": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      9.0,
+      0.0
+     ]
+    },
+    {
+     "name": "wing_right",
+     "parent": "root",
+     "pivot": [
+      -3.8,
+      9.0,
+      0.0
+     ]
+    },
+    {
+     "name": "wing_right_part",
+     "parent": "wing_right",
+     "pivot": [
+      -16.0,
+      9.0,
+      -0.5
+     ]
+    },
+    {
+     "name": "wing_left",
+     "parent": "root",
+     "pivot": [
+      3.8,
+      9.0,
+      0.0
+     ]
+    },
+    {
+     "name": "wing_left_part",
+     "parent": "wing_left",
+     "pivot": [
+      16.0,
+      9.0,
+      -0.5
+     ]
+    },
+    {
+     "name": "engine",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      16.0,
+      24.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.5,
+        12.0,
+        14.0
+       ],
+       "size": [
+        1.0,
+        2.0,
+        14.0
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          185,
+          151
+         ],
+         "uv_size": [
+          2,
+          4
+         ]
+        },
+        "east": {
+         "uv": [
+          121,
+          144
+         ],
+         "uv_size": [
+          28,
+          4
+         ]
+        },
+        "south": {
+         "uv": [
+          189,
+          151
+         ],
+         "uv_size": [
+          2,
+          4
+         ]
+        },
+        "west": {
+         "uv": [
+          151,
+          144
+         ],
+         "uv_size": [
+          28,
+          4
+         ]
+        },
+        "up": {
+         "uv": [
+          43,
+          29
+         ],
+         "uv_size": [
+          -2,
+          -28
+         ]
+        },
+        "down": {
+         "uv": [
+          47,
+          29
+         ],
+         "uv_size": [
+          -2,
+          -28
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "turbine",
+     "parent": "engine",
+     "pivot": [
+      0.0,
+      16.0,
+      37.5
+     ]
+    }
+   ]
+  }
+ ]
+}

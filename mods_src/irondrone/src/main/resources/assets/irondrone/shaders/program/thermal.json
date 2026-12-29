@@ -1,0 +1,32 @@
+{
+    "blend": {
+        "func": "add",
+        "srcrgb": "one",
+        "dstrgb": "zero"
+    },
+    "vertex": "sobel",
+    "fragment": "irondrone:thermal",
+    "attributes": [ "Position" ],
+    "samplers": [
+        { "name": "DiffuseSampler" },
+        { "name": "DepthSampler" }
+    ],
+    "uniforms": [
+        { "name": "ProjMat", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "InSize",  "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "OutSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "Time",    "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Depth",   "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "ProjA",   "type": "float", "count": 1, "values": [ -1.0001 ] },
+        { "name": "ProjB",   "type": "float", "count": 1, "values": [ -0.1 ] },
+        { "name": "TanX",    "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "TanY",    "type": "float", "count": 1, "values": [ 0.7 ] },
+        { "name": "UpX",     "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "UpY",     "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "UpZ",     "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "SunX",    "type": "float", "count": 1, "values": [ 0.5 ] },
+        { "name": "SunY",    "type": "float", "count": 1, "values": [ 0.75 ] },
+        { "name": "SunZ",    "type": "float", "count": 1, "values": [ 0.4 ] },
+        { "name": "Gain",    "type": "float", "count": 1, "values": [ 1.0 ] }
+    ]
+}

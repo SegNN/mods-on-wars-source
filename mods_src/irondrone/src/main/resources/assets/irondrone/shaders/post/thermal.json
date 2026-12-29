@@ -1,0 +1,24 @@
+{
+    "targets": [
+        "swap",
+        "scene"
+    ],
+    "passes": [
+        {
+            "name": "irondrone:thermal",
+            "intarget": "minecraft:main",
+            "outtarget": "swap",
+            "auxtargets": [
+                {
+                    "name": "DepthSampler",
+                    "id": "scene:depth"
+                }
+            ]
+        },
+        {
+            "name": "blit",
+            "intarget": "swap",
+            "outtarget": "minecraft:main"
+        }
+    ]
+}

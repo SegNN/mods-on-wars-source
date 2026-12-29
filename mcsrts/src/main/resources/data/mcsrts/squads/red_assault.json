@@ -1,0 +1,8 @@
+// RTS squad: red assault. The weapon decides the role.
+{
+  "Side": "red",
+  "Members": [
+    {"Weapon": "mcsp:ak74", "Skin": "mcsrts:textures/entity/squad/enemy_soldier.png", "Count": 5},
+    {"Weapon": "mcsp:aks74u", "Skin": "mcsrts:textures/entity/squad/enemy_soldier.png", "Count": 1}
+  ]
+}

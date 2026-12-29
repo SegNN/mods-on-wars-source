@@ -1,0 +1,53 @@
+buildscript {
+    repositories {
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies { classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT' }
+}
+
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+apply plugin: 'org.spongepowered.mixin'
+
+version = '0.1.0'
+group = 'ru.liko.tacz_mechanics'
+base { archivesName = 'tacz_mechanics' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+}
+
+mixin {
+    add sourceSets.main, 'tacz_mechanics.refmap.json'
+    config 'tacz_mechanics.mixins.json'
+}
+
+repositories {
+    flatDir { dirs '../_deps' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    implementation fg.deobf('local:tacz-forge-1.20.1:1.2.0-hotfix2')
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': 'tacz_mechanics',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'MixinConfigs': 'tacz_mechanics.mixins.json'
+        ])
+    }
+    finalizedBy 'reobfJar'
+}

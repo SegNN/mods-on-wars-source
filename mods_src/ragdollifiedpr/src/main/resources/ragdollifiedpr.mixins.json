@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.raiiiden.ragdollifiedpr.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "ragdollifiedpr.refmap.json",
+  "mixins": [
+  ],
+  "client": [
+    "CameraPositionAccessor",
+    "DownedInputMixin",
+    "DownedViewMixin",
+    "DragArmMixin",
+    "DragHandMixin",
+    "DragLookMixin"
+  ],
+  "minVersion": "0.8.5"
+}

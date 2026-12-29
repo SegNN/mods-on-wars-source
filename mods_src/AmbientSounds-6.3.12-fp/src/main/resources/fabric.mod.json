@@ -1,0 +1,28 @@
+{
+    "schemaVersion": 1,
+    "id": "ambientsounds",
+    "version": "6.3.12",
+    "name": "AmbientSounds",
+    "description": "Expands minecraft's ambient sounds.",
+    "authors": [
+        "CreativeMD",
+        "AriaFreeze"
+    ],
+    "license": "LGPL-3.0-only",
+    "icon": "ambientsounds.png",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            "team.creative.ambientsounds.AmbientSounds"
+        ]
+    },
+    "mixins": [
+        "ambientsounds.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=0.14.0",
+        "fabric-api": "*",
+        "minecraft": ">=1.20",
+        "creativecore": ">=2.12.36"
+    }
+}

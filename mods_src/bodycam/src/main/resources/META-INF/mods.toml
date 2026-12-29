@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="bodycam_experimental"
+version="1.1.13"
+displayName="Bodycam"
+displayTest="IGNORE_SERVER_VERSION"
+description='''Body-mounted camera motion, optics, sensor effects and wet-lens simulation. Forge edition.'''
+[[dependencies.bodycam_experimental]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.10,48)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.bodycam_experimental]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="CLIENT"

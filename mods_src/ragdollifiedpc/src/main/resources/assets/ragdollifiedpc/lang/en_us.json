@@ -1,0 +1,14 @@
+{
+    "entity.ragdollifiedpc.corpse": "Corpse",
+    "item.ragdollifiedpc.corpse_compass": "Corpse Compass",
+    "item.ragdollifiedpc.corpse_compass.owner": "Owner: %s",
+    "item.ragdollifiedpc.corpse_compass.pos": "Corpse: %s, %s, %s",
+    "gui.ragdollifiedpc.corpse.locked": "Locked",
+    "gui.ragdollifiedpc.corpse.locked.desc": "Rummage every slot before taking everything at once.",
+    "gui.ragdollifiedpc.corpse_compass.title": "%s's Corpse",
+    "gui.ragdollifiedpc.corpse_compass.location": "Location",
+    "gui.ragdollifiedpc.corpse_compass.id": "Corpse ID: %s",
+    "gui.ragdollifiedpc.corpse_compass.copy": "Copy retrieve command",
+    "gui.ragdollifiedpc.corpse_compass.copy.tooltip": "Corpse ID/Recovery",
+    "gui.ragdollifiedpc.corpse_compass.copied": "Copied to clipboard!"
+}

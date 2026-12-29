@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+[[mods]]
+modId="bodycam_weapon_dynamics"
+version="1.3.5"
+displayName="Bodycam: TaCZ Realism"
+displayTest="IGNORE_SERVER_VERSION"
+description='''Independent weapon handling, muzzle alignment and TaCZ weapon-light integration for Bodycam.'''
+[[dependencies.bodycam_weapon_dynamics]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.bodycam_weapon_dynamics]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.10,48)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.bodycam_weapon_dynamics]]
+modId="bodycam_experimental"
+mandatory=true
+versionRange="[1.1.13,2)"
+ordering="AFTER"
+side="CLIENT"
+[[dependencies.bodycam_weapon_dynamics]]
+modId="tacz"
+mandatory=true
+versionRange="[1.1.8-hotfix],[1.1.8-hotfix2],[1.2.0],[1.2.0-hotfix],[1.2.0-hotfix2]"
+ordering="AFTER"
+side="CLIENT"

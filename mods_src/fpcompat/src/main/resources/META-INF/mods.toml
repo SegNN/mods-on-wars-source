@@ -1,0 +1,25 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "All rights reserved"
+
+[[mods]]
+modId = "fpcompat"
+version = "1.2.0"
+displayName = "FrontPole Compat"
+description = "Заплатки совместимости модов сборки FrontPole."
+# Заплатки сейчас только клиентские: серверу мод не нужен и в списке серверов не проверяется.
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.fpcompat]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.fpcompat]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.20.2)"
+ordering = "NONE"
+side = "BOTH"

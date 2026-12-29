@@ -1,0 +1,218 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.igla.idle": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.05,
+   "bones": {
+    "cover_front": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "cover_rear": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.igla.covers_open": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.6,
+   "bones": {
+    "cover_front": {
+     "rotation": {
+      "0.0": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "0.113": [
+       -15.625,
+       0.0,
+       0.0
+      ],
+      "0.225": [
+       -50.0,
+       0.0,
+       0.0
+      ],
+      "0.338": [
+       -84.375,
+       0.0,
+       0.0
+      ],
+      "0.45": [
+       -100.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "cover_rear": {
+     "rotation": {
+      "0.0": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "0.113": [
+       -15.625,
+       0.0,
+       0.0
+      ],
+      "0.225": [
+       -50.0,
+       0.0,
+       0.0
+      ],
+      "0.338": [
+       -84.375,
+       0.0,
+       0.0
+      ],
+      "0.45": [
+       -100.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "sound_effects": {
+    "0.0": {
+     "effect": "minecraft:item.armor.equip_leather"
+    }
+   }
+  },
+  "animation.igla.fire": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 1.2,
+   "bones": {
+    "cover_front": {
+     "rotation": {
+      "0.0": [
+       -100,
+       0,
+       0
+      ]
+     }
+    },
+    "cover_rear": {
+     "rotation": {
+      "0.0": [
+       -100,
+       0,
+       0
+      ]
+     }
+    },
+    "igla": {
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.05": [
+       0,
+       0.3,
+       1.5
+      ],
+      "0.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "sound_effects": {
+    "0.0": {
+     "effect": "minecraft:entity.firework_rocket.launch"
+    },
+    "0.05": {
+     "effect": "minecraft:entity.firework_rocket.blast"
+    }
+   }
+  },
+  "animation.igla.reload": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.6,
+   "bones": {
+    "cover_front": {
+     "rotation": {
+      "0.1": [
+       -100.0,
+       0.0,
+       0.0
+      ],
+      "0.2": [
+       -84.375,
+       0.0,
+       0.0
+      ],
+      "0.3": [
+       -50.0,
+       0.0,
+       0.0
+      ],
+      "0.4": [
+       -15.625,
+       0.0,
+       0.0
+      ],
+      "0.5": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "cover_rear": {
+     "rotation": {
+      "0.1": [
+       -100.0,
+       0.0,
+       0.0
+      ],
+      "0.2": [
+       -84.375,
+       0.0,
+       0.0
+      ],
+      "0.3": [
+       -50.0,
+       0.0,
+       0.0
+      ],
+      "0.4": [
+       -15.625,
+       0.0,
+       0.0
+      ],
+      "0.5": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "sound_effects": {
+    "0.3": {
+     "effect": "minecraft:block.iron_trapdoor.close"
+    }
+   }
+  }
+ }
+}

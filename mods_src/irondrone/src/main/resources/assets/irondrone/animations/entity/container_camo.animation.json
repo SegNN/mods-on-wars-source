@@ -1,0 +1,70 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.container_camo.net_cover": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 1.5,
+			"bones": {
+				"camo_net": {
+					"scale": {
+						"0.0": [
+							0,
+							0,
+							0
+						],
+						"0.35": [
+							1,
+							0.05,
+							1
+						],
+						"1.2": [
+							1,
+							1.04,
+							1
+						],
+						"1.5": [
+							1,
+							1,
+							1
+						]
+					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "minecraft:item.armor.equip_leather"
+				}
+			}
+		},
+		"animation.container_camo.net_remove": {
+			"loop": "hold_on_last_frame",
+			"animation_length": 1.2,
+			"bones": {
+				"camo_net": {
+					"scale": {
+						"0.0": [
+							1,
+							1,
+							1
+						],
+						"1.0": [
+							1,
+							0,
+							1
+						],
+						"1.2": [
+							0,
+							0,
+							0
+						]
+					}
+				}
+			},
+			"sound_effects": {
+				"0.0": {
+					"effect": "minecraft:item.armor.equip_leather"
+				}
+			}
+		}
+	}
+}

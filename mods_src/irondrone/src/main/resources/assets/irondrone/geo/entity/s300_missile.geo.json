@@ -1,0 +1,92 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.s300_missile",
+    "texture_width": 256,
+    "texture_height": 256,
+    "visible_bounds_width": 9,
+    "visible_bounds_height": 3,
+    "visible_bounds_offset": [
+     0,
+     1,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "s300_missile",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "missile",
+     "parent": "s300_missile",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "fin_0",
+     "parent": "missile",
+     "pivot": [
+      0.0,
+      4.0,
+      51.0
+     ]
+    },
+    {
+     "name": "fin_1",
+     "parent": "missile",
+     "pivot": [
+      -4.0,
+      0.0,
+      51.0
+     ]
+    },
+    {
+     "name": "fin_2",
+     "parent": "missile",
+     "pivot": [
+      0.0,
+      -4.0,
+      51.0
+     ]
+    },
+    {
+     "name": "fin_3",
+     "parent": "missile",
+     "pivot": [
+      4.0,
+      0.0,
+      51.0
+     ]
+    },
+    {
+     "name": "nozzle",
+     "parent": "missile",
+     "pivot": [
+      0.0,
+      0.0,
+      60.0
+     ]
+    }
+   ]
+  }
+ ]
+}

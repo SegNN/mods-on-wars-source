@@ -1,0 +1,12 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.aim120_missile.launch": {
+   "animation_length": 0.05
+  },
+  "animation.aim120_missile.fly": {
+   "loop": true,
+   "animation_length": 1.0
+  }
+ }
+}

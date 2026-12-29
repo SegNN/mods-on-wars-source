@@ -1,0 +1,83 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.neptune_missile.wings_folded": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.05,
+   "bones": {
+    "wing_right": {
+     "scale": {
+      "0.0": [
+       0.1,
+       0.1,
+       1
+      ]
+     }
+    },
+    "wing_left": {
+     "scale": {
+      "0.0": [
+       0.1,
+       0.1,
+       1
+      ]
+     }
+    }
+   }
+  },
+  "animation.neptune_missile.wings_deploy": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.3,
+   "bones": {
+    "wing_right": {
+     "scale": {
+      "0.0": [
+       0.1,
+       0.1,
+       1
+      ],
+      "0.1": [
+       0.45,
+       0.45,
+       1
+      ],
+      "0.2": [
+       1.06,
+       1.06,
+       1
+      ],
+      "0.3": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "wing_left": {
+     "scale": {
+      "0.0": [
+       0.1,
+       0.1,
+       1
+      ],
+      "0.1": [
+       0.45,
+       0.45,
+       1
+      ],
+      "0.2": [
+       1.06,
+       1.06,
+       1
+      ],
+      "0.3": [
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   }
+  }
+ }
+}

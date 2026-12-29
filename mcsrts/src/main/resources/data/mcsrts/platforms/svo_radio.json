@@ -1,0 +1,16 @@
+// A radio that is a physical body of the engine: it falls, tumbles and is thrown by blasts like any craft.
+// Using it is handled by the addon (pick up, player menu), so it has no right-click rows of its own.
+{
+  "DisplayName": "item.mcsrts.svo_radio",
+  "PlatformName": "SVO RADIO",
+  "MapVisible": false,
+  "Model": "bedrock/svo_radio.json",
+  "Texture": "textures/entity/svo_radio.png",
+  "BaseWeightGrams": 3500,
+  "Physics": { "Mass": 3.5 },
+  "Hitbox": { "Width": 0.75, "Height": 0.45 },
+  "Collision": { "Model": "bedrock/collision/svo_radio.json" },
+  "Hull": { "Hp": 1000, "Regeneration": { "DelaySeconds": 5, "FullSeconds": 30 } },
+  "Deploy": { "Mode": "ground", "Usage": "item.mcsrts.svo_radio.usage" },
+  "Use": []
+}

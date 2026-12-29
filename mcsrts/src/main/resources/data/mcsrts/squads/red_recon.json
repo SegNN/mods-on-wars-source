@@ -1,0 +1,9 @@
+// RTS squad: red recon. The weapon decides the role.
+{
+  "Side": "red",
+  "Members": [
+    {"Weapon": "mcsp:dvl10_black", "Skin": "mcsrts:textures/entity/squad/enemy_sniper.png", "Count": 2, "AimErrorDeg": 0.5, "ReactionTicks": 14},
+    {"Weapon": "mcsp:ak74", "Skin": "mcsrts:textures/entity/squad/enemy_soldier.png", "Count": 1},
+    {"Weapon": "mcsp:aks74u", "Skin": "mcsrts:textures/entity/squad/enemy_soldier.png", "Count": 1}
+  ]
+}

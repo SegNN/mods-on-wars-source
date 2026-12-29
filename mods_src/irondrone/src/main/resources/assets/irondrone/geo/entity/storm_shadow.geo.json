@@ -1,0 +1,150 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.storm_shadow",
+    "texture_width": 256,
+    "texture_height": 256,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.6666666666666666,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      9.5,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -2.0,
+        7.5,
+        -29.0
+       ],
+       "size": [
+        4.0,
+        4.0,
+        2.0
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          149,
+          157
+         ],
+         "uv_size": [
+          8,
+          8
+         ]
+        },
+        "east": {
+         "uv": [
+          169,
+          157
+         ],
+         "uv_size": [
+          4,
+          8
+         ]
+        },
+        "south": {
+         "uv": [
+          159,
+          157
+         ],
+         "uv_size": [
+          8,
+          8
+         ]
+        },
+        "west": {
+         "uv": [
+          175,
+          157
+         ],
+         "uv_size": [
+          4,
+          8
+         ]
+        },
+        "up": {
+         "uv": [
+          255,
+          175
+         ],
+         "uv_size": [
+          -8,
+          -4
+         ]
+        },
+        "down": {
+         "uv": [
+          9,
+          184
+         ],
+         "uv_size": [
+          -8,
+          -4
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "nose_cap",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      7.5,
+      -47.0
+     ]
+    },
+    {
+     "name": "wing_right",
+     "parent": "root",
+     "pivot": [
+      -1.0,
+      14.0,
+      -2.0
+     ]
+    },
+    {
+     "name": "wing_left",
+     "parent": "root",
+     "pivot": [
+      1.0,
+      14.0,
+      -2.0
+     ]
+    },
+    {
+     "name": "exhaust",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      9.5,
+      45.1
+     ]
+    }
+   ]
+  }
+ ]
+}

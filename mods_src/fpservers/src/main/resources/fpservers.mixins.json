@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "store.frontpolemc.servers.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "fpservers.refmap.json",
+  "client": [
+    "ServerNameResolverMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

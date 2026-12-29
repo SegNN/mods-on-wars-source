@@ -1,0 +1,125 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.yolka.spin": {
+   "loop": true,
+   "animation_length": 0.1,
+   "bones": {
+    "prop_ru": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.1": [
+       0,
+       0,
+       360
+      ]
+     }
+    },
+    "prop_ld": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.1": [
+       0,
+       0,
+       360
+      ]
+     }
+    },
+    "prop_lu": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.1": [
+       0,
+       0,
+       -360
+      ]
+     }
+    },
+    "prop_rd": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.1": [
+       0,
+       0,
+       -360
+      ]
+     }
+    }
+   }
+  },
+  "animation.yolka.idle": {
+   "animation_length": 0.05,
+   "bones": {
+    "root": {
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.yolka.fire": {
+   "animation_length": 0.3,
+   "bones": {
+    "root": {
+     "position": {
+      "0.0": [
+       0,
+       -40,
+       0
+      ],
+      "0.3": [
+       0,
+       -40,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.yolka.reload": {
+   "animation_length": 0.5,
+   "bones": {
+    "root": {
+     "position": {
+      "0.0": {
+       "post": [
+        0,
+        -40,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.5": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    }
+   }
+  }
+ }
+}

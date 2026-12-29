@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "team=none": {
+      "model": "mcsrts:block/capture_none"
+    },
+    "team=blue": {
+      "model": "mcsrts:block/capture_blue"
+    },
+    "team=red": {
+      "model": "mcsrts:block/capture_red"
+    }
+  }
+}

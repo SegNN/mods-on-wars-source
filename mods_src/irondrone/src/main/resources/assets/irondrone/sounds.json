@@ -1,0 +1,1280 @@
+{
+  "geran_engine": {
+    "sounds": [
+      {
+        "name": "irondrone:geran_engine",
+        "stream": false
+      }
+    ]
+  },
+  "geran_engine_far": {
+    "sounds": [
+      {
+        "name": "irondrone:geran_engine_far",
+        "stream": false
+      }
+    ]
+  },
+  "banderol_engine": {
+    "sounds": [
+      {
+        "name": "irondrone:banderol_engine",
+        "stream": false
+      }
+    ]
+  },
+  "banderol_engine_far": {
+    "sounds": [
+      {
+        "name": "irondrone:banderol_engine_far",
+        "stream": false
+      }
+    ]
+  },
+  "banderol_engine_whistle": {
+    "sounds": [
+      {
+        "name": "irondrone:banderol_engine_whistle",
+        "stream": false
+      }
+    ]
+  },
+  "geran4_engine": {
+    "sounds": [
+      {
+        "name": "irondrone:geran4_engine",
+        "stream": false
+      }
+    ]
+  },
+  "geran4_engine_far": {
+    "sounds": [
+      {
+        "name": "irondrone:geran4_engine_far",
+        "stream": false
+      }
+    ]
+  },
+  "geran4_engine_whistle": {
+    "sounds": [
+      {
+        "name": "irondrone:geran4_engine_whistle",
+        "stream": false
+      }
+    ]
+  },
+  "explosion": {
+    "sounds": [
+      {
+        "name": "irondrone:explosion",
+        "stream": false
+      }
+    ]
+  },
+  "explosion_far": {
+    "sounds": [
+      {
+        "name": "irondrone:explosion_far",
+        "stream": false
+      }
+    ]
+  },
+  "intercept": {
+    "sounds": [
+      {
+        "name": "irondrone:intercept_1",
+        "stream": false
+      }
+    ]
+  },
+  "intercept_far": {
+    "sounds": [
+      {
+        "name": "irondrone:intercept_far_1",
+        "stream": false
+      }
+    ]
+  },
+  "explosion_pop": {
+    "sounds": [
+      {
+        "name": "irondrone:explosion_pop_1",
+        "stream": false
+      },
+      {
+        "name": "irondrone:explosion_pop_2",
+        "stream": false
+      },
+      {
+        "name": "irondrone:explosion_pop_3",
+        "stream": false
+      },
+      {
+        "name": "irondrone:explosion_pop_4",
+        "stream": false
+      }
+    ]
+  },
+  "explosion_pop_far": {
+    "sounds": [
+      {
+        "name": "irondrone:explosion_pop_far_1",
+        "stream": false
+      },
+      {
+        "name": "irondrone:explosion_pop_far_2",
+        "stream": false
+      },
+      {
+        "name": "irondrone:explosion_pop_far_3",
+        "stream": false
+      },
+      {
+        "name": "irondrone:explosion_pop_far_4",
+        "stream": false
+      },
+      {
+        "name": "irondrone:explosion_pop_far_5",
+        "stream": false
+      },
+      {
+        "name": "irondrone:explosion_pop_far_6",
+        "stream": false
+      }
+    ]
+  },
+  "silent": {
+    "sounds": [
+      {
+        "name": "irondrone:silent",
+        "stream": false
+      }
+    ]
+  },
+  "strela_launch": {
+    "sounds": [
+      {
+        "name": "irondrone:strela_launch",
+        "stream": false
+      }
+    ]
+  },
+  "strela_launch_far": {
+    "sounds": [
+      {
+        "name": "irondrone:strela_launch_far",
+        "stream": false
+      }
+    ]
+  },
+  "strela_motor": {
+    "sounds": [
+      {
+        "name": "irondrone:strela_motor",
+        "stream": false
+      }
+    ]
+  },
+  "strela_motor_far": {
+    "sounds": [
+      {
+        "name": "irondrone:strela_motor_far",
+        "stream": false
+      }
+    ]
+  },
+  "cannon_shot": {
+    "sounds": [
+      {
+        "name": "irondrone:cannon_shot_1"
+      },
+      {
+        "name": "irondrone:cannon_shot_2"
+      },
+      {
+        "name": "irondrone:cannon_shot_3"
+      },
+      {
+        "name": "irondrone:cannon_shot_4"
+      },
+      {
+        "name": "irondrone:cannon_shot_5"
+      }
+    ]
+  },
+  "cannon_shot_far": {
+    "sounds": [
+      {
+        "name": "irondrone:cannon_shot_far_1"
+      },
+      {
+        "name": "irondrone:cannon_shot_far_2"
+      },
+      {
+        "name": "irondrone:cannon_shot_far_3"
+      },
+      {
+        "name": "irondrone:cannon_shot_far_4"
+      },
+      {
+        "name": "irondrone:cannon_shot_far_5"
+      }
+    ]
+  },
+  "cannon_tail": {
+    "sounds": [
+      {
+        "name": "irondrone:cannon_tail_1"
+      },
+      {
+        "name": "irondrone:cannon_tail_2"
+      },
+      {
+        "name": "irondrone:cannon_tail_3"
+      }
+    ]
+  },
+  "cannon_tail_far": {
+    "sounds": [
+      {
+        "name": "irondrone:cannon_tail_far_1"
+      },
+      {
+        "name": "irondrone:cannon_tail_far_2"
+      },
+      {
+        "name": "irondrone:cannon_tail_far_3"
+      }
+    ]
+  },
+  "derivatsiya_shot": {
+    "sounds": [
+      {
+        "name": "irondrone:derivatsiya_shot_1"
+      },
+      {
+        "name": "irondrone:derivatsiya_shot_2"
+      },
+      {
+        "name": "irondrone:derivatsiya_shot_3"
+      },
+      {
+        "name": "irondrone:derivatsiya_shot_4"
+      },
+      {
+        "name": "irondrone:derivatsiya_shot_5"
+      },
+      {
+        "name": "irondrone:derivatsiya_shot_6"
+      }
+    ]
+  },
+  "derivatsiya_shot_far": {
+    "sounds": [
+      {
+        "name": "irondrone:derivatsiya_shot_far_1"
+      },
+      {
+        "name": "irondrone:derivatsiya_shot_far_2"
+      },
+      {
+        "name": "irondrone:derivatsiya_shot_far_3"
+      },
+      {
+        "name": "irondrone:derivatsiya_shot_far_4"
+      },
+      {
+        "name": "irondrone:derivatsiya_shot_far_5"
+      },
+      {
+        "name": "irondrone:derivatsiya_shot_far_6"
+      }
+    ]
+  },
+  "derivatsiya_engine": {
+    "sounds": [
+      {
+        "name": "irondrone:derivatsiya_engine",
+        "stream": false
+      }
+    ]
+  },
+  "drone_launch": {
+    "sounds": [
+      {
+        "name": "irondrone:drone_launch_1"
+      },
+      {
+        "name": "irondrone:drone_launch_2"
+      },
+      {
+        "name": "irondrone:drone_launch_3"
+      },
+      {
+        "name": "irondrone:drone_launch_4"
+      }
+    ]
+  },
+  "drone_launch_far": {
+    "sounds": [
+      {
+        "name": "irondrone:drone_launch_far_1"
+      },
+      {
+        "name": "irondrone:drone_launch_far_2"
+      },
+      {
+        "name": "irondrone:drone_launch_far_3"
+      },
+      {
+        "name": "irondrone:drone_launch_far_4"
+      }
+    ]
+  },
+  "skynex_shot": {
+    "sounds": [
+      {
+        "name": "irondrone:skynex_shot_1"
+      },
+      {
+        "name": "irondrone:skynex_shot_2"
+      },
+      {
+        "name": "irondrone:skynex_shot_3"
+      },
+      {
+        "name": "irondrone:skynex_shot_4"
+      },
+      {
+        "name": "irondrone:skynex_shot_5"
+      },
+      {
+        "name": "irondrone:skynex_shot_6"
+      }
+    ]
+  },
+  "skynex_shot_far": {
+    "sounds": [
+      {
+        "name": "irondrone:skynex_shot_far_1"
+      },
+      {
+        "name": "irondrone:skynex_shot_far_2"
+      },
+      {
+        "name": "irondrone:skynex_shot_far_3"
+      },
+      {
+        "name": "irondrone:skynex_shot_far_4"
+      },
+      {
+        "name": "irondrone:skynex_shot_far_5"
+      },
+      {
+        "name": "irondrone:skynex_shot_far_6"
+      }
+    ]
+  },
+  "m2_shot": {
+    "sounds": [
+      {
+        "name": "irondrone:m2_shot_1"
+      },
+      {
+        "name": "irondrone:m2_shot_2"
+      },
+      {
+        "name": "irondrone:m2_shot_3"
+      },
+      {
+        "name": "irondrone:m2_shot_4"
+      },
+      {
+        "name": "irondrone:m2_shot_5"
+      },
+      {
+        "name": "irondrone:m2_shot_6"
+      }
+    ]
+  },
+  "m2_shot_far": {
+    "sounds": [
+      {
+        "name": "irondrone:m2_shot_far_1"
+      },
+      {
+        "name": "irondrone:m2_shot_far_2"
+      },
+      {
+        "name": "irondrone:m2_shot_far_3"
+      },
+      {
+        "name": "irondrone:m2_shot_far_4"
+      },
+      {
+        "name": "irondrone:m2_shot_far_5"
+      },
+      {
+        "name": "irondrone:m2_shot_far_6"
+      }
+    ]
+  },
+  "m2_tail": {
+    "sounds": [
+      {
+        "name": "irondrone:m2_tail"
+      }
+    ]
+  },
+  "m2_tail_far": {
+    "sounds": [
+      {
+        "name": "irondrone:m2_tail_far"
+      }
+    ]
+  },
+  "airburst": {
+    "sounds": [
+      {
+        "name": "irondrone:airburst_1"
+      },
+      {
+        "name": "irondrone:airburst_2"
+      },
+      {
+        "name": "irondrone:airburst_3"
+      },
+      {
+        "name": "irondrone:airburst_4"
+      }
+    ]
+  },
+  "airburst_far": {
+    "sounds": [
+      {
+        "name": "irondrone:airburst_far_1"
+      },
+      {
+        "name": "irondrone:airburst_far_2"
+      },
+      {
+        "name": "irondrone:airburst_far_3"
+      },
+      {
+        "name": "irondrone:airburst_far_4"
+      }
+    ]
+  },
+  "hornet_engine": {
+    "sounds": [
+      {
+        "name": "irondrone:hornet_engine",
+        "stream": false
+      }
+    ]
+  },
+  "hornet_engine_far": {
+    "sounds": [
+      {
+        "name": "irondrone:hornet_engine_far",
+        "stream": false
+      }
+    ]
+  },
+  "p1_sun_engine": {
+    "sounds": [
+      {
+        "name": "irondrone:p1_sun_engine",
+        "stream": false
+      }
+    ]
+  },
+  "p1_sun_engine_far": {
+    "sounds": [
+      {
+        "name": "irondrone:p1_sun_engine_far",
+        "stream": false
+      }
+    ]
+  },
+  "himars_launch": {
+    "sounds": [
+      {
+        "name": "irondrone:himars_launch_1"
+      },
+      {
+        "name": "irondrone:himars_launch_2"
+      }
+    ]
+  },
+  "himars_launch_far": {
+    "sounds": [
+      {
+        "name": "irondrone:himars_launch_far_1"
+      }
+    ]
+  },
+  "howitzer_shot": {
+    "sounds": [
+      {
+        "name": "irondrone:howitzer_shot_1"
+      }
+    ]
+  },
+  "howitzer_shot_far": {
+    "sounds": [
+      {
+        "name": "irondrone:howitzer_shot_far_1"
+      }
+    ]
+  },
+  "shell_whistle": {
+    "sounds": [
+      {
+        "name": "irondrone:shell_whistle"
+      }
+    ]
+  },
+  "shell_explosion": {
+    "sounds": [
+      {
+        "name": "irondrone:shell_explosion"
+      }
+    ]
+  },
+  "concussion_ringing": {
+    "sounds": [
+      {
+        "name": "irondrone:concussion_ringing"
+      }
+    ]
+  },
+  "tor_launch": {
+    "sounds": [
+      {
+        "name": "irondrone:tor_launch"
+      }
+    ]
+  },
+  "tor_launch_far": {
+    "sounds": [
+      {
+        "name": "irondrone:tor_launch_far"
+      }
+    ]
+  },
+  "roland_launch": {
+    "sounds": [
+      {
+        "name": "irondrone:roland_launch"
+      }
+    ]
+  },
+  "roland_launch_far": {
+    "sounds": [
+      {
+        "name": "irondrone:roland_launch_far"
+      }
+    ]
+  },
+  "jet_engine": {
+    "sounds": [
+      {
+        "name": "irondrone:jet_engine",
+        "stream": false
+      }
+    ]
+  },
+  "jet_engine_far": {
+    "sounds": [
+      {
+        "name": "irondrone:jet_engine_far",
+        "stream": false
+      }
+    ]
+  },
+  "jet_flyby": {
+    "sounds": [
+      {
+        "name": "irondrone:jet_flyby",
+        "stream": false
+      }
+    ]
+  },
+  "stinger_launch": {
+    "sounds": [
+      {
+        "name": "irondrone:stinger_launch",
+        "stream": false
+      }
+    ]
+  },
+  "stinger_launch_far": {
+    "sounds": [
+      {
+        "name": "irondrone:stinger_launch_far",
+        "stream": false
+      }
+    ]
+  },
+  "cruise_engine": {
+    "sounds": [
+      {
+        "name": "irondrone:cruise_engine",
+        "stream": false
+      }
+    ]
+  },
+  "cruise_engine_far": {
+    "sounds": [
+      {
+        "name": "irondrone:cruise_engine_far",
+        "stream": false
+      }
+    ]
+  },
+  "cruise_engine_whistle": {
+    "sounds": [
+      {
+        "name": "irondrone:cruise_engine_whistle",
+        "stream": false
+      }
+    ]
+  },
+  "cruise_flyby": {
+    "sounds": [
+      {
+        "name": "irondrone:cruise_flyby_1",
+        "stream": false
+      },
+      {
+        "name": "irondrone:cruise_flyby_2",
+        "stream": false
+      }
+    ]
+  },
+  "ri.front": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/front",
+        "stream": false
+      }
+    ]
+  },
+  "ri.right": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/right",
+        "stream": false
+      }
+    ]
+  },
+  "ri.behind": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/behind",
+        "stream": false
+      }
+    ]
+  },
+  "ri.left": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/left",
+        "stream": false
+      }
+    ]
+  },
+  "ri.above": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/above",
+        "stream": false
+      }
+    ]
+  },
+  "ri.below": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/below",
+        "stream": false
+      }
+    ]
+  },
+  "ri.altitude": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/altitude",
+        "stream": false
+      }
+    ]
+  },
+  "ri.aoa": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/aoa",
+        "stream": false
+      }
+    ]
+  },
+  "ri.speed": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/speed",
+        "stream": false
+      }
+    ]
+  },
+  "ri.overload": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/overload",
+        "stream": false
+      }
+    ]
+  },
+  "ri.pull_up": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/pull_up",
+        "stream": false
+      }
+    ]
+  },
+  "ri.proximity": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/proximity",
+        "stream": false
+      }
+    ]
+  },
+  "ri.bank_left": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/bank_left",
+        "stream": false
+      }
+    ]
+  },
+  "ri.bank_right": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/bank_right",
+        "stream": false
+      }
+    ]
+  },
+  "ri.vibration": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/vibration",
+        "stream": false
+      }
+    ]
+  },
+  "ri.vibration_right": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/vibration_right",
+        "stream": false
+      }
+    ]
+  },
+  "ri.vibration_left": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/vibration_left",
+        "stream": false
+      }
+    ]
+  },
+  "ri.hydraulics": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/hydraulics",
+        "stream": false
+      }
+    ]
+  },
+  "ri.flaps": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/flaps",
+        "stream": false
+      }
+    ]
+  },
+  "ri.check_gear": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/check_gear",
+        "stream": false
+      }
+    ]
+  },
+  "ri.eject": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/eject",
+        "stream": false
+      }
+    ]
+  },
+  "ri.gear_down": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/gear_down",
+        "stream": false
+      }
+    ]
+  },
+  "ri.engine_fire": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/engine_fire",
+        "stream": false
+      }
+    ]
+  },
+  "ri.fire_left": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/fire_left",
+        "stream": false
+      }
+    ]
+  },
+  "ri.fire_right": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/fire_right",
+        "stream": false
+      }
+    ]
+  },
+  "ri.overheat": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/overheat",
+        "stream": false
+      }
+    ]
+  },
+  "ri.generator": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/generator",
+        "stream": false
+      }
+    ]
+  },
+  "ri.overheat_left": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/overheat_left",
+        "stream": false
+      }
+    ]
+  },
+  "ri.overheat_right": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/overheat_right",
+        "stream": false
+      }
+    ]
+  },
+  "ri.fire_panel": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/fire_panel",
+        "stream": false
+      }
+    ]
+  },
+  "ri.missile": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/missile",
+        "stream": false
+      }
+    ]
+  },
+  "ri.flares": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/flares",
+        "stream": false
+      }
+    ]
+  },
+  "ri.radar_attack": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/radar_attack",
+        "stream": false
+      }
+    ]
+  },
+  "ri.sam_attack": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/sam_attack",
+        "stream": false
+      }
+    ]
+  },
+  "ri.stinger_attack": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/stinger_attack",
+        "stream": false
+      }
+    ]
+  },
+  "ri.launch": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/launch",
+        "stream": false
+      }
+    ]
+  },
+  "ri.jammer": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/jammer",
+        "stream": false
+      }
+    ]
+  },
+  "ri.launch_ok": {
+    "sounds": [
+      {
+        "name": "irondrone:ri/launch_ok",
+        "stream": false
+      }
+    ]
+  },
+  "f16v.altitude": {
+    "sounds": [
+      {
+        "name": "irondrone:f16v/altitude",
+        "stream": false
+      }
+    ]
+  },
+  "f16v.pull_up": {
+    "sounds": [
+      {
+        "name": "irondrone:f16v/pull_up",
+        "stream": false
+      }
+    ]
+  },
+  "f16v.caution": {
+    "sounds": [
+      {
+        "name": "irondrone:f16v/caution",
+        "stream": false
+      }
+    ]
+  },
+  "f16v.warning": {
+    "sounds": [
+      {
+        "name": "irondrone:f16v/warning",
+        "stream": false
+      }
+    ]
+  },
+  "f16v.bingo": {
+    "sounds": [
+      {
+        "name": "irondrone:f16v/bingo",
+        "stream": false
+      }
+    ]
+  },
+  "f16v.lock": {
+    "sounds": [
+      {
+        "name": "irondrone:f16v/lock",
+        "stream": false
+      }
+    ]
+  },
+  "f16v.chaff_flare": {
+    "sounds": [
+      {
+        "name": "irondrone:f16v/chaff_flare",
+        "stream": false
+      }
+    ]
+  },
+  "f16v.chaff_flare_out": {
+    "sounds": [
+      {
+        "name": "irondrone:f16v/chaff_flare_out",
+        "stream": false
+      }
+    ]
+  },
+  "f16v.chaff_flare_low": {
+    "sounds": [
+      {
+        "name": "irondrone:f16v/chaff_flare_low",
+        "stream": false
+      }
+    ]
+  },
+  "f16v.jammer": {
+    "sounds": [
+      {
+        "name": "irondrone:f16v/jammer",
+        "stream": false
+      }
+    ]
+  },
+  "f16v.launch_tone": {
+    "sounds": [
+      {
+        "name": "irondrone:f16v/launch_tone",
+        "stream": false
+      }
+    ]
+  },
+  "f16v.close_tone": {
+    "sounds": [
+      {
+        "name": "irondrone:f16v/close_tone",
+        "stream": false
+      }
+    ]
+  },
+  "siren_wail": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_wail",
+        "stream": false
+      }
+    ]
+  },
+  "siren_yellow": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_yellow",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_yellow_ru": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_yellow_ru",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_yellow_en": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_yellow_en",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_red_missile_ru": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_red_missile_ru",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_red_missile_en": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_red_missile_en",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_red_ballistic_ru": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_red_ballistic_ru",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_red_ballistic_en": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_red_ballistic_en",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_green_ru": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_green_ru",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_green_en": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_green_en",
+        "stream": false
+      }
+    ]
+  },
+  "siren_radiation": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_radiation",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_nuclear_ru": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_nuclear_ru",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_nuclear_en": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_nuclear_en",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_radiation_ru": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_radiation_ru",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_radiation_en": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_radiation_en",
+        "stream": false
+      }
+    ]
+  },
+  "siren_artillery": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_artillery",
+        "stream": false
+      }
+    ]
+  },
+  "siren_street": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_street",
+        "stream": false
+      }
+    ]
+  },
+  "siren_chemical": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_chemical",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_artillery_ru": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_artillery_ru",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_artillery_en": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_artillery_en",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_street_ru": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_street_ru",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_street_en": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_street_en",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_chemical_ru": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_chemical_ru",
+        "stream": false
+      }
+    ]
+  },
+  "siren_voice_chemical_en": {
+    "sounds": [
+      {
+        "name": "irondrone:siren_voice_chemical_en",
+        "stream": false
+      }
+    ]
+  },
+  "yolka_spin": {
+    "sounds": [
+      {
+        "name": "irondrone:yolka_spin",
+        "stream": false
+      }
+    ]
+  },
+  "yolka_launch": {
+    "sounds": [
+      {
+        "name": "irondrone:yolka_launch",
+        "stream": false
+      }
+    ]
+  },
+  "yolka_engine": {
+    "sounds": [
+      {
+        "name": "irondrone:yolka_engine",
+        "stream": false
+      }
+    ]
+  },
+  "yolka_engine_far": {
+    "sounds": [
+      {
+        "name": "irondrone:yolka_engine_far",
+        "stream": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "boom": {
+    "sounds": ["allah:boom"]
+  },
+  "boom_3p": {
+    "sounds": [
+      { "name": "allah:boom_3p", "attenuation_distance": 48 }
+    ]
+  },
+  "boom_far": {
+    "sounds": [
+      { "name": "allah:boom_far", "attenuation_distance": 120 }
+    ]
+  },
+  "boom_veryfar": {
+    "sounds": [
+      { "name": "allah:boom_veryfar", "attenuation_distance": 160 }
+    ]
+  },
+  "nokia_ding_ding": {
+    "sounds": [
+      { "name": "allah:nokia_ding_ding", "stream": true }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.raiiiden.taczadditions.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "taczadditions.refmap.json",
+  "mixins": [],
+  "client": [
+    "CameraSetupEventMixin",
+    "GunRecoilMixin",
+    "GunMovementMixin",
+    "FirstPersonRenderGunEventInvoker",
+    "MagazineTextOverlayMixin",
+    "NoRecoilRecoveryMixin",
+    "GunFireMixin"
+  ],
+  "minVersion": "0.8.5"
+}

@@ -1,0 +1,25 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "All rights reserved"
+
+[[mods]]
+modId = "fpautojoin"
+version = "1.0.0"
+displayName = "FrontPole AutoJoin"
+description = "Подключение к серверу FrontPole после полной загрузки игры (адрес передаёт лаунчер)."
+# Только клиент: серверу мод не нужен и в списке серверов не проверяется.
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.fpautojoin]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.fpautojoin]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.20.2)"
+ordering = "NONE"
+side = "CLIENT"

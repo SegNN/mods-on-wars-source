@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "package": "dev.fieldlens.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "bodycam.refmap.json",
+  "plugin": "dev.fieldlens.mixin.OptionalMixins",
+  "client": [
+    "ExternalScopePassMixin",
+    "ExternalScopeBackgroundMixin",
+    "ExternalSightMixin",
+    "ExternalInlineApertureMixin",
+    "ExternalNativeScopeMixin",
+    "CameraMixin",
+    "GameRendererMixin",
+    "GuiMixin",
+    "MinecraftMixin",
+    "RenderTargetAccessor",
+    "WorldViewportMixin",
+    "ReloadMixin",
+    "ScreenEffectRendererMixin",
+    "HandSwingMixin",
+    "DeathScreenMixin",
+    "RespawnSignalMixin",
+    "SignalButtonAccessor",
+    "SignalLifecycleMixin",
+    "ShaderCacheAccessor",
+    "SwordModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.5"
+}

@@ -1,0 +1,20 @@
+{
+  "item.allah.c4": "Заряд C4",
+  "item.allah.nokia": "Детонатор Nokia",
+  "item.allah.armor_smertnika": "Пояс смертника",
+  "item.allah.tab_icon": "Значок вкладки",
+  "creativetab.allah.main": "C4 и Nokia",
+  "tooltip.allah.hold_shift": "[Удерживай SHIFT чтобы увидеть применение]",
+  "tooltip.allah.c4_usage_1": "ПКМ: бросить C4 на блок, моба или технику.",
+  "tooltip.allah.c4_usage_2": "Взорвите свои заряды с помощью Nokia или взрывом рядом.",
+  "tooltip.allah.c4_usage_3": "Shift + ПКМ, удерживать 5 секунд: снять заряд.",
+  "hud.allah.disarming": "До снятия: %s сек.",
+  "tooltip.allah.nokia_usage_1": "ПКМ: активировать свои C4 и жилет смертника.",
+  "tooltip.allah.nokia_usage_2": "ПКМ по подключённому игроку в жилете: подорвать через 3 секунды.",
+  "tooltip.allah.nokia_usage_3": "Shift + ПКМ по игроку в жилете, удерживать 7 секунд: снять.",
+  "hud.allah.vest_disarming": "До снятия жилета: %s сек.",
+  "tooltip.allah.nokia_usage_4": "ЛКМ по игроку в жилете: подключить или отключить Nokia.",
+  "message.allah.nokia_connected": "Nokia подключена",
+  "message.allah.nokia_disconnected": "Nokia отключена",
+  "message.allah.nokia_not_connected": "Nokia не подключена к этому поясу"
+}

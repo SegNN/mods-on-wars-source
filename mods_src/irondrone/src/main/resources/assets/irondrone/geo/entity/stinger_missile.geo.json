@@ -1,0 +1,128 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.stinger_missile",
+    "texture_width": 128,
+    "texture_height": 64,
+    "visible_bounds_width": 6,
+    "visible_bounds_height": 2.5,
+    "visible_bounds_offset": [
+     0,
+     0.75,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "stinger_missile",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "missile",
+     "parent": "stinger_missile",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "canard_0",
+     "parent": "missile",
+     "pivot": [
+      -0.0,
+      1.5,
+      -30.4
+     ]
+    },
+    {
+     "name": "canard_1",
+     "parent": "missile",
+     "pivot": [
+      -1.5,
+      0.0,
+      -30.4
+     ]
+    },
+    {
+     "name": "canard_2",
+     "parent": "missile",
+     "pivot": [
+      -0.0,
+      -1.5,
+      -30.4
+     ]
+    },
+    {
+     "name": "canard_3",
+     "parent": "missile",
+     "pivot": [
+      1.5,
+      0.0,
+      -30.4
+     ]
+    },
+    {
+     "name": "fin_0",
+     "parent": "missile",
+     "pivot": [
+      -0.0,
+      1.5,
+      32.6
+     ]
+    },
+    {
+     "name": "fin_1",
+     "parent": "missile",
+     "pivot": [
+      -1.5,
+      0.0,
+      32.6
+     ]
+    },
+    {
+     "name": "fin_2",
+     "parent": "missile",
+     "pivot": [
+      -0.0,
+      -1.5,
+      32.6
+     ]
+    },
+    {
+     "name": "fin_3",
+     "parent": "missile",
+     "pivot": [
+      1.5,
+      0.0,
+      32.6
+     ]
+    },
+    {
+     "name": "nozzle",
+     "parent": "missile",
+     "pivot": [
+      0.0,
+      0.0,
+      38.0
+     ]
+    }
+   ]
+  }
+ ]
+}

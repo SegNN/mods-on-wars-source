@@ -1,0 +1,2 @@
+{ "Id": "mcsrts", "Name": "MCS RTS", "After": ["mcs", "mcsp"],
+  "Tab": { "Title": "itemGroup.mcsrts", "Icon": "svo_radio" } }

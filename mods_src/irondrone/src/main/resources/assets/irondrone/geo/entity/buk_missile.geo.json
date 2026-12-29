@@ -1,0 +1,56 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.buk_missile",
+    "texture_width": 256,
+    "texture_height": 128,
+    "visible_bounds_width": 7,
+    "visible_bounds_height": 2.5,
+    "visible_bounds_offset": [
+     0,
+     0.75,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "buk_missile",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "missile",
+     "parent": "buk_missile",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "nozzle",
+     "parent": "missile",
+     "pivot": [
+      0.0,
+      0.0,
+      44.8
+     ]
+    }
+   ]
+  }
+ ]
+}

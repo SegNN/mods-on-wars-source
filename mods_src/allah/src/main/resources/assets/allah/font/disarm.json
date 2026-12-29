@@ -1,0 +1,15 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "allah:minecraft_ten_two.ttf",
+      "size": 14,
+      "oversample": 3,
+      "shift": [0, 0]
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}

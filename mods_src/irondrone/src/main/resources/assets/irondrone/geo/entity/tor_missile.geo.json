@@ -1,0 +1,92 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.tor_missile",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 2.5,
+    "visible_bounds_offset": [
+     0,
+     0.75,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tor_missile",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "missile",
+     "parent": "tor_missile",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "fin_0",
+     "parent": "missile",
+     "pivot": [
+      0.0,
+      2.0,
+      16.4
+     ]
+    },
+    {
+     "name": "fin_1",
+     "parent": "missile",
+     "pivot": [
+      -2.0,
+      0.0,
+      16.4
+     ]
+    },
+    {
+     "name": "fin_2",
+     "parent": "missile",
+     "pivot": [
+      0.0,
+      -2.0,
+      16.4
+     ]
+    },
+    {
+     "name": "fin_3",
+     "parent": "missile",
+     "pivot": [
+      2.0,
+      0.0,
+      16.4
+     ]
+    },
+    {
+     "name": "nozzle",
+     "parent": "missile",
+     "pivot": [
+      0.0,
+      0.0,
+      23.3
+     ]
+    }
+   ]
+  }
+ ]
+}

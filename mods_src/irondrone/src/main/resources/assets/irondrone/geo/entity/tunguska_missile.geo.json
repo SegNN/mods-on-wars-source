@@ -1,0 +1,110 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.tunguska_missile",
+    "texture_width": 128,
+    "texture_height": 64,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 2.5,
+    "visible_bounds_offset": [
+     0,
+     0.75,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "tunguska_missile",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "missile",
+     "parent": "tunguska_missile",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "tracer",
+     "parent": "missile",
+     "pivot": [
+      0.0,
+      0.0,
+      5.8
+     ]
+    },
+    {
+     "name": "booster",
+     "parent": "missile",
+     "pivot": [
+      0.0,
+      0.0,
+      4.0
+     ]
+    },
+    {
+     "name": "fin_0",
+     "parent": "booster",
+     "pivot": [
+      -0.0,
+      1.5,
+      16.0
+     ]
+    },
+    {
+     "name": "fin_1",
+     "parent": "booster",
+     "pivot": [
+      -1.5,
+      0.0,
+      16.0
+     ]
+    },
+    {
+     "name": "fin_2",
+     "parent": "booster",
+     "pivot": [
+      -0.0,
+      -1.5,
+      16.0
+     ]
+    },
+    {
+     "name": "fin_3",
+     "parent": "booster",
+     "pivot": [
+      1.5,
+      0.0,
+      16.0
+     ]
+    },
+    {
+     "name": "nozzle",
+     "parent": "booster",
+     "pivot": [
+      0.0,
+      0.0,
+      20.6
+     ]
+    }
+   ]
+  }
+ ]
+}

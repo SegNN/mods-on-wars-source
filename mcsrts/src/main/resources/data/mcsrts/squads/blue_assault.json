@@ -1,0 +1,8 @@
+// RTS squad: blue assault. The weapon decides the role.
+{
+  "Side": "blue",
+  "Members": [
+    {"Weapon": "mcsp:m4", "Skin": "mcsp:textures/entity/squad/british_soldier.png", "Count": 5},
+    {"Weapon": "mcsp:mk18", "Skin": "mcsp:textures/entity/squad/british_soldier.png", "Count": 1}
+  ]
+}

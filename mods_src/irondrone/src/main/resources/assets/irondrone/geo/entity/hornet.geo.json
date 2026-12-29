@@ -1,0 +1,159 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.hornet",
+    "texture_width": 128,
+    "texture_height": 64,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.6666666666666666,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      7.5,
+      0.0
+     ]
+    },
+    {
+     "name": "wing_right",
+     "parent": "root",
+     "pivot": [
+      -1.25,
+      9.25,
+      -0.75
+     ]
+    },
+    {
+     "name": "wing_right_part",
+     "parent": "wing_right",
+     "pivot": [
+      -9.5,
+      9.25,
+      -0.75
+     ]
+    },
+    {
+     "name": "wing_left",
+     "parent": "root",
+     "pivot": [
+      1.25,
+      9.25,
+      -0.75
+     ]
+    },
+    {
+     "name": "wing_left_part",
+     "parent": "wing_left",
+     "pivot": [
+      9.5,
+      9.25,
+      -0.75
+     ]
+    },
+    {
+     "name": "propeller",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      8.0,
+      10.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.25,
+        7.75,
+        9.5
+       ],
+       "size": [
+        0.5,
+        0.5,
+        1.0
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          117,
+          61
+         ],
+         "uv_size": [
+          1,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          109,
+          61
+         ],
+         "uv_size": [
+          2,
+          1
+         ]
+        },
+        "south": {
+         "uv": [
+          120,
+          61
+         ],
+         "uv_size": [
+          1,
+          1
+         ]
+        },
+        "west": {
+         "uv": [
+          113,
+          61
+         ],
+         "uv_size": [
+          2,
+          1
+         ]
+        },
+        "up": {
+         "uv": [
+          48,
+          59
+         ],
+         "uv_size": [
+          -1,
+          -2
+         ]
+        },
+        "down": {
+         "uv": [
+          51,
+          59
+         ],
+         "uv_size": [
+          -1,
+          -2
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

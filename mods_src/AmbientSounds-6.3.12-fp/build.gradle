@@ -1,0 +1,81 @@
+plugins {
+    id 'eclipse'
+    id 'idea'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'com.diffplug.eclipse.apt'
+    id 'org.spongepowered.mixin'
+    id 'com.modrinth.minotaur' version '2.+'
+}
+
+group= "team.creative" + project.mod_id
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+project.evaluationDependsOn(":CreativeCore")
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${project.property 'minecraft_version'}-${project.property 'forge_version'}"
+    
+    implementation project(':CreativeCore')
+    
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+minecraft {
+    mappings channel: 'official', version: "${project.property 'minecraft_version'}"
+    
+    runs {
+        client {
+            taskName "ambientsounds"
+            workingDirectory project.file('run')
+            
+            property 'forge.logging.console.level', 'debug'
+            arg '--mixin.config'
+            arg 'creativecore.mixins.json'
+            arg '--mixin.config'
+            arg 'creativecore.forge.mixins.json'
+            
+            mods {
+                creativecore {
+                    source project(':CreativeCore').sourceSets.main
+                }
+                "${mod_id}" {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+modDependencies = [
+    [ modId: "creativecore", mandatory: true, ordering: "NONE", side: "BOTH", versionRange: "[" + creativecore_version + ",)" ]
+]
+modSides=[ "client" ]
+
+mixin {
+    add sourceSets.main, 'ambientsounds.mixins.refmap.json'
+     
+    config 'ambientsounds.mixins.json'
+}
+
+version = mod_version
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    archiveFileName.set("${mod_name}_FORGE_v${mod_version}_mc${minecraft_version}-fp.jar")
+    manifest {
+        attributes([
+            "Specification-Title": mod_name,
+            "Specification-Vendor": "CreativeMD",
+            "Specification-Version": mod_version,
+            "Implementation-Title": mod_name,
+            "Implementation-Version": mod_version,
+            "Implementation-Vendor": "CreativeMD",
+            "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+    finalizedBy 'reobfJar'
+}

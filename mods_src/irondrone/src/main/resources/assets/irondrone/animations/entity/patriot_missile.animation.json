@@ -1,0 +1,109 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.patriot_missile.stowed": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.1,
+   "bones": {
+    "fin_0": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "fin_1": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "fin_2": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "fin_3": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.patriot_missile.launch": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.1,
+   "bones": {
+    "fin_0": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "fin_1": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "fin_2": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "fin_3": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.patriot_missile.fly": {
+   "loop": true,
+   "animation_length": 1.0,
+   "bones": {
+    "missile": {
+     "rotation": {
+      "0": [
+       0,
+       0,
+       0
+      ],
+      "1.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  }
+ }
+}

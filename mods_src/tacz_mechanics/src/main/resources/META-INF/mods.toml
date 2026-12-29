@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+issueTrackerURL=""
+
+[[mods]]
+modId="tacz_mechanics"
+version="0.1.0"
+displayName="TaCZ Mechanics"
+authors="Liko"
+description='''Lean, Crawl, Sit, Suppression, Distant gun sounds, FreeAim mechanics for TaCZ.'''
+
+[[dependencies.tacz_mechanics]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tacz_mechanics]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.tacz_mechanics]]
+modId="tacz"
+mandatory=true
+versionRange="[1.1.8-hotfix,)"
+ordering="NONE"
+side="BOTH"

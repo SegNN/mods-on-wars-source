@@ -1,0 +1,56 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.iskander_missile",
+    "texture_width": 256,
+    "texture_height": 256,
+    "visible_bounds_width": 9,
+    "visible_bounds_height": 3,
+    "visible_bounds_offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "iskander_missile",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "missile",
+     "parent": "iskander_missile",
+     "pivot": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "nozzle",
+     "parent": "missile",
+     "pivot": [
+      0.0,
+      0.0,
+      58.0
+     ]
+    }
+   ]
+  }
+ ]
+}

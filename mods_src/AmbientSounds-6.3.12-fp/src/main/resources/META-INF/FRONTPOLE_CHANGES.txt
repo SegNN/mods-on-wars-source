@@ -1,0 +1,3 @@
+FrontPole build of AmbientSounds 6.3.12 by CreativeMD (LGPL-3.0, https://github.com/CreativeMD/AmbientSounds).
+Changed 2026-12-11: every sound re-encoded to mono 32 kHz Ogg Vorbis q1 to make the jar smaller. Code and sound list unchanged.
+Changed 2026-12-12 (fpsvo winter: every biome reads -0.5): regions forest, grass, plains, taiga, ocean, beach play down to temperature -5; the crow of forest.cold twice as often.

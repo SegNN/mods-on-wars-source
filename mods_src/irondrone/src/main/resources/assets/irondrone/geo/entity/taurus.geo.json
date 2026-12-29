@@ -1,0 +1,141 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.taurus",
+    "texture_width": 512,
+    "texture_height": 256,
+    "visible_bounds_width": 4,
+    "visible_bounds_height": 2,
+    "visible_bounds_offset": [
+     0,
+     0.6666666666666666,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      9.5,
+      0.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.0,
+        16.0,
+        -12.0
+       ],
+       "size": [
+        6.0,
+        1.0,
+        34.0
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          483,
+          140
+         ],
+         "uv_size": [
+          12,
+          2
+         ]
+        },
+        "east": {
+         "uv": [
+          187,
+          140
+         ],
+         "uv_size": [
+          68,
+          2
+         ]
+        },
+        "south": {
+         "uv": [
+          497,
+          140
+         ],
+         "uv_size": [
+          12,
+          2
+         ]
+        },
+        "west": {
+         "uv": [
+          257,
+          140
+         ],
+         "uv_size": [
+          68,
+          2
+         ]
+        },
+        "up": {
+         "uv": [
+          13,
+          69
+         ],
+         "uv_size": [
+          -12,
+          -68
+         ]
+        },
+        "down": {
+         "uv": [
+          27,
+          69
+         ],
+         "uv_size": [
+          -12,
+          -68
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "wing_right",
+     "parent": "root",
+     "pivot": [
+      -4.5,
+      16.0,
+      0.0
+     ]
+    },
+    {
+     "name": "wing_left",
+     "parent": "root",
+     "pivot": [
+      4.5,
+      16.0,
+      0.0
+     ]
+    },
+    {
+     "name": "exhaust",
+     "parent": "root",
+     "pivot": [
+      0.0,
+      9.5,
+      46.1
+     ]
+    }
+   ]
+  }
+ ]
+}

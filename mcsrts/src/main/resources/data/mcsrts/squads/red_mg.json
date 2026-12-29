@@ -1,0 +1,9 @@
+// RTS squad: red mg. The weapon decides the role.
+{
+  "Side": "red",
+  "Members": [
+    {"Weapon": "mcsp:pkm", "Skin": "mcsrts:textures/entity/squad/enemy_gunner.png", "Count": 2, "AimErrorDeg": 2.0},
+    {"Weapon": "mcsp:ak74", "Skin": "mcsrts:textures/entity/squad/enemy_soldier.png", "Count": 1},
+    {"Weapon": "mcsp:aks74u", "Skin": "mcsrts:textures/entity/squad/enemy_soldier.png", "Count": 1}
+  ]
+}

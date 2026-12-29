@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "All rights reserved"
+
+[[mods]]
+modId = "fpfarsight"
+version = "1.0.0"
+displayName = "FrontPole Far Sight"
+description = "Игроки видны дальше прорисовки чанков: сервер присылает их дальше, клиент рисует и двигает их и там, где чанки не загружены. Пули TACZ долетают до дальних игроков."
+# Каждая сторона работает сама по себе (без мода у клиента сервер просто шлёт игроков дальше; без мода на сервере
+# клиенту дальних игроков не пришлют), поэтому версию у другой стороны не проверяем.
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.fpfarsight]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.fpfarsight]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.20.2)"
+ordering = "NONE"
+side = "BOTH"

@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.irondrone.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CreativeTabOrderMixin",
+    "ExplosionAccessor",
+    "ExplosionRaysMixin",
+    "LevelPartsMixin",
+    "ServerPlayerCameraMixin",
+    "VehicleMoveMixin"
+  ],
+  "client": [
+    "CameraMixin",
+    "ChannelAccessor",
+    "ClientLevelMixin",
+    "EntityRendererMixin",
+    "GeoQuadMixin",
+    "GameRendererMixin",
+    "HumanoidModelMixin",
+    "LevelRendererMixin",
+    "LightTextureMixin",
+    "ParticleEngineAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,48 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="mcsrts"
+version="0.1.0-beta"
+displayName="MCSP RTS"
+authors="Imperator_Shlepa"
+logoFile="mcsrts_logo.png"
+description='''BETA 0.1.0
+RTS-режим для ботов MCS: вид командира, отряды, приказы, тактики штурма, укрепления и игра против компьютера.
+RTS mode for MCS squad bots: top-down camera, squads, orders, assault tactics, fortifications and a game against the computer.'''
+
+[[dependencies.mcsrts]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.mcsrts]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.mcsrts]]
+modId="mcs"
+mandatory=true
+versionRange="[1.0.0-beta.25,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.mcsrts]]
+modId="mcsp"
+mandatory=true
+versionRange="[0.1.0-beta.25,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.mcsrts]]
+modId="ragdollquista"
+mandatory=false
+versionRange="[0.1.0,)"
+ordering="AFTER"
+side="BOTH"

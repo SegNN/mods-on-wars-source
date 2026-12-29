@@ -1,0 +1,20 @@
+{
+  "item.allah.c4": "C4 Charge",
+  "item.allah.nokia": "Nokia Detonator",
+  "item.allah.armor_smertnika": "Suicide Vest",
+  "item.allah.tab_icon": "Tab Icon",
+  "creativetab.allah.main": "C4 and Nokia",
+  "tooltip.allah.hold_shift": "[Hold SHIFT for usage]",
+  "tooltip.allah.c4_usage_1": "Right-click to throw C4 onto a surface or vehicle.",
+  "tooltip.allah.c4_usage_2": "Detonate with Nokia or a nearby explosion.",
+  "tooltip.allah.c4_usage_3": "Hold Shift + right-click for 5 seconds to retrieve.",
+  "hud.allah.disarming": "Disarming: %s sec.",
+  "tooltip.allah.nokia_usage_1": "Right-click to activate your C4 and suicide vest.",
+  "tooltip.allah.nokia_usage_2": "Right-click a connected vest wearer to detonate it after 3 seconds.",
+  "tooltip.allah.nokia_usage_3": "Shift + right-click a vest wearer for 7 seconds to remove it.",
+  "tooltip.allah.nokia_usage_4": "Left-click a vest wearer to connect or disconnect the Nokia.",
+  "message.allah.nokia_connected": "Nokia connected",
+  "message.allah.nokia_disconnected": "Nokia disconnected",
+  "message.allah.nokia_not_connected": "This Nokia is not connected to the vest",
+  "hud.allah.vest_disarming": "Vest removal: %s sec."
+}

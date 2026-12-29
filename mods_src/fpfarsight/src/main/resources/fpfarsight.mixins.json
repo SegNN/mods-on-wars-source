@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "store.frontpolemc.farsight.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "fpfarsight.refmap.json",
+  "mixins": [
+    "TrackedEntityMixin"
+  ],
+  "client": [
+    "EntityRenderDistanceMixin",
+    "LevelRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

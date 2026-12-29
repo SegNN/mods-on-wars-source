@@ -1,0 +1,125 @@
+{
+	"loader": "neoforge:separate_transforms",
+	"gui_light": "front",
+	"base": {
+		"parent": "builtin/entity",
+		"display": {
+			"thirdperson_righthand": {
+				"translation": [
+					-5.37,
+					-1.582,
+					0.306
+				],
+				"rotation": [
+					38.434,
+					-4.709,
+					-0.0
+				],
+				"scale": [
+					0.25,
+					0.25,
+					0.25
+				]
+			},
+			"thirdperson_lefthand": {
+				"translation": [
+					-5.37,
+					-1.582,
+					0.306
+				],
+				"rotation": [
+					38.434,
+					-4.709,
+					-0.0
+				],
+				"scale": [
+					0.25,
+					0.25,
+					0.25
+				]
+			},
+			"firstperson_righthand": {
+				"rotation": [
+					0,
+					0,
+					0
+				],
+				"translation": [
+					0,
+					0,
+					-2
+				],
+				"scale": [
+					0.3,
+					0.3,
+					0.3
+				]
+			},
+			"firstperson_lefthand": {
+				"rotation": [
+					0,
+					0,
+					0
+				],
+				"translation": [
+					0,
+					0,
+					-2
+				],
+				"scale": [
+					0.3,
+					0.3,
+					0.3
+				]
+			},
+			"ground": {
+				"rotation": [
+					0,
+					0,
+					0
+				],
+				"translation": [
+					0,
+					2,
+					0
+				],
+				"scale": [
+					0.2,
+					0.2,
+					0.2
+				]
+			},
+			"head": {
+				"rotation": [
+					0,
+					0,
+					0
+				],
+				"translation": [
+					0,
+					0,
+					0
+				],
+				"scale": [
+					0.3,
+					0.3,
+					0.3
+				]
+			}
+		}
+	},
+	"perspectives": {
+		"gui": {
+			"parent": "minecraft:item/generated",
+			"textures": {
+				"layer0": "irondrone:item/control_tablet"
+			}
+		},
+		"fixed": {
+			"parent": "minecraft:item/generated",
+			"textures": {
+				"layer0": "irondrone:item/control_tablet"
+			}
+		}
+	}
+}

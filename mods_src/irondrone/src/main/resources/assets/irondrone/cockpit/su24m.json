@@ -1,0 +1,28 @@
+{
+  "texel": 0.33333,
+  "stick": [12, 11],
+  "yoke": 0,
+  "dials": [
+    {"kind": "adi", "read": "attitude", "x": -4.833, "y": 48.191, "r": 5, "z": -99},
+    {"kind": "hsi", "read": "heading", "x": -4.833, "y": 44.547, "r": 5, "z": -99},
+    {"kind": "needle", "read": "speed", "x": -8.5, "y": 48.853, "r": 3, "z": -99},
+    {"kind": "two", "read": "altitude", "x": -8.5, "y": 46.203, "r": 3, "z": -99},
+    {"kind": "needle", "read": "climb", "x": -8.5, "y": 43.553, "r": 3, "z": -99},
+    {"kind": "needle", "read": "rpm1", "x": -0.833, "y": 49.184, "r": 3, "z": -99},
+    {"kind": "needle", "read": "rpm2", "x": 1.5, "y": 49.184, "r": 3, "z": -99},
+    {"kind": "needle", "read": "temp1", "x": -0.833, "y": 46.866, "r": 3, "z": -99},
+    {"kind": "needle", "read": "temp2", "x": 1.5, "y": 46.866, "r": 3, "z": -99},
+    {"kind": "needle", "read": "sweep", "x": -0.833, "y": 44.547, "r": 3, "z": -99},
+    {"kind": "needle", "read": "hydraulics", "x": 1.5, "y": 44.547, "r": 3, "z": -99},
+    {"kind": "lamp", "read": "stall", "x": -1.333, "y": 50.841, "w": 2, "h": 1, "tint": "a", "z": -99},
+    {"kind": "lamp", "read": "fire", "x": -0.333, "y": 50.841, "w": 2, "h": 1, "tint": "r", "z": -99},
+    {"kind": "lamp", "read": "missile", "x": 0.667, "y": 50.841, "w": 2, "h": 1, "tint": "r", "z": -99},
+    {"kind": "lamp", "read": "burner", "x": 1.667, "y": 50.841, "w": 2, "h": 1, "tint": "a", "z": -99},
+    {"kind": "needle", "read": "g", "x": 8.5, "y": 49.184, "r": 2, "z": -99},
+    {"kind": "two", "read": "clock", "x": 8.5, "y": 46.866, "r": 2, "z": -99},
+    {"kind": "lamp", "read": "ready", "x": 7.667, "y": 42.559, "w": 2, "h": 1, "tint": "g", "z": -99},
+    {"kind": "lamp", "read": "low", "x": 8.667, "y": 42.559, "w": 2, "h": 1, "tint": "a", "z": -99},
+    {"kind": "screen", "read": "map", "x": 4.9, "y": 48.8, "w": 10, "h": 9, "z": -97.6},
+    {"kind": "screen", "read": "round", "x": 4.9, "y": 44.2, "w": 7, "h": 7, "z": -98.4}
+  ]
+}

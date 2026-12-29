@@ -1,0 +1,16 @@
+{
+    "vertex": "irondrone:blast_light",
+    "fragment": "irondrone:blast_light",
+    "samplers": [
+        { "name": "SceneSampler" },
+        { "name": "DepthSampler" },
+        { "name": "VolumeSampler" }
+    ],
+    "uniforms": [
+        { "name": "InvViewProj", "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "Count", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Lights", "type": "float", "count": 160, "values": [ 0.0 ] },
+        { "name": "Exposure", "type": "float", "count": 1, "values": [ 1.0 ] },
+        { "name": "CameraFrac", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] }
+    ]
+}

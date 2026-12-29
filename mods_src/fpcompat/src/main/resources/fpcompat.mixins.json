@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "store.frontpolemc.compat.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "fpcompat.refmap.json",
+  "client": [
+    "AbstractSoundInstanceMixin",
+    "ActiveProfilerMixin",
+    "EntityTurnMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -140,10 +140,10 @@ public final class BentDraw {
       float[] var9 = CORNERS;
       float[] var10 = NORMALS;
       int var11 = 0;
-      byte var12 = 0;
+      int var12 = 0;
 
       while (var11 < var0.count) {
-         byte var13 = 0;
+         int var13 = 0;
 
          for (int var14 = 0; var13 < 20; var12 += 8) {
             float var15 = (var8[var12] - var1) * var3;

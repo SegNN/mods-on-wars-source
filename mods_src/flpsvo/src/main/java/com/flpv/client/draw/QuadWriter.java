@@ -156,7 +156,7 @@ public final class QuadWriter {
       long var5 = at;
       if (kind != 2) {
          int var23 = 0;
-         byte var24 = 0;
+         int var24 = 0;
 
          for (int var25 = 0; var23 < 4; var5 += 36L) {
             corner(

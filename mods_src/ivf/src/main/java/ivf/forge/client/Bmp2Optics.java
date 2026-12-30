@@ -68,7 +68,7 @@ public final class Bmp2Optics {
             RenderSystem.disableBlend();
             RenderSystem.disableCull();
             RenderSystem.colorMask(true, true, true, true);
-            shader.safeGetUniform("ScreenSize").set(main.width, main.height);
+            shader.safeGetUniform("ScreenSize").set((float)main.width, (float)main.height);
             shader.safeGetUniform("Time").set((float)(System.nanoTime() % 1000000000000L) / 1.0E9F);
             draw(main, target, -1);
             draw(target, main, mode);
@@ -94,7 +94,7 @@ public final class Bmp2Optics {
    private static void draw(RenderTarget from, RenderTarget to, int mode) {
       to.bindWrite(true);
       shader.setSampler("SceneSampler", from.getColorTextureId());
-      shader.safeGetUniform("Mode").set(mode);
+      shader.safeGetUniform("Mode").set((float)mode);
       shader.apply();
       triangle.bind();
       triangle.draw();

@@ -182,7 +182,7 @@ final class HeadlightPost {
 
                   shader.safeGetUniform("GlowCount").set(glows);
                   shader.safeGetUniform("LightCount").set(count);
-                  shader.safeGetUniform("ScreenSize").set(main.width, main.height);
+                  shader.safeGetUniform("ScreenSize").set((float)main.width, (float)main.height);
                   float strength = (float)((Double)IvfClientConfig.HEADLIGHT_STRENGTH.get()).doubleValue();
                   float haze = hazeDensity * strength * (1.0F + 1.5F * LightScene.rain);
                   shader.safeGetUniform("Params").set(LightScene.darkness, haze, pack ? 1.0F : 0.0F, surfaceGain * strength);

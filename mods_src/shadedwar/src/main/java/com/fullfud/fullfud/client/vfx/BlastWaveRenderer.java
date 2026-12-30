@@ -192,7 +192,7 @@ public final class BlastWaveRenderer {
 
          shader.setSampler("SceneSampler", main.getColorTextureId());
          shader.setSampler("DepthSampler", main.getDepthTextureId());
-         shader.safeGetUniform("ScreenSize").set(main.width, main.height);
+         shader.safeGetUniform("ScreenSize").set((float)main.width, (float)main.height);
          shader.safeGetUniform("Proj").set(projection.m22(), projection.m32(), seconds % 600.0F);
 
          for (int i = 0; i < 4; i++) {

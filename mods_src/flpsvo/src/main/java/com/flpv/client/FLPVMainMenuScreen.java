@@ -2780,7 +2780,7 @@ public final class FLPVMainMenuScreen extends FLPVTitleBaseScreen {
    }
 
    private static int computeOutCode(double var0, double var2, double var4, double var6, double var8, double var10) {
-      byte var12 = 0;
+      int var12 = 0;
       if (var0 < var4) {
          var12 |= 1;
       } else if (var0 > var8) {

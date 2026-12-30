@@ -199,7 +199,7 @@ public final class HeatHaze {
          shader.setSampler("SourceSampler", sourceTexture);
          shader.safeGetUniform("InvViewProj").set(INV_VIEW_PROJ);
          shader.safeGetUniform("SourceCount").set(sources.size());
-         shader.safeGetUniform("ScreenSize").set(main.width, main.height);
+         shader.safeGetUniform("ScreenSize").set((float)main.width, (float)main.height);
          shader.safeGetUniform("Params").set(seconds, focal, strength(), debugNow ? 1.0F : 0.0F);
          shader.safeGetUniform("CameraPos").set((float)wrap(camera.x), (float)wrap(camera.y), (float)wrap(camera.z));
          target.bindWrite(true);

@@ -39,7 +39,7 @@ final class QuadMesh {
       Vector3f var7 = new Vector3f();
       Vector3f var8 = new Vector3f();
       float[] var9 = this.vertices;
-      byte var10 = 0;
+      int var10 = 0;
 
       for (int var11 = 0; var10 < var9.length; var11++) {
          var6.transformPosition(var9[var10], var9[var10 + 1], var9[var10 + 2], var7);

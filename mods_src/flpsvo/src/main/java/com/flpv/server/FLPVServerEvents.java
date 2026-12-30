@@ -3044,8 +3044,8 @@ public final class FLPVServerEvents {
 
                   if (++scoreAccumulatorSeconds >= 30) {
                      scoreAccumulatorSeconds = 0;
-                     byte var91 = 0;
-                     byte var98 = 0;
+                     int var91 = 0;
+                     int var98 = 0;
 
                      for (CapturePoint var109 : FLPVServerPoints.all()) {
                         if (var109.owner() == CapturePoint.Owner.RED) {

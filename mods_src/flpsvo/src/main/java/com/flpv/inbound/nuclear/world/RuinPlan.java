@@ -467,7 +467,7 @@ public final class RuinPlan {
    }
 
    public int neighbourRadius(ServerLevel var1, LevelChunk var2) {
-      byte var3 = 0;
+      int var3 = 0;
       MutableBlockPos var4 = new MutableBlockPos();
       int var5 = var2.getPos().getMinBlockX();
       int var6 = var2.getPos().getMinBlockZ();

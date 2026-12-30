@@ -237,7 +237,7 @@ final class ForgeModelDraw {
       }
 
       RenderSystem.setupShaderLights(shader);
-      shader.safeGetUniform("LightCoords").set(packedLight & 65535, packedLight >>> 16 & 65535);
+      shader.safeGetUniform("LightCoords").set((float)(packedLight & 65535), (float)(packedLight >>> 16 & 65535));
       shader.safeGetUniform("Emissive").set(material.emissive() ? 1.0F : 0.0F);
       shader.safeGetUniform("Preview").set(preview ? 1.0F : 0.0F);
       shader.safeGetUniform("AlphaCutoff").set(material.pass() == RenderAssembly.Pass.TRANSLUCENT ? 0.001F : 0.1F);

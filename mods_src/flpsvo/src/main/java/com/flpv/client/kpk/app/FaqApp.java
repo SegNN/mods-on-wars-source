@@ -832,7 +832,7 @@ public final class FaqApp extends StyledApp {
          if (var8.isEmpty()) {
             var3 += 13.0F;
          } else {
-            byte var9 = 0;
+            int var9 = 0;
             String var10 = null;
             float var11 = 0.0F;
             if (!var8.startsWith("•") && !var8.startsWith("- ")) {

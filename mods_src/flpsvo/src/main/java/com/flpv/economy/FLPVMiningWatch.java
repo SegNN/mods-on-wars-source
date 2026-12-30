@@ -37,8 +37,8 @@ public final class FLPVMiningWatch {
    }
 
    public static FLPVMiningWatch.Result analyze(FLPVMiningWatch.Trace var0, FLPVMiningConfig.AntiBot var1) {
-      byte var2 = 0;
-      byte var3 = 0;
+      int var2 = 0;
+      int var3 = 0;
       StringBuilder var4 = new StringBuilder();
       double var5 = Double.NaN;
       int var7 = var0.hits;

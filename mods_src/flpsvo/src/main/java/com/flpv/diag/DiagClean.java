@@ -60,7 +60,7 @@ public final class DiagClean {
       StringBuilder var2 = new StringBuilder();
       StringBuilder var3 = new StringBuilder();
       StringBuilder var4 = new StringBuilder();
-      byte var5 = 0;
+      int var5 = 0;
       int var6 = 0;
 
       for (String var8 : var0) {

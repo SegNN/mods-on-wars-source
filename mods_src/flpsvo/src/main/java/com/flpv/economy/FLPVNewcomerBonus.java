@@ -190,7 +190,7 @@ public final class FLPVNewcomerBonus {
          save();
       }
 
-      byte var7 = 0;
+      int var7 = 0;
       String var8 = "Бонус новобранца: +" + var1 + " $" + (var7 > 0 ? " и +" + var7 + " троф." : "");
       announce(var0, "§6§l" + var8 + " §7(один раз за вайп)", "§6" + var8, "§fдобро пожаловать на фронт", "Бонус новобранца", var1);
       return var1;

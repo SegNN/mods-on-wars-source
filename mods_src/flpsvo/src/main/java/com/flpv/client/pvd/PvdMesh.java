@@ -197,7 +197,7 @@ public final class PvdMesh {
             Matrix3f var20 = var1.last().normal().mul(var18.now.get3x3(N), N);
             float[] var21 = var18.at;
             int var22 = 0;
-            byte var23 = 0;
+            int var23 = 0;
 
             for (int var24 = var18.upTo[var12]; var22 < var24; var23 += 23) {
                if (var5 == Float.MAX_VALUE
@@ -240,7 +240,7 @@ public final class PvdMesh {
                      }
 
                      if (!var13) {
-                        byte var43 = 0;
+                        int var43 = 0;
 
                         for (int var37 = 0; var43 < 20; var37++) {
                            var2.vertex(

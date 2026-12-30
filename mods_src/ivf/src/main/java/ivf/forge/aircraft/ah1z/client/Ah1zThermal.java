@@ -476,7 +476,7 @@ public final class Ah1zThermal {
       shader.setSampler("HeatSampler", heat.getColorTextureId());
       shader.setSampler("DepthSampler", heat.getDepthTextureId());
       shader.setSampler("TerrainSampler", ThermalTerrain.texture());
-      shader.safeGetUniform("SensorSize").set(sensor.width, sensor.height);
+      shader.safeGetUniform("SensorSize").set((float)sensor.width, (float)sensor.height);
       shader.safeGetUniform("InverseProjection").set(inverseProjection);
       shader.safeGetUniform("InverseView").set(inverseView);
       Minecraft mc = Minecraft.getInstance();
@@ -497,7 +497,7 @@ public final class Ah1zThermal {
    private static void show(RenderTarget main, int mode) {
       main.bindWrite(true);
       displayShader.setSampler("SensorSampler", sensor.getColorTextureId());
-      displayShader.safeGetUniform("Mode").set(mode);
+      displayShader.safeGetUniform("Mode").set((float)mode);
       displayShader.apply();
       triangle.bind();
       triangle.draw();

@@ -246,7 +246,7 @@ public final class DustModel {
          }
 
          double var20 = var16;
-         byte var22 = 0;
+         int var22 = 0;
 
          for (int var23 = 0; var23 < 60 && var16 - var12 > 0.001 * var16; var23++) {
             var20 = var16 - var18 * (var16 - var12) / (var18 - var14);

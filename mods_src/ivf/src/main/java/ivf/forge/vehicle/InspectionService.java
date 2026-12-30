@@ -346,6 +346,7 @@ public final class InspectionService {
          return VehicleInteraction.target(v, p, false) != null;
       } else if (part >= 0 && part < HumveeDamage.Part.values().length && !(Math.abs(v.rig().speed()) > 0.3)) {
          HumveeDamage.Part module = HumveeDamage.Part.values()[part];
+         if (!ru.front.field.Service.can(p, v, module)) return false;
          Vec3 anchor = HumveeInspectionLayout.anchor(v.variant(), module);
          InspectionService.Grant grant = GRANTS.get(p.getUUID());
          if (anchor != null
@@ -443,7 +444,11 @@ public final class InspectionService {
                            cancel(s.player);
                            s.player.displayClientMessage(Component.translatable("message.ivf.repair_materials", new Object[]{cost}), true);
                         } else {
+                           net.minecraft.world.item.Item replacement = ru.front.field.Service.replacement(s.vehicle, part);
+                           ru.front.field.ScrapWheel.preserve(s.vehicle, part);
                            VehicleWorld.get(level).repair(s.vehicle, part);
+                           ru.front.field.Service.consume(s.player, replacement);
+                           ru.front.field.Fleet.serviced(s.vehicle, part, 1.0);
                            if (!s.player.getAbilities().instabuild) {
                               consume(s.player, cost);
                            }

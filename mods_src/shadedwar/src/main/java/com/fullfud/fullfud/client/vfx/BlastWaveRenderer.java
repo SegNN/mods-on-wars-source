@@ -28,7 +28,7 @@ import org.lwjgl.opengl.GL30;
 public final class BlastWaveRenderer {
    private static final int MAX_WAVES = 4;
    private static final float LIFE_SECONDS = 2.6F;
-   private static final float RING_SECONDS = 0.65F;
+   private static final float RING_SECONDS = 0.21F;
    private static final BlastWaveRenderer.Wave[] WAVES = new BlastWaveRenderer.Wave[4];
    private static final BufferBuilder BUFFER = new BufferBuilder(256);
    private static final Vector4f CLIP = new Vector4f();
@@ -120,8 +120,8 @@ public final class BlastWaveRenderer {
                            if (CLIP.w > 0.3F) {
                               float cx = (CLIP.x / CLIP.w * 0.5F + 0.5F) * main.width;
                               float cy = (CLIP.y / CLIP.w * 0.5F + 0.5F) * main.height;
-                              float ring = age < 0.65F ? w.radius * 2.2F * (float)Math.pow(age / 0.65F, 0.4) : 0.0F;
-                              float ringStrength = age < 0.65F ? (1.0F - age / 0.65F) * 1.3F : 0.0F;
+                              float ring = age < 0.21F ? w.radius * 2.2F * (float)Math.pow(age / 0.21F, 0.4) : 0.0F;
+                              float ringStrength = age < 0.21F ? (1.0F - age / 0.21F) * 1.3F : 0.0F;
                               float hazeRadius = w.radius * (0.9F + age * 0.35F);
                               float hazeIn = Math.min(1.0F, age / 0.15F);
                               float hazeStrength = hazeIn * (float)Math.pow(1.0F - age / 2.6F, 1.6);

@@ -187,42 +187,307 @@ public final class DroneParticleManager {
                Entity receiver = minecraft.getCameraEntity();
                Vec3 listenerPosition = receiver != null && mainCamera.getEntity() != receiver ? receiver.getEyePosition() : mainCamera.getPosition();
                BlastAcoustics.onBlast(x, y, z, matType, profile);
-               BlastFlashRenderer.trigger(explosionLightPosition(new Vec3(x, y, z), normalizedImpactNormal(nx, ny, nz), profile), profile.nominalChargeKg());
-               if (!(listenerPosition.distanceToSqr(new Vec3(x, y, z)) > 262144.0)) {
-                  ShahedClientHandler.onExplosion(x, y, z, 32.0);
-                  AtmosphericSkyGlow.triggerFlash(x, y, z, profile.visualScale(), profile.flamingo() ? 110 : (profile.heavy() ? 75 : 48));
-                  BlastWaveRenderer.trigger(new Vec3(x, y, z), profile.haloRadius() * 0.4F);
-                  List<DroneParticleManager.ExplosionParticle> particles = new ArrayList<>(profile.particleBudget());
-                  if (IvfBlast.draw(minecraft.level, x, y, z, expType, isAirburst(nx, ny, nz))) {
-                     Vec3 center = new Vec3(x, y, z);
-                     Vec3 normal = normalizedImpactNormal(nx, ny, nz);
-                     spawnSparkShrapnel(particles, center, normal, isAirburst(nx, ny, nz), matType, profile, particleDensity());
-
-                     for (DroneParticleManager.ExplosionParticle particle : particles) {
-                        particle.blastParticle = true;
-                     }
-
-                     registerExplosionLights(center, normal, matType, profile);
-                     enqueueParticles(particles);
-                  } else if (expType == 5) {
-                     spawnRpgImpact(new Vec3(x, y, z), normalizedImpactNormal(nx, ny, nz), matType);
-                  } else {
-                     if (spawnLayeredExplosion(particles, x, y, z, nx, ny, nz, matType, profile)) {
-                        deformByDetonationAngle(
-                           particles,
-                           new Vec3(x, y, z),
-                           normalizedImpactNormal(nx, ny, nz),
-                           isAirburst(nx, ny, nz),
-                           packet.dirX(),
-                           packet.dirY(),
-                           packet.dirZ()
-                        );
-                        enqueueParticles(particles);
-                     }
-                  }
+               if (listenerPosition.distanceToSqr(new Vec3(x,y,z))<=262144.0) ShahedClientHandler.onExplosion(x,y,z,32.0);
+               if (ru.front.field.client.FieldBlast.begin(ru.front.field.client.FieldBlast.DRONE,x,y,z)) {
+                  Vec3 origin = new Vec3(x,y,z);
+                  Vec3 normal = normalizedImpactNormal(nx,ny,nz);
+                  double visual = 5*Math.pow(profile.visualScale()/1.1F,3);
+                  fieldEffect(origin,visual,normal,matType,false,false,0,true,true,packet);
                }
             }
          }
+      }
+   }
+
+   public static int fieldCount(){
+      synchronized(PARTICLES){
+         int active=0;
+         for(ExplosionParticle element:PARTICLES)if(element.blastParticle)active++;
+         return active;
+      }
+   }
+
+   /** Дорожная пыль. Занимает максимум часть бюджета, чтобы оставить место для взрыва. */
+   /** Отдельный короткий выхлоп, без подсветки огня. Общий бюджет оставляет место авариям. */
+   public static boolean fieldExhaust(Vec3 at,Vec3 v,Vec3 normal,boolean tracked,double load){
+      Minecraft mc=Minecraft.getInstance();
+      if(mc.level==null||mc.player==null||mc.isPaused())return false;
+      double d=mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(at);
+      if(d>88*88||d>42*42&&RANDOM.nextFloat()>.27F)return false;
+      if(fieldCount()>=ru.front.field.FieldDynamics.PARTICLES.get()*.31||RANDOM.nextFloat()>particleDensity())return false;
+      float throttle=(float)Mth.clamp(load,0,1);
+      float color=(tracked?.25F:.35F)-.11F*throttle+RANDOM.nextFloat()*.07F;
+      float size=(tracked?.58F:.38F)+.34F*throttle;
+      float opacity=(tracked?.245F:.156F)+throttle*.145F;
+      double speed=.036+throttle*.079;
+      ExplosionParticle p=new ExplosionParticle(at.x,at.y,at.z,
+         v.x*.45+normal.x*speed,v.y*.36+normal.y*speed+.019+RANDOM.nextDouble()*.016,v.z*.45+normal.z*speed,
+         size*.20F,size,opacity,0F,color,color+.01F,color+.022F,
+         RANDOM.nextFloat()*6.28F,(RANDOM.nextFloat()-.5F)*.044F,
+         0,14+RANDOM.nextInt(tracked?16:9),-.0007F,.923F,false,false,ParticleOrientation.BILLBOARD,BlendMode.ALPHA,
+         TEX_SMOKE_CLUSTERS[RANDOM.nextInt(TEX_SMOKE_CLUSTERS.length)],null,1,0F,1F,0F);
+      p.blastParticle=true;p.fieldMaterial=5;p.litFactor=.36F;p.fadeInTicks=2;
+      p.alphaGamma=1.02F;p.windFactor=.34F;p.renderDistance=88F;
+      enqueueParticles(java.util.List.of(p));
+      return true;
+   }
+
+   public static boolean fieldTrail(Vec3 at,Vec3 v,int tint,boolean track,double slip){
+      Minecraft mc=Minecraft.getInstance();
+      if(mc.level==null||mc.player==null||mc.isPaused())return false;
+      double d=mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(at);
+      if(d>112*112||d>52*52&&RANDOM.nextFloat()>.28F)return false;
+      double speed=v.horizontalDistance();
+      if(speed<.015||fieldCount()>=ru.front.field.FieldDynamics.PARTICLES.get()*.46)return false;
+      float amount=(float)Mth.clamp(speed*1.72+Math.abs(slip)*.003,.12,.95);
+      if(RANDOM.nextFloat()>(.48F+amount)*particleDensity())return false;
+      float base=track?.46F:.29F;
+      float color=(.88F+RANDOM.nextFloat()*.13F);
+      float r=(.43F+.25F*((tint>>16)&255)/255F)*color;
+      float g=(.34F+.19F*((tint>>8)&255)/255F)*color;
+      float b=(.26F+.22F*(tint&255)/255F)*color;
+      ExplosionParticle p=new ExplosionParticle(at.x,at.y+.03,at.z,
+         -v.x*.095+(RANDOM.nextDouble()-.5)*.063,.014+.027*amount,-v.z*.095+(RANDOM.nextDouble()-.5)*.063,
+         base*.72F,base*(2.8F+1.86F*amount),.18F+.20F*amount,.0F,r,g,b,RANDOM.nextFloat()*6.28F,
+         (RANDOM.nextFloat()-.5F)*.05F,0,17+RANDOM.nextInt(19),-.00012F,.939F,false,false,ParticleOrientation.BILLBOARD,BlendMode.ALPHA,
+         TEX_SMOKE_CLUSTERS[RANDOM.nextInt(TEX_SMOKE_CLUSTERS.length)],null,1,0F,1F,0F);
+      p.blastParticle=true;p.fieldMaterial=3;p.alphaGamma=1.18F;p.fadeInTicks=3;p.litFactor=.36F;
+      p.windFactor=.51F;p.renderDistance=112F;
+      enqueueParticles(java.util.List.of(p));
+      return true;
+   }
+
+   /** Летящие осколки стёкол и искры. Общий предел учитывает и их, и дым. */
+   public static void fieldChips(Vec3 at,double radius,int count,boolean glass){
+      Minecraft mc=Minecraft.getInstance();
+      if(mc.level==null||mc.player==null||mc.isPaused())return;
+      double d=mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(at);
+      if(d>96*96)return;
+      int n=Math.min(Math.min(count,18),ru.front.field.FieldDynamics.PARTICLES.get()-fieldCount());
+      if(n<1)return;
+      radius=Mth.clamp(radius,.02,1.3);
+      float density=Math.min(1F,particleDensity()*(d>42*42?.34F:1F));
+      List<ExplosionParticle> local=new ArrayList<>(n);
+      for(int i=0;i<n;i++){
+         if(RANDOM.nextFloat()>density)continue;
+         double a=RANDOM.nextDouble()*Math.PI*2, r=Math.sqrt(RANDOM.nextDouble())*radius;
+         double dx=Math.cos(a),dz=Math.sin(a), speed=(glass?.07:.15)+RANDOM.nextDouble()*(glass?.22:.29);
+         float size=(glass?.065F:.092F)+RANDOM.nextFloat()*(glass?.095F:.138F);
+         var p=new ExplosionParticle(at.x+dx*r,at.y+(RANDOM.nextDouble()-.25)*radius,at.z+dz*r,
+            dx*speed,.045+RANDOM.nextDouble()*.24,dz*speed,size,size*.41F,glass?.78F:.98F,0F,
+            glass?.67F:1F,glass?.85F:.62F,glass?.96F:.18F,
+            RANDOM.nextFloat()*6.28F,(RANDOM.nextFloat()-.5F)*.81F,0,9+RANDOM.nextInt(14),.026F,.97F,
+            false,false,ParticleOrientation.BILLBOARD,glass?BlendMode.ALPHA:BlendMode.ADDITIVE,TEX_SPARK_FRAMES[0],null,1,0F,1F,0F);
+         p.blastParticle=true;p.fieldBounces=1;p.fieldMaterial=glass?6:7;p.litFactor=.12F;p.renderDistance=96F;
+         local.add(p);
+      }
+      enqueueParticles(local);
+   }
+
+   /** Тлеющий двигатель и горящий остов используют тот же материал, но без повторных детонаций. */
+   public static void fieldEngine(Vec3 at,Vec3 v,int smoke,boolean burning,boolean ammo){
+      Minecraft mc=Minecraft.getInstance();
+      if(mc.level==null||mc.player==null||mc.isPaused())return;
+      double d=mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(at);
+      if(d>512*512||d>48*48&&RANDOM.nextFloat()>(d>132*132?.14F:.46F))return;
+      float quality=particleDensity();
+      boolean fire=burning||ammo;
+      boolean gas=fire||smoke>=2;
+      if(!gas&&(smoke==0||RANDOM.nextFloat()>.35*quality))return;
+      int limit=ru.front.field.FieldDynamics.PARTICLES.get(), room=limit-fieldCount();
+      if(room<1)return;
+      List<ExplosionParticle> local=new ArrayList<>(2);
+      if(fire){
+         float f=ammo?1.32F:.86F;
+         ExplosionParticle p=new ExplosionParticle(at.x,at.y+.1,at.z,
+            v.x*.66+(RANDOM.nextDouble()-.5)*.032,v.y*.72+.054+RANDOM.nextDouble()*.035,v.z*.66+(RANDOM.nextDouble()-.5)*.032,
+            f*.52F,f*(.73F+RANDOM.nextFloat()*.37F),.88F,.0F,1F,.45F,.04F,
+            RANDOM.nextFloat()*6.28F,.032F,0,9+RANDOM.nextInt(9),-.0016F,.956F,false,false,ParticleOrientation.BILLBOARD,
+            RANDOM.nextInt(5)==0?BlendMode.ADDITIVE:BlendMode.ALPHA,
+            null,TEX_FIRE_FRAMES,2,0F,1F,0F);
+         p.blastParticle=true;p.fieldMaterial=1;p.scaleGamma=.54F;p.alphaGamma=1.6F;
+         local.add(p);
+      }
+      if(room>local.size()&&RANDOM.nextFloat()<(fire?.6F:1F)*Math.min(1,quality+.2F)){
+         float color=(gas?.095F:.44F)+RANDOM.nextFloat()*.083F;
+         ExplosionParticle p=new ExplosionParticle(at.x,at.y+(fire?.39:.08),at.z,
+            v.x*.81,v.y+.067+RANDOM.nextDouble()*.04,v.z*.81,
+            gas?.6F:.3F,gas?2.45F:1.28F,gas?.70F:.43F,.0F,color,color,color,
+            RANDOM.nextFloat()*6.28F,(RANDOM.nextFloat()-.5F)*.031F,
+            0,(gas?80:34)+RANDOM.nextInt(36),-.001F,.989F,false,false,ParticleOrientation.BILLBOARD,BlendMode.ALPHA,
+            TEX_SMOKE_CLUSTERS[RANDOM.nextInt(TEX_SMOKE_CLUSTERS.length)],null,1,0F,1F,0F);
+         p.blastParticle=true;p.fieldMaterial=fire?2:5;
+         p.toRed=color+.22F;p.toGreen=color+.23F;p.toBlue=color+.24F;
+         p.noiseSeed=RANDOM.nextInt();p.fadeInTicks=fire?6:3;p.windFactor=.7F;p.litFactor=.36F;
+         p.settleTicks=5;p.buoyancy=fire?.082F:.043F;p.plumeCeilingY=at.y+8;p.alphaGamma=1.19F;
+         local.add(p);
+      }
+      enqueueParticles(local);
+   }
+
+   /** Единый вход в штатный VFX-рендер. Серверный пакет, звук и события урона остаются в своих модах. */
+   public static int fieldEffect(Vec3 at,double amount,Vec3 normal,byte material,boolean fuel,boolean buried,
+                                 int late,boolean cloud,boolean hasShake) {
+      return fieldEffect(at,amount,normal,material,fuel,buried,late,cloud,hasShake,null);
+   }
+
+   private static int fieldEffect(Vec3 at,double amount,Vec3 normal,byte material,boolean fuel,boolean buried,
+                                  int late,boolean cloud,boolean hasShake,DroneExplosionPacket drone) {
+      Minecraft mc=Minecraft.getInstance();
+      if(mc.level==null || !Double.isFinite(amount+at.x+at.y+at.z) || amount<=0)return 0;
+      float kg=(float)Math.min(1000,amount);
+      float s=(float)ru.front.field.physics.BlastModel.scale(amount);
+      double distance=mc.gameRenderer.getMainCamera().getPosition().distanceTo(at);
+      if(distance>4096)return 0;
+      boolean air=normal.lengthSqr()<1.0E-4,water=material==4;
+      int limit=ru.front.field.FieldDynamics.PARTICLES.get(),active=fieldCount();
+      double quality=ru.front.field.physics.BlastModel.density(distance,active,limit);
+      int target=(int)Math.max(7,Math.min(110,(12+11*s)*quality));
+      float size=(float)Math.min(5.4,(buried?.83:1.04)*s);
+      float glare=ru.front.field.FieldDynamics.LIGHT.get().floatValue();
+      var profile=new ExplosionVisualProfile(size,target,(int)(target*(fuel?2.45:1.67)),
+          Math.max(4,target*3/4),Math.max(3,target/2),Math.max(5,target),9.2F*s,5,
+          6+14*s,(.12F+.32F*Math.min(s,2.1F))*glare,1,(byte)(kg>420?3:kg>45?2:1),kg);
+      if(late<=1){
+         if(glare>0&&amount>=.16){
+            BlastFlashRenderer.trigger(explosionLightPosition(at,normal,profile),kg);
+            AtmosphericSkyGlow.triggerFlash(at.x,at.y,at.z,profile.visualScale()*glare,profile.heavy()?62:34);
+            registerExplosionLights(at,normal,material,profile);
+         }
+         if(!hasShake&&amount>=.16)ru.front.field.client.FieldBlast.impulse(at,s);
+         if(!water&&distance<390&&amount>=.4)BlastWaveRenderer.trigger(at,profile.haloRadius()*.5F);
+      }
+      if(!cloud)return 0;
+      int capacity=Math.min(300,Math.max(0,limit-active));
+      if(capacity<6){
+         synchronized(PARTICLES){
+            int retired=0;
+            java.util.Iterator<ExplosionParticle> old=PARTICLES.iterator();
+            while(old.hasNext()&&retired<Math.max(8,limit/12)){
+               ExplosionParticle p=old.next();
+               if(p.blastParticle&&p.age>12){old.remove();retired++;}
+            }
+            capacity+=retired;
+         }
+         if(capacity<6)return 0;
+      }
+      List<ExplosionParticle> burst=new ArrayList<>(Math.min(600,profile.particleBudget()));
+      float density=particleDensity();
+      int a=0;
+      if(!water){
+         if(late<=1 && glare>0){
+            spawnFlashLayer(burst,at,normal,air,profile,density*.38F);
+            for(ExplosionParticle p:burst){p.maxAge=Math.min(5,p.maxAge);p.alpha*=.22F*glare;}
+         }
+         a=burst.size();
+         spawnFireShell(burst,at,normal,air,profile,density*.9F);
+         spawnFragmentedFireball(burst,at,normal,air,profile,density*.64F);
+         for(int i=a;i<burst.size();i++){
+            ExplosionParticle p=burst.get(i);p.fieldMaterial=1;
+            // A compact, opaque flame front against the sky, with a much fainter additive core.
+            double v=Math.sqrt(p.vx*p.vx+p.vy*p.vy+p.vz*p.vz);
+            double shrink=Math.min(.55, (.095+.14*RANDOM.nextDouble())*s/Math.max(.001,v));
+            p.vx*=shrink;p.vz*=shrink;p.vy=p.vy*shrink+.034*s;
+            if(!air){
+               double lift=(.20+RANDOM.nextDouble()*.41)*s;
+               p.y+=lift;p.prevY+=lift;p.vy=Math.max(p.vy,.045*s);
+            }
+            p.maxAge=(fuel?21:10)+RANDOM.nextInt(fuel?17:10);
+            p.scale=Math.max(p.scale,.6F*s);
+            p.toScale=Math.max(p.toScale,(1.9F+RANDOM.nextFloat()*1.75F)*s);
+            p.scaleGamma=.54F;p.alphaGamma=1.86F;p.gravity=-.004F;p.drag=.876F;
+            boolean bright=i%7==0;
+            p.blendMode=bright?BlendMode.ADDITIVE:BlendMode.ALPHA;
+            p.alpha=bright?.32F:.98F;
+            p.toAlpha=0;p.toGreen*=.56F;p.toBlue*=.27F;
+         }
+         int smoke=burst.size();
+         spawnSmokeCloud(burst,at,normal,air,profile,density);
+         applyPlumeMotion(burst,smoke,at,air,profile,false);
+         for(int i=smoke;i<burst.size();i++){
+            var p=burst.get(i);p.fieldMaterial=2;
+            p.maxAge=ru.front.field.physics.BlastModel.smokeLife(ru.front.field.FieldDynamics.SMOKE_SECONDS.get(),RANDOM.nextDouble());
+            p.fadeInTicks=9+RANDOM.nextInt(12);p.alphaGamma=1.25F;
+            float soot=.126F+RANDOM.nextFloat()*.125F;
+            p.r=soot*1.07F;p.g=soot*.98F;p.b=soot*.95F;
+            p.toRed=soot+.24F;p.toGreen=soot+.245F;p.toBlue=soot+.255F;
+            p.alpha=Math.min(.93F,Math.max(.59F,p.alpha*1.21F));p.toAlpha=0;
+            p.litFactor=.215F;p.scaleGamma=.64F;p.toScale=Math.max(p.toScale,2.1F*s);
+            p.windFactor*=.73F;p.rotVel*=.58F;p.buoyancy=Math.min(.062F,p.buoyancy*1.4F+.018F);
+            p.settleTicks=13+RANDOM.nextInt(12);
+            p.plumeCeilingY=at.y+Math.max(8,(fuel?16:12)*s)+RANDOM.nextDouble()*4;
+         }
+      }
+      if(!air){
+         int dust=burst.size();
+         spawnGroundDust(burst,at,normal,false,material,profile,density);
+         applyPlumeMotion(burst,dust,at,false,profile,true);
+         for(int i=dust;i<burst.size();i++){
+            var p=burst.get(i);p.fieldMaterial=3;
+            p.maxAge=Math.min(p.maxAge,58+RANDOM.nextInt(55));p.toAlpha=0;
+            p.windFactor*=.67F;p.buoyancy=.0005F;
+            p.plumeCeilingY=at.y+.65+RANDOM.nextDouble()*.92*Math.min(2,s);
+            if(material==6){p.r=.94F;p.g=.965F;p.b=1;p.toRed=.73F;p.toGreen=.84F;p.toBlue=.94F;}
+         }
+      }
+      int fragments=burst.size();
+      if(!air)spawnDebris(burst,at,normal,material,profile,density);
+      if(!water)spawnSparkShrapnel(burst,at,normal,air,material,profile,density);
+      int ribbons=0;
+      for(int i=fragments;i<burst.size();i++){
+         var p=burst.get(i);p.fieldMaterial=water?3:4;
+         if(i-fragments<18&&distance<128&&!water){
+            p.fieldBounces=2;
+            p.gravity=Math.max(p.gravity,.026F);
+            p.drag=Math.min(.986F,Math.max(.91F,p.drag));
+            p.stopsOnGround=false;
+            p.emitsSmoke=(i-fragments)%3==0&&ribbons++<5;
+            if(p.emitsSmoke){p.smokeEmissionIntervalTicks=2;p.maxAge=Math.max(p.maxAge,23);}
+         }
+      }
+      if(drone!=null)deformByDetonationAngle(burst,at,normal,air,drone.dirX(),drone.dirY(),drone.dirZ());
+      late=Math.max(0,Math.min(1200,late));
+      int count=burst.size();
+      if(count==0)return 0;
+      // Выборка из каждой фазы в исходном порядке при заполненном буфере, без вытеснения всей гари искрами.
+      List<ExplosionParticle> chosen=new ArrayList<>(Math.min(capacity,count));
+      for(int i=0;i<Math.min(capacity,count);i++){
+         ExplosionParticle p=burst.get(count<=capacity?i:i*count/capacity);
+         p.blastParticle=true;
+         if(p.fieldMaterial!=4||p.fieldBounces<=0)p.emitsSmoke=false;
+         if(late>0){
+            int dt=Math.max(0,late-p.delayTicks);
+            p.delayTicks=Math.max(0,p.delayTicks-late);p.age+=dt;
+            if(p.age>=p.maxAge)continue;
+            double adv=Math.min(8,dt);
+            p.x+=p.vx*adv;p.y+=p.vy*adv;p.z+=p.vz*adv;
+            if(dt>8&&p.fieldMaterial==2){p.x+=windX*(dt-8)*p.windFactor;p.y+=p.buoyancy*(dt-8);p.z+=windZ*(dt-8)*p.windFactor;}
+            p.prevX=p.x;p.prevY=p.y;p.prevZ=p.z;
+         }
+         chosen.add(p);
+      }
+      enqueueParticles(chosen);
+      return chosen.size();
+   }
+
+   /** Проверка отрезка, а не только конечного блока. Не загружаем чанки ради эффектов. */
+   private static void rebound(Level level,ExplosionParticle p){
+      if(p.fieldBounces<=0||p.age>42||!level.hasChunkAt(BlockPos.containing(p.x,p.y,p.z)))return;
+      Entity camera=Minecraft.getInstance().getCameraEntity();
+      if(camera==null)return;
+      Vec3 a=new Vec3(p.prevX,p.prevY,p.prevZ), b=new Vec3(p.x,p.y,p.z);
+      if(a.distanceToSqr(b)<.00001)return;
+      var hit=level.clip(new net.minecraft.world.level.ClipContext(a,b,net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                  net.minecraft.world.level.ClipContext.Fluid.NONE,camera));
+      if(hit.getType()==net.minecraft.world.phys.HitResult.Type.MISS)return;
+      Vec3 n=Vec3.atLowerCornerOf(hit.getDirection().getNormal());
+      Vec3 v=new Vec3(p.vx,p.vy,p.vz);
+      if(v.dot(n)>=0)return;
+      Vec3 next=v.subtract(n.scale(1.47*v.dot(n))).scale(.67);
+      Vec3 at=hit.getLocation().add(n.scale(.022));p.x=at.x;p.y=at.y;p.z=at.z;
+      p.vx=next.x;p.vy=next.y;p.vz=next.z;p.rotVel*=-.67F;
+      if(--p.fieldBounces==0||next.lengthSqr()<.005){
+         p.fieldBounces=0;p.gravity=0;p.vx=p.vy=p.vz=0;p.emitsSmoke=false;p.maxAge=Math.min(p.maxAge,p.age+5);
       }
    }
 
@@ -504,6 +769,17 @@ public final class DroneParticleManager {
          p.vz *= 0.86;
       } else {
          float t = p.age * 0.045F;
+         if(p.fieldMaterial==2||p.fieldMaterial==5){
+            float heat=1.0F-p.age/(float)Math.max(1,p.maxAge);
+            double swirl=.021*heat;
+            double vortexX=plumeNoise(p.noiseSeed+61,t*.67F)+.48*plumeNoise(p.noiseSeed+43,t*2.35F);
+            double vortexZ=plumeNoise(p.noiseSeed+57,t*.67F)+.48*plumeNoise(p.noiseSeed+11,t*2.35F);
+            p.vx=Mth.lerp(.105,p.vx,windX*p.windFactor+vortexX*swirl);
+            p.vz=Mth.lerp(.105,p.vz,windZ*p.windFactor+vortexZ*swirl);
+            p.vy=Mth.lerp(.078,p.vy,(.15+.85*heat)*p.buoyancy+.011*plumeNoise(p.noiseSeed+17,t));
+            if(!Double.isNaN(p.plumeCeilingY)&&p.y>p.plumeCeilingY)p.vy*=.74;
+            return;
+         }
          p.vx = Mth.lerp(0.08, p.vx, windX * p.windFactor + plumeNoise(p.noiseSeed, t) * 0.012);
          p.vz = Mth.lerp(0.08, p.vz, windZ * p.windFactor + plumeNoise(p.noiseSeed + 17, t) * 0.012);
          p.vy = Mth.lerp(0.08, p.vy, p.buoyancy + plumeNoise(p.noiseSeed + 41, t) * 0.008);
@@ -2413,6 +2689,7 @@ public final class DroneParticleManager {
 
    private static DroneParticleManager.MaterialPalette paletteFor(byte materialType) {
       return switch (materialType) {
+         case 6 -> new DroneParticleManager.MaterialPalette(.96F,.97F,1F,.78F,.85F,.93F);
          case 2 -> new DroneParticleManager.MaterialPalette(0.86F, 0.76F, 0.5F, 0.78F, 0.68F, 0.45F);
          case 3 -> new DroneParticleManager.MaterialPalette(0.62F, 0.64F, 0.66F, 0.52F, 0.54F, 0.56F);
          case 4 -> new DroneParticleManager.MaterialPalette(0.72F, 0.86F, 0.96F, 0.62F, 0.78F, 0.9F);
@@ -3474,6 +3751,9 @@ public final class DroneParticleManager {
             synchronized (PARTICLES) {
                if (!PARTICLES.isEmpty()) {
                   int currentCount = PARTICLES.size();
+                  int room=ru.front.field.FieldDynamics.PARTICLES.get();
+                  for(ExplosionParticle element:PARTICLES)if(element.blastParticle)room--;
+                  final int spaceForTrails=room;
                   PARTICLES.removeIf(
                      p -> {
                         if (p.delayTicks > 0) {
@@ -3486,6 +3766,7 @@ public final class DroneParticleManager {
                            p.x = p.x + p.vx;
                            p.y = p.y + p.vy;
                            p.z = p.z + p.vz;
+                           if(p.fieldBounces>0)rebound(level,p);
                            if (p.windFactor > 0.0F && p.age >= p.settleTicks) {
                               applyPlumeDrift(p);
                            } else {
@@ -3512,6 +3793,7 @@ public final class DroneParticleManager {
                            if (p.emitsSmoke
                               && p.age % Math.max(2, p.smokeEmissionIntervalTicks) == 0
                               && p.age < p.maxAge * 0.75F
+                              && (!p.blastParticle||toAdd.size()<spaceForTrails)
                               && currentCount + toAdd.size() < 2500) {
                               ResourceLocation smokeTex = TEX_SMOKE_CLUSTERS[RANDOM.nextInt(TEX_SMOKE_CLUSTERS.length)];
                               toAdd.add(
@@ -3548,8 +3830,14 @@ public final class DroneParticleManager {
                                     3
                                  )
                               );
+                              if(p.fieldMaterial==4){
+                                 ExplosionParticle trail=toAdd.get(toAdd.size()-1);
+                                 trail.blastParticle=true;trail.fieldMaterial=2;
+                                 trail.scale=.075F;trail.toScale=.42F;trail.alpha=.39F;trail.toAlpha=0;
+                                 trail.maxAge=13;trail.vy=.017;trail.windFactor=.31F;
+                                 trail.r=.32F;trail.g=.27F;trail.b=.23F;trail.litFactor=.36F;
+                              }
                            }
-
                            p.age++;
                            return p.isExpired();
                         }
@@ -3851,6 +4139,10 @@ public final class DroneParticleManager {
                      float share = DistantModelRendering.farPlaneShare(px.renderDistance);
                      float half = curScale * 0.5F * share;
                      int softUnits = soft ? softRangeUnits(px, half) : -1;
+                     if(soft && px.fieldMaterial>0){
+                        int phase=(px.fieldMaterial<<12)|Mth.clamp((int)(progress*4095),0,4095);
+                        softUnits=(softUnits&65535)|(phase<<16);
+                     }
                      if (!activeTex.equals(currentTex) || px.blendMode != currentBlend) {
                         if (isBuilding) {
                            drawParticleBatch(builder);
@@ -3860,7 +4152,10 @@ public final class DroneParticleManager {
                         if (px.blendMode != currentBlend) {
                            currentBlend = px.blendMode;
                            boolean additive = currentBlend == DroneParticleManager.BlendMode.ADDITIVE;
-                           RenderSystem.blendFunc(SourceFactor.SRC_ALPHA, additive ? DestFactor.ONE : DestFactor.ONE_MINUS_SRC_ALPHA);
+                           // The soft shader already multiplied RGB by alpha. Preserve the
+                           // resolved scene's alpha, including when Iris has just run a pass.
+                           RenderSystem.blendFuncSeparate(soft ? SourceFactor.ONE : SourceFactor.SRC_ALPHA,
+                              additive ? DestFactor.ONE : DestFactor.ONE_MINUS_SRC_ALPHA, SourceFactor.ZERO, DestFactor.ONE);
                            if (soft) {
                               setShaderFloat("Additive", additive ? 1.0F : 0.0F);
                            }
@@ -3900,7 +4195,7 @@ public final class DroneParticleManager {
                      } else {
                         poseStack.mulPose(billboardRotation);
                         if (Math.abs(px.rot) > 1.0E-4F) {
-                           poseStack.mulPose(Axis.ZP.rotation(px.rot));
+                           poseStack.mulPose(Axis.ZP.rotation(px.rot+partialTicks*px.rotVel));
                         }
 
                         appendQuad(builder, poseStack, -half, -half, 0.0F, half, half, 0.0F, false, r, g, b, a, softUnits);
@@ -3972,7 +4267,7 @@ public final class DroneParticleManager {
    ) {
       builder.vertex(pose, x, y, z).uv(u, v).color(r, g, b, a);
       if (softUnits >= 0) {
-         builder.uv2(softUnits, 0);
+         builder.uv2(softUnits & 65535, softUnits >>> 16);
       }
 
       builder.endVertex();
@@ -4605,6 +4900,7 @@ public final class DroneParticleManager {
       public boolean stopsOnGround;
       public boolean emitsSmoke;
       public boolean blastParticle;
+      public int fieldMaterial,fieldBounces;
       public int smokeEmissionIntervalTicks = 2;
       public DroneParticleManager.ParticleOrientation orientation;
       public DroneParticleManager.BlendMode blendMode;

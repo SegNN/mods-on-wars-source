@@ -256,56 +256,13 @@ public final class VehicleDamageClient {
       double var14 = var3 > 40.0 ? 0.5 : 1.0;
       EntityVehicleF_Physics var16 = vehicleOfCarrier(var1);
       RandomSource var17 = var0.level.random;
-      double var18 = var10 * 1.5 * var14;
-      int var20 = (int)var18 + (var17.nextDouble() < var18 - (int)var18 ? 1 : 0);
-
-      for (int var21 = 0; var21 < var20 && emitted < 18; var21++) {
-         Vec3 var22 = spawnPoint(var1, var16, var2, var7 ? VehicleDamageClient.Spot.HULL : VehicleDamageClient.Spot.ENGINE, var17);
-         var0.level
-            .addParticle(
-               var10 > 0.65 && var17.nextInt(3) == 0 ? ParticleTypes.CAMPFIRE_SIGNAL_SMOKE : ParticleTypes.LARGE_SMOKE,
-               var22.x,
-               var22.y,
-               var22.z,
-               (var17.nextDouble() - 0.5) * 0.01,
-               0.04 + var17.nextDouble() * 0.06,
-               (var17.nextDouble() - 0.5) * 0.01
-            );
-         emitted++;
-      }
-
-      double var26 = var12 * 1.4 * var14;
-      int var23 = (int)var26 + (var17.nextDouble() < var26 - (int)var26 ? 1 : 0);
-
-      for (int var24 = 0; var24 < var23 && emitted < 18; var24++) {
-         Vec3 var25 = spawnPoint(var1, var16, var2, VehicleDamageClient.Spot.HULL, var17);
-         var0.level
-            .addParticle(
-               ParticleTypes.FLAME,
-               var25.x,
-               var25.y,
-               var25.z,
-               (var17.nextDouble() - 0.5) * 0.01,
-               0.02 + var17.nextDouble() * 0.02,
-               (var17.nextDouble() - 0.5) * 0.01
-            );
-         emitted++;
-      }
-
-      if (var12 > 0.3 && var17.nextInt(8) == 0 && emitted < 18) {
-         Vec3 var27 = spawnPoint(var1, var16, var2, VehicleDamageClient.Spot.HULL, var17);
-         var0.level
-            .addParticle(
-               ParticleTypes.ELECTRIC_SPARK,
-               var27.x,
-               var27.y,
-               var27.z,
-               (var17.nextDouble() - 0.5) * 0.08,
-               0.05 + var17.nextDouble() * 0.08,
-               (var17.nextDouble() - 0.5) * 0.08
-            );
-         emitted++;
-      }
+      // Оставляем исходную интенсивность пожара, время остывания и привязки MTS.
+      boolean flame=var12>0 && var17.nextDouble()<Math.min(1,var12*1.52*var14);
+      if(!flame && var17.nextDouble()>=var10*var14)return;
+      Vec3 where=spawnPoint(var1,var16,var2,var7?Spot.HULL:Spot.ENGINE,var17);
+      Vec3 carry=var16==null?Vec3.ZERO:new Vec3(var16.motion.x,var16.motion.y,var16.motion.z).scale(var16.speedFactor);
+      com.fullfud.fullfud.client.particle.DroneParticleManager.fieldEngine(where,carry,var10>.58?2:1,flame,false);
+      emitted++;
    }
 
    @SubscribeEvent

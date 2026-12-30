@@ -170,21 +170,25 @@ vec4 fireFrames(vec2 uv, vec2 dx, vec2 dy, float m) {
     vec2 edge = frameInset(sqrt(max(dot(gx, gx), dot(gy, gy)))) / size;
     vec2 uv0 = clamp(origin + local - flow * m, origin + edge, origin + tile - edge);
     vec2 uv1 = clamp(next + local + flow * (1.0 - m), next + edge, next + tile - edge);
-    return mix(textureGrad(Sampler0, uv0, dx, dy), textureGrad(Sampler0, uv1, dx, dy), m);
+    // The atlas stores premultiplied colours. Work in straight colour only inside the frame.
+    vec4 raw=mix(textureGrad(Sampler0,uv0,dx,dy),textureGrad(Sampler0,uv1,dx,dy),m);
+    if(raw.a<0.0004)return raw;
+    float age=clamp((index+m)/max(frames-1.,1.),0.,1.);
+    vec2 p=local/tile*2.-1.;
+    vec3 inputRGB=raw.rgb/max(raw.a,0.001);
+    float emissive=dot(inputRGB,vec3(.39,.52,.09));
+    float warmth=clamp(emissive*1.14+.15*(1.-dot(p,p))-.31*age,0.,1.);
+    vec3 hue=mix(vec3(.096,.028,.018),vec3(.91,.18,.011),smoothstep(.06,.57,warmth));
+    hue=mix(hue,vec3(1.,.57,.108),smoothstep(.54,.91,warmth));
+    hue=mix(hue,vec3(1.,.95,.72),(1.-smoothstep(.0,.31,age))*smoothstep(.79,1.,warmth));
+    return vec4(mix(inputRGB,hue,.69)*raw.a,raw.a);
 }
 
-// Particle up close — as from the Minecraft atlas (NEAREST_MIPMAP_LINEAR): the nearest pixel of the picture and its copy half
-// the size, mixed between them; smoothed, it would come out soapy. Copies half that size or smaller (a puff of 32 pixels and less) —
-// smooth, like everything distant: the steps only shimmer there. The copy level — as in OpenGL, by derivatives.
+// Smooth gradients at every scale. The atlas already includes mip levels and edge padding.
 vec4 particle(vec2 uv, vec2 dx, vec2 dy, out float lod) {
-    vec2 size = vec2(textureSize(Sampler0, 0));
-    vec2 px = dx * size, py = dy * size;
-    lod = max(0.5 * log2(max(max(dot(px, px), dot(py, py)), 1e-12)), 0.0);
-    if (lod >= 1.0) return textureGrad(Sampler0, uv, dx, dy);
-    vec2 size1 = size * 0.5;
-    vec4 a = textureLod(Sampler0, (floor(uv * size) + 0.5) / size, 0.0);
-    vec4 b = textureLod(Sampler0, (floor(uv * size1) + 0.5) / size1, 1.0);
-    return mix(a, b, lod);
+    vec2 size=vec2(textureSize(Sampler0,0)),px=dx*size,py=dy*size;
+    lod=max(.5*log2(max(max(dot(px,px),dot(py,py)),1e-12)),0.);
+    return textureGrad(Sampler0,uv,dx,dy);
 }
 
 // Halo far/glow (tools/gen_particles.py, far_glow) at distance r from the middle in fractions of the half-size: exp(−(r/0.42)²),
@@ -249,7 +253,8 @@ void main() {
         }
         // sky tint (at night — the lilac light of the moon) — only for sky light: the vertex colour carries its brightness, and the puff's fire
         // has its own (the tint on the fire turned the dust around a ball pink at night)
-        sixLit = pow(max(FxSkyTint * sky + fire, vec3(0.0)), vec3(1.0 / 2.2));
+        float occlusion=mix(1.,.76,smoothstep(.22,.91,a.a));
+        sixLit = pow(max(FxSkyTint * sky * occlusion + fire * vec3(1.12,.96,.88), vec3(0.0)), vec3(1.0 / 2.2));
         tex = vec4(vec3(a.a), a.a);
     } else if (nearest > 0.55) {
         tex = fireFrames(texCoord0, dx, dy, opacity);
@@ -267,9 +272,7 @@ void main() {
             }
         }
     }
-    // a particle up close fainter than 0.1 is not drawn, as in the vanilla particle shader: otherwise the faint halos of puffs add up
-    // into a murky haze around the cloud. Far away (a puff smaller than 16 pixels) — without the cut: distant smoke is faint anyway
-    if (nearest > 0.75 && tex.a * opacity < 0.1 * clamp(2.0 - lod, 0.0, 1.0)) discard;
+    if(nearest>.75)tex*=smoothstep(.001,.043*clamp(2.-lod,.25,1.),tex.a*opacity);
     vec4 color = vec4(vertexColor.rgb * tex.rgb * sixLit, vertexColor.a * tex.a);
     // frame pixel (for the glow pass — larger)
     vec2 frag = gl_FragCoord.xy * FxGlowPass.y;

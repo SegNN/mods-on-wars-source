@@ -36,11 +36,11 @@ public record BlastFlashProfile(float chargeKg) {
    }
 
    public float sourceGlow(float seconds) {
-      return 1.6F * this.lightEnvelope(seconds);
+      return 1.21F * this.lightEnvelope(seconds);
    }
 
    public float sourceGlareRadius(float seconds) {
-      return this.sourceRadius(seconds) * 2.4F;
+      return this.sourceRadius(seconds) * 1.78F;
    }
 
    public float viewWeight(double distance, double facing) {
@@ -71,16 +71,16 @@ public record BlastFlashProfile(float chargeKg) {
          return 0.0F;
       } else {
          float tail = Math.max(0.0F, seconds - this.whiteHoldSeconds());
-         return (float)Math.exp(-tail / (0.1F + 0.05F * this.sizeLog())) * (1.0F - smooth(this.durationSeconds() * 0.6F, this.durationSeconds(), seconds));
+         return (float)Math.exp(-tail / (0.045F + 0.018F * this.sizeLog())) * (1.0F - smooth(this.durationSeconds() * 0.6F, this.durationSeconds(), seconds));
       }
    }
 
    public float green(float seconds) {
-      return 0.98F - 0.56F * smooth(0.08F, 0.55F, seconds);
+      return 0.98F - 0.56F * smooth(this.whiteHoldSeconds(), 0.21F, seconds);
    }
 
    public float blue(float seconds) {
-      return 0.92F - 0.82F * smooth(0.08F, 0.5F, seconds);
+      return 0.92F - 0.82F * smooth(this.whiteHoldSeconds(), 0.16F, seconds);
    }
 
    private boolean alive(float seconds) {

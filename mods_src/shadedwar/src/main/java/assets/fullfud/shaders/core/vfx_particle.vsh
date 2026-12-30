@@ -13,6 +13,8 @@ out vec2 texCoord;
 out vec4 vertexColor;
 out float vertexDistance;
 out float softRange;
+flat out int fieldKind;
+out float fieldTime;
 
 void main() {
     gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
@@ -22,4 +24,6 @@ void main() {
     // so their length is the camera distance whatever ModelViewMat holds.
     vertexDistance = length(Position);
     softRange = float(UV2.x) / 16.0;
+    fieldKind=UV2.y >> 12;
+    fieldTime=float(UV2.y & 4095)/4095.0;
 }

@@ -41,7 +41,7 @@ public final class DroneBlastWave {
    static final double TANK_MASS = 30000.0;
    private static final double ROUND_COVER = 0.35;
    private static final double MAX_SHOVE = 6.0;
-   private static final boolean SHOVE = Boolean.getBoolean("ivf.blastShove");
+   private static final boolean SHOVE = Boolean.parseBoolean(System.getProperty("ivf.blastShove","true"));
 
    private DroneBlastWave() {
    }
@@ -97,12 +97,13 @@ public final class DroneBlastWave {
             : 400.0 * share(wave, gap, heavy(v.variant()) ? 1.1 : 1.5) * (gap <= wave.full() ? 1.0 : open);
          boolean dead = points >= v.hullHealth();
          if (gap < wave.reach()) {
+            ru.front.field.Fleet.beforeBlast(v,false);
             tear(v, centre, wave, dead, open * caught, source);
             if (v.isRemoved()) {
                return true;
             }
 
-            shove(v, VehicleWorld.get(v.level()).physics(), v.rig().car().chassis(), v.variant().curbMass(), centre, wave, gap, open * caught);
+            shove(v, centre, wave, gap, open * caught,source);
          }
 
          if (VehicleExplosions.applied != null) {
@@ -138,12 +139,13 @@ public final class DroneBlastWave {
          double points = wave == FPV ? fpvPoints * v.hullScale() : v.maxHull() * share(wave, gap, tank ? 0.7 : 1.0) * (gap <= wave.full() ? 1.0 : open);
          boolean dead = points >= v.hullHealth();
          if (gap < wave.reach()) {
+            ru.front.field.Fleet.beforeBlast(v,false);
             tear(v, centre, wave, dead, open * caught, tank, source);
             if (v.isRemoved()) {
                return true;
             }
 
-            shove(v, v.assembly().owner().physics(), v.rig().hull(), v.spec().mass(), centre, wave, gap, open * caught);
+            shove(v, centre, wave, gap, open * caught,source);
          }
 
          if (VehicleExplosions.applied != null) {
@@ -230,7 +232,7 @@ public final class DroneBlastWave {
                Vec3 away = item.getValue().subtract(centre);
                Vec3 out = item.getValue().subtract(middle);
                Vec3 flat = new Vec3(away.x() + out.x() * 1.5, 0.0, away.z() + out.z() * 1.5);
-               flat = flat.lengthSquared() > 1.0E-6 ? flat.normalized() : Vec3.X;
+               flat = flat.lengthSquared() > 1.0E-6 ? flat.normalized() : Vec3.ZERO;
                Vec3 way = flat.add(new Vec3(random.nextGaussian() * 0.15, 0.45 + 0.5 * random.nextDouble(), random.nextGaussian() * 0.15)).normalized();
                v.damagePart(
                   part,
@@ -293,19 +295,17 @@ public final class DroneBlastWave {
       }
    }
 
-   private static void shove(Entity v, PhysicsWorld world, BodyHandle body, double mass, Vec3 centre, DroneBlastWave.Wave wave, double gap, double strength) {
-      if (SHOVE) {
-         double left = gap <= wave.full() ? 1.0 : Math.max(0.0, (wave.reach() - gap) / (wave.reach() - wave.full()));
-         double speed = Math.min(6.0, wave.shove() * left * left * strength / Math.max(1.0, mass));
-         if (speed > 0.05) {
-            BodyState state = world.state(body);
-            Vec3 away = state.centerOfMass().subtract(centre);
-            Vec3 flat = new Vec3(away.x(), 0.0, away.z());
-            flat = flat.lengthSquared() > 1.0E-6 ? flat.normalized() : Vec3.X;
-            Vec3 way = flat.add(new Vec3(0.0, 0.35, 0.0)).normalized();
-            world.addImpulse(body, way.multiply(speed * mass), state.centerOfMass().add(new Vec3(0.0, 0.25, 0.0)));
-         }
-      }
+   /** Единственный вход для импульса дрона из всех обработчиков IVF. */
+   static boolean shove(Entity v,Vec3 centre,Wave wave,double gap,double strength,DamageSource source) {
+      if(!SHOVE||wave==null||gap>=wave.reach()||!(strength>0))return false;
+      double left=gap<=wave.full()?1:Math.max(0,(wave.reach()-gap)/(wave.reach()-wave.full()));
+      return ru.front.field.Fleet.wave(v,centre,ru.front.field.physics.BlastModel.dronePower(wave.shove()),
+              strength*left*left,false,source);
+   }
+
+   static void fromExplosion(Entity v,Vec3 centre,Wave wave,DamageSource source) {
+      if(!SHOVE)return;
+      shove(v,centre,wave,gap(v.getBoundingBox(),ForgeGeometry.minecraft(centre)),cover(v,centre)*KitGuard.drone(v,source),source);
    }
 
    public record Wave(double full, double reach, double tear, double shove, double joules) {

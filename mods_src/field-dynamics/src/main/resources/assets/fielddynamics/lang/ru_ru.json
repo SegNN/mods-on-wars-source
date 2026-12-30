@@ -1,0 +1,18 @@
+{
+  "item.fielddynamics.field_dressing": "Полевой бинт",
+  "item.fielddynamics.field_dressing.hint": "Останавливает самое сильное кровотечение.",
+  "item.fielddynamics.splint": "Складная шина",
+  "item.fielddynamics.splint.hint": "Фиксирует один перелом. Сначала ноги.",
+  "item.fielddynamics.pain_relief": "Обезболивающее",
+  "item.fielddynamics.pain_relief.hint": "Снимает хромоту на 60 с. Для тяжёлого перелома нужна шина.",
+  "item.fielddynamics.tool_roll": "Набор инструментов",
+  "item.fielddynamics.tool_roll.hint": "Держи ПКМ на узле. Shift + ПКМ для осмотра.",
+  "item.fielddynamics.replacement_wheel": "Запасное колесо",
+  "item.fielddynamics.replacement_wheel.hint": "Для установки нужен набор инструментов или сварка.",
+  "item.fielddynamics.track_section": "Секция гусеницы",
+  "item.fielddynamics.track_section.hint": "Для замены сбитой гусеницы.",
+  "fielddynamics.use": "Удерживай ПКМ. Себе %s с, напарнику %s с.",
+  "item.fielddynamics.winch": "Эвакуационная лебёдка",
+  "item.fielddynamics.winch.hint": "Для MTS и смешанной пары. ПКМ по повреждённой машине, затем по тягачу. Shift + ПКМ снимает трос.",
+  "entity.fielddynamics.scrap_wheel": "Обломок ходовой"
+}

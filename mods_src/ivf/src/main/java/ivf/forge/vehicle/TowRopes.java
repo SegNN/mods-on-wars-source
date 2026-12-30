@@ -215,7 +215,10 @@ public final class TowRopes {
                   Vec3 pa = physics.state(ha).worldPoint(r.a.local());
                   Vec3 pb = physics.state(hb).worldPoint(r.b.local());
                   double span = pa.subtract(pb).length();
-                  if (!(span <= 8.0)) {
+                  boolean damaged=ru.front.field.Fleet.locked(ea)||ru.front.field.Fleet.locked(eb)
+                     ||ru.front.field.Service.lostRunningGear(ea)||ru.front.field.Service.lostRunningGear(eb);
+                  r.overstretched=span>8?r.overstretched+1:0;
+                  if (ru.front.field.physics.Recovery.snap(span,8.0,r.overstretched,damaged)) {
                      end(world, level, store, r, TowRopes.Ending.SNAP);
                   } else {
                      r.taut = span > r.length - 0.6;
@@ -316,6 +319,7 @@ public final class TowRopes {
          switch (why) {
             case GONE:
             case LOST:
+               if(!r.paid)break;
                ItemEntity item = new ItemEntity(
                   level, at.getX(), at.getY() + 1.0, at.getZ(), new ItemStack((ItemLike)VehicleRegistry.TOW_ROPE.get())
                );
@@ -573,6 +577,8 @@ public final class TowRopes {
                         } else {
                            if (!p.getAbilities().instabuild) {
                               p.getMainHandItem().shrink(1);
+                              var attached=store.at(v.getUUID(),side);
+                              if(attached!=null){attached.paid=true;store.setDirty();}
                            }
 
                            level.playSound(null, at.x(), at.y(), at.z(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 1.0F, 0.9F);
@@ -659,7 +665,7 @@ public final class TowRopes {
    private static void detach(VehicleWorld world, ServerLevel level, TowRopes.Store store, TowRopes.Rope r, ServerPlayer p) {
       end(world, level, store, r, TowRopes.Ending.HAND);
       level.playSound(null, p.getX(), p.getY() + 1.0, p.getZ(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.PLAYERS, 1.0F, 1.0F);
-      if (!p.getAbilities().instabuild) {
+      if (r.paid && !p.getAbilities().instabuild) {
          ItemStack stack = new ItemStack((ItemLike)VehicleRegistry.TOW_ROPE.get());
          if (!p.addItem(stack)) {
             p.drop(stack, false);
@@ -723,6 +729,28 @@ public final class TowRopes {
       } else {
          return "message.ivf.tow.cannot";
       }
+   }
+
+   /** Возвращает ровно один потраченный трос при сдаче в мастерскую.
+    * Служебные и творческие соединения не порождают предметов. */
+   public static int dock(Entity v) {
+      if(!(v.level() instanceof ServerLevel level))return 0;
+      var store=STORES.get(level);
+      if(store==null)return 0;
+      int count=0;
+      for(var rope:List.copyOf(store.ropes)){
+         if(!rope.touches(v.getUUID()))continue;
+         var lead=rope.ea==v?rope.eb:rope.ea;
+         end(VehicleWorld.find(level),level,store,rope,Ending.HAND);
+         if(rope.paid){
+            ItemStack item=new ItemStack((ItemLike)VehicleRegistry.TOW_ROPE.get());
+            if(lead==null||!(lead.getControllingPassenger() instanceof ServerPlayer p)||!p.addItem(item)){
+               if(!item.isEmpty())v.spawnAtLocation(item,1.0F);
+            }
+         }
+         count++;
+      }
+      return count;
    }
 
    public static int unlink(Entity v) {
@@ -896,6 +924,8 @@ public final class TowRopes {
       boolean live;
       boolean taut;
       int missing;
+      int overstretched;
+      boolean paid;
       long told;
       int ia = -1;
       int ib = -1;
@@ -932,6 +962,7 @@ public final class TowRopes {
          t.putDouble("BY", this.b.local().y());
          t.putDouble("BZ", this.b.local().z());
          t.putDouble("L", this.length);
+         t.putBoolean("FDConsumable",this.paid);
          return t;
       }
 
@@ -940,13 +971,15 @@ public final class TowRopes {
             Vec3 la = new Vec3(t.getDouble("AX"), t.getDouble("AY"), t.getDouble("AZ"));
             Vec3 lb = new Vec3(t.getDouble("BX"), t.getDouble("BY"), t.getDouble("BZ"));
             double l = t.getDouble("L");
-            return TowRopes.finite(la) && TowRopes.finite(lb) && !(la.length() > 20.0) && !(lb.length() > 20.0) && l > 0.0 && l <= 5.5
+            TowRopes.Rope result=TowRopes.finite(la) && TowRopes.finite(lb) && !(la.length() > 20.0) && !(lb.length() > 20.0) && l > 0.0 && l <= 5.5
                ? new TowRopes.Rope(
                   new TowRopes.End(t.getUUID("A"), t.getInt("AS") >= 0 ? 1 : -1, la),
                   new TowRopes.End(t.getUUID("B"), t.getInt("BS") >= 0 ? 1 : -1, lb),
                   l
                )
                : null;
+            if(result!=null)result.paid=!t.contains("FDConsumable")||t.getBoolean("FDConsumable");
+            return result;
          } else {
             return null;
          }

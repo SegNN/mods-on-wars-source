@@ -1,0 +1,12 @@
+/.gradle/
+/.idea/
+/build/
+/compilemods/
+/dist/
+/dist-bench/
+/logs/
+/run/
+*.bak-*
+__pycache__/
+*.pyc
+*.iml

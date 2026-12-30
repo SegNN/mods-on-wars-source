@@ -524,11 +524,39 @@ public final class VehicleParticleClient {
                }
 
                if (category.equals("body")) {
-                  kind = i >= 10 && i <= 12 ? "exhaust" : (i <= 9 ? "splash" : "blast");
+                  boolean tail=name.equals("bmp2_hull")?i>=11&&i<=14:i>=10&&i<=12;
+                  kind = tail ? "exhaust" : (i <= 9 ? "splash" : "blast");
                }
 
                int quantity = weaponLod ? weaponQuantity(d, c) : SourceParticleDefinitions.integer(d, "quantity", 0);
                if (quantity > 0 || !(step <= 0.0)) {
+                  if(kind.equals("exhaust")){
+                     long now=level.getGameTime();
+                     if(c.variables().applyAsDouble("engine_running_1")>0&&now>=emitter.nextDust.getOrDefault(key,0L)){
+                        boolean tracked=name.equals("bmp2_hull");
+                        var tip=c.origin().add(c.rotation().rotate(SourceParticleDefinitions.vector(d,"pos",Vec3.ZERO).multiply(c.scale())));
+                        var axis=c.rotation().rotate(SourceParticleDefinitions.vector(d,"initialVelocity",Vec3.X));
+                        double load=Math.max(Math.abs(c.variables().applyAsDouble("throttle")),Math.min(1,c.velocity().length()*1.7));
+                        emitter.nextDust.put(key,now+(tracked?2L:3L));
+                        if(com.fullfud.fullfud.client.particle.DroneParticleManager.fieldExhaust(mc(tip),mc(c.velocity()),mc(axis),tracked,load)){
+                           exhaustPuffs++;count(kind);sourceCount(name,i);
+                        }
+                     }
+                     continue;
+                  }
+                  if(kind.equals("dust")&&c.block()!=null&&c.state()!=null){
+                     long now=level.getGameTime();
+                     if(c.variables().applyAsDouble("ground_onground")>0&&now>=emitter.nextDust.getOrDefault(key,0L)){
+                        boolean track=name.equals("bmd4_tracklink");
+                        emitter.nextDust.put(key,now+(track?2L:3L));
+                        var at=mc(c.origin()).add(0,track?-.09:-.235,0);
+                        int tint=c.state().getMapColor(level,c.block()).col;
+                        if(com.fullfud.fullfud.client.particle.DroneParticleManager.fieldTrail(at,mc(c.velocity()),tint,track,c.variables().applyAsDouble("slip"))){
+                           count(kind);sourceCount(name,i);
+                        }
+                     }
+                     continue;
+                  }
                   if (step > 0.0 && weaponLod && SourceParticleDefinitions.bool(d, "ivfLod")) {
                      step *= Math.max(1.0, lodDistance / 80.0);
                   }
@@ -943,20 +971,8 @@ public final class VehicleParticleClient {
          if (effect.hitKind() == 4) {
             count("detachment");
             VehicleParticleClient.Context c = eventContext(effect, true);
-            List<JsonObject> ap = SourceParticleDefinitions.profile("ammo_127x108mm_ap");
-
-            for (int i : new int[]{23, 24, 28, 37}) {
-               JsonObject d = ap.get(i);
-               if (SourceParticleDefinitions.active(d, c.variables())) {
-                  for (int q = 0; q < SourceParticleDefinitions.integer(d, "quantity", 0); q++) {
-                     emit(d, c, "debris", true);
-                  }
-               }
-            }
-
-            if (HumveeDamage.Part.values()[effect.detachedPart()].wheel()) {
-               run("wheellarge", c, new VehicleParticleClient.Emitter(), "removed", "debris", true);
-            }
+            boolean wheel=HumveeDamage.Part.values()[effect.detachedPart()].wheel();
+            com.fullfud.fullfud.client.particle.DroneParticleManager.fieldChips(mc(c.origin()),wheel?.29:.19,wheel?14:7,false);
          } else {
             HumveeWeaponSystem.Weapon weapon = HumveeWeaponSystem.Weapon.byId(effect.weapon());
             if (effect.impact() && effect.explosive() && effect.hitKind() < 3 && weapon != HumveeWeaponSystem.Weapon.SMOKE) {
@@ -1839,68 +1855,15 @@ public final class VehicleParticleClient {
       Supplier<Vec3> onDeck = () -> root.worldPoint(
          deck.add(new Vec3((random.nextDouble() - 0.5) * spread.x() * 1.6, 0.0, (random.nextDouble() - 0.5) * spread.z() * 1.6))
       );
-      if (smoke == 1 && setting != ParticleStatus.MINIMAL && random.nextFloat() < 0.45F) {
-         Vec3 p = onDeck.get();
-         level.addParticle(ParticleTypes.SMOKE, p.x(), p.y(), p.z(), carry.x(), carry.y() + 0.04, carry.z());
+      if (fire) HeatHaze.fire(root.worldPoint(deck), Math.max(0.8, Math.max(spread.x(), spread.z()) * 2.0));
+      if ((fire || smoke > 0) && (setting != ParticleStatus.MINIMAL || random.nextInt(3)==0)) {
+         com.fullfud.fullfud.client.particle.DroneParticleManager.fieldEngine(mc(onDeck.get()),mc(carry),smoke,fire,false);
       }
-
-      if (smoke >= 2 || fire) {
-         for (int i = 0; i < (setting == ParticleStatus.MINIMAL ? 1 : 2); i++) {
-            Vec3 p = onDeck.get();
-            level.addParticle(
-               ParticleTypes.LARGE_SMOKE,
-               p.x(),
-               p.y(),
-               p.z(),
-               carry.x() + (random.nextDouble() - 0.5) * 0.02,
-               carry.y() + 0.06,
-               carry.z() + (random.nextDouble() - 0.5) * 0.02
-            );
-         }
-      }
-
-      if (fire) {
-         HeatHaze.fire(root.worldPoint(deck), Math.max(0.8, Math.max(spread.x(), spread.z()) * 2.0));
-
-         for (int i = 0; i < 3; i++) {
-            Vec3 p = onDeck.get();
-            level.addParticle(
-               ParticleTypes.FLAME,
-               p.x(),
-               p.y(),
-               p.z(),
-               carry.x() + (random.nextDouble() - 0.5) * 0.03,
-               carry.y() + 0.03 + random.nextDouble() * 0.03,
-               carry.z() + (random.nextDouble() - 0.5) * 0.03
-            );
-         }
-
-         if (random.nextFloat() < 0.12F) {
-            Vec3 p = onDeck.get();
-            level.addParticle(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, true, p.x(), p.y() + 0.2, p.z(), carry.x(), 0.07, carry.z());
-         }
-      }
-
       if (cookOff && stowage != null) {
          Vec3 p = root.worldPoint(stowage);
          HeatHaze.fire(p, 1.4);
-
-         for (int i = 0; i < 4; i++) {
-            level.addParticle(
-               ParticleTypes.FLAME,
-               p.x() + (random.nextDouble() - 0.5) * 0.6,
-               p.y() + 0.3 + random.nextDouble() * 0.4,
-               p.z() + (random.nextDouble() - 0.5) * 0.6,
-               carry.x() + (random.nextDouble() - 0.5) * 0.08,
-               carry.y() + 0.08 + random.nextDouble() * 0.1,
-               carry.z() + (random.nextDouble() - 0.5) * 0.08
-            );
-         }
-
+         com.fullfud.fullfud.client.particle.DroneParticleManager.fieldEngine(mc(p),mc(carry),3,true,true);
          TracerClient.cookOffBurning(p.x(), p.y() + 0.1, p.z(), Math.min(3.5, fireball * 0.4));
-         if (random.nextFloat() < 0.3F) {
-            level.addParticle(ParticleTypes.CAMPFIRE_SIGNAL_SMOKE, true, p.x(), p.y() + 0.5, p.z(), carry.x(), 0.09, carry.z());
-         }
       }
    }
 
@@ -2014,16 +1977,7 @@ public final class VehicleParticleClient {
             }
 
             for (int i = 0; i < puffs; i++) {
-               double speed = 0.015 + 0.04 * load;
-               level.addParticle(
-                  ParticleTypes.SMOKE,
-                  tip.x() + (random.nextDouble() - 0.5) * 0.02,
-                  tip.y() + (random.nextDouble() - 0.5) * 0.02,
-                  tip.z() + (random.nextDouble() - 0.5) * 0.02,
-                  carry.x() * 0.6 + out.x() * speed + (random.nextDouble() - 0.5) * 0.012,
-                  carry.y() * 0.6 + out.y() * speed + 0.006 + (random.nextDouble() - 0.5) * 0.01,
-                  carry.z() * 0.6 + out.z() * speed + (random.nextDouble() - 0.5) * 0.012
-               );
+               com.fullfud.fullfud.client.particle.DroneParticleManager.fieldExhaust(mc(tip),mc(carry),mc(out),false,load);
             }
          }
       }
@@ -2524,6 +2478,7 @@ public final class VehicleParticleClient {
 
    private static final class Emitter {
       final Map<String, Vec3> trail = new HashMap<>();
+      final Map<String, Long> nextDust = new HashMap<>();
       final Set<String> active = new HashSet<>();
       final boolean[] grounded = new boolean[4];
       int reload;

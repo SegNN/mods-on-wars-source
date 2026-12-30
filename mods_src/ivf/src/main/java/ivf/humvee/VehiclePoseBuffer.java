@@ -471,7 +471,13 @@ public final class VehiclePoseBuffer {
          b.bodies().forEach((id, sb) -> {
             BodyState sa = a.bodies().get(id);
             if (rootAhead != null && !id.equals(rootId) && !loose.contains(id) && sa != null) {
-               result.put(id, fromRoot(extrapolate(toRoot(sa, rootA), toRoot(sb, rootB), span, dt), rootAhead));
+               // A pin follows a curved route around the sprocket. Extrapolating each
+               // pad along its last tangent for 250-1000 ms makes an intact belt fly apart
+               // on packet starvation. Carry its last connected shape with the hull.
+               BodyState relative=toRoot(sb,rootB);
+               if (id.contains("/link/") || id.contains("/roller/"))
+                  result.put(id,fromRoot(relative,rootAhead));
+               else result.put(id,fromRoot(extrapolate(toRoot(sa, rootA),relative,span,dt),rootAhead));
             } else {
                result.put(id, sa == null ? sb : extrapolate(sa, sb, span, dt));
             }

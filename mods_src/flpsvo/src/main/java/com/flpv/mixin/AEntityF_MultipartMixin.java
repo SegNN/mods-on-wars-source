@@ -24,6 +24,13 @@ public abstract class AEntityF_MultipartMixin {
    @Shadow
    public List<APart> parts;
 
+   @Inject(method = {"addPartFromStack"}, at = {@At("HEAD")}, cancellable = true, require = 1, remap = false)
+   private void field$guard(minecrafttransportsimulator.mcinterface.IWrapperItemStack stack,
+           minecrafttransportsimulator.mcinterface.IWrapperPlayer player, int slot, boolean bypass, boolean align,
+           org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<APart> ci) {
+      if (player != null && ru.front.field.MtsFleet.slotLocked((AEntityF_Multipart<?>)(Object)this, slot, player)) ci.setReturnValue(null);
+   }
+
    @Inject(
       method = {"remove"},
       at = {@At("HEAD")},

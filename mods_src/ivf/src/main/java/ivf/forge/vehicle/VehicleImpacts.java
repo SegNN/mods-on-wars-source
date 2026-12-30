@@ -61,6 +61,7 @@ public final class VehicleImpacts {
    }
 
    private static void detected(Entity vehicle, ImpactWatch.Impact impact, ImpactFx.Hull hull, double kg) {
+      ru.front.field.Fleet.contact(vehicle, impact);
       int strength = ImpactFx.quantize(impact.strength());
       if (strength > 0) {
          seen++;

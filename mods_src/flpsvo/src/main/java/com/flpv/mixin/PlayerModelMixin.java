@@ -15,6 +15,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
    priority = 3000
 )
 public class PlayerModelMixin {
+   @Inject(method={"setupAnim","m_6973_"},at=@At("HEAD"),remap=false,require=0)
+   private void field$reset(LivingEntity who,float a,float b,float c,float d,float e,CallbackInfo ci){
+      ru.front.field.client.FieldClient.restore((PlayerModel<?>)(Object)this);
+   }
+
    @Inject(
       method = {"setupAnim", "m_6973_"},
       at = {@At("TAIL")},
@@ -22,6 +27,7 @@ public class PlayerModelMixin {
       require = 0
    )
    private void flpv$carry(LivingEntity var1, float var2, float var3, float var4, float var5, float var6, CallbackInfo var7) {
+      if (ru.front.field.client.FieldClient.pose((PlayerModel<?>)(Object)this, var1, var2, var3, var4)) return;
       int var8 = FLPVCarry.tier(var1.getId());
       if (var8 != 0) {
          Minecraft var9 = Minecraft.getInstance();

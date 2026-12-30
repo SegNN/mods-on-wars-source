@@ -429,6 +429,7 @@ public final class TrackedBallistics {
 
    public static void blast(Bmp2Entity entity, Vec3 origin, double joules, DamageSource source) {
       if (!entity.isRemoved() && Double.isFinite(joules) && !(joules <= 0.0)) {
+         ru.front.field.Fleet.beforeBlast(entity, false);
          HitMarks.blast(entity, origin, joules);
          PhysicsWorld world = entity.assembly().owner().physics();
          Bmp2Rig rig = entity.rig();

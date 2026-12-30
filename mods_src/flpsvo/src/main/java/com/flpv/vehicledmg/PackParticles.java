@@ -172,7 +172,7 @@ public final class PackParticles {
       var1.duration = var0.duration;
       var1.movementDuration = var0.movementDuration;
       var1.quantity = var0.quantity;
-      var1.scale = var0.scale == null ? 0.0F : (float)Math.max(var0.scale.x, Math.max(var0.scale.y, var0.scale.z));
+      var1.scale = var0.scale;
       var1.toScale = var0.toScale;
       var1.stopsOnGround = var0.stopsOnGround;
       var1.ignoreCollision = var0.ignoreCollision;
@@ -199,13 +199,8 @@ public final class PackParticles {
       var0.duration = var1.duration;
       var0.movementDuration = var1.movementDuration;
       var0.quantity = var1.quantity;
-      var0.scale = var1.scale <= 0.0F
-         ? null
-         : (
-            var0.scale == null
-               ? new Point3D(var1.scale, var1.scale, var1.scale)
-               : new Point3D(Math.min(var0.scale.x, var1.scale), Math.min(var0.scale.y, var1.scale), Math.min(var0.scale.z, var1.scale))
-         );
+      // MTS 24 uses one float for the particle scale.
+      var0.scale = Math.max(0.0F, var1.scale);
       var0.toScale = var1.toScale;
       var0.stopsOnGround = var1.stopsOnGround;
    }

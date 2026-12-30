@@ -21,6 +21,10 @@ public final class ImpactWatch {
    public static final double SCRAPE_INTERVAL = 0.2;
    public static final double GRACE_SECONDS = 0.3;
    public static final double ARM_SECONDS = 0.05;
+   // A spring-loaded chassis can still be dropping rapidly 50 ms into compression.
+   // Preserve the entry speed until it settles, without waiting through the rebound.
+   private static final double COMPRESSION_SECONDS = 0.185;
+   private static final double SETTLED_VY = -0.65;
    private static final double TELEPORT = 0.5;
    private static final double QUIET = 0.3;
    private final double dt;
@@ -58,6 +62,7 @@ public final class ImpactWatch {
    private double armedDy;
    private double armedDz;
    private double armedTime;
+   private double entryVy;
    private ImpactWatch.Impact pending;
 
    public ImpactWatch(double dt, Vec3 boxMin, Vec3 boxMax) {
@@ -161,7 +166,9 @@ public final class ImpactWatch {
             double dx = this.vx[i] - nx;
             double dz = this.vz[i] - nz;
             double d = dx * dx + dz * dz;
-            if (d > bestSq) {
+            // A drive impulse can be just as large as a wall impact. Only arm on loss
+            // along the previous direction of travel, including rebounds and deflections.
+            if (d > bestSq && dx * this.vx[i] + dz * this.vz[i] > 0.0) {
                bestSq = d;
                bestDx = dx;
                bestDz = dz;
@@ -172,6 +179,7 @@ public final class ImpactWatch {
 
       if (this.settle <= 0.0) {
          double hitDv = Math.sqrt(bestSq);
+         if (this.armedKind == ImpactWatch.Kind.LANDING) minVy = Math.min(minVy, this.entryVy);
          double rise = ny - minVy;
          double hit = hitDv >= 2.5 ? Math.min(1.0, hitDv / 16.0) : 0.0;
          double landing = -minVy >= 3.5 && rise >= 3.0 ? Math.min(1.0, rise / 14.0) : 0.0;
@@ -179,11 +187,14 @@ public final class ImpactWatch {
             this.arm(ImpactWatch.Kind.HIT, hit, hitDv, bestSpeed, bestDx / hitDv, 0.0, bestDz / hitDv);
          } else if (landing > 0.0) {
             this.arm(ImpactWatch.Kind.LANDING, landing, rise, Math.hypot(nx, nz), 0.0, -1.0, 0.0);
+            this.entryVy = minVy;
          } else if (this.armedKind == null) {
             return this.scrape(position, rotation, nx, nz, braking);
          }
 
-         return this.armedKind == null || !(this.armedTime >= 0.05) && (hit != 0.0 || landing != 0.0) ? null : this.release(position, rotation);
+         double hold = this.armedKind == ImpactWatch.Kind.LANDING && ny < SETTLED_VY ? COMPRESSION_SECONDS : ARM_SECONDS;
+         if (this.armedKind == null || this.armedTime + 1.0e-8 < hold && (hit != 0.0 || landing != 0.0)) return null;
+         return this.release(position, rotation);
       } else {
          return this.scrape(position, rotation, nx, nz, braking);
       }

@@ -64,23 +64,7 @@ public final class BlastFx {
          float var5 = Math.max(1.0F, var0.radius());
          boolean var6 = var0.kind() == 1;
          long var7 = System.currentTimeMillis();
-         synchronized (GLOWS) {
-            if (GLOWS.size() < 24) {
-               GLOWS.add(new BlastFx.Glow(var0.x(), var0.y() + 1.0F, var0.z(), var5 * (var6 ? 3.6F : 2.6F), var7));
-            }
-         }
-
-         double var22 = Math.min(var1.options.getEffectiveRenderDistance() * 16.0 * 0.6, 96.0);
-         if (var3 > var22) {
-            synchronized (FARS) {
-               if (FARS.size() >= 16) {
-                  FARS.remove(0);
-               }
-
-               FARS.add(new BlastFx.Far(var0.x(), var0.y(), var0.z(), var5 * (var6 ? 1.4F : 1.0F), var7, RANDOM.nextInt()));
-            }
-         }
-
+         ru.front.field.client.FieldBlast.flpv(var0.x(),var0.y(),var0.z(),var5,var6);
          if (!var6) {
             String var23 = var5 < 2.6F ? "mini" : (var5 < 5.5F ? "" : (var5 < 9.0F ? "huge." : "epic."));
             String var12 = var3 < 60.0 ? "close" : (var3 < 320.0 ? "far" : "veryfar");

@@ -1,0 +1,88 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.36'
+}
+
+group = 'ru.front.field'
+version = '1.0.0'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+java.withSourcesJar()
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'info'
+            mods { fielddynamics { source sourceSets.main } }
+        }
+        client {}
+        gameTestServer { property 'forge.enabledGameTestNamespaces', 'fielddynamics' }
+    }
+}
+repositories { mavenCentral() }
+// Изменённые классы живут в соседних проектах. В classpath берём остальные
+// классы из тех JAR, которые проверил prepare.py.
+def patches = file('patches.txt').readLines('UTF-8').findAll { it && !it.startsWith('#') }
+def stageRoot = layout.buildDirectory.dir('generated/field-patches')
+def stagePatches = tasks.register('stagePatches', Sync) {
+    into stageRoot
+    // javac использует позицию в тексте для имён временных переменных.
+    // Одинаковый LF нужен в том числе при checkout с core.autocrlf.
+    filteringCharset = 'UTF-8'
+    filter(org.apache.tools.ant.filters.FixCrLfFilter,
+        eol: org.apache.tools.ant.filters.FixCrLfFilter.CrLf.newInstance('lf'), fixlast: false)
+    patches.each { name ->
+        if (!(name ==~ /(?:ivf|flpsvo|shadedwar)\/src\/main\/(?:java|resources)\/[A-Za-z0-9_\/-]+\.(?:java|fsh|vsh)/)) {
+            throw new GradleException("Неизвестный путь патча: $name")
+        }
+        def input = file("../$name")
+        if (!input.isFile()) throw new GradleException("Нужны соседние исходники: $name")
+        // В исходном проекте четыре шейдера лежат внутри src/main/java/assets.
+        def relative = name.substring(name.indexOf('/src/main/') + 10)
+                            .replaceFirst('^java/assets/', 'resources/assets/')
+        from(input) { into relative.substring(0, relative.lastIndexOf('/')) }
+    }
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+sourceSets.main.java.srcDir(stageRoot.map { it.dir('java') })
+sourceSets.main.resources.srcDir(stageRoot.map { it.dir('resources') })
+if (project.hasProperty('bench')) sourceSets.main.java.srcDir file('smoke')
+tasks.named('compileJava') { dependsOn stagePatches }
+tasks.named('processResources') { dependsOn stagePatches }
+tasks.named('sourcesJar') { dependsOn stagePatches }
+tasks.named('javadoc') { dependsOn stagePatches }
+
+
+tasks.register('writeClasspath') {
+    doLast { file("build/classpath.txt").text = sourceSets.main.compileClasspath.asPath }
+}
+def packMods = file('compilemods')
+def integration = fileTree(packMods) { include '*.jar' }
+dependencies {
+    minecraft "net.minecraftforge:forge:1.20.1-${findProperty('forgeApi') ?: '47.4.28'}"
+    compileOnly integration
+    testImplementation integration
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-proc:none')
+}
+tasks.withType(Jar).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    exclude '**/*.bak-*'
+}
+processResources { exclude '**/*.bak-*' }
+jar {
+    def fixtures=project.hasProperty('bench')
+    if(fixtures) from('smoke') { include 'seatprobe.mixins.json' }
+    manifest.attributes('Implementation-Version': project.version, 'MixinConfigs':fixtures?'fielddynamics.mixins.json,seatprobe.mixins.json':'fielddynamics.mixins.json')
+    finalizedBy 'reobfJar'
+}
+tasks.register('verifyPhysics', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'ru.front.field.Verification'
+    jvmArgs '-ea'
+}
+check.dependsOn verifyPhysics

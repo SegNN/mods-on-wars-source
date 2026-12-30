@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "ru.front.field.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "TrackSelectionMixin",
+    "TrackSpawnMixin",
+    "HangarMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

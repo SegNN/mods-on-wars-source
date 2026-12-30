@@ -570,12 +570,13 @@ public final class Welding {
    }
 
    public static Entity weld(Welding.Target t) {
-      if (t.block() == Welding.Block.NONE && t.damaged()) {
+      if (t.block() == Welding.Block.NONE && t.damaged() && ru.front.field.Fleet.mayRepair(t.vehicle())) {
          double share = 1.0 / (Math.max(1.0, t.seconds() * IvfServerConfig.get(IvfServerConfig.WELDER_TIME_SCALE)) * 20.0);
          Entity e = t.vehicle();
          if (e instanceof HumveeEntity v) {
             if (t.part() instanceof HumveeDamage.Part part) {
                weldPart(v, part, share);
+               ru.front.field.Fleet.serviced(v, part, share);
             } else if (v.hullHealth() < 400.0F) {
                v.mendHull((float)(400.0 * share));
             } else if (v.damageState().glassDamaged()) {
@@ -587,6 +588,7 @@ public final class Welding {
          } else if (e instanceof Bmp2Entity vx) {
             if (t.part() instanceof TrackedBallistics.Module m) {
                vx.mendModule(m, TrackedBallistics.threshold(vx.spec(), m) * share);
+               ru.front.field.Fleet.serviced(vx, m, share);
             } else if (vx.hullHealth() < vx.maxHull()) {
                vx.mendHull((float)(vx.maxHull() * share));
             } else {
@@ -666,6 +668,7 @@ public final class Welding {
          d.restore(new HumveeDamage.Snapshot(d.brokenMask(), d.puncturedMask(), energy));
       } else {
          if (advance(v, part, share)) {
+            ru.front.field.ScrapWheel.preserve(v, part);
             VehicleWorld.get(v.level()).repair(v, part);
          }
       }

@@ -19,6 +19,21 @@ public abstract class MTSWrapperEntityMixin {
    @Final
    public Entity entity;
 
+   @org.spongepowered.asm.mixin.Unique
+   private float field$health;
+
+   @Inject(method = {"attack"}, at = {@At("HEAD")}, remap = false, require = 1)
+   private void field$prior(minecrafttransportsimulator.baseclasses.Damage d, CallbackInfo info) {
+      if (entity instanceof net.minecraft.server.level.ServerPlayer p)
+         field$health = p.getHealth() + p.getAbsorptionAmount();
+   }
+
+   @Inject(method = {"attack"}, at = {@At("RETURN")}, remap = false, require = 1)
+   private void field$after(minecrafttransportsimulator.baseclasses.Damage d, CallbackInfo info) {
+      if (entity instanceof net.minecraft.server.level.ServerPlayer p)
+         ru.front.field.MtsFleet.runOver(p, d, field$health - p.getHealth() - p.getAbsorptionAmount());
+   }
+
    @Inject(
       method = {"setRiding"},
       at = {@At("HEAD")},

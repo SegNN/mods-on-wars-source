@@ -77,7 +77,7 @@ public final class ComponentEffects {
          }
 
          if (var17.detached()) {
-            detach(var9);
+            if (!ru.front.field.MtsFleet.detach(var9)) detach(var9);
             line(var8, "колесо #" + var10 + " ОТОРВАНО");
          }
       }
@@ -175,14 +175,16 @@ public final class ComponentEffects {
    }
 
    public static double powerFactor(EntityVehicleF_Physics var0, PartEngine var1) {
+      double fieldPower=ru.front.field.MtsFleet.powerFactor(var0);
+      if (fieldPower<=0) return 0.0;
       try {
          ClassProfile var2 = VehicleProfiles.profile(var0);
          double var3 = ((JSONPart)var1.definition).general.health;
          double var5 = var3 > 0.0 ? 1.0 - var1.damageVar.currentValue / var3 : 1.0;
          double var7 = VehicleLifecycle.healthLeft(var0);
-         return var2.engine.power(var5) * var2.stage.stagePower(var2.stage.stage(var7, VehicleState.of(var0).isDestroyed()));
+         return fieldPower * var2.engine.power(var5) * var2.stage.stagePower(var2.stage.stage(var7, VehicleState.of(var0).isDestroyed()));
       } catch (Throwable var9) {
-         return 1.0;
+         return fieldPower;
       }
    }
 

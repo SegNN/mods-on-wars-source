@@ -49,6 +49,67 @@ public final class QmpTread {
       }
    }
 
+   private ru.front.field.TrackSurface surface;
+   private double[] supports;
+   private ru.front.field.TreadFit contactFit;
+   public void bindGround(ru.front.field.TrackSurface value){this.surface=value;}
+
+   /** Native low-cost IVF route. Preserve the upper return and the roller phase,
+    * but fit the bottom pins to the true collision surface across the full width. */
+   private void onTerrain(QmpTread.Side s,BodyState hull){
+      if(surface==null)return;
+      Vec3 up=hull.rotation().rotate(Vec3.Y);
+      if(up.y()<.55)return;
+      int n=s.jy.length;
+      if(supports==null||supports.length!=n)supports=new double[n];
+      double hi=-1e9,lo=1e9;
+      for(double p:s.jy){hi=Math.max(hi,p);lo=Math.min(lo,p);}
+      Vec3 cross=hull.rotation().rotate(Vec3.X).multiply(this.spec.halfWidth()*.94);
+      double skin=.53*this.spec.thickness();
+      for(int i=0;i<n;i++){
+         supports[i]=Double.NEGATIVE_INFINITY;
+         if(s.jy[i]>lo+.62*(hi-lo))continue;
+         Vec3 v=hull.worldPoint(new Vec3(s.x,s.jy[i],s.jz[i]));
+         double y=v.y();
+         for(int j=-1;j<=1;j++){
+            double top=surface.height(v.x()+cross.x()*j,v.z()+cross.z()*j,y+1.04,y-.16);
+            supports[i]=Math.max(supports[i],s.jy[i]+(top-y-cross.y()*j+skin)/up.y());
+         }
+      }
+      for(int sign:new int[]{1,-1}){
+         int a=sign>0?0:n-1;
+         for(int c=0;c<2*n;c++){
+            int b=(a+sign+n)%n;
+            if(s.jy[a]<lo+.62*(hi-lo)&&s.jy[b]<lo+.62*(hi-lo))
+               supports[b]=Math.max(supports[b],supports[a]-.65*Math.abs(s.jz[b]-s.jz[a]));
+            a=b;
+         }
+      }
+      for(int i=0;i<n;i++)s.jy[i]=Math.max(s.jy[i],supports[i]);
+      for(int i=0;i<n;i++){
+         int j=(i+1)%n;
+         double angle=Math.atan2(s.jy[j]-s.jy[i],s.jz[i]-s.jz[j]);
+         s.poses[i]=new Pose(new Vec3(s.x,(s.jy[i]+s.jy[j])*.5,(s.jz[i]+s.jz[j])*.5),Quat.axisAngle(Vec3.X,angle));
+      }
+      if(contactFit==null)contactFit=new ru.front.field.TreadFit(n);
+      contactFit.begin();
+      for(int i=0;i<n;i++){
+         var pose=s.poses[i];
+         if(pose.position().y()>lo+.78*(hi-lo))continue;
+         contactFit.contact(i,surface,hull.worldPoint(pose.position()),hull.rotation().multiply(pose.rotation()),
+             spec.halfWidth(),spec.thickness()*.5,spec.spacing()*.48,-1);
+      }
+      contactFit.solve(spec.spacing(),-1);
+      Quat inverse=hull.rotation().conjugate();
+      for(int i=0;i<n;i++){
+         var delta=contactFit.offset(i);
+         if(delta.position().y()>0){
+            var pose=s.poses[i];
+            s.poses[i]=new Pose(pose.position().add(inverse.rotate(delta.position())),pose.rotation().multiply(delta.rotation()));
+         }
+      }
+   }
+
    public int links() {
       return this.links;
    }
@@ -199,6 +260,7 @@ public final class QmpTread {
                s.travel = s.travel + delta * (this.spec.radius()[travelWheel] + this.spec.thickness());
                s.angle = angle;
                layout(s);
+               onTerrain(s,hull);
             }
          }
       }

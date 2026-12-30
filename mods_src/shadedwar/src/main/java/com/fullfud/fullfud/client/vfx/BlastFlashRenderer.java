@@ -108,7 +108,7 @@ public final class BlastFlashRenderer {
 
                   float weight = strength * pulse.exposure.observe(visibleWeight);
                   if (!(weight <= 0.001F)) {
-                     float veil = weight * pulse.profile.veilAlpha(age);
+                     float veil = Math.min(.78F, weight * pulse.profile.veilAlpha(age) * ru.front.field.FieldDynamics.LIGHT.get().floatValue());
                      float nextAlpha = 1.0F - (1.0F - alpha) * (1.0F - veil);
                      if (nextAlpha > 0.0F) {
                         veilGreen = (veilGreen * alpha * (1.0F - veil) + pulse.profile.green(age) * veil) / nextAlpha;
@@ -156,7 +156,7 @@ public final class BlastFlashRenderer {
                      float rx = Math.min(2.0F, Math.abs(projection.m00()) * radius / clip.w);
                      float ry = Math.min(2.0F, Math.abs(projection.m11()) * radius / clip.w);
                      if (!(x + rx < -1.0F) && !(x - rx > 1.0F) && !(y + ry < -1.0F) && !(y - ry > 1.0F)) {
-                        float glow = pulse.profile.sourceGlow(age) * (blocked ? 0.35F : 1.0F);
+                        float glow = pulse.profile.sourceGlow(age) * ru.front.field.FieldDynamics.LIGHT.get().floatValue() * (blocked ? 0.35F : 1.0F);
                         if (glow > 0.002F) {
                            sourceComposite(minecraft.getMainRenderTarget(), x, y, rx, ry, glow, pulse.profile.green(age), pulse.profile.blue(age), blocked);
                         }
@@ -283,7 +283,7 @@ public final class BlastFlashRenderer {
          shader.getUniform("SourceRadius").set(rx * 0.5F, ry * 0.5F);
          shader.getUniform("SourceGlow").set(glow);
          shader.getUniform("SourceCore").set(blocked ? 0.0F : 1.0F);
-         shader.getUniform("FlashColor").set(1.0F, Math.min(0.62F, green), Math.min(0.15F, blue));
+         shader.getUniform("FlashColor").set(1.0F, green, blue);
          drawPassBounds(1.0F, SourceFactor.ONE, DestFactor.ONE, x - rx, y - ry, x + rx, y + ry);
       } catch (Throwable var23) {
          if (!loggedFailure) {

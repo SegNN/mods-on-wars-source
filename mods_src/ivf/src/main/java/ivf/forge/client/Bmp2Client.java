@@ -671,7 +671,10 @@ public final class Bmp2Client {
 
                for (ObjModel.Mesh meshxxx : link.meshes()) {
                   if (!hidden(model, meshxxx.name())) {
-                     bindings.add(new RenderAssembly.Binding(link, meshxxx.id(), shoe.body(), Vec3.ZERO, Quat.IDENTITY, 1.0, trackMaterial));
+                     bindings.add(new RenderAssembly.Binding(link, meshxxx.id(), shoe.body(), Vec3.ZERO, Quat.IDENTITY, 1.0, trackMaterial, frame -> {
+                        var local=rig.padOffset(frame.snapshot(),shoe);
+                        return new RenderAssembly.LocalPose(local.position(),local.rotation());
+                     }));
                   }
                }
             }

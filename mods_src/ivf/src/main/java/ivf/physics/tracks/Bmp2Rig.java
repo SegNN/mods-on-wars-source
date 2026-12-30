@@ -54,6 +54,11 @@ public final class Bmp2Rig implements AutoCloseable, ForceGenerator {
    private final boolean[] held;
    private final RecoilImpulse recoil;
    private final PhysicsWorld.GroundProbe ground;
+   private ru.front.field.TrackSurface surface;
+   public void bindGround(ru.front.field.TrackSurface surface){
+      this.surface=surface;
+      if(this.tread!=null)this.tread.bindGround(surface);
+   }
    private double throttle;
    private double steer;
    private double brake;
@@ -100,7 +105,7 @@ public final class Bmp2Rig implements AutoCloseable, ForceGenerator {
             .filter(r -> this.gear.road(r.index()))
             .map(
                r -> new LedgeAssist.Support(
-                  r.body(), r.anchor(), this.lightweight ? this.spec.contactRadius(r.index()) : r.radius(), 2.0 * this.gear.shoeHalfWidth(), null
+                  r.body(), r.anchor(), this.lightweight ? this.spec.contactRadius(r.index()) : r.radius()+2*this.gear.shoeHalfThickness(), 2.0 * this.gear.shoeHalfWidth(), null
                )
             )
             .toList();
@@ -295,7 +300,8 @@ public final class Bmp2Rig implements AutoCloseable, ForceGenerator {
 
                world.excludeBodyContact(this.hull, body);
                if (lightweight) {
-                  world.setJointIterations(joint, 48, 20);
+                  // The reduced suspension has independent axles and no cyclic link constraints.
+                  world.setJointIterations(joint, 14, 6);
                } else {
                   world.setJointIterations(joint, tuning.velocityIterations(), tuning.positionIterations());
                }
@@ -699,9 +705,10 @@ public final class Bmp2Rig implements AutoCloseable, ForceGenerator {
       double left = 1.0 - Math.max(0.0, -split);
       double right = 1.0 - Math.max(0.0, split);
       double idle = 40.0 * this.wheelScale;
-      if (this.lightweight && !this.wheelsLocked) {
+      // Braking through the sprocket alone can leave a low-friction chain coasting.
+      if (!this.wheelsLocked) {
          for (int side = 0; side < 2; side++) {
-            double torque = idle + (this.roadBrake - idle) * (side == 0 ? left : right);
+            double torque = idle + (this.roadBrake - idle) * (side == 0 ? left : right) * (this.lightweight ? 1.0 : .72);
             if (torque != this.lastRoadBrakes[side]) {
                for (Bmp2Rig.Roller r : this.rollers) {
                   if (r.side == side && this.gear.road(r.index)) {
@@ -755,6 +762,35 @@ public final class Bmp2Rig implements AutoCloseable, ForceGenerator {
    public double speed() {
       BodyState state = this.world.state(this.hull);
       return state.linearVelocity().dot(state.rotation().rotate(Vec3.Z));
+   }
+
+
+   private WorldSnapshot fitFrame;
+   private ru.front.field.TreadFit[] fit;
+   /** Local mesh offset only. Collision, damage, joints and packets still use the real shoe. */
+   public QmpTread.Pose padOffset(WorldSnapshot frame,Shoe pad){
+      int count=this.shoes.size()/2;
+      if(fit==null)fit=new ru.front.field.TreadFit[]{new ru.front.field.TreadFit(count),new ru.front.field.TreadFit(count)};
+      if(fitFrame!=frame){
+         var root=frame.bodies().get(hull.id());
+         boolean upright=surface!=null&&root!=null&&root.rotation().rotate(Vec3.Y).y()>.54;
+         for(int side=0;side<2;side++){
+            var row=fit[side];
+            row.begin();
+            if(upright)for(int j=0;j<count;j++){
+               var shoe=this.shoes.get(side*count+j);
+               var link=frame.bodies().get(shoe.body.id());
+               if(link==null)continue;
+               row.contact(j,surface,link.position(),link.rotation(),gear.shoeHalfWidth(),gear.shoeHalfThickness(),gear.pitch()*.48,1);
+            }
+            row.solve(gear.pitch(),1);
+         }
+         fitFrame=frame;
+      }
+      var delta=fit[pad.side].offset(pad.index);
+      if(delta.position().y()==0)return delta;
+      var rot=frame.bodies().get(pad.body.id()).rotation();
+      return new QmpTread.Pose(rot.conjugate().rotate(delta.position()),delta.rotation());
    }
 
    public double pinError() {
@@ -1100,10 +1136,100 @@ public final class Bmp2Rig implements AutoCloseable, ForceGenerator {
       return true;
    }
 
+   /** Narrow pads can cross the top of a thin terrain tile and get trapped below the nearest
+    * pair of rollers. Resolve the incoming normal speed on each lower pad before the
+    * joint solver advances. Never move a body by teleporting it or touch tangential motion. */
+   private void supportPad(PhysicsWorld w,Bmp2Rig.Shoe shoe,BodyState s,double dt){
+      if(surface==null||s.rotation().rotate(Vec3.Y).y()>-.30)return;
+      Vec3 p=s.position();
+      double half=this.gear.shoeHalfWidth()*.94, reach=this.gear.pitch()*.48;
+      Vec3 cross=s.rotation().rotate(Vec3.X);
+      Vec3 along=s.rotation().rotate(Vec3.Z);
+      var vel=s.linearVelocity();
+      // One substep of prediction catches a leading link on a sharp edge.
+      double top=surface.support(p.x()+vel.x()*dt*.6,p.y(),p.z()+vel.z()*dt*.6,
+          cross.x()*half,cross.y()*half,cross.z()*half,along.x()*reach,along.y()*reach,along.z()*reach,1.02,.16);
+      if(!Double.isFinite(top))return;
+      // On level ground leave a small contact skin to the actual friction solver.
+      // Lifting every shoe above the road loses both traction and braking.
+      double clearance=p.y()-top-this.gear.shoeHalfThickness()+(this.climbing()?-.032:.004);
+      double vy=vel.y();
+      if(clearance>.012+Math.max(0,-vy*dt)||clearance< -1.08)return;
+      double target=clearance>0?-clearance/dt:Math.min(6.6,-clearance*.61/dt);
+      double dv=Math.max(0,Math.min(9,target-vy));
+      if(dv>.01)w.impulseInSlice(shoe.body(),Vec3.Y.multiply(this.gear.linkMass()*dv),s.centerOfMass());
+   }
+
+   private void supportRoller(PhysicsWorld w,Bmp2Rig.Roller r,Vec3 axis,double dt){
+      BodyState state=w.state(r.body);
+      Vec3 centre=state.position();
+      double radius=r.radius+2*this.gear.shoeHalfThickness()+(this.climbing()?.039:-.009);
+      Vec3 along=new Vec3(-axis.z(),0,axis.x());
+      double gap=Double.POSITIVE_INFINITY;
+      if(surface==null)return;
+      // Test both shoulders of the road wheel at the lip of an offset slab.
+      var velocity=state.linearVelocity();
+      double look=dt*.6+(this.climbing()?.017:0);
+      double x=centre.x()+velocity.x()*look,z=centre.z()+velocity.z()*look;
+      for(int i=-2;i<=2;i++){
+         double span=i*.36*radius;
+         double px=x+along.x()*span,pz=z+along.z()*span;
+         double top=surface.height(px,pz,centre.y()+.03,centre.y()-radius-.12);
+         if(i%2==0){
+            double width=.083;
+            top=Math.max(top,surface.height(px+axis.x()*width,pz+axis.z()*width,centre.y()+.03,centre.y()-radius-.12)-axis.y()*width);
+            top=Math.max(top,surface.height(px-axis.x()*width,pz-axis.z()*width,centre.y()+.03,centre.y()-radius-.12)+axis.y()*width);
+         }
+         if(!Double.isFinite(top))continue;
+         double distance=centre.y()-top;
+         if(distance<-.03)continue;
+         gap=Math.min(gap,distance-Math.sqrt(radius*radius-span*span));
+      }
+      // Sweep the approach of the first road wheel up to the idler. A block edge
+      // between the end wheel and this roller presses on the inclined span first.
+      if(this.climbing()&&(r.index==0||r.index==this.gear.roadWheels()-1)){
+         double direction=r.index==0?1:-1;
+         double approach=velocity.dot(along)*direction;
+         if(approach>.20){
+            double lip=Double.POSITIVE_INFINITY;
+            for(int j=1;j<=17;j++){
+               double run=j*.12;
+               double px=x+direction*along.x()*run,pz=z+direction*along.z()*run;
+               double top=surface.height(px,pz,centre.y()+1.035,centre.y()-radius+.055);
+               if(!Double.isFinite(top))continue;
+               // Ramp the reaction over the available belt span, rising faster as we approach the lip.
+               double ramp=Math.max(0,run-.3)*.614;
+               lip=Math.min(lip,centre.y()-top-radius+ramp);
+            }
+            gap=Math.min(gap,lip);
+            if(lip<.04){
+               // Transfer only the unsatisfied normal reaction through the suspension.
+               // There is no horizontal or vertical velocity override at the step.
+               BodyState body=w.state(hull);
+               double rate=body.pointVelocity(centre).y();
+               double want=Math.min(3.02,Math.max(0,approach*.63-lip*5.7));
+               double dv=Math.min(22*dt,(want-rate)*.42);
+               if(dv>0){
+                  double inverse=w.inverseEffectiveMass(hull,centre,Vec3.Y);
+                  if(inverse>1e-8)w.impulseInSlice(hull,Vec3.Y.multiply(dv/inverse),centre);
+               }
+            }
+         }
+      }
+      double normal=state.linearVelocity().y();
+      if(gap>.01+Math.max(0,-normal*dt))return;
+      double target=gap>0?-gap/dt:Math.min(2.85,-gap*.38/dt);
+      double dv=Math.max(0,Math.min(8,target-normal));
+      if(dv>.01)w.impulseInSlice(r.body,Vec3.Y.multiply(this.spec.rollerMass(r.index)*dv),state.centerOfMass());
+   }
+
    private void couple(PhysicsWorld w, double dt) {
       if (!w.sleeping(this.hull) && !w.frozen(this.hull)) {
          Vec3 axis = w.state(this.hull).rotation().rotate(Vec3.X);
 
+         if(w.state(this.hull).rotation().rotate(Vec3.Y).y()>.5){
+            for(Bmp2Rig.Roller r:this.rollers)if(this.gear.road(r.index))this.supportRoller(w,r,axis,dt);
+         }
          for (Bmp2Rig.Roller sprocket : this.rollers) {
             if (sprocket.index == this.gear.sprocket()) {
                BodyState state = w.state(sprocket.body);
@@ -1111,6 +1237,7 @@ public final class Bmp2Rig implements AutoCloseable, ForceGenerator {
                for (Bmp2Rig.Shoe shoe : this.shoes) {
                   if (shoe.side == sprocket.side) {
                      BodyState s = w.state(shoe.body);
+                     this.supportPad(w,shoe,s,dt);
                      Vec3 delta = s.position().subtract(state.position());
                      double axial = delta.dot(axis);
                      Vec3 radial = delta.subtract(axis.multiply(axial));
@@ -1334,7 +1461,7 @@ public final class Bmp2Rig implements AutoCloseable, ForceGenerator {
 
    public record ChainTuning(double idlerPreload, double reverseBend, double linkSweep, int velocityIterations, int positionIterations) {
       public static final Bmp2Rig.ChainTuning REFERENCE = new Bmp2Rig.ChainTuning(0.0, 0.12, 0.025, 48, 20);
-      public static final Bmp2Rig.ChainTuning TAUT = new Bmp2Rig.ChainTuning(0.04, 0.003, 0.05, 48, 20);
+      public static final Bmp2Rig.ChainTuning TAUT = new Bmp2Rig.ChainTuning(0.014, 0.285, 0.031, 36, 16);
    }
 
    public record Hatch(int index, Bmp2Crew.Hatch spec, BodyHandle body, HingeDefinition hinge) {

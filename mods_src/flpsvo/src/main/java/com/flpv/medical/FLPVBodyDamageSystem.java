@@ -73,6 +73,7 @@ public final class FLPVBodyDamageSystem {
    }
 
    public static boolean hasBrokenLegs(ServerPlayer var0) {
+      if (ru.front.field.Medicine.ownsLegMotion(var0)) return false;
       if (var0 != null && var0.isAlive()) {
          if (FLPVFirstAidCompat.isLoaded()) {
             try {
@@ -174,7 +175,7 @@ public final class FLPVBodyDamageSystem {
    public static void syncToClient(ServerPlayer var0) {
       if (var0 != null) {
          float[] var1 = getServerHealths(var0.getUUID());
-         FLPVNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> var0), new FLPVBodyHealthSyncPacket(var1));
+         FLPVNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> var0), new FLPVBodyHealthSyncPacket(ru.front.field.Medicine.displayBody(var0, var1)));
       }
    }
 }

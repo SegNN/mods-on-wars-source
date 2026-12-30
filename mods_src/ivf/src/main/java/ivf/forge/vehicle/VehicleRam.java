@@ -71,7 +71,13 @@ final class VehicleRam {
                                  source = source(level, vehicle, driver);
                               }
 
-                              if (victim.hurt(source, damage)) {
+                              float healthBefore = victim.getHealth() + victim.getAbsorptionAmount();
+                              boolean applied = victim.hurt(source, damage);
+                              if (victim instanceof net.minecraft.server.level.ServerPlayer player) {
+                                 double lost = Math.max(0, healthBefore - victim.getHealth() - victim.getAbsorptionAmount());
+                                 ru.front.field.Medicine.ram(player, lost, mass, closing, sx * dz - sz * dx > 0);
+                              }
+                              if (applied) {
                                  double throwSpeed = Math.min(closing, 20.0) * 0.05 * 0.6;
                                  victim.setDeltaMovement(
                                     victim.getDeltaMovement().add(sx / speed * throwSpeed, Math.min(0.5, 0.1 + closing * 0.02), sz / speed * throwSpeed)

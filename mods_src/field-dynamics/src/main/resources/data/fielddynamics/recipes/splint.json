@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S S",
+    "BTB",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "B": {
+      "item": "minecraft:string"
+    },
+    "T": {
+      "item": "minecraft:white_wool"
+    }
+  },
+  "result": {
+    "item": "fielddynamics:splint",
+    "count": 1
+  }
+}

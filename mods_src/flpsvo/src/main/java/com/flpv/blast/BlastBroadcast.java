@@ -47,7 +47,7 @@ public final class BlastBroadcast {
          }
 
          float var3 = radiusOf(var12);
-         if (!(var3 < 1.0F)) {
+         if (var3 >= 1.0F || (vehicleDepth > 0 && var3 > 0.0F)) {
             sentThisTick++;
             Vec3 var4 = var12.getPosition();
             int var5 = vehicleDepth > 0 ? 1 : 0;

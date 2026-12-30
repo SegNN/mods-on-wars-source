@@ -57,6 +57,7 @@ public final class TrackedAssembly implements VehicleWorld.Auxiliary {
          world.tagHooks(tag);
       }
 
+      this.rig.bindGround(new ru.front.field.TrackSurface(entity.level()));
       this.bodies = this.rig.bodies();
       if (!entity.level().isClientSide) {
          this.rig.setClimbAssist(true);

@@ -49,6 +49,10 @@ public final class BloodWounds {
    }
 
    public static void hit(LivingEntity var0, Entity var1, float var2, boolean var3) {
+      // Информация о попадании нужна и для невидимых игроков, и при исчерпанном бюджете эффектов.
+      if (var0 instanceof net.minecraft.server.level.ServerPlayer player && var2 > 0) {
+         ru.front.field.Medicine.gun(player, var1, var2, var3);
+      }
       if (var0.level() instanceof ServerLevel var4) {
          if (!(var0 instanceof ArmorStand) && (var0 instanceof Player || var0 instanceof Mob) && !var0.isSpectator() && !var0.isInvisible()) {
             if (!(var2 <= 0.0F)) {

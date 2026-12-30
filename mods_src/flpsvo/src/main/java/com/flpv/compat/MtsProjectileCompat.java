@@ -155,6 +155,35 @@ public final class MtsProjectileCompat {
       }
    }
 
+   /** MTS 24 exposes the two-argument interaction ray only. The original code
+    * called the 25.x overload and swallowed the linkage error for every mine.
+    * Keep ATTACK/BULLET filtering, ignored parent and the nearest part. */
+   private static EntityInteractResult trace24(WrapperWorld world, Point3D a, Point3D b,
+                                               AEntityF_Multipart<?> ignore, CollisionType[] allowed) {
+      BoundingBox bounds=new BoundingBox(a,b);
+      EntityInteractResult best=null;
+      for(int kind=0;kind<2;kind++){
+         Iterable<? extends AEntityF_Multipart<?>> entries;
+         if(kind==0) entries=world.getEntitiesOfType(EntityVehicleF_Physics.class);
+         else entries=world.getEntitiesOfType(minecrafttransportsimulator.entities.instances.EntityPlacedPart.class);
+         for(AEntityF_Multipart<?> target:entries){
+            if(target==ignore||!target.isValid||target.encompassingBox==null||!target.encompassingBox.intersects(bounds))continue;
+            for(BoundingBox box:target.allCollisionBoxes){
+               if(box.collisionTypes==null||!box.intersects(bounds))continue;
+               boolean eligible=false;
+               for(CollisionType type:allowed)if(box.collisionTypes.contains(type)){eligible=true;break;}
+               if(!eligible)continue;
+               var hit=box.getIntersection(a,b);
+               if(hit==null||best!=null&&!a.isFirstCloserThanSecond(hit.position,best.position))continue;
+               APart part=target.getPartWithBox(box);
+               if(part!=null&&(part==ignore||!part.isValid))continue;
+               best=new EntityInteractResult(part==null?target:part,box,hit.position);
+            }
+         }
+      }
+      return best;
+   }
+
    public static EntityResult findMultipartHit(Projectile var0, Vec3 var1, Vec3 var2) {
       if (!ModList.get().isLoaded("mts")) {
          return null;
@@ -171,7 +200,7 @@ public final class MtsProjectileCompat {
                   AEntityF_Multipart var5 = getIgnoredMultipart(var0.getOwner());
                   Point3D var6 = new Point3D(var1.x, var1.y, var1.z);
                   Point3D var7 = new Point3D(var2.x, var2.y, var2.z);
-                  EntityInteractResult var8 = var4.getMultipartEntityIntersect(
+                  EntityInteractResult var8 = trace24(var4,
                      var6, var7, var5, new CollisionType[]{CollisionType.ATTACK, CollisionType.BULLET}
                   );
                   if (var8 == null) {
@@ -555,7 +584,7 @@ public final class MtsProjectileCompat {
 
                for (Vec3 var13 : var3) {
                   Point3D var14 = new Point3D(var13.x, var13.y, var13.z);
-                  EntityInteractResult var15 = var7.getMultipartEntityIntersect(
+                  EntityInteractResult var15 = trace24(var7,
                      var8, var14, null, new CollisionType[]{CollisionType.ATTACK, CollisionType.BULLET}
                   );
                   if (var15 != null) {
@@ -600,6 +629,10 @@ public final class MtsProjectileCompat {
                      for (Entry<AEntityF_Multipart<?>, Map<BoundingBox, BoundingBoxHitResult>> var31 : ((Map<AEntityF_Multipart<?>, Map<BoundingBox, BoundingBoxHitResult>>)var9).entrySet()) {
                         AEntityF_Multipart<?> var33 = var31.getKey();
                         if (var1 == null || !VehicleTeamGuard.refuses(var33, var1)) {
+                           if (var33 instanceof EntityVehicleF_Physics vehicle &&
+                               !com.flpv.vehicledmg.VehicleDamageService.isProtected(vehicle,var28) && var6) {
+                              ru.front.field.MtsFleet.blast(vehicle,var8,7.5,1.0);
+                           }
                            int var35 = ((AJSONPartProvider)var33.definition).general.health;
                            if (!var6) {
                               for (BoundingBoxHitResult var41 : var31.getValue().values()) {
@@ -787,7 +820,7 @@ public final class MtsProjectileCompat {
 
             for (Vec3 var8 : var2) {
                Point3D var9 = new Point3D(var8.x, var8.y, var8.z);
-               EntityInteractResult var10 = var3.getMultipartEntityIntersect(var4, var9, null, new CollisionType[]{CollisionType.ATTACK, CollisionType.BULLET});
+               EntityInteractResult var10 = trace24(var3, var4, var9, null, new CollisionType[]{CollisionType.ATTACK, CollisionType.BULLET});
                if (var10 != null) {
                   AEntityF_Multipart var11 = var10.entity instanceof APart ? ((APart)var10.entity).masterEntity : (AEntityF_Multipart)var10.entity;
                   if (isGroundDeviceBox(var11, var10.box)) {
@@ -848,7 +881,7 @@ public final class MtsProjectileCompat {
                Point3D var10 = new Point3D(var2.x, var2.y, var2.z);
                Point3D var11 = new Point3D(var3.x, var3.y, var3.z);
                AEntityF_Multipart var12 = getIgnoredMultipart(var1);
-               EntityInteractResult var13 = var22.getMultipartEntityIntersect(
+               EntityInteractResult var13 = trace24(var22,
                   var10, var11, var12, new CollisionType[]{CollisionType.ATTACK, CollisionType.BULLET}
                );
                if (var13 == null) {

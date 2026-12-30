@@ -333,6 +333,14 @@ public final class VehicleExplosions {
    }
 
    public static void blast(Entity vehicle, Vec3 centre, double power, DamageSource source) {
+      applyBlast(vehicle,centre,power,source,true);
+   }
+
+   public static void damageOnly(Entity vehicle, Vec3 centre, double power, DamageSource source) {
+      applyBlast(vehicle,centre,power,source,false);
+   }
+
+   private static void applyBlast(Entity vehicle,Vec3 centre,double power,DamageSource source,boolean shove) {
       if (!(vehicle instanceof HumveeEntity h && h.doomed()) && !(vehicle instanceof Bmp2Entity t && t.doomed())) {
          double kits = KitGuard.kind(source) != 0 ? KitGuard.drone(vehicle, source) : (droneBlast(source) ? 1.0 : KitEffects.blastFactor(vehicle, centre));
          if (!droneBlast(source)) {
@@ -347,6 +355,11 @@ public final class VehicleExplosions {
          }
 
          power = Math.max(0.3 * kits, power * kits);
+         if(shove){
+            var droneWave=DroneBlastWave.wave(source);
+            if(droneWave!=null)DroneBlastWave.fromExplosion(vehicle,centre,droneWave,source);
+            else ru.front.field.Fleet.wave(vehicle,centre,power,-1,false,source);
+         }
          if (vehicle instanceof HumveeEntity wheeled) {
             wheeled(wheeled, centre, power, source);
          } else if (vehicle instanceof Bmp2Entity tracked) {

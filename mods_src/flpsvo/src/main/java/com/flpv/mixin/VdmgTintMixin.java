@@ -21,6 +21,22 @@ public abstract class VdmgTintMixin {
    @Final
    public RenderableData renderable;
 
+   @Shadow @Final private java.util.List<Double[]> treadPoints;
+   @org.spongepowered.asm.mixin.Unique private ru.front.field.client.TrackPath field$profile;
+   @org.spongepowered.asm.mixin.Unique private java.util.List<Double[]> field$points;
+
+   @Inject(method="doTreadRendering",at=@At("HEAD"),require=0)
+   private void field$support(minecrafttransportsimulator.entities.instances.PartGroundDevice tread,float partial,CallbackInfo ci){
+      if(field$profile==null)field$profile=new ru.front.field.client.TrackPath();
+      field$points=field$profile.path(treadPoints,tread,partial);
+   }
+
+   @org.spongepowered.asm.mixin.injection.Redirect(method="doTreadRendering",
+      at=@At(value="FIELD",target="Lminecrafttransportsimulator/rendering/RenderableModelObject;treadPoints:Ljava/util/List;"),require=0)
+   private java.util.List<Double[]> field$deformed(RenderableModelObject instance){
+      return field$points!=null?field$points:treadPoints;
+   }
+
    @Inject(
       method = {"render"},
       at = {@At("HEAD")},

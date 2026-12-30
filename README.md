@@ -1,5 +1,13 @@
 # mods-on-wars-source
 
+## Field Dynamics 1.0.0
+
+[Проект и инструкция по сборке](mods_src/field-dynamics/README.md) · [Клиент и патч](https://github.com/SegNN/peniswaregovnoedsborka/releases/tag/field-dynamics-1.0.0)
+
+Сборка для Minecraft 1.20.1 и Forge 47.4.28. Исходники общей механики находятся в `mods_src/field-dynamics`, изменения техники и эффектов — в `mods_src/ivf`, `mods_src/flpsvo` и `mods_src/shadedwar`. Для выпуска используются исходные JAR и файлы из [списка правок](mods_src/field-dynamics/patches.txt).
+
+## Состав исходного снимка
+
 Полные исходники модов сборки (без артефактов сборки `build/`, `.gradle/`, `_deps/`):
 
 - `mcsrts/` — восстановленный Forge 1.20.1 мод (`0.1.0-beta`)

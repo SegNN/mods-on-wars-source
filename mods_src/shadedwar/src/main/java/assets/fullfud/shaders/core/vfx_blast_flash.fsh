@@ -14,9 +14,9 @@ void main() {
         float r2 = dot(p, p);
         if (r2 >= 1.0) discard;
         float edge = 1.0 - r2;
-        float core = exp(-r2 * 70.0) * 4.5 * SourceCore;
-        float inner = exp(-r2 * 16.0) * 1.5 * SourceCore;
-        float halo = exp(-r2 * 1.5) * edge * edge * 1.15;
+        float core = exp(-r2 * 57.0) * 3.25 * SourceCore;
+        float inner = exp(-r2 * 13.5) * 1.33 * SourceCore;
+        float halo = exp(-r2 * 2.1) * edge * edge * 0.92;
         vec3 hot = mix(FlashColor, vec3(1.0, 0.97, 0.9), clamp(core + inner * 0.55, 0.0, 1.0));
         fragColor = vec4(hot * (core + inner + halo) * SourceGlow, 0.0);
     } else {

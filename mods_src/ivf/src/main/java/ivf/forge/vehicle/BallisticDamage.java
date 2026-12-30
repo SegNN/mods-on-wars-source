@@ -178,6 +178,7 @@ public final class BallisticDamage {
    }
 
    public static void blast(HumveeEntity vehicle, Vec3 origin, double joules, DamageSource source, double reach) {
+      ru.front.field.Fleet.beforeBlast(vehicle, false);
       HitMarks.blast(vehicle, origin, joules, reach);
       VehicleWorld manager = VehicleWorld.get(vehicle.level());
       HumveeRig rig = vehicle.rig();

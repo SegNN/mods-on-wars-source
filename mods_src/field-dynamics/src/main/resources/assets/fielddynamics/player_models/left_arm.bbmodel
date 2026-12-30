@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "format_version": "4.10",
+  "model_format": "free",
+  "box_uv": false
+ },
+ "name": "left_arm",
+ "resolution": {
+  "width": 16,
+  "height": 16
+ },
+ "elements": [
+  {
+   "name": "shoulder",
+   "type": "cube",
+   "export": true,
+   "from": [
+    -0.88,
+    0,
+    -0.8
+   ],
+   "to": [
+    0.88,
+    1.33,
+    0.8
+   ],
+   "uuid": "45a698c9-d759-4f4d-b708-c8a88433cb50",
+   "faces": {}
+  },
+  {
+   "name": "upper_arm",
+   "type": "cube",
+   "export": true,
+   "from": [
+    -0.26,
+    1,
+    -0.38
+   ],
+   "to": [
+    0.35,
+    5.25,
+    0.25
+   ],
+   "uuid": "45a698c9-d759-4f4d-b708-c8a88433cb51",
+   "faces": {}
+  },
+  {
+   "name": "elbow",
+   "type": "cube",
+   "export": true,
+   "from": [
+    -0.7,
+    5.25,
+    -0.68
+   ],
+   "to": [
+    0.95,
+    6.1,
+    0.69
+   ],
+   "uuid": "45a698c9-d759-4f4d-b708-c8a88433cb52",
+   "faces": {}
+  },
+  {
+   "name": "ulna",
+   "type": "cube",
+   "export": true,
+   "from": [
+    0.27,
+    6,
+    -0.54
+   ],
+   "to": [
+    0.79,
+    10.48,
+    0.06
+   ],
+   "uuid": "45a698c9-d759-4f4d-b708-c8a88433cb53",
+   "faces": {}
+  },
+  {
+   "name": "radius",
+   "type": "cube",
+   "export": true,
+   "from": [
+    -0.7,
+    6,
+    -0.06
+   ],
+   "to": [
+    -0.28,
+    10.48,
+    0.41
+   ],
+   "uuid": "45a698c9-d759-4f4d-b708-c8a88433cb54",
+   "faces": {}
+  },
+  {
+   "name": "wrist",
+   "type": "cube",
+   "export": true,
+   "from": [
+    -0.95,
+    10.47,
+    -0.5
+   ],
+   "to": [
+    0.87,
+    11.02,
+    0.52
+   ],
+   "uuid": "45a698c9-d759-4f4d-b708-c8a88433cb55",
+   "faces": {}
+  },
+  {
+   "name": "hand",
+   "type": "cube",
+   "export": true,
+   "from": [
+    -0.9,
+    11,
+    0.16
+   ],
+   "to": [
+    0.89,
+    12,
+    0.51
+   ],
+   "uuid": "45a698c9-d759-4f4d-b708-c8a88433cb56",
+   "faces": {}
+  }
+ ],
+ "outliner": [
+  "45a698c9-d759-4f4d-b708-c8a88433cb50",
+  "45a698c9-d759-4f4d-b708-c8a88433cb51",
+  "45a698c9-d759-4f4d-b708-c8a88433cb52",
+  "45a698c9-d759-4f4d-b708-c8a88433cb53",
+  "45a698c9-d759-4f4d-b708-c8a88433cb54",
+  "45a698c9-d759-4f4d-b708-c8a88433cb55",
+  "45a698c9-d759-4f4d-b708-c8a88433cb56"
+ ],
+ "textures": []
+}

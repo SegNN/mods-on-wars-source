@@ -1115,7 +1115,8 @@ public final class VfxRenderPipeline {
             }
          }
 
-         blastFrameReady = false;
+         // AFTER_LEVEL has more consumers. Keep this frame's view for particle rendering
+         // even when the lighting handler ran first. AFTER_SKY / clear() invalidate it.
       }
    }
 

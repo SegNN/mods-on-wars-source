@@ -7,21 +7,16 @@ import ivf.humvee.ModuleRules;
 import ivf.humvee.VehicleArmor;
 import ivf.physics.math.Vec3;
 import java.util.List;
-import net.minecraft.core.particles.BlockParticleOption;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.network.PacketDistributor;
 
 public final class VehicleGlass {
    public static final int SEND_TICKS = 2;
-   private static final BlockParticleOption SPLINTERS = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GLASS.defaultBlockState());
-   private static final BlockParticleOption FROST = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState());
    private int sent;
    private long sentAt = -2L;
    private long heardAt = -2L;
@@ -41,7 +36,7 @@ public final class VehicleGlass {
             } else {
                Vec3 p = layer.point();
                Vec3 n = layer.normal().multiply(0.04);
-               level.sendParticles(through ? SPLINTERS : FROST, p.x() + n.x(), p.y() + n.y(), p.z() + n.z(), through ? 7 : 4, 0.03, 0.03, 0.03, 0.02);
+               ru.front.field.FieldNetwork.glass(v,p.add(n),.04,through?6:3);
                v.glass().sound(level, p, through ? SoundEvents.GLASS_BREAK : SoundEvents.GLASS_HIT, through ? 0.45F : 0.9F, through ? 1.55F : 0.75F);
             }
          }
@@ -50,19 +45,9 @@ public final class VehicleGlass {
 
    private static void fallen(HumveeEntity v, ServerLevel level, GlassWindows.Window w) {
       VehicleWorld world = VehicleWorld.get(level);
-      int n = w.area() > 0.35 ? 9 : 5;
-
-      for (int k = 0; k < n; k++) {
-         double a = (k % 3 - 1) * 0.6 * w.halfWidth();
-         double b = (k / 3 - (n > 5 ? 1.0 : 0.5)) * 0.6 * w.halfHeight();
-         Vec3 p = world.windowPoint(v, w, w.at(a, b));
-         if (p != null) {
-            level.sendParticles(SPLINTERS, p.x(), p.y(), p.z(), 8, w.halfWidth() * 0.25, w.halfHeight() * 0.25, w.halfWidth() * 0.25, 0.05);
-         }
-      }
-
       Vec3 p = world.windowPoint(v, w, w.centre());
       if (p != null) {
+         ru.front.field.FieldNetwork.glass(v,p,Math.min(.55,w.halfWidth()*.82),w.area()>.35?10:6);
          v.glass().heardAt = -2L;
          v.glass().sound(level, p, SoundEvents.GLASS_BREAK, 1.3F, GlassWindows.armoured(v.variant()) ? 0.7F : 0.95F);
       }

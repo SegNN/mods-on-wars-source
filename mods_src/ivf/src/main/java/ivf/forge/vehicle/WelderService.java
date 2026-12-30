@@ -94,9 +94,9 @@ public final class WelderService {
       boolean down = pulse != null && now - pulse <= 5L && !player.isPassenger();
       Welding.Target target = Welding.find(player);
       boolean welding = false;
-      if (down && target != null && target.block() == Welding.Block.NONE && target.damaged()) {
+      if (down && target != null && target.block() == Welding.Block.NONE && target.damaged() && ru.front.field.Service.can(player, target.vehicle(), target.part())) {
          welding = true;
-         Entity vehicle = Welding.weld(target);
+         Entity vehicle = ru.front.field.Service.weld(player, target);
          sparks(level, player, target, now);
          if (vehicle != target.vehicle()) {
             target = Welding.find(player);

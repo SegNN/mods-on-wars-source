@@ -52,6 +52,8 @@ public final class BlastEffects {
       if (var0.kind() == 4) {
          FarBlasts.residue(var0);
       } else {
+         BlastSource field=BlastSource.of(var0);
+         ru.front.field.client.FieldBlast.inbound(var0.pos(),field.chargeKg(),false,field.underground());
          CloudModel var1 = FarBlasts.add(var0);
          if (!var0.fuelApart() && var1 != null && var1.poolWatts > 0.0) {
             legacyPool(var0.pos(), var1.pool);
@@ -85,6 +87,7 @@ public final class BlastEffects {
 
    public static void intercept(S2C.Intercept var0) {
       BlastSource var1 = BlastSource.air(BlastEffects.Airburst.CHARGE_KG);
+      ru.front.field.client.FieldBlast.inbound(var0.pos(),var1.chargeKg(),true,false);
       CloudModel var2 = FarBlasts.airburst(var0.pos(), var1, var0.seed());
       if (bodyOnly(var0.pos())) {
          Effects.add(new BlastEffects.Body(var0.pos(), GroundMaterial.STONE, var0.seed(), var1));

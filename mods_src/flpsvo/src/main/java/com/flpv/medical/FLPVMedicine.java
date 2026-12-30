@@ -64,7 +64,7 @@ public final class FLPVMedicine {
    }
 
    static boolean whole(ServerPlayer var0) {
-      return var0.getHealth() >= var0.getMaxHealth() - 0.05F && worst(var0) < 0;
+      return var0.getHealth() >= var0.getMaxHealth() - 0.05F && worst(var0) < 0 && !ru.front.field.Medicine.hasBleed(var0);
    }
 
    static int worst(ServerPlayer var0) {
@@ -84,6 +84,7 @@ public final class FLPVMedicine {
    }
 
    static void heal(ServerPlayer var0, boolean var1) {
+      ru.front.field.Medicine.flpvTreated(var0, var1);
       if (var1) {
          for (int var2 = 0; var2 < FLPVBodyDamageSystem.MAX_HEALTHS.length; var2++) {
             FLPVBodyDamageSystem.healPart(var0, var2, 0.0F, true);
@@ -165,6 +166,7 @@ public final class FLPVMedicine {
 
    public static void lifted(ServerPlayer var0, ServerPlayer var1, int var2) {
       LIFTS.remove(var0.getUUID());
+      ru.front.field.Medicine.flpvTreated(var1, var2 == 2);
       tell(var0, 100 + var2, var1.getId());
    }
 

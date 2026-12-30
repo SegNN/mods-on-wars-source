@@ -258,49 +258,14 @@ public final class BlastClient {
             }
          }
 
-         BlastClient.Look look = kind.looks[0];
-
-         for (BlastClient.Look l : kind.looks) {
-            if (Math.abs(Math.log(kg / l.kg())) < Math.abs(Math.log(kg / look.kg()))) {
-               look = l;
-            }
-         }
-
-         double distance = VehicleParticleClient.cameraDistance(p);
-         boolean aircraft = VehicleParticleClient.landmark();
-         double scale = Math.pow(kg / look.kg(), 0.36) * Math.min(aircraft ? 5.0 : 2.5, Math.max(1.0, distance * (aircraft ? 0.03 : 0.015) / height(kg)));
-         double thin = Math.max(0.4, Math.min(1.0, height(look.kg()) * scale / Math.max(1.0, distance) / 0.07));
-         boolean pack = SourceParticle.pack(level);
-         HashMap<String, Double> vars = new HashMap<>();
-         vars.put("bullet_hit", 1.0);
-         vars.put("bullet_hit_block", ground != null ? 1.0 : 0.0);
-         vars.put("ivf_buried", buried && !water ? 1.0 : 0.0);
-         vars.put("ivf_pack", pack ? 1.0 : 0.0);
-         vars.put("ivf_hard_ground", ground != null && !water && hard(state) ? 1.0 : 0.0);
-         int made = VehicleParticleClient.made(look.profile(), p, Quat.IDENTITY, Vec3.ZERO, scale, null, ground, vars, late, true, assumed, thin);
-         if (place == BlastClient.Place.GROUND && wall) {
-            BlockPos block = BlockPos.containing(at.x() - normal.x() * 0.3, at.y() - normal.y() * 0.3, at.z() - normal.z() * 0.3);
-            if (!level.getBlockState(block).isAir()) {
-               made += VehicleParticleClient.made(
-                  "ivf_blast_wall", at, Quat.IDENTITY, Vec3.ZERO, scale * Math.pow(look.kg(), 0.36), normal, block, vars, late, true, null, thin
-               );
-            }
-         }
+         int made=ru.front.field.client.FieldBlast.ivf(p.x(),p.y(),p.z(),kg,
+               place==BlastClient.Place.AIR||ground==null&&place!=BlastClient.Place.VEHICLE&&!wall,
+               kind==BlastClient.Kind.FUEL,buried&&!water,late,state,
+               normal==null?0:normal.x(),normal==null?1:normal.y(),normal==null?0:normal.z());
 
          if (water && late < 60) {
             for (int i = 0; i < 3; i++) {
                VehicleParticleClient.ripple(p.x(), p.y() + 0.02, p.z(), (0.18 + 0.12 * i) * Math.cbrt(Math.min(kg, 150.0) / 20.0));
-            }
-         }
-
-         if (late == 0) {
-            if (kg < 10.0) {
-               GlowLights.smallBlast(p.x(), p.y(), p.z());
-            }
-
-            GlowLights.blast(p.x(), p.y(), p.z(), Math.min(1.5, 0.3 + 0.35 * Math.cbrt(kg)));
-            if (pack && !lit && !water) {
-               TracerClient.cookOffBurst(p.x(), p.y() + ball * 0.35, p.z(), Math.min(9.0, 3.5 * Math.pow(kg / 0.049, 0.17)));
             }
          }
 

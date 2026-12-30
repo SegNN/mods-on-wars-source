@@ -437,6 +437,7 @@ public final class VehicleDamageService {
                }
             }
 
+            ru.front.field.MtsFleet.blast(var0, var1, var2, var20.falloff);
             if (var9 == null) {
                double var39 = var4 > 0.0 ? var4 : 16.0 * var2;
                HashSet var26 = new HashSet();

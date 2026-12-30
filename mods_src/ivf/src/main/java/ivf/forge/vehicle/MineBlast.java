@@ -154,6 +154,10 @@ public final class MineBlast {
             || local.x() > lo.x() && local.x() < hi.x() && local.z() > lo.z() && local.z() < hi.z() && local.y() < lo.y() + 0.6 && local.y() > lo.y() - 1.5;
          double share = share(vehicle, centre, kg, gap, under);
          if (!(share <= 0.0)) {
+            ru.front.field.Fleet.beforeBlast(vehicle, under && kg >= 1.0);
+            if(kg>=1.0)ru.front.field.Fleet.wave(vehicle,centre,kg,
+               ru.front.field.physics.BlastModel.mineExposure(kg,gap,under?1:Explosion.getSeenPercent(
+                  ForgeGeometry.minecraft(centre).add(0.0,0.15,0.0),vehicle),under),under,source);
             if (on >= 0 && on < wheels.size()) {
                HumveeDamage.Part part = HumveeDamage.Part.named(wheels.get(on).definition().id());
                if (part != null) {
@@ -211,6 +215,10 @@ public final class MineBlast {
          boolean under = on >= 0 || gap < 0.05 && local.y() < floor + 0.6;
          double share = share(vehicle, centre, kg, gap, under);
          if (!(share <= 0.0)) {
+            ru.front.field.Fleet.beforeBlast(vehicle, under);
+            ru.front.field.Fleet.wave(vehicle,centre,kg,
+               ru.front.field.physics.BlastModel.mineExposure(kg,gap,under?1:Explosion.getSeenPercent(
+                  ForgeGeometry.minecraft(centre).add(0.0,0.15,0.0),vehicle),under),under,source);
             HitMarks.blast(vehicle, centre, 600.0 * kg);
             if (on >= 0) {
                TrackedBallistics.Module track = on == 0 ? TrackedBallistics.Module.LEFT_TRACK : TrackedBallistics.Module.RIGHT_TRACK;

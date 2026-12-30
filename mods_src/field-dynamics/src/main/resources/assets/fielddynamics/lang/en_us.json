@@ -1,0 +1,18 @@
+{
+  "item.fielddynamics.field_dressing": "Field dressing",
+  "item.fielddynamics.field_dressing.hint": "Stops the worst bleeding first.",
+  "item.fielddynamics.splint": "Folding splint",
+  "item.fielddynamics.splint.hint": "Immobilizes one fracture, legs first.",
+  "item.fielddynamics.pain_relief": "Pain relief",
+  "item.fielddynamics.pain_relief.hint": "Suppresses limping for 60 s. Severe fractures still need a splint.",
+  "item.fielddynamics.tool_roll": "Tool roll",
+  "item.fielddynamics.tool_roll.hint": "Hold use on a damaged part. Sneak and use to inspect.",
+  "item.fielddynamics.replacement_wheel": "Spare wheel",
+  "item.fielddynamics.replacement_wheel.hint": "Requires a tool roll or welder to fit.",
+  "item.fielddynamics.track_section": "Track section",
+  "item.fielddynamics.track_section.hint": "Replaces a broken track.",
+  "fielddynamics.use": "Hold use for %s s on yourself or %s s on a teammate.",
+  "item.fielddynamics.winch": "Recovery winch",
+  "item.fielddynamics.winch.hint": "For MTS and mixed fleets. Select the damaged vehicle, then the tow vehicle. Sneak and use to release.",
+  "entity.fielddynamics.scrap_wheel": "Wreckage"
+}

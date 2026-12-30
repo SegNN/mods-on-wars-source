@@ -92,7 +92,7 @@ public final class FpView {
          load();
       }
 
-      return recoil;
+      return recoil * ru.front.field.client.GunFeel.current().pitch();
    }
 
    public static float recoilYaw() {
@@ -100,7 +100,7 @@ public final class FpView {
          load();
       }
 
-      return recoilYaw;
+      return recoilYaw * ru.front.field.client.GunFeel.current().yaw();
    }
 
    public static float kick() {
@@ -108,7 +108,7 @@ public final class FpView {
          load();
       }
 
-      return kick;
+      return kick * ru.front.field.client.GunFeel.current().kick();
    }
 
    public static boolean body() {

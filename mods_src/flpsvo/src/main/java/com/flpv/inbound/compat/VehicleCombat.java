@@ -90,6 +90,11 @@ public final class VehicleCombat {
       return var0.level() instanceof ServerLevel var2 && BLAST_WAKE.getOrDefault(var0, Long.MIN_VALUE) > var2.getGameTime();
    }
 
+   public static void markGroundWake(Entity vehicle) {
+      if(vehicle.level() instanceof ServerLevel server)
+         BLAST_WAKE.merge(vehicle,server.getGameTime()+35L,Math::max);
+   }
+
    public static void externalExplosion(Detonate var0) {
       if (ModList.get().isLoaded("ivf") && var0.getLevel() instanceof ServerLevel var2) {
          Explosion var3 = var0.getExplosion();
@@ -112,7 +117,11 @@ public final class VehicleCombat {
                   if (isIvf(var14) && var14.isAlive() && !FLPVBlastZones.inBase(var14)) {
                      double var15 = vehicleExposure(var2, var14, var14.getBoundingBox().getCenter(), var11, false);
                      if (var15 > 0.0) {
-                        impulse(var14, var12, var15, var4);
+                        // LOWEST runs after VehicleExplosions and MineBlast. Keep the aircraft
+                        // and emplacement paths, leave ground momentum to the IVF handler.
+                        if(!(var14 instanceof ivf.forge.vehicle.HumveeEntity)
+                           && !(var14 instanceof ivf.forge.vehicle.Bmp2Entity))
+                           impulse(var14, var12, var15, var4);
                      }
                   }
                }
@@ -245,7 +254,14 @@ public final class VehicleCombat {
 
                         VehicleCombat.Native var14 = VehicleCombat.Native.INSTANCE;
                         boolean var15 = ivfRockOnly(var1);
-                        boolean var16 = impulse(var1, var2, var8, var14, var12, var15);
+                        boolean ground=var1 instanceof ivf.forge.vehicle.HumveeEntity||var1 instanceof ivf.forge.vehicle.Bmp2Entity;
+                        boolean var16;
+                        if(ground&&!var6){
+                           Vec3 c=var2.centre();
+                           double base=Math.max(.3,Math.min(20,var7.distanceTo(c)*Math.sqrt(var10/100.0)*.5));
+                           var16=ru.front.field.Fleet.wave(var1,new ivf.physics.math.Vec3(c.x,c.y,c.z),base,
+                                   Math.min(1,var8*Math.sqrt(var10/55.0)),false,var3);
+                        }else var16=impulse(var1, var2, var8, var14, var12, var15);
                         if (var6) {
                            if (var16 && !var15 && var10 >= 350.0 && var1.getClass().getName().equals("ivf.forge.vehicle.HumveeEntity")) {
                               Vec3 var23 = blastDirection(var7, var2.centre(), 0.55);
@@ -270,7 +286,10 @@ public final class VehicleCombat {
                                  var1.getClass().getMethod("startCookOff", DamageSource.class).invoke(var1, var3);
                               } else if (var19) {
                                  Vec3 var11 = var1.getBoundingBox().getCenter().subtract(var7);
-                                 var14.blast.invoke(null, var1, var14.vector(var2.centre().add(var11)), var17, var3);
+                                 if(ground) {
+                                    Vec3 c=var2.centre().add(var11);
+                                    ivf.forge.vehicle.VehicleExplosions.damageOnly(var1,new ivf.physics.math.Vec3(c.x,c.y,c.z),var17,var3);
+                                 }else var14.blast.invoke(null, var1, var14.vector(var2.centre().add(var11)), var17, var3);
                               } else {
                                  var1.hurt(var3, (float)Math.min(1000.0, var10 * 0.1));
                               }

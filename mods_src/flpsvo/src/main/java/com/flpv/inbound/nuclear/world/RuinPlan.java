@@ -1214,7 +1214,7 @@ public final class RuinPlan {
    private boolean setHeights(LevelChunk var1) {
       ChunkSkyLightSources var2 = var1.getSkyLightSources();
 
-      for (byte var3 = 0; var3 < this.heights.length; var3 += 3) {
+      for (int var3 = 0; var3 < this.heights.length; var3 += 3) {
          int var4 = this.heights[var3];
          int var5 = var4 >> 3;
          int var6 = var4 & 7;
@@ -1224,7 +1224,7 @@ public final class RuinPlan {
          }
       }
 
-      for (byte var8 = 0; var8 < this.heights.length; var8 += 3) {
+      for (int var8 = 0; var8 < this.heights.length; var8 += 3) {
          int var9 = this.heights[var8];
          int var10 = var9 >> 3;
          int var11 = var9 & 7;

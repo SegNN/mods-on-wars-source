@@ -870,7 +870,7 @@ public final class FxQuads {
             var5[var7] = ~Float.floatToRawIntBits(var1[var7]);
          }
 
-         for (byte var13 = 0; var13 < 32; var13 += 11) {
+         for (int var13 = 0; var13 < 32; var13 += 11) {
             Arrays.fill(this.counts, 0);
 
             for (int var8 = 0; var8 < var2; var8++) {

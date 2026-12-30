@@ -208,7 +208,7 @@ public final class FLPVDefaultBuildings {
       var0.fill(0, 0, 0, 14, 0, 12, Blocks.SMOOTH_STONE);
       var0.fill(0, 0, 0, 14, 0, 1, Blocks.POLISHED_ANDESITE);
 
-      for (byte var1 = 0; var1 <= 14; var1 += 2) {
+      for (int var1 = 0; var1 <= 14; var1 += 2) {
          var0.set(var1, 0, 0, Blocks.YELLOW_CONCRETE);
       }
 
@@ -265,7 +265,7 @@ public final class FLPVDefaultBuildings {
       var0.set(10, 1, 4, Blocks.CRAFTING_TABLE);
       var0.fill(2, 1, 7, 12, 1, 7, Blocks.POLISHED_BLACKSTONE_SLAB);
 
-      for (byte var12 = 3; var12 <= 11; var12 += 4) {
+      for (int var12 = 3; var12 <= 11; var12 += 4) {
          var0.set(var12, 2, 7, Blocks.IRON_BLOCK);
       }
 

@@ -1095,7 +1095,7 @@ public final class SvoIntroScreen extends Screen {
    private static int mix(int var0, int var1, float var2) {
       int var3 = 0;
 
-      for (byte var4 = 0; var4 < 32; var4 += 8) {
+      for (int var4 = 0; var4 < 32; var4 += 8) {
          var3 |= Math.round((var0 >>> var4 & 0xFF) + ((var1 >>> var4 & 0xFF) - (var0 >>> var4 & 0xFF)) * var2) << var4;
       }
 
@@ -1167,7 +1167,7 @@ public final class SvoIntroScreen extends Screen {
          BufferBuilder var3 = Tesselator.getInstance().getBuilder();
          var3.begin(Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
 
-         for (byte var4 = 0; var4 + 1 < var2.length; var4 += 2) {
+         for (int var4 = 0; var4 + 1 < var2.length; var4 += 2) {
             var3.vertex(this.pose, var2[var4], var2[var4 + 1], 0.0F).color(var1).endVertex();
          }
 

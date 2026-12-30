@@ -414,7 +414,7 @@ public final class FLPVBackendClient {
             ArrayList<String> var4 = new ArrayList<>(new LinkedHashSet<>(var1));
             ASYNC_WORKER.submit(
                () -> {
-                  for (byte var4x = 0; var4x < var4.size(); var4x += 100) {
+                  for (int var4x = 0; var4x < var4.size(); var4x += 100) {
                      List<String> var5 = var4.subList(var4x, Math.min(var4.size(), var4x + 100));
                      JsonObject var6 = new JsonObject();
                      var6.addProperty("nickname", var0);

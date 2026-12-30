@@ -430,7 +430,7 @@ final class GuitarEar {
             this.im[var6] = 0.0;
          }
 
-         for (byte var17 = 1; var17 < this.n; var17 *= 2) {
+         for (int var17 = 1; var17 < this.n; var17 *= 2) {
             int var19 = this.n / (2 * var17);
 
             for (int var8 = 0; var8 < this.n; var8 += 2 * var17) {

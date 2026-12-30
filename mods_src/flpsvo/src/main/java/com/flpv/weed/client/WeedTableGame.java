@@ -788,7 +788,7 @@ public class WeedTableGame extends WeedPotGame {
             chevron(var11, var1, var21, var22, 0.028F, 0.008F, (this.holding ? 120 : 230) << 24 | 16777215);
          }
       } else if (this.rolling()) {
-         for (byte var12 = -1; var12 <= 1; var12 += 2) {
+         for (int var12 = -1; var12 <= 1; var12 += 2) {
             float var13 = 0.5F + 0.5F * Mth.sin(var9 * 6.0F + (var12 > 0 ? 0.0F : (float) Math.PI));
             Vec3 var14 = var8.add(var6.scale(var12 * (0.085 + 0.012 * var13)));
             chevron(var11, var1, var14, var6.scale(var12), 0.03F, 0.009F, Math.round(130.0F + 120.0F * var13) << 24 | 16777215);

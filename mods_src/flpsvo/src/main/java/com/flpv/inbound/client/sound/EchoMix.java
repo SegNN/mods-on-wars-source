@@ -99,7 +99,7 @@ public final class EchoMix {
             double[] var58 = new double[var50];
             double[] var59 = new double[var50];
 
-            for (byte var26 = 0; var26 < 8; var26 += 2) {
+            for (int var26 = 0; var26 < 8; var26 += 2) {
                EchoMix.Pulses var61 = var2[var26];
                EchoMix.Pulses var28 = var2[var26 + 1];
                if (var61 != null || var28 != null) {
@@ -236,13 +236,13 @@ public final class EchoMix {
          }
       }
 
-      for (byte var27 = 2; var27 <= var3; var27 <<= 1) {
+      for (int var27 = 2; var27 <= var3; var27 <<= 1) {
          double var29 = (Math.PI * 2) / var27 * (var2 ? 1 : -1);
          double var8 = Math.cos(var29);
          double var10 = Math.sin(var29);
          int var12 = var27 >> 1;
 
-         for (byte var13 = 0; var13 < var3; var13 += var27) {
+         for (int var13 = 0; var13 < var3; var13 += var27) {
             double var14 = 1.0;
             double var16 = 0.0;
 

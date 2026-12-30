@@ -968,7 +968,7 @@ public final class HousingApp extends WorkWindow {
          float var9 = this.sx(var5[0]);
          float var10 = this.sy(var5[1]);
 
-         for (byte var11 = 2; var11 < var5.length && var8 < this.dots.length / 2; var11 += 2) {
+         for (int var11 = 2; var11 < var5.length && var8 < this.dots.length / 2; var11 += 2) {
             float var12 = this.sx(var5[var11]);
             float var13 = this.sy(var5[var11 + 1]);
 

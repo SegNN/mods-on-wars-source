@@ -614,7 +614,7 @@ public final class MinimapHud {
       var9.begin(Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
       float var10 = size;
 
-      for (byte var11 = 0; var11 < var7.disc.length; var11 += 3) {
+      for (int var11 = 0; var11 < var7.disc.length; var11 += 3) {
          int var12 = var7.disc[var11];
          int var13 = var7.disc[var11 + 1];
          int var14 = var7.disc[var11 + 2];
@@ -642,11 +642,11 @@ public final class MinimapHud {
          }
       }
 
-      for (byte var21 = 0; var21 < var7.light.length; var21 += 3) {
+      for (int var21 = 0; var21 < var7.light.length; var21 += 3) {
          rect(var9, var6, 8 + var7.light[var21 + 1], 8 + var7.light[var21], 8 + var7.light[var21 + 2], 8 + var7.light[var21] + 1, -3094857);
       }
 
-      for (byte var22 = 0; var22 < var7.dark.length; var22 += 3) {
+      for (int var22 = 0; var22 < var7.dark.length; var22 += 3) {
          rect(var9, var6, 8 + var7.dark[var22 + 1], 8 + var7.dark[var22], 8 + var7.dark[var22 + 2], 8 + var7.dark[var22] + 1, -351335157);
       }
 

@@ -733,7 +733,7 @@ final class SideScene {
             float var13 = 0.055F + 0.05F * rnd(var11, 81);
             float var14 = var4 * (0.72F + 0.28F * rnd(var11, 82));
 
-            for (byte var15 = -1; var15 <= 1; var15 += 2) {
+            for (int var15 = -1; var15 <= 1; var15 += 2) {
                var8.vertex(this.pose, var2, var3, 0.0F).color(var9).endVertex();
                var8.vertex(this.pose, var2 + (float)Math.cos(var12) * var14, var3 + (float)Math.sin(var12) * var14, 0.0F).color(var10).endVertex();
                var8.vertex(this.pose, var2 + (float)Math.cos(var12 + var15 * var13) * var14, var3 + (float)Math.sin(var12 + var15 * var13) * var14, 0.0F)

@@ -2450,7 +2450,7 @@ public final class FLPVClientForgeEvents {
                float var16 = var0.player.getYRot();
                float var17 = (var16 % 360.0F + 360.0F) % 360.0F;
 
-               for (byte var18 = 0; var18 < var9; var18 += 2) {
+               for (int var18 = 0; var18 < var9; var18 += 2) {
                   int var19 = var10 + var18;
                   float var20 = 1.0F - Math.abs(var19 + 1 - var40) / (var9 / 2.0F);
                   float var21 = (float)Math.sin(var20 * Math.PI / 2.0);

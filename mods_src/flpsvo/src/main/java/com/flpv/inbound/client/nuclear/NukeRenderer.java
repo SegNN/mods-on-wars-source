@@ -324,7 +324,7 @@ public final class NukeRenderer {
          for (int var14 = 0; var14 < var0; var14++) {
             ArrayList var16 = new ArrayList(var2.size() * 4);
 
-            for (byte var18 = 0; var18 < var2.size(); var18 += 3) {
+            for (int var18 = 0; var18 < var2.size(); var18 += 3) {
                Vector3f var20 = (Vector3f)var2.get(var18);
                Vector3f var9 = (Vector3f)var2.get(var18 + 1);
                Vector3f var10 = (Vector3f)var2.get(var18 + 2);
@@ -339,7 +339,7 @@ public final class NukeRenderer {
 
          float[][] var15 = new float[var2.size()][];
 
-         for (byte var17 = 0; var17 < var2.size(); var17 += 3) {
+         for (int var17 = 0; var17 < var2.size(); var17 += 3) {
             float[] var19 = new float[3];
 
             for (int var21 = 0; var21 < 3; var21++) {

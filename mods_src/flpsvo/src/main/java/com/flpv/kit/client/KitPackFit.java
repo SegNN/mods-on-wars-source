@@ -66,7 +66,7 @@ final class KitPackFit {
          scale(var7, 1.0F, (var1[1] - var1[0] + 1.0F) / 5.54F);
       }
 
-      for (byte var8 = -1; var8 <= 1; var8 += 2) {
+      for (int var8 = -1; var8 <= 1; var8 += 2) {
          String var9 = var8 < 0 ? "R" : "L";
          GeoBone var10 = (GeoBone)var0.getBone("hn_low_" + var9).orElse(null);
          if (var10 != null) {

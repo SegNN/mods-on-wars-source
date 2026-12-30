@@ -91,7 +91,7 @@ public class GarlandRenderer implements BlockEntityRenderer<GarlandBlockEntity> 
       Matrix4f var7 = var2.last().pose();
       Matrix3f var8 = var2.last().normal();
 
-      for (byte var9 = 0; var9 < var0.length; var9 += 10) {
+      for (int var9 = 0; var9 < var0.length; var9 += 10) {
          float var10 = var0[var9] + var5 * var0[var9 + 8];
          float var11 = var0[var9 + 1];
          float var12 = var0[var9 + 2] + var6 * var0[var9 + 8];

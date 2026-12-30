@@ -672,7 +672,7 @@ public final class SvoHomeScreen extends Screen {
    private static int mix(int var0, int var1, float var2) {
       int var3 = 0;
 
-      for (byte var4 = 0; var4 < 32; var4 += 8) {
+      for (int var4 = 0; var4 < 32; var4 += 8) {
          int var5 = var0 >>> var4 & 0xFF;
          int var6 = var1 >>> var4 & 0xFF;
          var3 |= Math.round(var5 + (var6 - var5) * Mth.clamp(var2, 0.0F, 1.0F)) << var4;

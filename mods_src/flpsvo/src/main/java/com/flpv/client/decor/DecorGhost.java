@@ -122,12 +122,12 @@ public final class DecorGhost {
       int var5 = var3 >> 8 & 0xFF;
       int var6 = var3 & 0xFF;
 
-      for (byte var7 = 0; var7 < EDGES.length; var7 += 2) {
+      for (int var7 = 0; var7 < EDGES.length; var7 += 2) {
          double[] var8 = C[EDGES[var7]];
          double[] var9 = C[EDGES[var7 + 1]];
          int var10 = EDGES[var7] ^ EDGES[var7 + 1];
 
-         for (byte var11 = 1; var11 <= 4; var11 <<= 1) {
+         for (int var11 = 1; var11 <= 4; var11 <<= 1) {
             if (var11 != var10) {
                var2.turn(var11 == 1 ? 0.12 : 0.0, var11 == 2 ? 0.12 : 0.0, var11 == 4 ? 0.12 : 0.0, O);
                put(var0, var1, var8, 1, var12, var5, var6);
@@ -164,7 +164,7 @@ public final class DecorGhost {
                var1.corner(var10, C[var10]);
             }
 
-            for (byte var17 = 0; var17 < EDGES.length; var17 += 2) {
+            for (int var17 = 0; var17 < EDGES.length; var17 += 2) {
                double[] var11 = C[EDGES[var17]];
                double[] var12 = C[EDGES[var17 + 1]];
                float var13 = (float)(var12[0] - var11[0]);

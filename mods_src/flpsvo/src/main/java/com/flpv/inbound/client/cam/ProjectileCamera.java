@@ -570,7 +570,7 @@ public final class ProjectileCamera {
             if (var15) {
                staticNoise(var0, var3, var4, 0.05F);
 
-               for (byte var16 = 0; var16 < var4; var16 += 3) {
+               for (int var16 = 0; var16 < var4; var16 += 3) {
                   var0.fill(0, var16, var3, var16 + 1, 335544320);
                }
             }

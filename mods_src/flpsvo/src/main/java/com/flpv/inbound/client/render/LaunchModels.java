@@ -33,7 +33,7 @@ public final class LaunchModels {
       }
 
       for (float var9 : new float[]{-3.55F, 3.35F}) {
-         for (byte var5 = -1; var5 <= 1; var5 += 2) {
+         for (int var5 = -1; var5 <= 1; var5 += 2) {
             var0.block(Blocks.GRAY_CONCRETE, var5 > 0 ? 1.25F : -1.75F, 0.85F, var9, 0.5F, 0.16F, 0.2F);
             var0.block(Blocks.IRON_BLOCK, var5 > 0 ? 1.6F : -1.72F, 0.1F, var9 + 0.02F, 0.12F, 0.75F, 0.16F);
             var0.block(Blocks.GRAY_CONCRETE, var5 > 0 ? 1.5F : -1.82F, 0.0F, var9 - 0.1F, 0.32F, 0.1F, 0.4F);

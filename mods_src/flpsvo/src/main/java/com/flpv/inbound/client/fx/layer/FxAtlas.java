@@ -614,7 +614,7 @@ public final class FxAtlas extends SimplePreparableReloadListener<NativeImage[]>
       int var12 = at(var0, var1, var2, var5 + 1, var6 + 1);
       int var13 = 0;
 
-      for (byte var14 = 0; var14 < 32; var14 += 8) {
+      for (int var14 = 0; var14 < 32; var14 += 8) {
          float var15 = (var9 >>> var14 & 0xFF) * (1.0F - var7) + (var10 >>> var14 & 0xFF) * var7;
          float var16 = (var11 >>> var14 & 0xFF) * (1.0F - var7) + (var12 >>> var14 & 0xFF) * var7;
          var13 |= Math.round(var15 * (1.0F - var8) + var16 * var8) << var14;
@@ -641,7 +641,7 @@ public final class FxAtlas extends SimplePreparableReloadListener<NativeImage[]>
             int var12 = var0[var8 + var1 + 1];
             int var13 = 0;
 
-            for (byte var14 = 0; var14 < 32; var14 += 8) {
+            for (int var14 = 0; var14 < 32; var14 += 8) {
                int var15 = (var9 >>> var14 & 0xFF) + (var10 >>> var14 & 0xFF) + (var11 >>> var14 & 0xFF) + (var12 >>> var14 & 0xFF);
                var13 |= (var15 + 2) / 4 << var14;
             }

@@ -182,7 +182,7 @@ final class MapRoads {
             (int)Math.floor((var2.z1 - var1[1]) / var6)
          );
          if (var8 != null) {
-            for (byte var9 = 2; var9 < var8.length - 2; var9 += 2) {
+            for (int var9 = 2; var9 < var8.length - 2; var9 += 2) {
                var3.add(new double[]{var1[0] + (var8[var9] + 0.5) * var4, var1[1] + (var8[var9 + 1] + 0.5) * var6});
             }
          }

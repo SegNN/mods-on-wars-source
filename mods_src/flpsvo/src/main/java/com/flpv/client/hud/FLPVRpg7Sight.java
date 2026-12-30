@@ -313,7 +313,7 @@ public final class FLPVRpg7Sight {
 
          float var18 = var16 % 2 == 0 ? var3 * 0.014F : var3 * 0.008F;
 
-         for (byte var19 = -1; var19 <= 1; var19 += 2) {
+         for (int var19 = -1; var19 <= 1; var19 += 2) {
             seg(var0, var4 + var19 * var17, var5 - var18, var4 + var19 * var17, var5, var10, var9);
             if (var16 % 2 == 0) {
                String var20 = String.valueOf(var16 * 10);
@@ -343,7 +343,7 @@ public final class FLPVRpg7Sight {
                for (int var26 = 1; var26 <= 2; var26++) {
                   float var27 = (float)(var26 * 10 * var13 * var7);
 
-                  for (byte var28 = -1; var28 <= 1; var28 += 2) {
+                  for (int var28 = -1; var28 <= 1; var28 += 2) {
                      seg(var0, var4 + var28 * var27, var22 - var3 * 0.003F, var4 + var28 * var27, var22 + var3 * 0.004F, var10, var9);
                   }
                }
@@ -373,7 +373,7 @@ public final class FLPVRpg7Sight {
          var41 = var30;
       }
 
-      for (byte var43 = 100; var43 <= var39; var43 += 100) {
+      for (int var43 = 100; var43 <= var39; var43 += 100) {
          float var45 = var37 + (var38 - var37) * (var43 - 100) / (var39 - 100);
          seg(var0, var45, var36, var45, var36 + var3 * 0.008F, var10, var9);
          String var46 = String.valueOf(var43 / 100);

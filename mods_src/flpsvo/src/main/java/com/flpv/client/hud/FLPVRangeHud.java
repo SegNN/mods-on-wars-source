@@ -452,7 +452,7 @@ public final class FLPVRangeHud {
       var0.rect(var5 - var10, var6 - var10, var10 * 2.0F, var10 * 2.0F, var8);
       var0.ring(var5, var6, 0.0F, 1.92F, -1997487541);
 
-      for (byte var11 = 3; var11 <= 7; var11 += 2) {
+      for (int var11 = 3; var11 <= 7; var11 += 2) {
          var0.ring(var5, var6, 0.04F * var11 * 48.0F - 0.35F, 0.04F * var11 * 48.0F + 0.35F, var9);
       }
 

@@ -85,7 +85,7 @@ public final class FLPVHitMarkerRenderer {
                RenderSystem.enableBlend();
                RenderSystem.defaultBlendFunc();
 
-               for (byte var19 = 45; var19 < 360; var19 += 90) {
+               for (int var19 = 45; var19 < 360; var19 += 90) {
                   var18.pushPose();
                   var18.mulPose(Axis.ZP.rotationDegrees(var19));
                   var1.fill(0, (int)var16, 1, (int)(var16 + var17), var15);

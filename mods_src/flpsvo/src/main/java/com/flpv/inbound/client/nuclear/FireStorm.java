@@ -338,7 +338,7 @@ public final class FireStorm {
          this.dirty = false;
          double var7 = 0.0;
 
-         for (byte var6 = 0; var6 < this.map.length; var6 += 4) {
+         for (int var6 = 0; var6 < this.map.length; var6 += 4) {
             var7 += this.map[var6];
          }
 

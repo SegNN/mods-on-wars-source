@@ -76,7 +76,7 @@ final class NavNet {
          byte[] var15 = var7[3];
          int var16 = 0;
 
-         for (byte var18 = 0; var16 < var15.length; var16++) {
+         for (int var18 = 0; var16 < var15.length; var16++) {
             if (var14[var16] != 0) {
                var15[var16] = (byte)Math.min(255, Math.max(0, (var18 += var15[var16]) + 64));
             }

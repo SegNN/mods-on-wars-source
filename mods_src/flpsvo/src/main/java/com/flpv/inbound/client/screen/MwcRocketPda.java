@@ -278,11 +278,11 @@ public final class MwcRocketPda extends Screen {
       var1.fillGradient(8, 36, this.mapRight, this.mapBottom, -14993340, -16050913);
       var1.enableScissor(8, 36, this.mapRight, this.mapBottom);
 
-      for (byte var3 = 8; var3 < this.mapRight; var3 += 16) {
+      for (int var3 = 8; var3 < this.mapRight; var3 += 16) {
          var1.fill(var3, 36, var3 + 1, this.mapBottom, -15586506);
       }
 
-      for (byte var7 = 36; var7 < this.mapBottom; var7 += 16) {
+      for (int var7 = 36; var7 < this.mapBottom; var7 += 16) {
          var1.fill(8, var7, this.mapRight, var7 + 1, -15586506);
       }
 

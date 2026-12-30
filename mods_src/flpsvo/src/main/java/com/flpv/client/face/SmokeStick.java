@@ -206,7 +206,7 @@ final class SmokeStick {
          Pose var14 = var0.last();
          VertexConsumer var15 = var1.getBuffer(RenderType.eyes(BOWL));
 
-         for (byte var16 = 0; var16 < 8; var16 += 2) {
+         for (int var16 = 0; var16 < 8; var16 += 2) {
             for (int var20 : new int[]{-1, var16 + 2, var16 + 1, var16}) {
                float var21 = var20 < 0 ? 0.0F : SIN[var20 % 8];
                float var22 = var20 < 0 ? 0.0F : COS[var20 % 8];
@@ -343,7 +343,7 @@ final class SmokeStick {
    ) {
       float var12 = bow(var2, var3);
 
-      for (byte var13 = 0; var13 < 8; var13 += 2) {
+      for (int var13 = 0; var13 < 8; var13 += 2) {
          corner(var0, var1, var12, var3, var4, -1, var5, var6, var7, var8, var9, var10, var11);
          corner(var0, var1, var12, var3, var4, var13, var5, var6, var7, var8, var9, var10, var11);
          corner(var0, var1, var12, var3, var4, var13 + 1, var5, var6, var7, var8, var9, var10, var11);

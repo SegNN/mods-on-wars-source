@@ -262,7 +262,7 @@ abstract class HangarBase extends AppWindow {
       float var4 = 0.0F;
       int var5 = 0;
 
-      for (byte var6 = 0; var6 + 1 < var3.length; var6 += 2) {
+      for (int var6 = 0; var6 + 1 < var3.length; var6 += 2) {
          float var7 = Math.max(30.0F, this.tw(var3[var6], 15.0F) + 18.0F) + 8.0F + this.tw(var3[var6 + 1], 15.0F) + (var6 > 0 ? 22 : 0);
          if (var1 + var4 + var7 + 32.0F > var2) {
             break;
@@ -278,7 +278,7 @@ abstract class HangarBase extends AppWindow {
          this.fill(var1, var10, var1 + var4 + 32.0F, this.H - 30.0F, -1039332599);
          float var8 = var1 + 16.0F;
 
-         for (byte var9 = 0; var9 < var5; var9 += 2) {
+         for (int var9 = 0; var9 < var5; var9 += 2) {
             var8 += this.key(var3[var9], var8, var11) + 8.0F;
             this.textMid(var3[var9 + 1], var8, var11, 15.0F, -1910586, 0);
             var8 += this.tw(var3[var9 + 1], 15.0F) + 22.0F;

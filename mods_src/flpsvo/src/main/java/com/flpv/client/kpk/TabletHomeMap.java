@@ -429,7 +429,7 @@ final class TabletHomeMap {
    }
 
    private boolean free(int var1, float var2, float var3, float var4, float var5) {
-      for (byte var6 = 0; var6 < var1 * 4; var6 += 4) {
+      for (int var6 = 0; var6 < var1 * 4; var6 += 4) {
          if (var2 < this.box[var6 + 2] && var4 > this.box[var6] && var3 < this.box[var6 + 3] && var5 > this.box[var6 + 1]) {
             return false;
          }

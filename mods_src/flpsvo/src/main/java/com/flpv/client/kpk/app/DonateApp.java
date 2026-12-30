@@ -897,7 +897,7 @@ public final class DonateApp extends StyledApp {
 
       ArrayList var11 = new ArrayList(var1.values());
 
-      for (byte var12 = 0; var12 < var11.size(); var12 += 2) {
+      for (int var12 = 0; var12 < var11.size(); var12 += 2) {
          var9.add(new ArrayList(var11.subList(var12, Math.min(var11.size(), var12 + 2))));
       }
 

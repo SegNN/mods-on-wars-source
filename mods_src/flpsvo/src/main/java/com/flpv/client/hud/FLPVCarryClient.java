@@ -49,7 +49,7 @@ public final class FLPVCarryClient {
             int var7 = var0.getPackedLight();
             float var8 = FLPVCarry.halfWidth(var2);
 
-            for (byte var9 = -1; var9 <= 1; var9 += 2) {
+            for (int var9 = -1; var9 <= 1; var9 += 2) {
                boolean var10 = var9 > 0;
                Vector3f var11 = new Vector3f(var9 * 0.32F, -0.26F, 0.05F);
                Vector3f var12 = new Vector3f(var9 * (var8 + 0.02F), -0.3F - (1.0F - var14) * 0.55F, -0.72F + (1.0F - var14) * 0.3F);

@@ -79,7 +79,7 @@ final class FootColumn {
       double var3 = Math.max(var1 / this.top, 0.0);
       double var5 = 0.0;
 
-      for (byte var7 = 0; var7 < this.count; var7 += 2) {
+      for (int var7 = 0; var7 < this.count; var7 += 2) {
          double var8 = Math.max(var3, this.intervals[var7]);
          double var10 = this.intervals[var7 + 1];
          if (var10 > var8) {

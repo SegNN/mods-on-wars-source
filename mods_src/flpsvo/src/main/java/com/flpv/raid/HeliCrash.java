@@ -395,8 +395,8 @@ public final class HeliCrash {
       int var4 = var0.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, var1, var2) - 1;
       int var5 = 0;
 
-      for (byte var6 = -12; var6 <= 12; var6 += 4) {
-         for (byte var7 = -12; var7 <= 12; var7 += 4) {
+      for (int var6 = -12; var6 <= 12; var6 += 4) {
+         for (int var7 = -12; var7 <= 12; var7 += 4) {
             int var8 = var0.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, var1 + var6, var2 + var7) - 1;
             BlockPos var9 = new BlockPos(var1 + var6, var8, var2 + var7);
             BlockState var10 = var0.getBlockState(var9);

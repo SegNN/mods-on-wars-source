@@ -418,7 +418,7 @@ public final class FLPVMiningGames {
          if (var2 != null && var2.length >= 2 && var2.length <= 80 && (var2.length & 1) == 0) {
             int var3 = this.lastSampleMs;
 
-            for (byte var4 = 0; var4 < var2.length; var4 += 2) {
+            for (int var4 = 0; var4 < var2.length; var4 += 2) {
                int var5 = var2[var4];
                int var6 = var2[var4 + 1];
                if (var5 < 0 || var5 > 20000 || var6 < 0) {

@@ -2946,7 +2946,7 @@ final class SmokePuffs {
 
          System.arraycopy(var3, 0, this.veils, 0, var4 * 10);
 
-         for (byte var11 = 0; var11 < var4 * 10; var11 += 10) {
+         for (int var11 = 0; var11 < var4 * 10; var11 += 10) {
             this.veils[var11] = this.veils[var11] + var5;
             this.veils[var11 + 1] = this.veils[var11 + 1] + var7;
             this.veils[var11 + 2] = this.veils[var11 + 2] + var9;

@@ -541,7 +541,7 @@ public final class TabletHomeMenu implements TabletWindow {
          var5.begin(Mode.QUADS, var4 ? DefaultVertexFormat.POSITION_COLOR : DefaultVertexFormat.POSITION_TEX_COLOR);
          int var6 = 0;
 
-         for (byte var7 = 0; var6 < var1.n; var7 += 4) {
+         for (int var7 = 0; var6 < var1.n; var7 += 4) {
             byte var8 = var1.block[var6];
             float var9 = this.shown[var8];
             float var10 = var1.at[var7];

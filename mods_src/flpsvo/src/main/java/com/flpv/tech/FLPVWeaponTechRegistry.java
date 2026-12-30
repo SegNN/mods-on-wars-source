@@ -2842,7 +2842,7 @@ public final class FLPVWeaponTechRegistry {
    private static Map<String, String> createStats(String... var0) {
       LinkedHashMap var1 = new LinkedHashMap();
 
-      for (byte var2 = 0; var2 < var0.length - 1; var2 += 2) {
+      for (int var2 = 0; var2 < var0.length - 1; var2 += 2) {
          var1.put(var0[var2], var0[var2 + 1]);
       }
 

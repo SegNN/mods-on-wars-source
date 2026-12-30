@@ -62,7 +62,7 @@ public final class LidLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
                         VertexConsumer var16 = var2.getBuffer(RenderType.entityCutoutNoCull(var11));
                         int var17 = LivingEntityRenderer.getOverlayCoords(var4, 0.0F);
 
-                        for (byte var18 = -3; var18 <= 1; var18 += 4) {
+                        for (int var18 = -3; var18 <= 1; var18 += 4) {
                            lid(var16, var1.last(), var18, -3.0F, 0.3203125F, 0.0703125F, 1.0F, var3, var17);
                            lid(var16, var1.last(), var18, -2.0F, 0.1953125F, 0.0703125F, 0.42F, var3, var17);
                         }

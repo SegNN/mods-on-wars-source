@@ -255,7 +255,7 @@ public final class CockpitHud {
                if (var8.getSiblings().isEmpty()) {
                   add(var1, cap(var8), true);
                } else {
-                  for (byte var9 = 0; var9 < var8.getSiblings().size(); var9 += 2) {
+                  for (int var9 = 0; var9 < var8.getSiblings().size(); var9 += 2) {
                      add(var1, cap((Component)var8.getSiblings().get(var9)), true);
                   }
                }

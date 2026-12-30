@@ -503,9 +503,9 @@ public final class Smoking {
    }
 
    private static double[] both(double[] var0, double[] var1) {
-      byte var2 = -1;
+      int var2 = -1;
 
-      for (byte var3 = 0; var3 < var0.length; var3 += 8) {
+      for (int var3 = 0; var3 < var0.length; var3 += 8) {
          if (var0[var3] == var1[0]) {
             var2 = var3;
          }
@@ -784,7 +784,7 @@ public final class Smoking {
 
                   Vec3 var23 = var5.add(var8.scale(0.055)).add(var6.scale(var9 ? 0.0 : 0.02));
 
-                  for (byte var18 = -1; var18 <= 1; var18 += 2) {
+                  for (int var18 = -1; var18 <= 1; var18 += 2) {
                      for (int var19 = 0; var19 < (var12 > 0.5F ? (this.strength > 1.3F ? 3 : 2) : 1); var19++) {
                         Vec3 var20 = var6.scale(var9 ? 0.85 : 0.55)
                            .add(var8.scale(var9 ? -0.45 : -0.78))

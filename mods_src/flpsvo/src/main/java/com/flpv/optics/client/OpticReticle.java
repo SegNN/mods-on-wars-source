@@ -72,7 +72,7 @@ final class OpticReticle {
          boolean var8 = var6 % 2 == 0;
          float var9 = var8 ? 24.0F : 11.0F;
 
-         for (byte var10 = -1; var10 <= 1; var10 += 2) {
+         for (int var10 = -1; var10 <= 1; var10 += 2) {
             var0.rect(var2 + var10 * var7 - 1.0F, var3 - var9, var2 + var10 * var7 + 1.0F, var3 + var9, -16777216);
             var0.rect(var2 - var9, var3 + var10 * var7 - 1.0F, var2 + var9, var3 + var10 * var7 + 1.0F, -16777216);
             if (var8) {

@@ -117,7 +117,7 @@ public final class DownedScreen {
    private static int mix(int var0, int var1, float var2) {
       int var3 = -16777216;
 
-      for (byte var4 = 0; var4 <= 16; var4 += 8) {
+      for (int var4 = 0; var4 <= 16; var4 += 8) {
          var3 |= Math.round((var0 >> var4 & 0xFF) + ((var1 >> var4 & 0xFF) - (var0 >> var4 & 0xFF)) * var2) << var4;
       }
 

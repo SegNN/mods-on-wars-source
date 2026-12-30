@@ -320,7 +320,7 @@ final class MapFog {
                      lines = Arrays.copyOf(lines, Math.max(lines.length * 2, var34 + var41.length));
                   }
 
-                  for (byte var42 = 0; var42 < var41.length; var42 += 4) {
+                  for (int var42 = 0; var42 < var41.length; var42 += 4) {
                      float var43 = Math.max(var10, (float)(Math.round(var28 + var41[var42] * var24) - var33));
                      float var44 = Math.max(var11, (float)(Math.round(var30 + var41[var42 + 1] * var26) - var33));
                      float var45 = Math.min(var12, (float)(Math.round(var28 + var41[var42 + 2] * var24) - var33 + var32));

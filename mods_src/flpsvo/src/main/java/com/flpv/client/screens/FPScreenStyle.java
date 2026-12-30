@@ -59,11 +59,11 @@ public final class FPScreenStyle {
       var0.fillGradient(RenderType.guiOverlay(), 0, var2 / 2, var1, var2 - var4, fade(-15592942, var3), fade(1184274, var3), 0);
       int var5 = fade(167772159, var3);
 
-      for (byte var6 = 24; var6 < var1; var6 += 24) {
+      for (int var6 = 24; var6 < var1; var6 += 24) {
          fill(var0, var6, 0, var6 + 1, var2, var5);
       }
 
-      for (byte var7 = 24; var7 < var2; var7 += 24) {
+      for (int var7 = 24; var7 < var2; var7 += 24) {
          fill(var0, 0, var7, var1, var7 + 1, var5);
       }
 

@@ -1418,7 +1418,7 @@ public final class LedgeAssist implements AutoCloseable {
             if (var16 || this.wholeAssembly) {
                double var19 = ((LedgeAssist.Support)var4.get(var15)).width() / 2.0 + (this.wholeAssembly ? -0.03 : 0.02);
 
-               for (byte var21 = -1; var21 <= 1; var21 += 2) {
+               for (int var21 = -1; var21 <= 1; var21 += 2) {
                   PhysicsWorld.GroundHit var22 = this.probe()
                      .castTerrain(
                         new Vec3(var17.x() + var21 * var19 * var1.z(), var17.y(), var17.z() - var21 * var19 * var1.x()),
@@ -1783,7 +1783,7 @@ public final class LedgeAssist implements AutoCloseable {
                   double var47 = 0.0;
                   double var25 = 0.0;
 
-                  for (byte var27 = 1; var27 >= -1; var27 -= 2) {
+                  for (int var27 = 1; var27 >= -1; var27 -= 2) {
                      double var28 = 0.0;
                      boolean var30 = false;
 

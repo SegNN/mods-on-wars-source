@@ -71,7 +71,7 @@ public final class HairPaint {
          var4 = lift(var4);
          int[] var9 = var7[var2][var3];
 
-         for (byte var10 = 0; var10 < var9.length; var10 += 2) {
+         for (int var10 = 0; var10 < var9.length; var10 += 2) {
             int var11 = var9[var10] % 64;
             int var12 = var9[var10] / 64;
             int var13 = var9[var10 + 1];

@@ -67,7 +67,7 @@ final class DiagNet {
    private static long varint(ByteBuf var0, int var1, int var2) {
       int var3 = 0;
 
-      for (byte var4 = 0; var1 < var2 && var4 < 35; var4 += 7) {
+      for (int var4 = 0; var1 < var2 && var4 < 35; var4 += 7) {
          byte var5 = var0.getByte(var1++);
          var3 |= (var5 & 127) << var4;
          if (var5 >= 0) {

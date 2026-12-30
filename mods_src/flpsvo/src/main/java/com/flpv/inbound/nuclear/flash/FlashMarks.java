@@ -151,7 +151,7 @@ public record FlashMarks(List<FlashMarks.Layer> layers) {
    static long maxShade(long var0, long var2) {
       long var4 = 0L;
 
-      for (byte var6 = 0; var6 < 64; var6 += 2) {
+      for (int var6 = 0; var6 < 64; var6 += 2) {
          var4 |= Math.max(var0 >>> var6 & 3L, var2 >>> var6 & 3L) << var6;
       }
 

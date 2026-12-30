@@ -40,7 +40,7 @@ public final class FLPVSkinEyes {
          if (alpha(var8) == 255 && alpha(var4) == 255) {
             int var5 = -16777216;
 
-            for (byte var6 = 0; var6 < 24; var6 += 8) {
+            for (int var6 = 0; var6 < 24; var6 += 8) {
                int var7 = ((var8 >> var6 & 0xFF) + (var4 >> var6 & 0xFF)) / 2;
                var5 |= var7 << var6;
             }
@@ -86,7 +86,7 @@ public final class FLPVSkinEyes {
          if (alpha(var10) == 255 && alpha(var4) == 255) {
             int var5 = -16777216;
 
-            for (byte var6 = 0; var6 < 24; var6 += 8) {
+            for (int var6 = 0; var6 < 24; var6 += 8) {
                int var7 = ((var10 >> var6 & 0xFF) + (var4 >> var6 & 0xFF)) / 2;
                var5 |= var7 << var6;
             }

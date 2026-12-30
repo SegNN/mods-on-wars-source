@@ -744,7 +744,7 @@ public final class MushroomField {
       double var4 = Math.max(0.0, Math.min(1.0, var2));
       int var6 = 0;
 
-      for (byte var7 = 16; var7 >= 0; var7 -= 8) {
+      for (int var7 = 16; var7 >= 0; var7 -= 8) {
          double var8 = (var0 >> var7 & 0xFF) * (1.0 - var4) + (var1 >> var7 & 0xFF) * var4;
          var6 |= (int)Math.round(var8) << var7;
       }

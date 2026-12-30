@@ -120,7 +120,7 @@ final class CargoMesh {
       float[] var14 = N;
       int var15 = 0;
 
-      for (byte var16 = 0; var15 < this.upTo[var10]; var16 += 23) {
+      for (int var16 = 0; var15 < this.upTo[var10]; var16 += 23) {
          float var17 = var12[var16 + 20];
          float var18 = var12[var16 + 21];
          float var19 = var12[var16 + 22];
@@ -138,7 +138,7 @@ final class CargoMesh {
             var13[4] = var12[var16 + 4];
             int var26 = 1;
 
-            for (byte var27 = 5; var26 < 4; var27 += 5) {
+            for (int var27 = 5; var26 < 4; var27 += 5) {
                var23 = var12[var16 + var27];
                var24 = var12[var16 + var27 + 1];
                var25 = var12[var16 + var27 + 2];
@@ -158,7 +158,7 @@ final class CargoMesh {
                float var30 = (var38 >> 8 & 0xFF) / 255.0F;
                float var31 = (var38 >> 16 & 0xFF) / 255.0F;
 
-               for (byte var32 = 0; var32 < 20; var32 += 5) {
+               for (int var32 = 0; var32 < 20; var32 += 5) {
                   var2.vertex(
                      var13[var32],
                      var13[var32 + 1],
@@ -177,7 +177,7 @@ final class CargoMesh {
                   );
                }
             } else {
-               for (byte var28 = 0; var28 < 12; var28 += 3) {
+               for (int var28 = 0; var28 < 12; var28 += 3) {
                   var14[var28] = var20;
                   var14[var28 + 1] = var21;
                   var14[var28 + 2] = var22;

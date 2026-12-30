@@ -88,7 +88,7 @@ public final class WeaponModels {
 
       float var3 = deployed(var0, 2.0F, 10.0F);
 
-      for (byte var4 = -1; var4 <= 1; var4 += 2) {
+      for (int var4 = -1; var4 <= 1; var4 += 2) {
          var1.pushPose();
          var1.translate(var4 * 0.21F, 0.0F, 0.45F);
          var1.mulPose(new Quaternionf().rotationY(var4 * (float) (Math.PI / 2) * (1.0F - var3)));

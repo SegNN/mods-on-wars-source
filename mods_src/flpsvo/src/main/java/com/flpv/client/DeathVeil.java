@@ -434,7 +434,7 @@ public final class DeathVeil {
          float var12 = Math.max(var10, var11);
          byte var13 = 120;
 
-         for (byte var14 = -1; var14 <= 1; var14 += 2) {
+         for (int var14 = -1; var14 <= 1; var14 += 2) {
             float var15 = 0.0F;
             float var16 = 0.0F;
 

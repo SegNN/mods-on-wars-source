@@ -78,7 +78,7 @@ final class MapGfx {
       if (var2 > 0) {
          BufferBuilder var5 = this.colored(Mode.QUADS);
 
-         for (byte var6 = 0; var6 < var2 * 4; var6 += 4) {
+         for (int var6 = 0; var6 < var2 * 4; var6 += 4) {
             float var7 = var1[var6 + 2] - var1[var6];
             float var8 = var1[var6 + 3] - var1[var6 + 1];
             float var9 = (float)Math.sqrt(var7 * var7 + var8 * var8);
@@ -528,7 +528,7 @@ final class MapGfx {
       if (var2 > 0) {
          BufferBuilder var4 = this.colored(Mode.QUADS);
 
-         for (byte var5 = 0; var5 < var2 * 4; var5 += 4) {
+         for (int var5 = 0; var5 < var2 * 4; var5 += 4) {
             this.quad(var4, var1[var5], var1[var5 + 1], var1[var5 + 2], var1[var5 + 3], var3);
          }
 

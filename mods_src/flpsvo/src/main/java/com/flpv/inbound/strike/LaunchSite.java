@@ -206,7 +206,7 @@ public final class LaunchSite {
             Vec3 var16 = Ballistics.launchVelocity(var14, var5, Ballistics.ticksFor(var14, var5, var7, var8.ballistic().rocket().minFlight()));
             double var17 = Math.min(96.0, horizontal(var14, var5) - 8.0);
 
-            for (byte var19 = 2; var19 <= var8.ballistic().rocket().burnTicks(); var19 += 2) {
+            for (int var19 = 2; var19 <= var8.ballistic().rocket().burnTicks(); var19 += 2) {
                Vec3 var20 = Ballistics.at(var14, var16, var19);
                if (horizontal(var14, var20) > var17) {
                   break;
@@ -400,8 +400,8 @@ public final class LaunchSite {
 
    @Nullable
    static Vec3 check(LaunchSite.Ground var0, int var1, int var2) {
-      for (byte var3 = -3; var3 <= 3; var3 += 3) {
-         for (byte var4 = -3; var4 <= 3; var4 += 3) {
+      for (int var3 = -3; var3 <= 3; var3 += 3) {
+         for (int var4 = -3; var4 <= 3; var4 += 3) {
             if (!var0.ready(var1 + var3, var2 + var4)) {
                return null;
             }
@@ -410,8 +410,8 @@ public final class LaunchSite {
 
       int var7 = var0.ground(var1, var2);
       if (var7 > var0.minY() + 1 && var0.top(var1, var2) <= var7 + 1 && var0.firm(var1, var7 - 1, var2)) {
-         for (byte var8 = -2; var8 <= 2; var8 += 2) {
-            for (byte var5 = -2; var5 <= 2; var5 += 2) {
+         for (int var8 = -2; var8 <= 2; var8 += 2) {
+            for (int var5 = -2; var5 <= 2; var5 += 2) {
                int var6 = var0.ground(var1 + var8, var2 + var5);
                if (Math.abs(var6 - var7) > 1 || var0.top(var1 + var8, var2 + var5) > var6 + 1) {
                   return null;
@@ -419,8 +419,8 @@ public final class LaunchSite {
             }
          }
 
-         for (byte var9 = -2; var9 <= 2; var9 += 2) {
-            for (byte var10 = -2; var10 <= 2; var10 += 2) {
+         for (int var9 = -2; var9 <= 2; var9 += 2) {
+            for (int var10 = -2; var10 <= 2; var10 += 2) {
                if ((var9 != 0 || var10 != 0) && !var0.dry(var1 + var9, var0.ground(var1 + var9, var2 + var10) - 1, var2 + var10)) {
                   return null;
                }

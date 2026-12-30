@@ -158,7 +158,7 @@ public final class QuadWriter {
          int var23 = 0;
          byte var24 = 0;
 
-         for (byte var25 = 0; var23 < 4; var5 += 36L) {
+         for (int var25 = 0; var23 < 4; var5 += 36L) {
             corner(
                var5,
                var0[var24],
@@ -224,7 +224,7 @@ public final class QuadWriter {
          int var20 = pack(T[0], T[1], T[2]) | ((int)(T[3] * 127.0F) & 0xFF) << 24;
          int var21 = 0;
 
-         for (byte var22 = 0; var21 < 4; var5 += 56L) {
+         for (int var22 = 0; var21 < 4; var5 += 56L) {
             corner(var5, var0[var22], var0[var22 + 1], var0[var22 + 2], var2, var0[var22 + 3], var0[var22 + 4], var3, var4, var19, var17, var18, var20);
             var21++;
             var22 += 5;

@@ -130,7 +130,7 @@ public final class FPLoadArt {
       if (var0.getType() == 5 && var0.getRaster().getDataBuffer() instanceof DataBufferByte var4 && var4.getData().length == var3.length) {
          byte[] var13 = var4.getData();
 
-         for (byte var16 = 0; var16 < var3.length; var16 += 3) {
+         for (int var16 = 0; var16 < var3.length; var16 += 3) {
             var3[var16] = var13[var16 + 2];
             var3[var16 + 1] = var13[var16 + 1];
             var3[var16 + 2] = var13[var16];
@@ -234,7 +234,7 @@ public final class FPLoadArt {
 
       int var22 = 0;
 
-      for (byte var23 = 0; var22 < var10.length; var23 += 3) {
+      for (int var23 = 0; var22 < var10.length; var23 += 3) {
          int var17 = var8[var22] & 255;
          float var18 = var13[0][var6[var23] & 255] + var14[0][var7[var23] & 255];
          float var19 = var13[1][var6[var23 + 1] & 255] + var14[1][var7[var23 + 1] & 255];
@@ -297,7 +297,7 @@ public final class FPLoadArt {
       int[] var6 = new int[var2 * var3];
       int var7 = 0;
 
-      for (byte var8 = 0; var7 < var6.length; var8 += 3) {
+      for (int var8 = 0; var7 < var6.length; var8 += 3) {
          int var9 = (var5[var7] & 255) << 24;
 
          for (int var10 = 0; var10 < 3; var10++) {
@@ -319,7 +319,7 @@ public final class FPLoadArt {
       int[] var5 = new int[var2 * var3];
       int var6 = 0;
 
-      for (byte var7 = 0; var6 < var5.length; var7 += 3) {
+      for (int var7 = 0; var6 < var5.length; var7 += 3) {
          float var8 = (var4[var7] & 255) / 255.0F;
          float var9 = (var4[var7 + 1] & 255) / 255.0F * 0.62F;
          float var10 = 0.62F;

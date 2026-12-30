@@ -93,7 +93,7 @@ public final class PixelIcons {
             var1.clear(14, 3);
             var1.clear(14, 12);
 
-            for (byte var31 = 5; var31 <= 11; var31 += 3) {
+            for (int var31 = 5; var31 <= 11; var31 += 3) {
                var1.clear(var31, 7);
             }
 
@@ -429,7 +429,7 @@ public final class PixelIcons {
             var1.clear(0, 12);
             var1.clear(15, 12);
 
-            for (byte var13 = 2; var13 < 15; var13 += 3) {
+            for (int var13 = 2; var13 < 15; var13 += 3) {
                var1.clear(var13, 11);
             }
             break;

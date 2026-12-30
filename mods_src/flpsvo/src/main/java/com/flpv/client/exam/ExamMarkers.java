@@ -557,7 +557,7 @@ public final class ExamMarkers {
       float var8 = -var4 * var7;
       float var9 = var3 * var7;
 
-      for (byte var10 = -1; var10 <= 1; var10 += 2) {
+      for (int var10 = -1; var10 <= 1; var10 += 2) {
          put(var0 - var3 * var5 + var8 * var10, var1, var2 - var4 * var5 + var9 * var10);
          put(var0 + var3 * var5 + var8 * var10, var1, var2 + var4 * var5 + var9 * var10);
          put(var0 + var3 * var5 + var8 * var10, var1 + var6, var2 + var4 * var5 + var9 * var10);
@@ -588,7 +588,7 @@ public final class ExamMarkers {
          float var23 = (var22 * 2.0F - 1.0F) * var3 * 0.86F;
          float var24 = 0.95F * Mth.sin((float) Math.PI * var22);
 
-         for (byte var25 = -1; var25 <= 1; var25 += 2) {
+         for (int var25 = -1; var25 <= 1; var25 += 2) {
             for (int var26 = 0; var26 < 3; var26++) {
                float var27 = var26 == 0 ? 0.12F : (var26 == 1 ? 0.0F : -var17);
                float var28 = var26 == 0 ? 0.0F : (var26 == 1 ? -var17 : -var17 - 0.12F);
@@ -645,7 +645,7 @@ public final class ExamMarkers {
          float var12 = var5 * Mth.sin((float) Math.PI * var10);
          ink(16762726, var12);
 
-         for (byte var13 = -1; var13 <= 1; var13 += 2) {
+         for (int var13 = -1; var13 <= 1; var13 += 2) {
             float var14 = leftX * var4 * var13;
             float var15 = leftZ * var4 * var13;
             put(var0, var11, var2);
@@ -682,8 +682,8 @@ public final class ExamMarkers {
       float var21 = 0.1F;
       ink(16762726, var5 * 0.94F);
 
-      for (byte var22 = -1; var22 <= 1; var22 += 2) {
-         for (byte var18 = -1; var18 <= 1; var18 += 2) {
+      for (int var22 = -1; var22 <= 1; var22 += 2) {
+         for (int var18 = -1; var18 <= 1; var18 += 2) {
             flat(var0 + var22 * var10, var9, var2 + var18 * var10, var0 + var22 * (var10 - var11), var2 + var18 * (var10 - var12));
             flat(var0 + var22 * var10, var9, var2 + var18 * (var10 - var12), var0 + var22 * (var10 - var12), var2 + var18 * (var10 - var11));
          }
@@ -694,8 +694,8 @@ public final class ExamMarkers {
       flat(var0 - var19 + var12, var9, var2 - var12, var0 + var19 - var12, var2 + var12);
       ink(1709069, var5 * 0.6F);
 
-      for (byte var23 = -1; var23 <= 1; var23 += 2) {
-         for (byte var24 = -1; var24 <= 1; var24 += 2) {
+      for (int var23 = -1; var23 <= 1; var23 += 2) {
+         for (int var24 = -1; var24 <= 1; var24 += 2) {
             flat(var0 + var23 * (var10 + var21), var9, var2 + var24 * (var10 + var21), var0 + var23 * (var10 - var11), var2 + var24 * var10);
             flat(var0 + var23 * (var10 + var21), var9, var2 + var24 * var10, var0 + var23 * var10, var2 + var24 * (var10 - var11));
             flat(var0 + var23 * (var10 - var12), var9, var2 + var24 * (var10 - var12), var0 + var23 * (var10 - var11), var2 + var24 * (var10 - var12 - var21));
@@ -744,7 +744,7 @@ public final class ExamMarkers {
             float var17 = var15 == 0 ? 0.0F : 1.0F;
             float var18 = var15 == 0 ? var11 : 0.0F;
 
-            for (byte var19 = -1; var19 <= 1; var19 += 2) {
+            for (int var19 = -1; var19 <= 1; var19 += 2) {
                along(var0, var1, var2, var3, var14 + var8, 0.0F, var16, var17, var18);
                along(var0, var1, var2, var3, var14, var8 * var19, var16, var17, var18);
                along(var0, var1, var2, var3, var14 - var8 * 0.55F, var8 * var19, var16, var17, var18);

@@ -235,7 +235,7 @@ public final class PhysicsWorld implements AutoCloseable {
    }
 
    private static void collideBoxes(PhysicsWorld.JavaBoneState var0, float[] var1) {
-      for (byte var2 = 0; var2 + 5 < var1.length; var2 += 6) {
+      for (int var2 = 0; var2 + 5 < var1.length; var2 += 6) {
          double var3 = var1[var2];
          double var5 = var1[var2 + 1];
          double var7 = var1[var2 + 2];

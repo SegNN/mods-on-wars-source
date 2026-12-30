@@ -384,7 +384,7 @@ final class HalfPass {
                int var9 = 0;
                boolean var10 = false;
 
-               for (byte var11 = 0; var11 < var8.length; var11 += 2) {
+               for (int var11 = 0; var11 < var8.length; var11 += 2) {
                   var9 += var8[var11 + 1];
 
                   for (int var12 = var8[var11]; var12 < var8[var11] + var8[var11 + 1] && !var10; var12++) {
@@ -435,7 +435,7 @@ final class HalfPass {
       int[] var3 = new int[var0.length];
       int var4 = 0;
 
-      for (byte var5 = 0; var5 < var0.length; var5 += 2) {
+      for (int var5 = 0; var5 < var0.length; var5 += 2) {
          int var6 = Math.max(var0[var5], var1);
          int var7 = Math.min(var0[var5] + var0[var5 + 1], var2);
          if (var7 > var6) {

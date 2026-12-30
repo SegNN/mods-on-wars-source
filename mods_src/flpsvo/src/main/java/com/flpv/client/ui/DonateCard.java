@@ -47,7 +47,7 @@ public final class DonateCard {
          var0.fill(0, var3, var12, var3 + 1, FLPVChatLayout.alpha(-15043, var7 * 0.75));
          int var27 = (int)(var9 / 14L % (var13 + 50)) - 40;
 
-         for (byte var28 = 0; var28 < 24; var28 += 4) {
+         for (int var28 = 0; var28 < 24; var28 += 4) {
             clip(var0, var27 + var28, var3, var27 + var28 + 4, var3 + 1, var12, FLPVChatLayout.alpha(-1, var7 * (var28 + 4) / 24.0));
          }
 
@@ -161,7 +161,7 @@ public final class DonateCard {
    static int mix(int var0, int var1, float var2) {
       int var3 = 0;
 
-      for (byte var4 = 0; var4 < 32; var4 += 8) {
+      for (int var4 = 0; var4 < 32; var4 += 8) {
          var3 |= Math.round(Mth.lerp(var2, var0 >>> var4 & 0xFF, var1 >>> var4 & 0xFF)) << var4;
       }
 

@@ -678,7 +678,7 @@ public final class GroundDust {
                double var23 = var1 - var21 * var19;
                double var25 = var3 + var21 * var17;
 
-               for (byte var27 = -1; var27 <= 1; var27 += 2) {
+               for (int var27 = -1; var27 <= 1; var27 += 2) {
                   for (int var28 = 1; var28 <= 8 && !(this.relief.at(var23 + var27 * var28 * var17, var25 + var27 * var28 * var19) > this.wallFrom); var28++) {
                      var15[var16]++;
                   }

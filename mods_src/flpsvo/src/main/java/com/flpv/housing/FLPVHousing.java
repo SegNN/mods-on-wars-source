@@ -1456,7 +1456,7 @@ public final class FLPVHousing {
             if (var8 != 0 && (var4.notified & var8) == 0) {
                var4.notified |= var8;
 
-               for (byte var9 = 1; var9 < var8; var9 <<= 1) {
+               for (int var9 = 1; var9 < var8; var9 <<= 1) {
                   var4.notified |= var9;
                }
 

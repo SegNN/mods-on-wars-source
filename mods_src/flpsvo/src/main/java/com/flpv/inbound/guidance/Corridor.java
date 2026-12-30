@@ -14,7 +14,7 @@ public final class Corridor {
       int var6 = Math.max(1, (int)Math.ceil(2.0 * var1 / 0.9));
       double var7 = 0.0;
 
-      for (byte var9 = 0; var9 == 0 || var9 + 3 < var0.length; var9 += 2) {
+      for (int var9 = 0; var9 == 0 || var9 + 3 < var0.length; var9 += 2) {
          double var10 = var0[var9];
          double var12 = var0[var9 + 1];
          double var14 = var9 + 3 < var0.length ? var0[var9 + 2] : var10;

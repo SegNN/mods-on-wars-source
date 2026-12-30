@@ -102,7 +102,7 @@ public final class FLPVClingBlacklist {
             var3 = var3.normalize();
             double[] var4 = new double[]{0.15, 0.85, Math.max(1.0, var0.getEyeHeight() - 0.1)};
 
-            for (byte var5 = 1; var5 >= -1; var5 -= 2) {
+            for (int var5 = 1; var5 >= -1; var5 -= 2) {
                for (double var9 : new double[]{0.35, 0.65, 1.05}) {
                   double var11 = var0.getX() + var3.x * var5 * var9;
                   double var13 = var0.getZ() + var3.z * var5 * var9;

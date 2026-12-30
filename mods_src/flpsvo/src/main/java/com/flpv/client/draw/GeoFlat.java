@@ -135,7 +135,7 @@ public final class GeoFlat {
       float[] var51 = var0.v;
       int var52 = 0;
 
-      for (byte var53 = 0; var52 < var0.quads; var53 += 32) {
+      for (int var53 = 0; var52 < var0.quads; var53 += 32) {
          float var35 = var51[var53 + var49];
          float var36 = var51[var53 + var49 + 1];
          float var37 = var51[var53 + var49 + 2];
@@ -181,7 +181,7 @@ public final class GeoFlat {
          float var62 = var51[var53 + 30];
          float var63 = var51[var53 + 31];
          long var64 = QuadWriter.at;
-         byte var66 = var53;
+         int var66 = var53;
 
          for (int var48 = var53 + 12; var48 < var53 + 20; var64 += var50) {
             var35 = var51[var66];
@@ -217,7 +217,7 @@ public final class GeoFlat {
       float[] var10 = var0.v;
       int var11 = 0;
 
-      for (byte var12 = 0; var11 < var0.quads; var12 += 32) {
+      for (int var12 = 0; var11 < var0.quads; var12 += 32) {
          float var13 = var10[var12 + 20];
          float var14 = var10[var12 + 21];
          float var15 = var10[var12 + 22];
@@ -237,7 +237,7 @@ public final class GeoFlat {
             var18 = -var18;
          }
 
-         byte var20 = var12;
+         int var20 = var12;
 
          for (int var21 = var12 + 12; var21 < var12 + 20; var21 += 2) {
             var13 = var10[var20];

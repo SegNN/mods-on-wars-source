@@ -131,8 +131,8 @@ public final class FLPVFieldFires {
    public static int fieldHeight(ServerLevel var0, int var1, int var2) {
       FLPVFieldFires.Config var3 = config();
 
-      for (byte var4 = -12; var4 <= 12; var4 += 24) {
-         for (byte var5 = -12; var5 <= 12; var5 += 24) {
+      for (int var4 = -12; var4 <= 12; var4 += 24) {
+         for (int var5 = -12; var5 <= 12; var5 += 24) {
             if (var0.getChunkSource().getChunkNow(var1 + var4 >> 4, var2 + var5 >> 4) == null) {
                return Integer.MIN_VALUE;
             }
@@ -141,8 +141,8 @@ public final class FLPVFieldFires {
 
       int var9 = var0.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, var1, var2) - 1;
       if (var9 >= var3.minY && var9 <= var3.maxY) {
-         for (byte var10 = -12; var10 <= 12; var10 += 6) {
-            for (byte var6 = -12; var6 <= 12; var6 += 6) {
+         for (int var10 = -12; var10 <= 12; var10 += 6) {
+            for (int var6 = -12; var6 <= 12; var6 += 6) {
                int var7 = var0.getHeight(Types.MOTION_BLOCKING_NO_LEAVES, var1 + var10, var2 + var6) - 1;
                if (Math.abs(var7 - var9) > 3) {
                   return Integer.MIN_VALUE;

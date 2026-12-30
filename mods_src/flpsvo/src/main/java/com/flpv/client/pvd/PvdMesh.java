@@ -88,7 +88,7 @@ public final class PvdMesh {
             boolean var27 = var2.readByte() != 0;
             float[] var29 = new float[23];
 
-            for (byte var11 = 0; var11 < 20; var11 += 5) {
+            for (int var11 = 0; var11 < 20; var11 += 5) {
                var29[var11] = var2.readShort() / 1024.0F;
                var29[var11 + 1] = var2.readShort() / 1024.0F;
                var29[var11 + 2] = var2.readShort() / 1024.0F;
@@ -219,7 +219,7 @@ public final class PvdMesh {
                      var15[4] = var21[var23 + 4];
                      int var34 = 1;
 
-                     for (byte var35 = 5; var34 < 4; var35 += 5) {
+                     for (int var35 = 5; var34 < 4; var35 += 5) {
                         var31 = var21[var23 + var35];
                         var32 = var21[var23 + var35 + 1];
                         var33 = var21[var23 + var35 + 2];
@@ -262,7 +262,7 @@ public final class PvdMesh {
                            var43 += 5;
                         }
                      } else {
-                        for (byte var36 = 0; var36 < 12; var36 += 3) {
+                        for (int var36 = 0; var36 < 12; var36 += 3) {
                            var16[var36] = var28;
                            var16[var36 + 1] = var29;
                            var16[var36 + 2] = var30;

@@ -246,7 +246,7 @@ public final class GuitarClient {
 
                long var12 = var5.base + var8;
 
-               for (byte var14 = 2; var14 < var4.length && var5.queue.size() < 200; var14 += 3) {
+               for (int var14 = 2; var14 < var4.length && var5.queue.size() < 200; var14 += 3) {
                   var12 += var4[var14] * 1000000L;
                   var5.queue.add(new long[]{var12, -1L, var4[var14 + 1], var4[var14 + 2]});
                }

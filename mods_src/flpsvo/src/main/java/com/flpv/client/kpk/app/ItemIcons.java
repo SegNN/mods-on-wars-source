@@ -138,8 +138,8 @@ public final class ItemIcons {
             int var2 = 0;
             int var3 = 0;
 
-            for (byte var4 = 0; var4 < var0.height; var4 += 2) {
-               for (byte var5 = 0; var5 < var0.width; var5 += 2) {
+            for (int var4 = 0; var4 < var0.height; var4 += 2) {
+               for (int var5 = 0; var5 < var0.width; var5 += 2) {
                   int var6 = var1.getPixelRGBA(var5, var4);
                   if (var6 >>> 24 >= 16) {
                      var2++;

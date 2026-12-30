@@ -190,8 +190,8 @@ public final class PvdBodies {
                   float[] var21 = var20.at;
                   int var22 = var20.first * 4;
 
-                  for (byte var23 = 0; var23 < var21.length; var23 += 23) {
-                     for (byte var24 = 0; var24 < 20; var24 += 5) {
+                  for (int var23 = 0; var23 < var21.length; var23 += 23) {
+                     for (int var24 = 0; var24 < 20; var24 += 5) {
                         float var25 = var21[var23 + var24];
                         float var26 = var21[var23 + var24 + 1];
                         float var27 = var21[var23 + var24 + 2];
@@ -310,7 +310,7 @@ public final class PvdBodies {
             Matrix4f var7 = var2.last().pose();
             float var8 = Math.min(1.0F, 0.35F + 0.65F * this.placed.constructionProgress());
 
-            for (byte var9 = 0; var9 < this.ground.length; var9 += 5) {
+            for (int var9 = 0; var9 < this.ground.length; var9 += 5) {
                var6.vertex(var7, this.ground[var9], this.ground[var9 + 1], this.ground[var9 + 2])
                   .color(1.0F, 1.0F, 1.0F, var8)
                   .uv(this.ground[var9 + 3], this.ground[var9 + 4])

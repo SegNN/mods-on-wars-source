@@ -946,7 +946,7 @@ public final class AssemblyApp extends AppWindow {
             float var11 = (float)Math.hypot(var9 - var7, var10 - var8);
             int var12 = Math.max(2, (int)(var11 / 10.0F));
 
-            for (byte var13 = 0; var13 < var12; var13 += 2) {
+            for (int var13 = 0; var13 < var12; var13 += 2) {
                float var14 = (float)var13 / var12;
                float var15 = Math.min(1.0F, (float)(var13 + 1) / var12);
                this.line(

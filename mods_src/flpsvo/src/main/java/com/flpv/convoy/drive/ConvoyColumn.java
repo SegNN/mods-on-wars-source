@@ -2039,7 +2039,7 @@ public final class ConvoyColumn {
       double var19 = 1.0E9;
       this.reading.reset();
 
-      for (byte var21 = -1; var21 <= 1; var21 += 2) {
+      for (int var21 = -1; var21 <= 1; var21 += 2) {
          double var22 = var1 + var7 * var11 + var15 * 1.1 * var21;
          double var24 = var5 + var9 * var11 + var17 * 1.1 * var21;
          boolean var26 = true;

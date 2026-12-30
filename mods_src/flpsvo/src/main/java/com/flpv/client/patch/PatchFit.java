@@ -113,7 +113,7 @@ public final class PatchFit {
    private static float surface(float[] var0, float var1, float var2, float var3, float[] var4) {
       float var5 = -1.6F;
 
-      for (byte var6 = 0; var6 < var0.length; var6 += 9) {
+      for (int var6 = 0; var6 < var0.length; var6 += 9) {
          float var7 = var0[var6] - var1;
          float var8 = var0[var6 + 1] - var2;
          float var9 = var0[var6 + 2] - var3;

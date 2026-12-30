@@ -57,7 +57,7 @@ public final class PassCard {
          var0.fill(0, var3, var11, var3 + 1, FLPVChatLayout.alpha(-6303510, var6 * 0.6));
          int var17 = (int)(var8 / 16L % (var12 + 60)) - 40;
 
-         for (byte var16 = 0; var16 < 24; var16 += 4) {
+         for (int var16 = 0; var16 < 24; var16 += 4) {
             DonateCard.clip(var0, var17 + var16, var3, var17 + var16 + 4, var3 + 1, var11, FLPVChatLayout.alpha(-1, var6 * (var16 + 4) / 24.0));
          }
 

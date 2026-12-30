@@ -135,7 +135,7 @@ final class WoodShapes {
          }
       }
 
-      for (byte var25 = 1; var25 + 1 < var11; var25 += 2) {
+      for (int var25 = 1; var25 + 1 < var11; var25 += 2) {
          float[] var26 = var0.at[0];
          float[] var27 = var0.at[var25];
          float[] var28 = var0.at[var25 + 1];

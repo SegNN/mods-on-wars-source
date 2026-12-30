@@ -382,7 +382,7 @@ public final class OwnSources {
                int var6 = -1;
                int var7 = 0;
 
-               for (byte var8 = 0; var8 + 1 < var4 && var5[var8] != 0; var8 += 2) {
+               for (int var8 = 0; var8 + 1 < var4 && var5[var8] != 0; var8 += 2) {
                   if (var5[var8] == 4112) {
                      var6 = var5[var8 + 1];
                   } else if (var5[var8] == 4113) {

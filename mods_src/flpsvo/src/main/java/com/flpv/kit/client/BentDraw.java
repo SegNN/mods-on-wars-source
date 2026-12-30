@@ -100,7 +100,7 @@ public final class BentDraw {
          } else {
             int var51 = 0;
 
-            for (byte var27 = 0; var51 < var18.count; var27 += 8) {
+            for (int var27 = 0; var51 < var18.count; var27 += 8) {
                float var28 = (var49[var27] - var41) * var45;
                float var29 = var49[var27 + 1];
                float var30 = (var49[var27 + 2] - var43) * var47;
@@ -145,7 +145,7 @@ public final class BentDraw {
       while (var11 < var0.count) {
          byte var13 = 0;
 
-         for (byte var14 = 0; var13 < 20; var12 += 8) {
+         for (int var14 = 0; var13 < 20; var12 += 8) {
             float var15 = (var8[var12] - var1) * var3;
             float var16 = var8[var12 + 1];
             float var17 = (var8[var12 + 2] - var2) * var4;
@@ -227,7 +227,7 @@ public final class BentDraw {
             var30 = Math.max(var20, Math.sqrt(Math.max(0.0, 1.0 - var20 * var20)));
          }
 
-         for (byte var31 = 0; var31 < 9; var31 += 6) {
+         for (int var31 = 0; var31 < 9; var31 += 6) {
             double var33 = var30 == 0.0 ? 0.0 : -(R[var27 + var31] * var10 + R[var27 + var31 + 1] * var12 + R[var27 + var31 + 2] * var14) / var30;
             double var34 = var30 == 0.0 ? 0.0 : -(R[var28 + var31] * var10 + R[var28 + var31 + 1] * var12 + R[var28 + var31 + 2] * var14) / var30;
 

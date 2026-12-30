@@ -73,7 +73,7 @@ public final class WeedHands {
                var11.translate(0.0F, 0.03F * var10, -0.1F * var10);
                Vector3f var14 = v(0.0F, -0.42F, -0.8F);
 
-               for (byte var15 = -1; var15 <= 1; var15 += 2) {
+               for (int var15 = -1; var15 <= 1; var15 += 2) {
                   Smoking.ownArm(
                      var11,
                      var12,

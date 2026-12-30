@@ -67,11 +67,11 @@ public class FLPVLoadingScreenRenderer {
       var0.fillGradient(0, 0, var1, var2, -300740339, -301661181);
       byte var3 = 36;
 
-      for (byte var4 = 0; var4 < var1; var4 += var3) {
+      for (int var4 = 0; var4 < var1; var4 += var3) {
          var0.fill(var4, 0, var4 + 1, var2, 251658239);
       }
 
-      for (byte var5 = 0; var5 < var2; var5 += var3) {
+      for (int var5 = 0; var5 < var2; var5 += var3) {
          var0.fill(0, var5, var1, var5 + 1, 251658239);
       }
 

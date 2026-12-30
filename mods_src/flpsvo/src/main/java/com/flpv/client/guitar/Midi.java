@@ -242,7 +242,7 @@ final class Midi {
    private static void var(ByteArrayOutputStream var0, int var1) {
       var1 = Math.max(0, var1);
 
-      for (byte var2 = 21; var2 > 0; var2 -= 7) {
+      for (int var2 = 21; var2 > 0; var2 -= 7) {
          if (var1 >> var2 != 0) {
             var0.write(var1 >> var2 & 127 | 128);
          }

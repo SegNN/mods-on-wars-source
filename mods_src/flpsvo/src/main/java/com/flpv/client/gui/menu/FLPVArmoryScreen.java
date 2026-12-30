@@ -1535,11 +1535,11 @@ public final class FLPVArmoryScreen extends FLPVTitleBaseScreen {
       byte var4 = 48;
       int var5 = 285212671;
 
-      for (byte var6 = 0; var6 < var2; var6 += var4) {
+      for (int var6 = 0; var6 < var2; var6 += var4) {
          var1.fill(var6, 0, var6 + 1, var3, var5);
       }
 
-      for (byte var7 = 0; var7 < var3; var7 += var4) {
+      for (int var7 = 0; var7 < var3; var7 += var4) {
          var1.fill(0, var7, var2, var7 + 1, var5);
       }
    }

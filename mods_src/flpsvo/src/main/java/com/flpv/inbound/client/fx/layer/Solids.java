@@ -341,7 +341,7 @@ public final class Solids {
    static void bind(ShaderInstance var0) {
       boolean var1 = ready && texture >= 0;
       var0.safeGetUniform("HeatSolidsAt").set((float)(x0 - eye.x), (float)(y0 - eye.y), (float)(z0 - eye.z), var1 ? 1.0F : 0.0F);
-      var0.safeGetUniform("HeatSolidsWrap").set(Math.floorMod(x0, 192), Math.floorMod(y0, 96), Math.floorMod(z0, 192));
+      var0.safeGetUniform("HeatSolidsWrap").set((float)Math.floorMod(x0, 192), (float)Math.floorMod(y0, 96), (float)Math.floorMod(z0, 192));
       int var2 = GlStateManager._getActiveTexture();
       GlStateManager._activeTexture(33999);
       GL11.glBindTexture(32879, var1 ? texture : 0);

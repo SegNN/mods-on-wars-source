@@ -125,7 +125,7 @@ public final class OpenAir {
    static void bind(ShaderInstance var0, boolean var1) {
       var1 &= ready && texture >= 0;
       var0.safeGetUniform("PallOpenAt").set((float)(x0 - eye.x), (float)(y0 - eye.y), (float)(z0 - eye.z), var1 ? 1.0F : 0.0F);
-      var0.safeGetUniform("PallOpenWrap").set(Math.floorMod(x0, 96), Math.floorMod(y0, 64), Math.floorMod(z0, 96));
+      var0.safeGetUniform("PallOpenWrap").set((float)Math.floorMod(x0, 96), (float)Math.floorMod(y0, 64), (float)Math.floorMod(z0, 96));
       int var2 = GlStateManager._getActiveTexture();
       GlStateManager._activeTexture(33997);
       GL11.glBindTexture(32879, var1 ? texture : 0);

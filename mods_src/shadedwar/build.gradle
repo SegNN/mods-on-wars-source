@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
 }
 
 version = '3.0.0-FP.737+forge-1.20.1'
@@ -14,6 +15,11 @@ minecraft {
     mappings channel: 'official', version: '1.20.1'
 }
 
+mixin {
+    add sourceSets.main, 'mixins.fullfud.refmap.json'
+    config 'mixins.fullfud.json'
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
     compileOnly files(
@@ -23,6 +29,7 @@ dependencies {
             'E:/fpmc-libs/mixin-0.8.5.jar',
             'E:/fpmc-libs/mixinextras-core-0.3.5.jar'
     )
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -43,7 +50,7 @@ jar {
         ])
     }
     from(zipTree('C:/Users/windows/Desktop/fpmc/decrypted/shadedwar-3.0.0-FP.737+forge-1.20.1.jar')) {
-        exclude '**/*.class', 'META-INF/MANIFEST.MF', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+        exclude '**/*.class', 'META-INF/MANIFEST.MF', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'mixins.fullfud.refmap.json'
     }
     finalizedBy 'reobfJar'
 }

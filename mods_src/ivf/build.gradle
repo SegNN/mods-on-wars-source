@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
 }
 
 version = '0.1.0'
@@ -14,6 +15,11 @@ minecraft {
     mappings channel: 'official', version: '1.20.1'
 }
 
+mixin {
+    add sourceSets.main, 'ivf.refmap.json'
+    config 'ivf.mixins.json'
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
     compileOnly files(
@@ -21,6 +27,7 @@ dependencies {
             'E:/fpmc-libs/mixin-0.8.5.jar',
             'E:/fpmc-libs/mixinextras-core-0.3.5.jar'
     )
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -35,7 +42,7 @@ jar {
         ])
     }
     from(zipTree('C:/Users/windows/Desktop/fpmc/decrypted/ivf-1.20.1-0.1.0.jar')) {
-        exclude '**/*.class', 'META-INF/MANIFEST.MF', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+        exclude '**/*.class', 'META-INF/MANIFEST.MF', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'ivf.refmap.json'
     }
     finalizedBy 'reobfJar'
 }

@@ -168,7 +168,7 @@ final class AtmoPost {
             EffectInstance var9 = lightsPass.getEffect();
             var9.safeGetUniform("NearFar").set(0.05F, var6);
             var9.safeGetUniform("ProjScale").set(var4, var5);
-            var9.safeGetUniform("LightN").set(var3);
+            var9.safeGetUniform("LightN").set((float)var3);
             var9.safeGetUniform("LightData").set(var2);
             lightsPass.process(var1);
             copyBack(var8);
@@ -183,7 +183,7 @@ final class AtmoPost {
 
    private static void enhanceUniforms(PostPass var0, int var1, float var2) {
       EffectInstance var3 = var0.getEffect();
-      var3.safeGetUniform("Quality").set(var1);
+      var3.safeGetUniform("Quality").set((float)var1);
       var3.safeGetUniform("Time").set((float)(Util.getMillis() / 1000.0 % 4000.0));
       var3.safeGetUniform("NearFar").set(0.05F, var2);
    }

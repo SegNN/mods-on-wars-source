@@ -49,7 +49,7 @@ public final class ShaderDefaults {
       }
 
       if (var0.SCREEN_SIZE != null) {
-         var0.SCREEN_SIZE.set(var4.getWidth(), var4.getHeight());
+         var0.SCREEN_SIZE.set((float)var4.getWidth(), (float)var4.getHeight());
       }
 
       if (var0.COLOR_MODULATOR != null) {

@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class BossHealthOverlayMixin {
    @Shadow(
       remap = false,
-      aliases = {"events"}
+      aliases = {"f_93699_", "events"}
    )
    @Final
    @Dynamic("SRG field name is required in production when no refmap is loaded.")

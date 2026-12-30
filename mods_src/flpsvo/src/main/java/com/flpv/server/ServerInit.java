@@ -418,7 +418,7 @@ public final class ServerInit {
    public static void init(IEventBus var0) {
       FLPVDiag.boot();
       init();
-      var0.addListener(var0x -> registerSubscribers());
+      var0.<net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent>addListener(var0x -> registerSubscribers());
    }
 
    static void registerSubscribers() {

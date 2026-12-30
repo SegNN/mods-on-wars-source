@@ -573,11 +573,11 @@ public final class TerrainTiles {
    public static void init(IEventBus var0) {
       MinecraftForge.EVENT_BUS.addListener(LoadedChunksTerrain::onChunkLoad);
       if (ModList.get().isLoaded("lss")) {
-         var0.addListener(var0x -> subscribeLss());
+         var0.<net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent>addListener(var0x -> subscribeLss());
       }
 
       if (ModList.get().isLoaded("voxy")) {
-         var0.addListener(var0x -> voxy = VoxyTerrain.init());
+         var0.<net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent>addListener(var0x -> voxy = VoxyTerrain.init());
       }
 
       if (ModList.get().isLoaded("distanthorizons")) {

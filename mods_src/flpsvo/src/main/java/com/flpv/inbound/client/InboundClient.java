@@ -123,7 +123,7 @@ public final class InboundClient {
       var1.addListener(InboundClient::blockColors);
       TerrainTiles.init(var1);
       LodDepth.init();
-      var1.addListener(var0 -> {
+      var1.<net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent>addListener(var0 -> {
          VoxyIngest.init();
          if (VoxyIngest.available() && ModList.get().isLoaded("lss")) {
             LssVoxyWatch.subscribe();

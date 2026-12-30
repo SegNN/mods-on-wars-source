@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "flpv:block/main_tent" },
+    "facing=east": { "model": "flpv:block/main_tent" },
+    "facing=south": { "model": "flpv:block/main_tent" },
+    "facing=west": { "model": "flpv:block/main_tent" }
+  }
+}

@@ -1,0 +1,8 @@
+newmtl machete_3d
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #machete_3d
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #machete_3d

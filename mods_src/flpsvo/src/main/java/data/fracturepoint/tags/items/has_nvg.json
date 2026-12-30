@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "fracturepoint:ghillie_white_helmet",
+      "required": false
+    },
+    {
+      "id": "fracturepoint:ru_helmet_pnv",
+      "required": false
+    },
+    {
+      "id": "fracturepoint:ghillie_alpine_helmet",
+      "required": false
+    }
+  ]
+}

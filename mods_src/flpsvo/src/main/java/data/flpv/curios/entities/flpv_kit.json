@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "player"
+  ],
+  "slots": [
+    "flpv_eyes",
+    "flpv_face",
+    "flpv_jacket",
+    "flpv_gloves",
+    "flpv_watch",
+    "flpv_belt"
+  ]
+}

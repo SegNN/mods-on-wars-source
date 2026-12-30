@@ -1,0 +1,10 @@
+{
+  "click": {
+    "sounds": [
+      {
+        "name": "kpk:click",
+        "stream": false
+      }
+    ]
+  }
+}

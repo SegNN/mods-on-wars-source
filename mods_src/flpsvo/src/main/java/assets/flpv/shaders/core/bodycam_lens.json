@@ -1,0 +1,10 @@
+{
+  "blend": { "func": "add", "srcrgb": "one", "dstrgb": "zero" },
+  "vertex": "flpv:bodycam_lens",
+  "fragment": "flpv:bodycam_lens",
+  "attributes": [ "Position", "UV0" ],
+  "samplers": [ { "name": "SceneSampler" } ],
+  "uniforms": [
+    { "name": "Lens", "type": "float", "count": 4, "values": [ 0.1, 1.0, 1920.0, 1080.0 ] }
+  ]
+}

@@ -1,0 +1,640 @@
+{
+  "assets": {
+    "assets/ivf/objmodels/bb/abrams/m1a2-body.obj": {
+      "sha256": "39ad9038036c10decd62dcbfc9ba86d4251360c637eb4caaa94b28da20a9647c",
+      "source": "abrams.bbmodel",
+      "source_sha256": "148214d780864904a7a17c427d2012cd9faeacd08f44300857cff05d8abef5b7"
+    },
+    "assets/ivf/objmodels/bb/abrams/m1a2-link.obj": {
+      "sha256": "b41f855401f5d5fb0d50c75991cb490f2d179920de0e3a695bdf723a38f16555",
+      "source": "abrams_link.bbmodel",
+      "source_sha256": "48341b8324f115a7c0c5cc936077a6df107133156e9e195b66ac40aa2c61e9cd"
+    },
+    "assets/ivf/objmodels/bb/abrams/m1a2-turret.obj": {
+      "sha256": "0ca28be0e05fb0de44a698192dd4fd16be80207df24adf4a0f7677f6f9517257",
+      "source": "abrams.bbmodel",
+      "source_sha256": "148214d780864904a7a17c427d2012cd9faeacd08f44300857cff05d8abef5b7"
+    },
+    "assets/ivf/objmodels/bb/bmd4/bmd4m-body.obj": {
+      "sha256": "54617ae2b44c327a586825632a0699597c0c98affea57fec40437aa435a4c9a8",
+      "source": "bmd4.bbmodel",
+      "source_sha256": "2598d84795d31163dd6b1ed03eccbd9d157930b648f74520146399ef61030bf3"
+    },
+    "assets/ivf/objmodels/bb/bmd4/bmd4m-link.obj": {
+      "sha256": "bf14ca105ced06c561071eb4a50216127f3b52d46992d494b983fe5e91d81124",
+      "source": "bmd4_link.bbmodel",
+      "source_sha256": "d56c13098703625a259f23e8bf7d352de06d61666b072c80eec0d433e9f5c56a"
+    },
+    "assets/ivf/objmodels/bb/bmd4/bmd4m-turret.obj": {
+      "sha256": "95b0ccd739926194a0a89a27b01c2f013983e69ff5c406dea992a821333ea4c9",
+      "source": "bmd4.bbmodel",
+      "source_sha256": "2598d84795d31163dd6b1ed03eccbd9d157930b648f74520146399ef61030bf3"
+    },
+    "assets/ivf/objmodels/bb/bmp2/bmp2-body.obj": {
+      "sha256": "fb07411c1c8d8106fcd3a106e34c70541ad4fced20343fe419b05fb9c14f90b7",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/objmodels/bb/bmp2/bmp2-link.obj": {
+      "sha256": "95543580a09ec1459cfac8eb04da9ad6e7e17243206665c63f472b2daac07cfa",
+      "source": "bmp2_link.bbmodel",
+      "source_sha256": "73bf389c0776d9355a019b0118160eb8b5cad097edb51414df4a974d5b3c8752"
+    },
+    "assets/ivf/objmodels/bb/bmp2/bmp2-turret.obj": {
+      "sha256": "7faf5850fe34332956afa88219310e1848788fef3f7e8e558c7007d516cb41f0",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/objmodels/bb/bmp2/bmp2d-body.obj": {
+      "sha256": "853e416b5e0fa4ed004e1725c0f918aa9da4c8b64b04472dd7813a9fa4977275",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/objmodels/bb/bmp2/bmp2d-turret.obj": {
+      "sha256": "d6cff2ff07d93fd2e96e7d07eb8e779e4183622161a9b5931fe3c83d55caf467",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/objmodels/bb/bmp2/bmp2m-ags.obj": {
+      "sha256": "e7dbed44fca4e8123fddea226cae27bfcc5c3d821db4f74af418f8818e595b0c",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/objmodels/bb/bmp2/bmp2m-body.obj": {
+      "sha256": "26075353f30fd41e0a231c7712bb4d84da7c0a536e8425c91a19ddd833958c63",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/objmodels/bb/bmp2/bmp2m-kornet.obj": {
+      "sha256": "b6f9d0036169d0d7bd4021c20ceb1311c4eef18e120bd70a7a2d7a982f72bedc",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/objmodels/bb/bmp2/bmp2m-turret.obj": {
+      "sha256": "78c08cc2b2938aa53310ac4f0ded3e4f78a0a785abc66626ab22f96321d4c029",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/objmodels/bb/bradley/m2a3-body.obj": {
+      "sha256": "3ed5fc7bb94a88478fa7f82ea2c1e36ace7d781ce0d8e4a8493cdf00cbcb7fdb",
+      "source": "bradley_igra.bbmodel",
+      "source_sha256": "23c1c08d2f3b19f74346d4903d19135fa5a4e4869523a2d7702339cf92a3da4d"
+    },
+    "assets/ivf/objmodels/bb/bradley/m2a3-link.obj": {
+      "sha256": "96f0e13026aba788d781dd73b6b2323318f5b20881a8cfa62872cccb5ec78fc9",
+      "source": "bradley_link.bbmodel",
+      "source_sha256": "afa5a37a6680d1d689b830491865dceafb3410f17fc0c2ee834ff0962919e1a9"
+    },
+    "assets/ivf/objmodels/bb/bradley/m2a3-tow.obj": {
+      "sha256": "fc1c57a3b760a5e5439dcde3598eda8593d9ebd5e30b42b15231cdda2fec1adb",
+      "source": "bradley_igra.bbmodel",
+      "source_sha256": "23c1c08d2f3b19f74346d4903d19135fa5a4e4869523a2d7702339cf92a3da4d"
+    },
+    "assets/ivf/objmodels/bb/bradley/m2a3-turret.obj": {
+      "sha256": "f95080b48f69bd3ca8ac997966bb9f8e62d691c6f97385aaa707fc7d08f1959b",
+      "source": "bradley_igra.bbmodel",
+      "source_sha256": "23c1c08d2f3b19f74346d4903d19135fa5a4e4869523a2d7702339cf92a3da4d"
+    },
+    "assets/ivf/objmodels/bb/bradley/m2a3_brat-body.obj": {
+      "sha256": "e5ad26fa27233c99f2fd10d11cd5d508d74b92bbc539c1bd5a46863443e15719",
+      "source": "bradley_igra.bbmodel",
+      "source_sha256": "23c1c08d2f3b19f74346d4903d19135fa5a4e4869523a2d7702339cf92a3da4d"
+    },
+    "assets/ivf/objmodels/bb/bradley/m2a3_brat-turret.obj": {
+      "sha256": "c49641c085812d69b22e562bc9626c656e19b104cedc0d06a615c00c9117f373",
+      "source": "bradley_igra.bbmodel",
+      "source_sha256": "23c1c08d2f3b19f74346d4903d19135fa5a4e4869523a2d7702339cf92a3da4d"
+    },
+    "assets/ivf/objmodels/bb/cv90/cv9035-body.obj": {
+      "sha256": "c736b4b856db52aa0d6d800194268048e827b88547eb70140914fc3bfc5e46a1",
+      "source": "CV9035-с-обвесами.bbmodel",
+      "source_sha256": "79dabf01646a133da1e4ba5946ebef48545ecb8f2173714c64a2aa981829a276"
+    },
+    "assets/ivf/objmodels/bb/cv90/cv9035-link.obj": {
+      "sha256": "25e376e8362825e8b8e7fb3c63c6559238b0d974b45c07afda85f5ccd8bd1692",
+      "source": "CV9035-с-обвесами.bbmodel",
+      "source_sha256": "79dabf01646a133da1e4ba5946ebef48545ecb8f2173714c64a2aa981829a276"
+    },
+    "assets/ivf/objmodels/bb/cv90/cv9035-turret.obj": {
+      "sha256": "4a83153bd1f28c5e3dddb110a9872588cd1eb3e6b7bfa0ee51227d6160fd533f",
+      "source": "CV9035-с-обвесами.bbmodel",
+      "source_sha256": "79dabf01646a133da1e4ba5946ebef48545ecb8f2173714c64a2aa981829a276"
+    },
+    "assets/ivf/objmodels/bb/leclerc/leclerc-body.obj": {
+      "sha256": "2447dd4d2464e9e5c98ec26a594b0c86eff69017c83e6566d11103b6137d693d",
+      "source": "Leclerc-с-обвесами.bbmodel",
+      "source_sha256": "7498cbf28beaada3a51f37f03ca27140ca87b5714dc5cbe2a17d93d36489ae1c"
+    },
+    "assets/ivf/objmodels/bb/leclerc/leclerc-link.obj": {
+      "sha256": "186a80b868bfb8f02951d9a5b9b6d120817cf7b7608a96f4a0b8a6e9db940798",
+      "source": "Leclerc-с-обвесами.bbmodel",
+      "source_sha256": "7498cbf28beaada3a51f37f03ca27140ca87b5714dc5cbe2a17d93d36489ae1c"
+    },
+    "assets/ivf/objmodels/bb/leclerc/leclerc-turret.obj": {
+      "sha256": "f0cbeaadfb3a9d57fab2e56529cc9b40c8b9c47902250c932df19997e89df3ed",
+      "source": "Leclerc-с-обвесами.bbmodel",
+      "source_sha256": "7498cbf28beaada3a51f37f03ca27140ca87b5714dc5cbe2a17d93d36489ae1c"
+    },
+    "assets/ivf/objmodels/bb/leopard/leopard2a6-body.obj": {
+      "sha256": "8713da6354858a7aeca5dcc7dc6460f6f95f8d92d0923f6e67fd1406db21f362",
+      "source": "leopard.bbmodel",
+      "source_sha256": "97e557eabdef1a455ebdc2f8fcad37f2adca106094cb9cbbe2ee83129c4377ea"
+    },
+    "assets/ivf/objmodels/bb/leopard/leopard2a6-link.obj": {
+      "sha256": "f99527ee36da7057e425d69cba4c7ea3973eb5b8f996265f5f92d8520139e306",
+      "source": "leopard_link.bbmodel",
+      "source_sha256": "ce0b1f89b619b077e4b6e20ad767e56b18aa2e30c86256af31afbccc9a3687b8"
+    },
+    "assets/ivf/objmodels/bb/leopard/leopard2a6-turret.obj": {
+      "sha256": "bb0506d221c41bd68a1164ffc9a90d8512501f04c9d9e2cc9516015950e33f91",
+      "source": "leopard.bbmodel",
+      "source_sha256": "97e557eabdef1a455ebdc2f8fcad37f2adca106094cb9cbbe2ee83129c4377ea"
+    },
+    "assets/ivf/objmodels/bb/t64/t64-link.obj": {
+      "sha256": "8ab116672b410feee6d81edd215b09cb92bab7047c4e46709b5a83f2066a44a3",
+      "source": "t64_link.bbmodel",
+      "source_sha256": "a0c60329474548aad390f75c7e9af386898c56337f1236bf0e71ff2d02d48ff8"
+    },
+    "assets/ivf/objmodels/bb/t64/t64-nsvt.obj": {
+      "sha256": "a73d0bccabe710426893c55f12c38c8f7ae7ee99667d9bdc3e7b2f50468e479c",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/objmodels/bb/t64/t64b-body.obj": {
+      "sha256": "2d4f7a1fc2e1f5cb3e588e9beeab320cfb023172c84f8416ce38bad6bda1cbf4",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/objmodels/bb/t64/t64b-turret.obj": {
+      "sha256": "14c52428859a9277a92da394d9d1951ded86355011f60be8a5405ca953a27e7d",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/objmodels/bb/t64/t64bm2-body.obj": {
+      "sha256": "36f3ed775b43a387bc54ceaf93b9327b10ff1b891479e225f261a348a1e8aff3",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/objmodels/bb/t64/t64bm2-turret.obj": {
+      "sha256": "381d49bab843f1268a51d67b1bb5501bf3a0647397bd4612039b4a26f411bd66",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/objmodels/bb/t64/t64bv-body.obj": {
+      "sha256": "c1d2ec8cadb00fc14c1f8605232b7fbef0f06fa818ad0a87fb037a3ac2b10d36",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/objmodels/bb/t64/t64bv-turret.obj": {
+      "sha256": "1e78a103fbd72f7ab54e656b2301d1f25aff4920a689df14439ea67e8b12d483",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/objmodels/bb/t72/t72-cupola.obj": {
+      "sha256": "d3b4c8ee2ee0f0d7dc3a6aa77cc6275755d169ae85648555457c7fee286b1b9a",
+      "source": "t72.bbmodel",
+      "source_sha256": "ddc4bd9f2b547c15617d53f717010668bb5826330c82ce06a4903c4def3e4656"
+    },
+    "assets/ivf/objmodels/bb/t72/t72-link.obj": {
+      "sha256": "b4bd5dc8dcc23c3a9b1ea968c85527dc0f6d408fa844352a12bb3283201501b9",
+      "source": "t72_link.bbmodel",
+      "source_sha256": "a0c60329474548aad390f75c7e9af386898c56337f1236bf0e71ff2d02d48ff8"
+    },
+    "assets/ivf/objmodels/bb/t72/t72a-body.obj": {
+      "sha256": "a14d82f6de0cc92739c6e5a2d2387e5b2c2e1dd5e8977488cbaa259e3df514ea",
+      "source": "t72.bbmodel",
+      "source_sha256": "ddc4bd9f2b547c15617d53f717010668bb5826330c82ce06a4903c4def3e4656"
+    },
+    "assets/ivf/objmodels/bb/t72/t72a-turret.obj": {
+      "sha256": "12781a6de65ee66c3ea7fec9ca7c295b0ae391a218c901797b36eed2a4153bb3",
+      "source": "t72.bbmodel",
+      "source_sha256": "ddc4bd9f2b547c15617d53f717010668bb5826330c82ce06a4903c4def3e4656"
+    },
+    "assets/ivf/objmodels/bb/t72/t72av-body.obj": {
+      "sha256": "7cb14bd22b405ca4eccc83b33010b7d6da4278a9b3ff4a02f7e55320f772ebad",
+      "source": "t72.bbmodel",
+      "source_sha256": "ddc4bd9f2b547c15617d53f717010668bb5826330c82ce06a4903c4def3e4656"
+    },
+    "assets/ivf/objmodels/bb/t72/t72av-turret.obj": {
+      "sha256": "bce5e1c031a0aae0b2d24d1ce48aeaf6272dbefec75e0bde08dea6496e8d1917",
+      "source": "t72.bbmodel",
+      "source_sha256": "ddc4bd9f2b547c15617d53f717010668bb5826330c82ce06a4903c4def3e4656"
+    },
+    "assets/ivf/objmodels/bb/t84/t84-link.obj": {
+      "sha256": "636a97be67cba86036d8151bbb05fd978676a90f09eb51d23d880befdf75780f",
+      "source": "t84_link.bbmodel",
+      "source_sha256": "a0c60329474548aad390f75c7e9af386898c56337f1236bf0e71ff2d02d48ff8"
+    },
+    "assets/ivf/objmodels/bb/t84/t84oplot-body.obj": {
+      "sha256": "cab511c8c6b7a95b78d93bb1de034d87222d774c982424bc782365810961335b",
+      "source": "t84.bbmodel",
+      "source_sha256": "c9483ecb784e621f63eb8574e830970e1ec59e3591b51bdff315e9e8a5712b94"
+    },
+    "assets/ivf/objmodels/bb/t84/t84oplot-nsvt.obj": {
+      "sha256": "bd67c8a96ca020956b80a2a04624b35eea55b85355d56af9fcf5b85cf3743cf4",
+      "source": "t84.bbmodel",
+      "source_sha256": "c9483ecb784e621f63eb8574e830970e1ec59e3591b51bdff315e9e8a5712b94"
+    },
+    "assets/ivf/objmodels/bb/t84/t84oplot-turret.obj": {
+      "sha256": "7eb54dcac928c61928f8dce15087b2bf54cfbe67e7f35b52ba40a999d0ba4c1f",
+      "source": "t84.bbmodel",
+      "source_sha256": "c9483ecb784e621f63eb8574e830970e1ec59e3591b51bdff315e9e8a5712b94"
+    },
+    "assets/ivf/objmodels/qmp/kits/mangal2.obj": {
+      "sha256": "dc8554141ca96af7e8e70361f903fa55099261ba70d1f5e923526fca76f4649c",
+      "source": "cages.bbmodel",
+      "source_sha256": "0fe67fbae8846a75fb31cd273f3e1765706c7650cd46f57ded75887cc1001a95"
+    },
+    "assets/ivf/objmodels/qmp/kits/mangal3.obj": {
+      "sha256": "a8c028ac19a69e874937d353a3a2c50fbea9c54be3a616d5284afaee19c6f572",
+      "source": "cages.bbmodel",
+      "source_sha256": "0fe67fbae8846a75fb31cd273f3e1765706c7650cd46f57ded75887cc1001a95"
+    },
+    "assets/ivf/textures/bb/abrams/abrams_desert.png": {
+      "sha256": "a286ee69569d73c57eebb07d84ba9dc37922659aa55f9af7bc989de1008a668e",
+      "source": "abrams.bbmodel",
+      "source_sha256": "148214d780864904a7a17c427d2012cd9faeacd08f44300857cff05d8abef5b7"
+    },
+    "assets/ivf/textures/bb/abrams/abrams_digital.png": {
+      "sha256": "d9f4013aad089261056287993cd8566b730fd688c66e878257da16c547b911b6",
+      "source": "abrams.bbmodel",
+      "source_sha256": "148214d780864904a7a17c427d2012cd9faeacd08f44300857cff05d8abef5b7"
+    },
+    "assets/ivf/textures/bb/abrams/abrams_graygreen.png": {
+      "sha256": "b8e6123b0810688e206e6100d59aec8f0815558d38d0a7a6a6a4c4a2b94ca5c4",
+      "source": "abrams.bbmodel",
+      "source_sha256": "148214d780864904a7a17c427d2012cd9faeacd08f44300857cff05d8abef5b7"
+    },
+    "assets/ivf/textures/bb/abrams/abrams_green.png": {
+      "sha256": "33b507e19dbf87e6c560c5b36c21a9427e8e7ef6e59deeeb127d0dc1605058bd",
+      "source": "abrams.bbmodel",
+      "source_sha256": "148214d780864904a7a17c427d2012cd9faeacd08f44300857cff05d8abef5b7"
+    },
+    "assets/ivf/textures/bb/abrams/abrams_sandgreen.png": {
+      "sha256": "8e7029102058d1ba3054aab3f5b96a64fdbb863c716dba6deac2ebdb0a49c6e7",
+      "source": "abrams.bbmodel",
+      "source_sha256": "148214d780864904a7a17c427d2012cd9faeacd08f44300857cff05d8abef5b7"
+    },
+    "assets/ivf/textures/bb/abrams/abrams_snow.png": {
+      "sha256": "f02379b74dbee7a0c6b99e4bbe925c461b0055d15f8e77c7a46634f984a22926",
+      "source": "abrams.bbmodel",
+      "source_sha256": "148214d780864904a7a17c427d2012cd9faeacd08f44300857cff05d8abef5b7"
+    },
+    "assets/ivf/textures/bb/abrams/abrams_tricolor.png": {
+      "sha256": "399df1c33a401dfb9bda37d7cb71c6584b97d626c4a244cf49a9c46f2d28c8cf",
+      "source": "abrams.bbmodel",
+      "source_sha256": "148214d780864904a7a17c427d2012cd9faeacd08f44300857cff05d8abef5b7"
+    },
+    "assets/ivf/textures/bb/abrams/m1a2-link.png": {
+      "sha256": "df3dd8a8d5bfebf2c5e69da1739b416201b266ef63faf79cdb27c70cba35c329",
+      "source": "abrams_link.bbmodel",
+      "source_sha256": "48341b8324f115a7c0c5cc936077a6df107133156e9e195b66ac40aa2c61e9cd"
+    },
+    "assets/ivf/textures/bb/bmd4/bmd4_desert.png": {
+      "sha256": "6efcb84e1316f781ba2440f2b2a59195362bf8b107f4dccf4625de9fc17cff8a",
+      "source": "bmd4.bbmodel",
+      "source_sha256": "2598d84795d31163dd6b1ed03eccbd9d157930b648f74520146399ef61030bf3"
+    },
+    "assets/ivf/textures/bb/bmd4/bmd4_digital.png": {
+      "sha256": "c6b30de2104609ad1346a6b55cea86563eb929f1e4846ad8096d6940f6c891c4",
+      "source": "bmd4.bbmodel",
+      "source_sha256": "2598d84795d31163dd6b1ed03eccbd9d157930b648f74520146399ef61030bf3"
+    },
+    "assets/ivf/textures/bb/bmd4/bmd4_graygreen.png": {
+      "sha256": "a2fba0b65b77ff04954dfadcd0ac276bb8b9508476a2b5b5ae43560440f837ea",
+      "source": "bmd4.bbmodel",
+      "source_sha256": "2598d84795d31163dd6b1ed03eccbd9d157930b648f74520146399ef61030bf3"
+    },
+    "assets/ivf/textures/bb/bmd4/bmd4_green.png": {
+      "sha256": "5df3129c9ab1c4b2911f6af2b038f49a80d100f8ecb52dcc510ab31da39f6222",
+      "source": "bmd4.bbmodel",
+      "source_sha256": "2598d84795d31163dd6b1ed03eccbd9d157930b648f74520146399ef61030bf3"
+    },
+    "assets/ivf/textures/bb/bmd4/bmd4_sandgreen.png": {
+      "sha256": "d324e9f8623d74f52a08a91d50be3316a6804e8f4b3c8b4fd797676e918daf01",
+      "source": "bmd4.bbmodel",
+      "source_sha256": "2598d84795d31163dd6b1ed03eccbd9d157930b648f74520146399ef61030bf3"
+    },
+    "assets/ivf/textures/bb/bmd4/bmd4_snow.png": {
+      "sha256": "d229d6d8ddd3c69c8829c2a276f27a2a1ce52d57e048e439a2651c1c897884c4",
+      "source": "bmd4.bbmodel",
+      "source_sha256": "2598d84795d31163dd6b1ed03eccbd9d157930b648f74520146399ef61030bf3"
+    },
+    "assets/ivf/textures/bb/bmd4/bmd4_tricolor.png": {
+      "sha256": "a9f83f73822a75f8b96dedfe6caa138bc0c1654fb7cc221a697a03ff043018a9",
+      "source": "bmd4.bbmodel",
+      "source_sha256": "2598d84795d31163dd6b1ed03eccbd9d157930b648f74520146399ef61030bf3"
+    },
+    "assets/ivf/textures/bb/bmd4/bmd4m-link.png": {
+      "sha256": "3f85b83ba8f1a7a6271aecbfca0dd344d979db586236fac33d734d67d39cb09f",
+      "source": "bmd4_link.bbmodel",
+      "source_sha256": "d56c13098703625a259f23e8bf7d352de06d61666b072c80eec0d433e9f5c56a"
+    },
+    "assets/ivf/textures/bb/bmp2/bmp2-link.png": {
+      "sha256": "fa726ac688acada5b9136040a2fa9aa594435bd91859c95984f7514bc6877e5b",
+      "source": "bmp2_link.bbmodel",
+      "source_sha256": "73bf389c0776d9355a019b0118160eb8b5cad097edb51414df4a974d5b3c8752"
+    },
+    "assets/ivf/textures/bb/bmp2/bmp2_desert.png": {
+      "sha256": "be1081205d978143023a9148402729acadfa9859c8e1870a505c13a1195fc409",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/textures/bb/bmp2/bmp2_digital.png": {
+      "sha256": "f3b15af01ff835da2adbe62f3ef13aa854639640456146ce34420b7d0fcbf891",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/textures/bb/bmp2/bmp2_graygreen.png": {
+      "sha256": "35f36ecad35fd43c39bf76922010ad2614ba08f24ea8866c15a67abd235d35a0",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/textures/bb/bmp2/bmp2_green.png": {
+      "sha256": "e819501f6639364b63ca9a53193409b569d8163351bd3d74c15d51de0521fe38",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/textures/bb/bmp2/bmp2_sandgreen.png": {
+      "sha256": "674f172a32f9c2c862f833ea9f205acbc638654e586a357a65e2e0ae5c053c13",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/textures/bb/bmp2/bmp2_snow.png": {
+      "sha256": "43e12903c3fdc9d73b7a932d7e03e7af5ad6160958d3f3adda621717285f7243",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/textures/bb/bmp2/bmp2_tricolor.png": {
+      "sha256": "2c35220ebcf72ca9af3300fbc7c615ceebbd7227d90d0bcdd44c74f7581a40ee",
+      "source": "bmp2_igra.bbmodel",
+      "source_sha256": "07942ccec4cd2216d62ffdad1a2e2cd2520fe943f903d3e1da97ac6e8aa1b5fb"
+    },
+    "assets/ivf/textures/bb/bradley/bradley_desert.png": {
+      "sha256": "38043034ae2a892cc1373e6281025efbb99f2f7090a55fe11683d6f2fa8ef377",
+      "source": "bradley_igra.bbmodel",
+      "source_sha256": "23c1c08d2f3b19f74346d4903d19135fa5a4e4869523a2d7702339cf92a3da4d"
+    },
+    "assets/ivf/textures/bb/bradley/bradley_digital.png": {
+      "sha256": "a2a15bf365442a680055165b09705688a2dfdd353cf32fb63e4fbed400d70a2f",
+      "source": "bradley_igra.bbmodel",
+      "source_sha256": "23c1c08d2f3b19f74346d4903d19135fa5a4e4869523a2d7702339cf92a3da4d"
+    },
+    "assets/ivf/textures/bb/bradley/bradley_graygreen.png": {
+      "sha256": "cc6fd13123db38e88f2432941d511affe4eb7395899969052664a6997d7ca937",
+      "source": "bradley_igra.bbmodel",
+      "source_sha256": "23c1c08d2f3b19f74346d4903d19135fa5a4e4869523a2d7702339cf92a3da4d"
+    },
+    "assets/ivf/textures/bb/bradley/bradley_green.png": {
+      "sha256": "553eba7638de2e18ac42d68ebadc45949c09331e0bc519f52b3f1ecca97b7821",
+      "source": "bradley_igra.bbmodel",
+      "source_sha256": "23c1c08d2f3b19f74346d4903d19135fa5a4e4869523a2d7702339cf92a3da4d"
+    },
+    "assets/ivf/textures/bb/bradley/bradley_sandgreen.png": {
+      "sha256": "45cba81f074170ed9e0a99852dcc319e4a0ab2c22f8ef013aaea8852158361aa",
+      "source": "bradley_igra.bbmodel",
+      "source_sha256": "23c1c08d2f3b19f74346d4903d19135fa5a4e4869523a2d7702339cf92a3da4d"
+    },
+    "assets/ivf/textures/bb/bradley/bradley_snow.png": {
+      "sha256": "8858a11793c7ff0f404e6dfc5bdb9778eb421836166065296b2807d380920883",
+      "source": "bradley_igra.bbmodel",
+      "source_sha256": "23c1c08d2f3b19f74346d4903d19135fa5a4e4869523a2d7702339cf92a3da4d"
+    },
+    "assets/ivf/textures/bb/bradley/bradley_tricolor.png": {
+      "sha256": "57f735a8bc5ded29cb99cf7e538670aa62c3bea205d0b9598035f8aef620b054",
+      "source": "bradley_igra.bbmodel",
+      "source_sha256": "23c1c08d2f3b19f74346d4903d19135fa5a4e4869523a2d7702339cf92a3da4d"
+    },
+    "assets/ivf/textures/bb/bradley/m2a3-link.png": {
+      "sha256": "1e60b999b7510c20933e9a9da9dc74494e769ea5da591e9b6901a7c12fb88cd9",
+      "source": "bradley_link.bbmodel",
+      "source_sha256": "afa5a37a6680d1d689b830491865dceafb3410f17fc0c2ee834ff0962919e1a9"
+    },
+    "assets/ivf/textures/bb/cv90/cv9035-link.png": {
+      "sha256": "c053945c37b0446d44ffcc517045d5e92a40c2d32c1416f3490dc2cd4cb0e363",
+      "source": "CV9035-с-обвесами.bbmodel",
+      "source_sha256": "79dabf01646a133da1e4ba5946ebef48545ecb8f2173714c64a2aa981829a276"
+    },
+    "assets/ivf/textures/bb/cv90/cv9035_forest.png": {
+      "sha256": "eb614e65a3206cfde58bbb4a5b07ad317eb1a7243c1877d5df125deb55b5d69d",
+      "source": "CV9035-с-обвесами.bbmodel",
+      "source_sha256": "79dabf01646a133da1e4ba5946ebef48545ecb8f2173714c64a2aa981829a276"
+    },
+    "assets/ivf/textures/bb/cv90/cv9035_nato.png": {
+      "sha256": "4ca64bbaa38bec4f0d51ebc1a7a0b1e545c853f26c4ced9d6245ff64fe9ff502",
+      "source": "CV9035-с-обвесами.bbmodel",
+      "source_sha256": "79dabf01646a133da1e4ba5946ebef48545ecb8f2173714c64a2aa981829a276"
+    },
+    "assets/ivf/textures/bb/cv90/cv9035_sand.png": {
+      "sha256": "7d7a20d1a519c4b3bdf02f7e64233cf66df721f916d60b00956687b809ad8e6b",
+      "source": "CV9035-с-обвесами.bbmodel",
+      "source_sha256": "79dabf01646a133da1e4ba5946ebef48545ecb8f2173714c64a2aa981829a276"
+    },
+    "assets/ivf/textures/bb/cv90/cv9035_snow.png": {
+      "sha256": "8605ad4ec3fe12d8c33bc3ce6559ceda79cb24b3cd25c9ec36e3be4736083ed0",
+      "source": "CV9035-с-обвесами.bbmodel",
+      "source_sha256": "79dabf01646a133da1e4ba5946ebef48545ecb8f2173714c64a2aa981829a276"
+    },
+    "assets/ivf/textures/bb/kits/cage_steel.png": {
+      "sha256": "9dddef8820979a3fe3a53828a73067cc5cf8fe939a7e066a5fbcd6dec56b1997",
+      "source": "cages.bbmodel",
+      "source_sha256": "0fe67fbae8846a75fb31cd273f3e1765706c7650cd46f57ded75887cc1001a95"
+    },
+    "assets/ivf/textures/bb/leclerc/leclerc-link.png": {
+      "sha256": "1c488dcd8f8790c009ca34c5fa1490404cf3ad15aacea9133fe5e1018b6a7145",
+      "source": "Leclerc-с-обвесами.bbmodel",
+      "source_sha256": "7498cbf28beaada3a51f37f03ca27140ca87b5714dc5cbe2a17d93d36489ae1c"
+    },
+    "assets/ivf/textures/bb/leclerc/leclerc_forest.png": {
+      "sha256": "5fb26012f4a7629bf0c521ce376da98c237b5a9cd82c637f9eaf471ed39fbd65",
+      "source": "Leclerc-с-обвесами.bbmodel",
+      "source_sha256": "7498cbf28beaada3a51f37f03ca27140ca87b5714dc5cbe2a17d93d36489ae1c"
+    },
+    "assets/ivf/textures/bb/leclerc/leclerc_nato.png": {
+      "sha256": "587b4dcfe68c2d0171cb9629ad72678f9725a6f25f8773e24481dca6c34753d5",
+      "source": "Leclerc-с-обвесами.bbmodel",
+      "source_sha256": "7498cbf28beaada3a51f37f03ca27140ca87b5714dc5cbe2a17d93d36489ae1c"
+    },
+    "assets/ivf/textures/bb/leclerc/leclerc_sand.png": {
+      "sha256": "c21fbf8927cc82155364beb9cdd01ede6a23809f25b4e8c4bc4e02b0f27a54fd",
+      "source": "Leclerc-с-обвесами.bbmodel",
+      "source_sha256": "7498cbf28beaada3a51f37f03ca27140ca87b5714dc5cbe2a17d93d36489ae1c"
+    },
+    "assets/ivf/textures/bb/leclerc/leclerc_snow.png": {
+      "sha256": "980cf947217102f72c041f40d9783ba2688dccc81f2e3e08401aa9ba1f8672a8",
+      "source": "Leclerc-с-обвесами.bbmodel",
+      "source_sha256": "7498cbf28beaada3a51f37f03ca27140ca87b5714dc5cbe2a17d93d36489ae1c"
+    },
+    "assets/ivf/textures/bb/leopard/leopard2a6-link.png": {
+      "sha256": "bc1faab1d8d4a3193372654cccd2a188edce6534ace0d1a4e1f71e32d83294b7",
+      "source": "leopard_link.bbmodel",
+      "source_sha256": "ce0b1f89b619b077e4b6e20ad767e56b18aa2e30c86256af31afbccc9a3687b8"
+    },
+    "assets/ivf/textures/bb/leopard/leopard_desert.png": {
+      "sha256": "8429a062243ebaf2b0399f8e72e62fdfa86f5f076ba3de5b1d31eacf04998202",
+      "source": "leopard.bbmodel",
+      "source_sha256": "97e557eabdef1a455ebdc2f8fcad37f2adca106094cb9cbbe2ee83129c4377ea"
+    },
+    "assets/ivf/textures/bb/leopard/leopard_digital.png": {
+      "sha256": "7c259cfb8631c44c0363d9a1fe9424da731717122afa6e21bdc1e453c770ed32",
+      "source": "leopard.bbmodel",
+      "source_sha256": "97e557eabdef1a455ebdc2f8fcad37f2adca106094cb9cbbe2ee83129c4377ea"
+    },
+    "assets/ivf/textures/bb/leopard/leopard_graygreen.png": {
+      "sha256": "0a5002dbb711af4cc62069d7cd0ccd9a7e10ac36b87be8299b0aeedcf0e38648",
+      "source": "leopard.bbmodel",
+      "source_sha256": "97e557eabdef1a455ebdc2f8fcad37f2adca106094cb9cbbe2ee83129c4377ea"
+    },
+    "assets/ivf/textures/bb/leopard/leopard_green.png": {
+      "sha256": "20c825414a1591b3106538307f5cffd245374b2b089542b5a99c80f1022632a7",
+      "source": "leopard.bbmodel",
+      "source_sha256": "97e557eabdef1a455ebdc2f8fcad37f2adca106094cb9cbbe2ee83129c4377ea"
+    },
+    "assets/ivf/textures/bb/leopard/leopard_sandgreen.png": {
+      "sha256": "586bb0eb14f2a90b47ecc59f57597116b5cba7ca316dbbecec2fefdf9f1879a0",
+      "source": "leopard.bbmodel",
+      "source_sha256": "97e557eabdef1a455ebdc2f8fcad37f2adca106094cb9cbbe2ee83129c4377ea"
+    },
+    "assets/ivf/textures/bb/leopard/leopard_snow.png": {
+      "sha256": "c2779e3982fd63278fd753e8553411735f7059374de4d143dbb8ef75506f2831",
+      "source": "leopard.bbmodel",
+      "source_sha256": "97e557eabdef1a455ebdc2f8fcad37f2adca106094cb9cbbe2ee83129c4377ea"
+    },
+    "assets/ivf/textures/bb/leopard/leopard_tricolor.png": {
+      "sha256": "d3b7fe6711029886da0a2812df1205bd2a17402943d5f372c35576b279bd70f6",
+      "source": "leopard.bbmodel",
+      "source_sha256": "97e557eabdef1a455ebdc2f8fcad37f2adca106094cb9cbbe2ee83129c4377ea"
+    },
+    "assets/ivf/textures/bb/t64/t64-link.png": {
+      "sha256": "e3723f49cf0c7cc2d4736f354092016ec08bd77f999ef8d3edd642f079a40d41",
+      "source": "t64_link.bbmodel",
+      "source_sha256": "a0c60329474548aad390f75c7e9af386898c56337f1236bf0e71ff2d02d48ff8"
+    },
+    "assets/ivf/textures/bb/t64/t64_desert.png": {
+      "sha256": "3075dd81f4231989d0f5211677cb5deafc44ba2b7718b43051cbe70992de10a0",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/textures/bb/t64/t64_digital.png": {
+      "sha256": "8e141376a7135e04fc25900f8aad9bc1b43080183478a849bb4dd8e66ca4e645",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/textures/bb/t64/t64_graygreen.png": {
+      "sha256": "9a42a869948d76c9af64ce65a2bf5f6cf6b00c6cae887338dc01e8c8d1ade1a7",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/textures/bb/t64/t64_green.png": {
+      "sha256": "e1e415f3e2803a660680d6983a200d10c59b37114be18db8781177ac182929c9",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/textures/bb/t64/t64_sandgreen.png": {
+      "sha256": "10d81f70e3635cac2c9d6cbf9e7851ad4e824fa88518662813a04df9927a91a7",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/textures/bb/t64/t64_snow.png": {
+      "sha256": "7e47305c122942f2400c748b367b406eed9e5f4c63176d8414b00189abb6fe43",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/textures/bb/t64/t64_tricolor.png": {
+      "sha256": "6827ea45c37848f76a0dd67f6bc75e7bc4a6dee675a752c664689ede25ef9879",
+      "source": "t64.bbmodel",
+      "source_sha256": "4ddafa9657af9c3e59f7e76bc6698bcf1c0ef6637042a57c0bf93899ea8423b5"
+    },
+    "assets/ivf/textures/bb/t72/t72-link.png": {
+      "sha256": "e3723f49cf0c7cc2d4736f354092016ec08bd77f999ef8d3edd642f079a40d41",
+      "source": "t72_link.bbmodel",
+      "source_sha256": "a0c60329474548aad390f75c7e9af386898c56337f1236bf0e71ff2d02d48ff8"
+    },
+    "assets/ivf/textures/bb/t72/t72_desert.png": {
+      "sha256": "b1a191df425aa3cfc30c4c4d72615160144fef2f6a7f40df6433f5de51d59220",
+      "source": "t72.bbmodel",
+      "source_sha256": "ddc4bd9f2b547c15617d53f717010668bb5826330c82ce06a4903c4def3e4656"
+    },
+    "assets/ivf/textures/bb/t72/t72_digital.png": {
+      "sha256": "7dec3263bcc0a017b19936c9d734c6487f614ff0c88cac6e47390c3058a94fe3",
+      "source": "t72.bbmodel",
+      "source_sha256": "ddc4bd9f2b547c15617d53f717010668bb5826330c82ce06a4903c4def3e4656"
+    },
+    "assets/ivf/textures/bb/t72/t72_graygreen.png": {
+      "sha256": "92fef1ea9158ddabba0cb8f65d282b89641621d470fb5b18921631ca3f44b19d",
+      "source": "t72.bbmodel",
+      "source_sha256": "ddc4bd9f2b547c15617d53f717010668bb5826330c82ce06a4903c4def3e4656"
+    },
+    "assets/ivf/textures/bb/t72/t72_green.png": {
+      "sha256": "521b46ee5dc029363ffc3d899c1c53c91b50678a6ea2d61c26511245f104516e",
+      "source": "t72.bbmodel",
+      "source_sha256": "ddc4bd9f2b547c15617d53f717010668bb5826330c82ce06a4903c4def3e4656"
+    },
+    "assets/ivf/textures/bb/t72/t72_sandgreen.png": {
+      "sha256": "5f3e4079c853210fee87b2f418f5f8dec9fd729e174302444cb3bc667f43a392",
+      "source": "t72.bbmodel",
+      "source_sha256": "ddc4bd9f2b547c15617d53f717010668bb5826330c82ce06a4903c4def3e4656"
+    },
+    "assets/ivf/textures/bb/t72/t72_snow.png": {
+      "sha256": "31f4e637dce373a4f1e5ca5208e1c9858bc08695b675520da677b2b690d77779",
+      "source": "t72.bbmodel",
+      "source_sha256": "ddc4bd9f2b547c15617d53f717010668bb5826330c82ce06a4903c4def3e4656"
+    },
+    "assets/ivf/textures/bb/t72/t72_tricolor.png": {
+      "sha256": "99d2c309b4c742134243f209a005df25edce9f0b6ec8a64b0021a9300e69934e",
+      "source": "t72.bbmodel",
+      "source_sha256": "ddc4bd9f2b547c15617d53f717010668bb5826330c82ce06a4903c4def3e4656"
+    },
+    "assets/ivf/textures/bb/t84/t84-link.png": {
+      "sha256": "e3723f49cf0c7cc2d4736f354092016ec08bd77f999ef8d3edd642f079a40d41",
+      "source": "t84_link.bbmodel",
+      "source_sha256": "a0c60329474548aad390f75c7e9af386898c56337f1236bf0e71ff2d02d48ff8"
+    },
+    "assets/ivf/textures/bb/t84/t84_desert.png": {
+      "sha256": "96335c8a16265a2621c710861149fa80db384477803e29f2c6574b2d2ed0e813",
+      "source": "t84.bbmodel",
+      "source_sha256": "c9483ecb784e621f63eb8574e830970e1ec59e3591b51bdff315e9e8a5712b94"
+    },
+    "assets/ivf/textures/bb/t84/t84_digital.png": {
+      "sha256": "c986f379bb9bb4c8e2d5befceee1db9b60679dea84a18bec73a7f2e8eb599466",
+      "source": "t84.bbmodel",
+      "source_sha256": "c9483ecb784e621f63eb8574e830970e1ec59e3591b51bdff315e9e8a5712b94"
+    },
+    "assets/ivf/textures/bb/t84/t84_graygreen.png": {
+      "sha256": "9beefff66e5ddfe7f790fcea0711b49055d56110e5fecad7c2bd66e2181368ec",
+      "source": "t84.bbmodel",
+      "source_sha256": "c9483ecb784e621f63eb8574e830970e1ec59e3591b51bdff315e9e8a5712b94"
+    },
+    "assets/ivf/textures/bb/t84/t84_green.png": {
+      "sha256": "0b3959cb07b5fb76e2eff32261719c20abe6608fbdf16d73eac523f2afaa5dd4",
+      "source": "t84.bbmodel",
+      "source_sha256": "c9483ecb784e621f63eb8574e830970e1ec59e3591b51bdff315e9e8a5712b94"
+    },
+    "assets/ivf/textures/bb/t84/t84_sandgreen.png": {
+      "sha256": "d698ed37eb00486fada786d77ada529463b58b6e6ae4dbb2e6d3f642a2ca4d89",
+      "source": "t84.bbmodel",
+      "source_sha256": "c9483ecb784e621f63eb8574e830970e1ec59e3591b51bdff315e9e8a5712b94"
+    },
+    "assets/ivf/textures/bb/t84/t84_snow.png": {
+      "sha256": "d8c763515260677b4bb995514552a226618e4a7f266ea470649e2feae4b93200",
+      "source": "t84.bbmodel",
+      "source_sha256": "c9483ecb784e621f63eb8574e830970e1ec59e3591b51bdff315e9e8a5712b94"
+    },
+    "assets/ivf/textures/bb/t84/t84_tricolor.png": {
+      "sha256": "dfc1985b58ae6029b8ecd4c514a92fce21079db741e6ba7e6ef873f08848e35e",
+      "source": "t84.bbmodel",
+      "source_sha256": "c9483ecb784e621f63eb8574e830970e1ec59e3591b51bdff315e9e8a5712b94"
+    },
+    "assets/ivf/tracked/cv9035.solids": {
+      "sha256": "0a8054a038aa5606877e178a0258d482350a4e7587401ba60098dd00fa228644",
+      "source": "CV9035-с-обвесами.bbmodel",
+      "source_sha256": "79dabf01646a133da1e4ba5946ebef48545ecb8f2173714c64a2aa981829a276"
+    },
+    "assets/ivf/tracked/leclerc.solids": {
+      "sha256": "b2d49e60e192c7a4aeaa95fa99c6f910cb9686e9eb4b4727effeab84219c49be",
+      "source": "Leclerc-с-обвесами.bbmodel",
+      "source_sha256": "7498cbf28beaada3a51f37f03ca27140ca87b5714dc5cbe2a17d93d36489ae1c"
+    }
+  },
+  "author": "the owner's Blockbench models"
+}

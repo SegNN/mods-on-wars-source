@@ -1,0 +1,7 @@
+{
+  "providers": [
+    {"type": "bitmap", "file": "flpv:gui/pass/gold.png", "height": 16, "ascent": 8, "chars": ["\ue1a0"]},
+    {"type": "bitmap", "file": "flpv:gui/pass/pass.png", "height": 16, "ascent": 8, "chars": ["\ue1a1"]},
+    {"type": "space", "advances": {" ": 3}}
+  ]
+}

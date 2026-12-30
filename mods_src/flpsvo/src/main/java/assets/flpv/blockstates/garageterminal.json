@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "flpv:block/garageterminal"
+    },
+    "facing=east": {
+      "model": "flpv:block/garageterminal"
+    },
+    "facing=south": {
+      "model": "flpv:block/garageterminal"
+    },
+    "facing=west": {
+      "model": "flpv:block/garageterminal"
+    }
+  }
+}

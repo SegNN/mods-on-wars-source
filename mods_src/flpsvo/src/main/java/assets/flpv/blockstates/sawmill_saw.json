@@ -1,0 +1,274 @@
+{
+ "variants": {
+  "blue=false,facing=north,part=0,work=0": {
+   "model": "flpv:block/saw/rf_0_idle"
+  },
+  "blue=false,facing=north,part=0,work=1": {
+   "model": "flpv:block/saw/rf_0_work"
+  },
+  "blue=false,facing=north,part=0,work=2": {
+   "model": "flpv:block/saw/rf_0_work"
+  },
+  "blue=false,facing=north,part=1,work=0": {
+   "model": "flpv:block/saw/rf_1_idle"
+  },
+  "blue=false,facing=north,part=1,work=1": {
+   "model": "flpv:block/saw/rf_1_work"
+  },
+  "blue=false,facing=north,part=1,work=2": {
+   "model": "flpv:block/saw/rf_1_work"
+  },
+  "blue=false,facing=north,part=2,work=0": {
+   "model": "flpv:block/saw/rf_2_idle"
+  },
+  "blue=false,facing=north,part=2,work=1": {
+   "model": "flpv:block/saw/rf_2_work"
+  },
+  "blue=false,facing=north,part=2,work=2": {
+   "model": "flpv:block/saw/rf_2_work"
+  },
+  "blue=false,facing=east,part=0,work=0": {
+   "model": "flpv:block/saw/rf_0_idle",
+   "y": 90
+  },
+  "blue=false,facing=east,part=0,work=1": {
+   "model": "flpv:block/saw/rf_0_work",
+   "y": 90
+  },
+  "blue=false,facing=east,part=0,work=2": {
+   "model": "flpv:block/saw/rf_0_work",
+   "y": 90
+  },
+  "blue=false,facing=east,part=1,work=0": {
+   "model": "flpv:block/saw/rf_1_idle",
+   "y": 90
+  },
+  "blue=false,facing=east,part=1,work=1": {
+   "model": "flpv:block/saw/rf_1_work",
+   "y": 90
+  },
+  "blue=false,facing=east,part=1,work=2": {
+   "model": "flpv:block/saw/rf_1_work",
+   "y": 90
+  },
+  "blue=false,facing=east,part=2,work=0": {
+   "model": "flpv:block/saw/rf_2_idle",
+   "y": 90
+  },
+  "blue=false,facing=east,part=2,work=1": {
+   "model": "flpv:block/saw/rf_2_work",
+   "y": 90
+  },
+  "blue=false,facing=east,part=2,work=2": {
+   "model": "flpv:block/saw/rf_2_work",
+   "y": 90
+  },
+  "blue=false,facing=south,part=0,work=0": {
+   "model": "flpv:block/saw/rf_0_idle",
+   "y": 180
+  },
+  "blue=false,facing=south,part=0,work=1": {
+   "model": "flpv:block/saw/rf_0_work",
+   "y": 180
+  },
+  "blue=false,facing=south,part=0,work=2": {
+   "model": "flpv:block/saw/rf_0_work",
+   "y": 180
+  },
+  "blue=false,facing=south,part=1,work=0": {
+   "model": "flpv:block/saw/rf_1_idle",
+   "y": 180
+  },
+  "blue=false,facing=south,part=1,work=1": {
+   "model": "flpv:block/saw/rf_1_work",
+   "y": 180
+  },
+  "blue=false,facing=south,part=1,work=2": {
+   "model": "flpv:block/saw/rf_1_work",
+   "y": 180
+  },
+  "blue=false,facing=south,part=2,work=0": {
+   "model": "flpv:block/saw/rf_2_idle",
+   "y": 180
+  },
+  "blue=false,facing=south,part=2,work=1": {
+   "model": "flpv:block/saw/rf_2_work",
+   "y": 180
+  },
+  "blue=false,facing=south,part=2,work=2": {
+   "model": "flpv:block/saw/rf_2_work",
+   "y": 180
+  },
+  "blue=false,facing=west,part=0,work=0": {
+   "model": "flpv:block/saw/rf_0_idle",
+   "y": 270
+  },
+  "blue=false,facing=west,part=0,work=1": {
+   "model": "flpv:block/saw/rf_0_work",
+   "y": 270
+  },
+  "blue=false,facing=west,part=0,work=2": {
+   "model": "flpv:block/saw/rf_0_work",
+   "y": 270
+  },
+  "blue=false,facing=west,part=1,work=0": {
+   "model": "flpv:block/saw/rf_1_idle",
+   "y": 270
+  },
+  "blue=false,facing=west,part=1,work=1": {
+   "model": "flpv:block/saw/rf_1_work",
+   "y": 270
+  },
+  "blue=false,facing=west,part=1,work=2": {
+   "model": "flpv:block/saw/rf_1_work",
+   "y": 270
+  },
+  "blue=false,facing=west,part=2,work=0": {
+   "model": "flpv:block/saw/rf_2_idle",
+   "y": 270
+  },
+  "blue=false,facing=west,part=2,work=1": {
+   "model": "flpv:block/saw/rf_2_work",
+   "y": 270
+  },
+  "blue=false,facing=west,part=2,work=2": {
+   "model": "flpv:block/saw/rf_2_work",
+   "y": 270
+  },
+  "blue=true,facing=north,part=0,work=0": {
+   "model": "flpv:block/saw/nato_0_idle"
+  },
+  "blue=true,facing=north,part=0,work=1": {
+   "model": "flpv:block/saw/nato_0_work"
+  },
+  "blue=true,facing=north,part=0,work=2": {
+   "model": "flpv:block/saw/nato_0_work"
+  },
+  "blue=true,facing=north,part=1,work=0": {
+   "model": "flpv:block/saw/nato_1_idle"
+  },
+  "blue=true,facing=north,part=1,work=1": {
+   "model": "flpv:block/saw/nato_1_work"
+  },
+  "blue=true,facing=north,part=1,work=2": {
+   "model": "flpv:block/saw/nato_1_work"
+  },
+  "blue=true,facing=north,part=2,work=0": {
+   "model": "flpv:block/saw/nato_2_idle"
+  },
+  "blue=true,facing=north,part=2,work=1": {
+   "model": "flpv:block/saw/nato_2_work"
+  },
+  "blue=true,facing=north,part=2,work=2": {
+   "model": "flpv:block/saw/nato_2_work"
+  },
+  "blue=true,facing=east,part=0,work=0": {
+   "model": "flpv:block/saw/nato_0_idle",
+   "y": 90
+  },
+  "blue=true,facing=east,part=0,work=1": {
+   "model": "flpv:block/saw/nato_0_work",
+   "y": 90
+  },
+  "blue=true,facing=east,part=0,work=2": {
+   "model": "flpv:block/saw/nato_0_work",
+   "y": 90
+  },
+  "blue=true,facing=east,part=1,work=0": {
+   "model": "flpv:block/saw/nato_1_idle",
+   "y": 90
+  },
+  "blue=true,facing=east,part=1,work=1": {
+   "model": "flpv:block/saw/nato_1_work",
+   "y": 90
+  },
+  "blue=true,facing=east,part=1,work=2": {
+   "model": "flpv:block/saw/nato_1_work",
+   "y": 90
+  },
+  "blue=true,facing=east,part=2,work=0": {
+   "model": "flpv:block/saw/nato_2_idle",
+   "y": 90
+  },
+  "blue=true,facing=east,part=2,work=1": {
+   "model": "flpv:block/saw/nato_2_work",
+   "y": 90
+  },
+  "blue=true,facing=east,part=2,work=2": {
+   "model": "flpv:block/saw/nato_2_work",
+   "y": 90
+  },
+  "blue=true,facing=south,part=0,work=0": {
+   "model": "flpv:block/saw/nato_0_idle",
+   "y": 180
+  },
+  "blue=true,facing=south,part=0,work=1": {
+   "model": "flpv:block/saw/nato_0_work",
+   "y": 180
+  },
+  "blue=true,facing=south,part=0,work=2": {
+   "model": "flpv:block/saw/nato_0_work",
+   "y": 180
+  },
+  "blue=true,facing=south,part=1,work=0": {
+   "model": "flpv:block/saw/nato_1_idle",
+   "y": 180
+  },
+  "blue=true,facing=south,part=1,work=1": {
+   "model": "flpv:block/saw/nato_1_work",
+   "y": 180
+  },
+  "blue=true,facing=south,part=1,work=2": {
+   "model": "flpv:block/saw/nato_1_work",
+   "y": 180
+  },
+  "blue=true,facing=south,part=2,work=0": {
+   "model": "flpv:block/saw/nato_2_idle",
+   "y": 180
+  },
+  "blue=true,facing=south,part=2,work=1": {
+   "model": "flpv:block/saw/nato_2_work",
+   "y": 180
+  },
+  "blue=true,facing=south,part=2,work=2": {
+   "model": "flpv:block/saw/nato_2_work",
+   "y": 180
+  },
+  "blue=true,facing=west,part=0,work=0": {
+   "model": "flpv:block/saw/nato_0_idle",
+   "y": 270
+  },
+  "blue=true,facing=west,part=0,work=1": {
+   "model": "flpv:block/saw/nato_0_work",
+   "y": 270
+  },
+  "blue=true,facing=west,part=0,work=2": {
+   "model": "flpv:block/saw/nato_0_work",
+   "y": 270
+  },
+  "blue=true,facing=west,part=1,work=0": {
+   "model": "flpv:block/saw/nato_1_idle",
+   "y": 270
+  },
+  "blue=true,facing=west,part=1,work=1": {
+   "model": "flpv:block/saw/nato_1_work",
+   "y": 270
+  },
+  "blue=true,facing=west,part=1,work=2": {
+   "model": "flpv:block/saw/nato_1_work",
+   "y": 270
+  },
+  "blue=true,facing=west,part=2,work=0": {
+   "model": "flpv:block/saw/nato_2_idle",
+   "y": 270
+  },
+  "blue=true,facing=west,part=2,work=1": {
+   "model": "flpv:block/saw/nato_2_work",
+   "y": 270
+  },
+  "blue=true,facing=west,part=2,work=2": {
+   "model": "flpv:block/saw/nato_2_work",
+   "y": 270
+  }
+ }
+}

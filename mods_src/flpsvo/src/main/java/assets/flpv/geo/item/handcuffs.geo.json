@@ -1,0 +1,77 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.unknown",
+				"texture_width": 32,
+				"texture_height": 32,
+				"visible_bounds_width": 2,
+				"visible_bounds_height": 2.5,
+				"visible_bounds_offset": [0, 0.75, 0]
+			},
+			"bones": [
+				{
+					"name": "group",
+					"pivot": [-4.5, 5.75, -0.5],
+					"cubes": [
+						{
+							"origin": [-6.75, 3.5, -1],
+							"size": [4.5, 4.5, 1],
+							"pivot": [-4.5, 5.75, -0.5],
+							"rotation": [0, 0, 7.5],
+							"uv": {
+								"north": {"uv": [0, 0], "uv_size": [5, 5]},
+								"east": {"uv": [4, 12], "uv_size": [1, 5]},
+								"south": {"uv": [0, 6], "uv_size": [5, 5]},
+								"west": {"uv": [12, 4], "uv_size": [1, 5]},
+								"up": {"uv": [11, 13], "uv_size": [-5, -1]},
+								"down": {"uv": [17, 11], "uv_size": [-5, -1]}
+							}
+						},
+						{
+							"origin": [2.25, 3.5, -1],
+							"size": [4.5, 4.5, 1],
+							"pivot": [4.5, 5.75, -0.5],
+							"rotation": [0, 0, -7.5],
+							"uv": {
+								"north": {"uv": [6, 0], "uv_size": [5, 5]},
+								"east": {"uv": [12, 12], "uv_size": [1, 5]},
+								"south": {"uv": [6, 6], "uv_size": [5, 5]},
+								"west": {"uv": [14, 4], "uv_size": [1, 5]},
+								"up": {"uv": [11, 15], "uv_size": [-5, -1]},
+								"down": {"uv": [19, 13], "uv_size": [-5, -1]}
+							}
+						},
+						{
+							"origin": [0.0278, 4.07579, -0.501],
+							"size": [2.5, 2.5, 0],
+							"pivot": [1.2778, 5.32579, -0.501],
+							"rotation": [0.32652, -2.4786, -7.50706],
+							"uv": {
+								"north": {"uv": [0, 12], "uv_size": [3, 3]},
+								"east": {"uv": [14, 14], "uv_size": [0, 3]},
+								"west": {"uv": [15, 14], "uv_size": [0, 3]},
+								"up": {"uv": [3, 16], "uv_size": [-3, 0]},
+								"down": {"uv": [19, 0], "uv_size": [-3, 0]}
+							}
+						},
+						{
+							"origin": [-2.5278, 4.07579, -0.501],
+							"size": [2.5, 2.5, 0],
+							"pivot": [-1.2778, 5.32579, -0.501],
+							"rotation": [0.32652, 2.4786, 7.50706],
+							"uv": {
+								"north": {"uv": [12, 0], "uv_size": [3, 3]},
+								"east": {"uv": [16, 1], "uv_size": [0, 3]},
+								"west": {"uv": [16, 5], "uv_size": [0, 3]},
+								"up": {"uv": [9, 16], "uv_size": [-3, 0]},
+								"down": {"uv": [19, 9], "uv_size": [-3, 0]}
+							}
+						}
+					]
+				}
+			]
+		}
+	]
+}

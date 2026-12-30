@@ -1,0 +1,9 @@
+Two unchanged assets from MTS Official Pack-1.20.1-V29.jar are included for local IVF rework preview.
+Source: Immersive Vehicles (MTS/IV) - Official Content Pack, version 29.
+Source homepage: https://www.curseforge.com/minecraft/mc-mods/minecraft-transport-simulator
+Source pack metadata declares: All rights reserved.
+Pack credits in the source metadata: Mr.Mulle, Conman180, Cactus & BlazeWolf1122.
+Original authorship is retained. No claim of IVF authorship of these assets is made.
+Source entries and SHA-256 hashes are recorded in META-INF/ivf-ocp-assets.csv.
+Only the Mustang OBJ and red texture were extracted; the content-pack runtime, JSON vehicle definitions,
+models of other vehicles, MTS classes and MTS physics are not included.

@@ -1,0 +1,9 @@
+{
+  "source": "D:\\Projects\\KPK\\src\\main\\resources\\assets\\kpk\\font\\minecraft_ten_two.ttf",
+  "sha256": "d6295143973235adfbf16a2d2d6e428f318c25a2fca1f10d223a480492c87372",
+  "font_pixels": 20,
+  "cell_pixels": 20,
+  "minecraft_height": 10,
+  "alpha": "binary; no antialiasing",
+  "characters": 224
+}

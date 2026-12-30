@@ -1,0 +1,52 @@
+{
+    "targets": [
+        "swap",
+        { "name": "soft", "width": 480, "height": 270 },
+        { "name": "soft2", "width": 480, "height": 270 }
+    ],
+    "passes": [
+        {
+            "name": "flpv:tube_soft",
+            "intarget": "minecraft:main",
+            "outtarget": "soft",
+            "uniforms": [
+                { "name": "Dir", "values": [ 0.0, 0.0 ] }
+            ]
+        },
+        {
+            "name": "flpv:tube_soft",
+            "intarget": "soft",
+            "outtarget": "soft2",
+            "uniforms": [
+                { "name": "Dir", "values": [ 1.0, 0.0 ] }
+            ]
+        },
+        {
+            "name": "flpv:tube_soft",
+            "intarget": "soft2",
+            "outtarget": "soft",
+            "uniforms": [
+                { "name": "Dir", "values": [ 0.0, 1.0 ] }
+            ]
+        },
+        {
+            "name": "flpv:tube",
+            "intarget": "minecraft:main",
+            "outtarget": "swap",
+            "auxtargets": [
+                { "name": "SoftSampler", "id": "soft" }
+            ],
+            "uniforms": [
+                { "name": "Dark", "values": [ 0.004, 0.014, 0.022 ] },
+                { "name": "Mid", "values": [ 0.050, 0.265, 0.360 ] },
+                { "name": "Light", "values": [ 0.360, 0.735, 0.860 ] },
+                { "name": "Peak", "values": [ 0.890, 0.985, 1.0 ] }
+            ]
+        },
+        {
+            "name": "blit",
+            "intarget": "swap",
+            "outtarget": "minecraft:main"
+        }
+    ]
+}

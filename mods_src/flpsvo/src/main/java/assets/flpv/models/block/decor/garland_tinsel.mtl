@@ -1,0 +1,12 @@
+newmtl garland_tinsel
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #garland_tinsel
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #garland_tinsel
+newmtl lights
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #lights

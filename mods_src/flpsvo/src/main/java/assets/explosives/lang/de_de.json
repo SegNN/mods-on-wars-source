@@ -1,0 +1,11 @@
+{
+  "item.explosives.rgd_5": "RGD-5 Handgranate",
+  "item.explosives.rgo": "RGO Handgranate",
+  "item.explosives.rgn": "RGN Handgranate",
+  "item.explosives.m67": "M67 Handgranate",
+  "item.explosives.l109a2": "L109A2 Handgranate",
+  "item.explosives.dm51a3": "DM51A3 Handgranate",
+  "item.explosives.f_1": "F-1 Handgranate",
+  "entity.explosives.grenade": "Handgranate",
+  "creativetab.explosives_tab": "FrontPole: Granaten"
+}

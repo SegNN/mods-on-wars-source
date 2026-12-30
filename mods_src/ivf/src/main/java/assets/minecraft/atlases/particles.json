@@ -1,0 +1,936 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "mts:particles/big_smoke_0"
+    },
+    {
+      "type": "single",
+      "resource": "mts:particles/big_smoke_1"
+    },
+    {
+      "type": "single",
+      "resource": "mts:particles/big_smoke_10"
+    },
+    {
+      "type": "single",
+      "resource": "mts:particles/big_smoke_11"
+    },
+    {
+      "type": "single",
+      "resource": "mts:particles/big_smoke_2"
+    },
+    {
+      "type": "single",
+      "resource": "mts:particles/big_smoke_3"
+    },
+    {
+      "type": "single",
+      "resource": "mts:particles/big_smoke_4"
+    },
+    {
+      "type": "single",
+      "resource": "mts:particles/big_smoke_5"
+    },
+    {
+      "type": "single",
+      "resource": "mts:particles/big_smoke_6"
+    },
+    {
+      "type": "single",
+      "resource": "mts:particles/big_smoke_7"
+    },
+    {
+      "type": "single",
+      "resource": "mts:particles/big_smoke_8"
+    },
+    {
+      "type": "single",
+      "resource": "mts:particles/big_smoke_9"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/3dscrap/groundscrap1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/3dscrap/groundscrap2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/3dscrap/groundscrap3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/3dscrap/metalscrap1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/3dscrap/metalscrap10"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/3dscrap/metalscrap2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/3dscrap/metalscrap3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/3dscrap/metalscrap4"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/3dscrap/metalscrap5"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/3dscrap/metalscrap6"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/3dscrap/metalscrap7"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/3dscrap/metalscrap8"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/3dscrap/metalscrap9"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/aa_smoke"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/alt01"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/alt02"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/alt03"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/alt04"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/alt0_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/alt4"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bang0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bang0a"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bang0b"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bang0c"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bang0d"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bang1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bang2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bang3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bang4"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bombflare_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_clay0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_clay1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_clay2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_clay3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_dirt0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_dirt1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_dirt3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_dirt4"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_glass0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_glass1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_metal0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_metal1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_metal2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_metal3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_stone0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_stone1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_stone2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_stone3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_wood0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_wood1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_wood2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/bullethole_wood3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/debris1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/debris2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/debris3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/debris4"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/fire0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/fire1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/fire2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/fire3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/fire4"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/fire5"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/fire6"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/blank/sandsmall0_blank"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/blank/sandsmall1_blank"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/blank/sandsmall2_blank"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/blank/sandsmalldusty0_translucent_blank"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/blank/sandsmalldusty1_translucent_blank"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/blank/sandsmalldusty2_translucent_blank"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/dirt0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/dirt1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/dirt2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/dirt3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/glass0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/glass1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/glass2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/glasscluster0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/glasscluster1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/gravel0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/gravel1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/gravel2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/leafcluster0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/leafcluster1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/leafcluster2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/leaves0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/leaves1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/leaves2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/leaves3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/pebble0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/pebble1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/pebble2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/ripple0_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/ripple1_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/ripple2_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/sand0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/sand1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/sand2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/sandsmall0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/sandsmall1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/sandsmall2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/sandsmalldusty0_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/sandsmalldusty1_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/sandsmalldusty2_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/snow0_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/snow1_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/snow2_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/snow3_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/snow4_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/snowno0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/snowno1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/snowno2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/snowno3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/snowno4"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/splinter0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/splinter1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/splinter2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/splinter3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/splinter4"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/waterfoam0_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/waterfoam1_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/watermist0_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/watermist1_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/lugnut"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/rainmark_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/shockwave_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/skid3_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/skidblank_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/smokecluster0_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/smokecluster1_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/smokecluster2_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/smokecluster3_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/smokecluster4_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/sparkbullet0_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/sparkbullet1_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/sparkbullet2_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/sparkcluster0_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/sparkcluster1_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/sparkclusters/spark0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/sparkclusters/spark1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/sparkclusters/spark2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/sparkclusters/spark3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/splash_0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/splash_1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/splash_2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/splash_3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/splash_4"
+    },
+    {
+      "type": "single",
+      "resource": "qmp_a:bullets/40mm_smoke"
+    },
+    {
+      "type": "single",
+      "resource": "qmp_d:particles/fireball3"
+    },
+    {
+      "type": "single",
+      "resource": "qmp_n:parts/bgmtow"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/alt1_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/alt2_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/alt3_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/casing762"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/debris0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/flash64_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/blank/sand0_blank"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/blank/sand1_blank"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/blank/sand2_blank"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/snowdust0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/ground/snowdust1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/shockwave2_translucent"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/sparkclusters/bangcluster0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/sparkclusters/bangcluster1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/sparkclusters/bangcluster2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/sparkclusters/bangcluster3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/streamer0.5"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/streamer0"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/streamer1.5"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/streamer1"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/streamer2"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/streamer3"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/streamer4"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/streamer5"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/streamer6"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/streamer7"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/streamer8"
+    },
+    {
+      "type": "single",
+      "resource": "mtsofficialpack:bullets/streamer9"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/soft_smoke_0"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/soft_smoke_1"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/soft_smoke_2"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/soft_smoke_3"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blast_0"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blast_1"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blast_2"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blast_3"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blast_4"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blast_5"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blast_6"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blast_7"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blast_8"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blast_9"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blast_10"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blast_11"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blastb_0"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blastb_1"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blastb_2"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blastb_3"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blastb_4"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blastb_5"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blastb_6"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blastb_7"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blastb_8"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blastb_9"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blastb_10"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/blastb_11"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/earth_0"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/earth_1"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/earth_2"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/earth_3"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/earth_4"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/earth_5"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/earthb_0"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/earthb_1"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/earthb_2"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/earthb_3"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/earthb_4"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/earthb_5"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/haze_0"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/haze_1"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/haze_2"
+    },
+    {
+      "type": "single",
+      "resource": "ivf:particles/haze_3"
+    }
+  ]
+}

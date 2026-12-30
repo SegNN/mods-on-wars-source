@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "flpv:block/decor/icicles"
+  },
+  "facing=east": {
+   "model": "flpv:block/decor/icicles",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "flpv:block/decor/icicles",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "flpv:block/decor/icicles",
+   "y": 270
+  }
+ }
+}

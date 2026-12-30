@@ -1,0 +1,60 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL=""
+
+[[mods]]
+modId="flpv"
+version="1.0.2"
+displayName="FrontPole SVO"
+authors="fullfud"
+description='''FrontPole SVO (Russia vs NATO, winter)'''
+
+[[mods]]
+modId="explosives"
+version="1.0.2"
+displayName="FrontPole Grenades"
+authors="fullfud"
+description='''FrontPole Grenades'''
+
+[[mods]]
+modId="fpsvo"
+version="1.0.2"
+displayName="FrontPole SVO winter"
+authors="fullfud"
+description='''Winter weather of the SVO wipe: frost, snowfall, snow storms, snow cover'''
+
+[[dependencies.flpv]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.flpv]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.explosives]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.explosives]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.explosives]]
+modId="flpv"
+mandatory=true
+versionRange="[1.0.0,)"
+ordering="NONE"
+side="BOTH"

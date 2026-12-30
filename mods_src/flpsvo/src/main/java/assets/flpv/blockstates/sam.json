@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "flpv:block/sam"
+    },
+    "facing=east": {
+      "model": "flpv:block/sam",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "flpv:block/sam",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "flpv:block/sam",
+      "y": 270
+    }
+  }
+}

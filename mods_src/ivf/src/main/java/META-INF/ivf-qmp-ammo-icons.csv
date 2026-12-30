@@ -1,0 +1,12 @@
+source_archive,Q.M.P 1.20.1 Beta 0.0.4.92.jar sha256 5b58d9f9d264d31ddd24c542272091bb9b0e8754537d87408283f0ca1052e93e
+# M2 and DShK take the only 12.7 mm bullet (m2_mrap2/dshk_mrap2 diameter 12.7), Mk 19 the 40 mm / 53 mm case grenade (mk19_mrap2), TOW towhamve (130.2 mm), the smoke bank smoke_hummv (40 mm).
+# BMP-2: the 2A42 belts take the 30 mm cards (sov_ammo_30mm_ap, sov_ammo_30mm_he: 3UBR6 and 3UOF8 boxes), the coaxial PKT the 7.62x54R card (ammo_762x54mm_ap); the 902V reuses the smoke charge.
+entry,target,sha256
+assets/qmp_a/textures/item/bullets/ammo_127x108mm_ap.png,assets/ivf/textures/item/ammo/m2_belt.png,2869a92015897e141b99acd03519bc01aa46c19c65f97d38c96a31db98ea80aa
+assets/qmp_a/textures/item/bullets/ammo_127x108mm_ap.png,assets/ivf/textures/item/ammo/dshk_belt.png,2869a92015897e141b99acd03519bc01aa46c19c65f97d38c96a31db98ea80aa
+assets/qmp_a/textures/item/bullets/sov_ammo_40mm_grenade.png,assets/ivf/textures/item/ammo/mk19_belt.png,172d7f232f62fa41f65e08ee2a4bd3e20f549b9df752774943f3f0a42938a687
+assets/qmp_a/textures/item/bullets/usa_bgm71tow_ammo.png,assets/ivf/textures/item/ammo/tow_missile.png,fef2c6ac4e1116c2264b7a37d9f09e2b99c01601cd0a978aa9b1a6802af00923
+assets/qmp_a/textures/item/bullets/40mm_smoke.png,assets/ivf/textures/item/ammo/smoke_charge.png,38c04d4b299b2d4751f07c6d2815bc66919aa5a0d4e68a077311eee277b6cbfc
+assets/qmp_a/textures/item/bullets/sov_ammo_30mm_ap.png,assets/ivf/textures/item/ammo/2a42_ap_belt.png,7f2b437aadcc3b048d2c92efb859b5dd94a101027b746b54649f7d1782c6b09d
+assets/qmp_a/textures/item/bullets/sov_ammo_30mm_he.png,assets/ivf/textures/item/ammo/2a42_he_belt.png,2d92a4f91d79290968b346fb2875a60f508a49991a626b7451e12bc3e2495f98
+assets/qmp_a/textures/item/bullets/ammo_762x54mm_ap.png,assets/ivf/textures/item/ammo/pkt_belt.png,aaaa5eaa68e4be6946b57e7bcddc5fc74968a0b213eee6b83a6c84afa08f776d

@@ -1,0 +1,5 @@
+The wrench inventory sprite is an unchanged asset from Immersive Vehicles / Minecraft Transport Simulator by don_bruce.
+Local reference: D:/Downloads/MTS-reticle-render-fix/mcinterfaceforge1201/src/main/resources/assets/mts/textures/item/wrench.png
+SHA-256: c35e17574464fdc3ad925dc9066c298399ecb9d25dde985ef6bd545b7eb82d3b
+Imported for the author's IVF rework as authorized in the project conversation. Original ownership is retained.
+Vehicle picking and interaction implementation is IVF code; no MTS physics or content-pack runtime is included.

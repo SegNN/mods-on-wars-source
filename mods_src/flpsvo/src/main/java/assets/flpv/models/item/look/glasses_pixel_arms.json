@@ -1,0 +1,144 @@
+{
+  "textures": {
+    "t": "flpv:item/look/glasses_pixel",
+    "particle": "flpv:item/look/glasses_pixel"
+  },
+  "elements": [
+    {
+      "from": [
+        0.2,
+        9.2,
+        8.5
+      ],
+      "to": [
+        0.6,
+        9.8,
+        19.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "uv": [
+            0,
+            6,
+            1,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            0,
+            6,
+            1,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            0,
+            6,
+            1,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            0,
+            6,
+            1,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            0,
+            6,
+            1,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#t",
+          "uv": [
+            0,
+            6,
+            1,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        15.4,
+        9.2,
+        8.5
+      ],
+      "to": [
+        15.8,
+        9.8,
+        19.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "uv": [
+            0,
+            6,
+            1,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#t",
+          "uv": [
+            0,
+            6,
+            1,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#t",
+          "uv": [
+            0,
+            6,
+            1,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#t",
+          "uv": [
+            0,
+            6,
+            1,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#t",
+          "uv": [
+            0,
+            6,
+            1,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#t",
+          "uv": [
+            0,
+            6,
+            1,
+            7
+          ]
+        }
+      }
+    }
+  ]
+}

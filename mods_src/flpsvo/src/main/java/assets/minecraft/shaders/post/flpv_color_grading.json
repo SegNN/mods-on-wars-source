@@ -1,0 +1,28 @@
+{
+    "targets": [
+        "swap"
+    ],
+    "passes": [
+        {
+            "name": "flpv_color_grading",
+            "intarget": "minecraft:main",
+            "outtarget": "swap",
+            "uniforms": [
+                { "name": "Saturation",       "values": [ 0.86 ] },
+                { "name": "Contrast",         "values": [ 1.08 ] },
+                { "name": "Brightness",       "values": [ 0.00 ] },
+                { "name": "ShadowTint",       "values": [ 0.94, 0.97, 1.05 ] },
+                { "name": "HighlightTint",    "values": [ 1.02, 1.01, 0.98 ] },
+                { "name": "VignetteStrength", "values": [ 0.30 ] },
+                { "name": "OliveShift",       "values": [ 0.28 ] },
+                { "name": "SkyDesat",         "values": [ 0.22 ] },
+                { "name": "GrainStrength",    "values": [ 0.004 ] }
+            ]
+        },
+        {
+            "name": "blit",
+            "intarget": "swap",
+            "outtarget": "minecraft:main"
+        }
+    ]
+}

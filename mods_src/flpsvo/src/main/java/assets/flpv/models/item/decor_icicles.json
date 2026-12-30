@@ -1,0 +1,90 @@
+{
+ "parent": "flpv:block/decor/icicles",
+ "display": {
+  "gui": {
+   "rotation": [
+    20,
+    205,
+    0
+   ],
+   "translation": [
+    2.97,
+    -2.61,
+    5.83
+   ],
+   "scale": [
+    0.999,
+    0.999,
+    0.999
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    -0.0,
+    -0.4,
+    6.16
+   ],
+   "scale": [
+    0.875,
+    0.875,
+    0.875
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.0,
+    2.3,
+    -3.08
+   ],
+   "scale": [
+    0.438,
+    0.438,
+    0.438
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    70,
+    45,
+    0
+   ],
+   "translation": [
+    -2.63,
+    3.39,
+    -1.13
+   ],
+   "scale": [
+    0.529,
+    0.529,
+    0.529
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    200,
+    0
+   ],
+   "translation": [
+    1.4,
+    1.23,
+    3.84
+   ],
+   "scale": [
+    0.581,
+    0.581,
+    0.581
+   ]
+  }
+ }
+}

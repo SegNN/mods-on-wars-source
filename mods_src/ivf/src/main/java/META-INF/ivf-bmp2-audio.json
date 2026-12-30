@@ -1,0 +1,32 @@
+[
+  {
+    "source": "physics-tracks\\src\\main\\resources\\assets\\ivf\\sounds\\bmp2\\original\\idle.ogg",
+    "target": "physics-tracks\\src\\main\\resources\\assets\\ivf\\sounds\\bmp2\\idle.ogg",
+    "sha256": "45a1726f2535ddaa4a6729acc301781e3b750f5313c626b0493fd106f93a25c2",
+    "conversion": "mono libvorbis q6"
+  },
+  {
+    "source": "physics-tracks\\src\\main\\resources\\assets\\ivf\\sounds\\bmp2\\original\\start.ogg",
+    "target": "physics-tracks\\src\\main\\resources\\assets\\ivf\\sounds\\bmp2\\start.ogg",
+    "sha256": "a8c356ee19fecd9324bf7e745da0fa27fda8bc21fc8adc4b5ab38ff3e618204e",
+    "conversion": "mono libvorbis q6"
+  },
+  {
+    "source": "physics-tracks\\src\\main\\resources\\assets\\ivf\\sounds\\bmp2\\original\\stop.ogg",
+    "target": "physics-tracks\\src\\main\\resources\\assets\\ivf\\sounds\\bmp2\\stop.ogg",
+    "sha256": "67a9b3b1e10deb4382cda2e3b667b1265610257d804f0bf2e7508dd01c700211",
+    "conversion": "mono libvorbis q6"
+  },
+  {
+    "source": "physics-tracks\\src\\main\\resources\\assets\\ivf\\sounds\\bmp2\\original\\cannon.ogg",
+    "target": "physics-tracks\\src\\main\\resources\\assets\\ivf\\sounds\\bmp2\\cannon.ogg",
+    "sha256": "855114d88c8db02fbe129d2ced87db26fe92f9c5a20017ccb6786c2f92e34d9b",
+    "conversion": "mono libvorbis q6"
+  },
+  {
+    "source": "physics-tracks\\src\\main\\resources\\assets\\ivf\\sounds\\bmp2\\original\\reload.ogg",
+    "target": "physics-tracks\\src\\main\\resources\\assets\\ivf\\sounds\\bmp2\\reload.ogg",
+    "sha256": "d181e140c34c4b8f5586f340412264d9b5dfbe74b8d5d1b0753880ba88a71199",
+    "conversion": "mono libvorbis q6"
+  }
+]

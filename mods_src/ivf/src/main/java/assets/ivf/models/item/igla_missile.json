@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ivf:item/launchers/ammo_sov_ammo_9m39"
+  }
+}

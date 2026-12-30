@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "WYW"
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:white_concrete"
+  },
+  "Y": {
+   "item": "minecraft:yellow_dye"
+  }
+ },
+ "result": {
+  "item": "ivf:airfield_threshold",
+  "count": 4
+ }
+}

@@ -1,0 +1,64 @@
+#Options of the Photon shader pack that comes with FrontPunch (round 26g). TAA is off: it left ghost trails behind nicknames and bullet tracers.
+CLOUDS_AERIAL_PERSPECTIVE_BOOST=3
+CLOUDS_SCALE=8.0
+SUN_ANGULAR_RADIUS=2.1
+MOON_B=0.79
+MOON_R=0.62
+MOON_G=0.70
+TAA=false
+#Round 70 ("the shader eats 80 % of the FPS"): the lighter profile of Photon. Smaller and nearer shadows, no colored or screen-space ones, no volumetric light,
+#no god rays, no reflections, one cloud layer with fewer steps.
+shadowMapResolution=1024
+shadowDistance=64.0
+SHADOW_SSRT=false
+SHADOW_COLOR=false
+SHADOW_VPS=false
+ENTITY_SHADOWS=false
+VL=false
+CREPUSCULAR_RAYS=false
+ENVIRONMENT_REFLECTIONS=false
+WATER_PARALLAX=false
+CLOUDS_ALTOCUMULUS=false
+CLOUDS_CUMULUS_PRIMARY_STEPS_H=16
+SSR_RAY_COUNT=1
+#Round 131 (owner: «оптимизируй дополнительно наши шейдеры»): the congestus and noctilucent cloud layers off, fewer cloud steps, no volumetric light of torches (LPV),
+#no rain puddles, softer shadow filter, shadows to 80 blocks.
+CLOUDS_CUMULUS_CONGESTUS=false
+CLOUDS_NOCTILUCENT=false
+CLOUDS_CUMULUS_LIGHTING_STEPS=4
+LPV_VL=false
+RAIN_PUDDLES=false
+SHADOW_PCF_STEPS_MAX=6
+
+#FPSVO winter (tools/winter_photon.py): no desert sandstorm, the same cold air in every biome, thin morning and evening haze.
+DESERT_SANDSTORM=false
+AIR_FOG_MIE_DENSITY_MORNING=0.0020
+AIR_FOG_MIE_DENSITY_EVENING=0.0020
+AIR_FOG_RAYLEIGH_DENSITY_ARID=0.0010
+AIR_FOG_RAYLEIGH_R_ARID=0.50
+AIR_FOG_RAYLEIGH_G_ARID=0.81
+AIR_FOG_RAYLEIGH_B_ARID=1.00
+AIR_FOG_RAYLEIGH_R_SWAMP=0.50
+AIR_FOG_RAYLEIGH_G_SWAMP=0.81
+AIR_FOG_RAYLEIGH_B_SWAMP=1.00
+AIR_FOG_RAYLEIGH_R_JUNGLE=0.50
+AIR_FOG_RAYLEIGH_G_JUNGLE=0.81
+
+#Round 163 (owner: «оптимизируй шейдеры по освещению, лагает когда декора много или ламп и рядом с разбитой техникой»): the shadow pass draws every block of the decor
+#within shadowDistance a second time: 64 blocks instead of 80, a lighter shadow filter (6), the ambient occlusion with one slice, no shadows of block entities and
+#of the player's own model.
+GTAO_SLICES=1
+GTAO_HORIZON_STEPS=2
+BLOCK_ENTITY_SHADOWS=false
+
+#Round 167d (owner: «доптимизировать технику и шейдеры»; fights at 4-60 fps, GPU-bound): only option values from Photon's own lists (no GLSL touched).
+#No cirrus layer, no cloud shadows, fewer cumulus steps; no aurora in the snow biomes (the whole winter map is one); refraction on water only (ice, glass and
+#translucent layers were refracted per pixel); fewer subsurface and shadow filter steps.
+CLOUDS_CIRRUS=false
+CLOUD_SHADOWS=false
+CLOUDS_CUMULUS_PRIMARY_STEPS_Z=12
+CLOUDS_CUMULUS_AMBIENT_STEPS=1
+AURORA_SNOW=AURORA_NEVER
+REFRACTION=REFRACTION_WATER_ONLY
+SSS_STEPS=8
+SHADOW_PCF_STEPS_MIN=4

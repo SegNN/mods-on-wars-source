@@ -1,0 +1,9 @@
+{
+  "vertex": "ivf:headlight_post",
+  "fragment": "ivf:ah1z_thermal_display",
+  "attributes": ["Position"],
+  "samplers": [{"name": "SensorSampler"}],
+  "uniforms": [
+    {"name": "Mode", "type": "float", "count": 1, "values": [0.0]}
+  ]
+}

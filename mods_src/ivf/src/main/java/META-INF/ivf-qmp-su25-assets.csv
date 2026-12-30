@@ -1,0 +1,7 @@
+jar_sha256,8066fe03b2e357d6f697b01e06684a892e1954011404ac19d372cd706013cdb4
+source,target,bytes,sha256
+assets/qmp_s/objmodels/vehicles/su25.obj,assets/ivf/objmodels/qmp/su25/su25.obj,349558,10412707367a6d30a122998d2986010dcc9be11ea417d21f8aec38d167512412
+assets/qmp_d/objmodels/parts/big_wheel_su.obj,assets/ivf/objmodels/qmp/su25/big_wheel_su.obj,2704,c81b53448f267d52c4bf8f29d1e8c3f40d374820e2e6274570f2aa5228d573a6
+assets/qmp_d/objmodels/parts/wheel_su.obj,assets/ivf/objmodels/qmp/su25/wheel_su.obj,3460,18a6b1ffc3346779c12c558651cf763ec96f3fa62356681f91dff5fc6fb13560
+assets/qmp_s/textures/vehicles/su25.png,assets/ivf/textures/qmp/su25/su25.png,95763,3db633876b06429a6ab031bb6979be7569aba93cf7458efce63c36a842279f22
+assets/qmp_s/textures/item/vehicles/su25.png,assets/ivf/textures/item/su25.png,38757,b4c94e68743207797995ba648338e4aa755d4fb8f6818d150f3a86d89e11d157

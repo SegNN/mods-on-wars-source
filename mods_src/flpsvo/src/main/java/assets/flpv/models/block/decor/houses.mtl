@@ -1,0 +1,12 @@
+newmtl houses
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #houses
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #houses
+newmtl lights
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #lights

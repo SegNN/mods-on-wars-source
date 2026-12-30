@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "fracturepoint:thermal_helmet_nato",
+      "required": false
+    },
+    {
+      "id": "fracturepoint:thermal_helmet_ru",
+      "required": false
+    }
+  ]
+}

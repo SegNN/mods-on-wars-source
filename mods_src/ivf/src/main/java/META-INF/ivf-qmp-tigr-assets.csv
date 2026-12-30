@@ -1,0 +1,4 @@
+source_archive_sha256,8066fe03b2e357d6f697b01e06684a892e1954011404ac19d372cd706013cdb4
+entry,target,sha256,note
+assets/qmp_s/textures/vehicles/tigr_m_camo.png,assets/ivf/textures/tigr/arbalet_camo.png,880a8dbdb2487dcce06b952736a2511c61ac50af8848450110d556b3650ca18e,the texels of arbalet_dm only (tools/import_bbmodel_tigr.py)
+assets/qmp_s/textures/vehicles/tigr_sand.png,assets/ivf/textures/tigr/arbalet_sand.png,511f312963d24b84e649c59e82d88f97751b762ed9c81bfffd191dd16157707e,the texels of arbalet_dm only (tools/import_bbmodel_tigr.py)

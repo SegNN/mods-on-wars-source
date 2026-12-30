@@ -1,0 +1,8 @@
+newmtl knife_3d
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #knife_3d
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #knife_3d

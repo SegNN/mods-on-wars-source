@@ -1,0 +1,4 @@
+source_archive_sha256,8066fe03b2e357d6f697b01e06684a892e1954011404ac19d372cd706013cdb4
+entry,target,sha256,note
+assets/qmp_a/textures/item/bullets/ammo_14x5mm_ap.png,assets/ivf/textures/item/ammo/kpvt_belt.png,c2796ce5063062ba75d6ba8997a4e28e8faced3fba815654dcfaa3866b877215
+assets/qmp_d/sounds/kpvt_fire_3p_initial_close_tail_01.ogg,assets/ivf/sounds/weapons/kpvt.ogg,9d4e68b3a97b714473f7da4974572b04228a74d39f7e6334081c5542999f0b1f

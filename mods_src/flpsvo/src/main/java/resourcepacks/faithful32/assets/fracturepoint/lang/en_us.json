@@ -1,0 +1,22 @@
+{
+  "item.fracturepoint.beta7_helmet": "Beta-7 helmet, black",
+  "item.fracturepoint.beta7_nvg_helmet": "Beta-7 helmet with NVG, black",
+  "item.fracturepoint.beta7_chestplate": "Beta-7 vest, black",
+  "item.fracturepoint.beta7_leggings": "Beta-7 trousers, black",
+  "item.fracturepoint.frontline_nato_armor_helmet": "NATO frontline helmet",
+  "item.fracturepoint.frontline_nato_armor_chestplate": "NATO frontline vest",
+  "item.fracturepoint.frontline_nato_armor_2_helmet": "NATO frontline helmet II",
+  "item.fracturepoint.frontline_nato_armor_2_chestplate": "NATO frontline vest II",
+  "item.fracturepoint.elite_frontline_nato_armor_helmet": "NATO elite helmet",
+  "item.fracturepoint.elite_frontline_nato_armor_chestplate": "NATO elite vest",
+  "item.fracturepoint.frontline_russian_armor_helmet": "RF frontline helmet",
+  "item.fracturepoint.frontline_russian_armor_chestplate": "RF frontline vest",
+  "item.fracturepoint.frontline_russian_armor_2_helmet": "RF frontline helmet II",
+  "item.fracturepoint.frontline_russian_armor_2_chestplate": "RF frontline vest II",
+  "item.fracturepoint.elite_frontline_russian_armor_helmet": "RF elite helmet",
+  "item.fracturepoint.elite_frontline_russian_armor_chestplate": "RF elite vest",
+  "item.fracturepoint.frontline_nato_armor_2_helmet_maskalat": "White hood (NATO)",
+  "item.fracturepoint.frontline_nato_armor_2_chestplate_maskalat": "Snow suit with armour (NATO)",
+  "item.fracturepoint.frontline_russian_armor_2_helmet_maskalat": "White hood (RF)",
+  "item.fracturepoint.frontline_russian_armor_2_chestplate_maskalat": "Snow suit with armour (RF)"
+}

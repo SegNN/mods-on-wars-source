@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "flpv:block/decor/tree_big"
+  },
+  "facing=east": {
+   "model": "flpv:block/decor/tree_big",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "flpv:block/decor/tree_big",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "flpv:block/decor/tree_big",
+   "y": 270
+  }
+ }
+}

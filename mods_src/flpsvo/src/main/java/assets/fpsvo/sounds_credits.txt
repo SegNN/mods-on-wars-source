@@ -1,0 +1,13 @@
+wind.ogg, blizzard.ogg: Luke.RUSTLTD (CC0) https://opengameart.org/content/wind1
+(the same loops as fpmetro assets/flmp/sounds/metro/amb wind_strong.ogg and blizzard.ogg)
+
+music/menu.ogg (menu music, replaces minecraft music.menu): "After the Fall (v1)" by RubyZephyr, file given by the owner (rubyzephyr-after-the-fall-v1-470836.mp3, Pixabay id 470836); re-encoded to OGG Vorbis.
+
+explode/blast_1..7.ogg (round 143k, replace minecraft entity.generic.explode): mono downmix, trimmed, levelled, OGG q3 by tools/svo_explode.py from the owner's mods:
+  blast_1.ogg: Shaded War 3.0.0 (shadedwar-3.0.0-FP.725.jar), heavy_1.ogg + roll_1.ogg x0.7
+  blast_2.ogg: Shaded War 3.0.0 (shadedwar-3.0.0-FP.725.jar), heavy_3.ogg + roll_3.ogg x0.7
+  blast_3.ogg: Shaded War 3.0.0 (shadedwar-3.0.0-FP.725.jar), heavy_5.ogg + roll_2.ogg x0.7
+  blast_4.ogg: LR Tactical 0.3.0 ([FP]lrtactical-1.20.1-0.3.0.jar), grenade_exp_rgn.ogg
+  blast_5.ogg: LR Tactical 0.3.0 ([FP]lrtactical-1.20.1-0.3.0.jar), grenade_exp_m67.ogg
+  blast_6.ogg: Inbound 3.0 (decompiled into FLPV, src/main/resources), explosion_close_2.ogg
+  blast_7.ogg: Q.M.P 1.20.1 Beta 0.0.4.9 (Downloads), plane_explosion_1.ogg

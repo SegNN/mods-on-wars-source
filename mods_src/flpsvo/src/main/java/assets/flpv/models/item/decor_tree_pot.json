@@ -1,0 +1,90 @@
+{
+ "parent": "flpv:block/decor/tree_pot",
+ "display": {
+  "gui": {
+   "rotation": [
+    20,
+    205,
+    0
+   ],
+   "translation": [
+    -0.02,
+    -2.83,
+    -1.02
+   ],
+   "scale": [
+    0.402,
+    0.402,
+    0.402
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    -0.02,
+    -3.38,
+    -0.0
+   ],
+   "scale": [
+    0.452,
+    0.452,
+    0.452
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.01,
+    0.81,
+    0.0
+   ],
+   "scale": [
+    0.226,
+    0.226,
+    0.226
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    70,
+    45,
+    0
+   ],
+   "translation": [
+    0.01,
+    0.4,
+    -1.65
+   ],
+   "scale": [
+    0.235,
+    0.235,
+    0.235
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    200,
+    0
+   ],
+   "translation": [
+    -0.01,
+    -0.67,
+    0.0
+   ],
+   "scale": [
+    0.291,
+    0.291,
+    0.291
+   ]
+  }
+ }
+}

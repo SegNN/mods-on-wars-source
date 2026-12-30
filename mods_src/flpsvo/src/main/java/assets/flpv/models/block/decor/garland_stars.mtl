@@ -1,0 +1,12 @@
+newmtl garland_stars
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #garland_stars
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #garland_stars
+newmtl lights
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #lights

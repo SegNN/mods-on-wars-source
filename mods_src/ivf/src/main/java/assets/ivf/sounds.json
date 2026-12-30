@@ -1,0 +1,3715 @@
+{
+  "humvee.idle": {
+    "sounds": [
+      {
+        "name": "ivf:spatial/humvee/idle",
+        "preload": true
+      }
+    ]
+  },
+  "humvee.start": {
+    "sounds": [
+      {
+        "name": "ivf:spatial/humvee/start",
+        "preload": true
+      }
+    ]
+  },
+  "humvee.stop": {
+    "sounds": [
+      {
+        "name": "ivf:spatial/humvee/stop",
+        "preload": true
+      }
+    ]
+  },
+  "humvee.door_open": {
+    "sounds": [
+      "ivf:humvee/door_open"
+    ]
+  },
+  "humvee.door_close": {
+    "sounds": [
+      "ivf:humvee/door_close"
+    ]
+  },
+  "weapon_m2": {
+    "subtitle": "subtitles.ivf.weapon_m2",
+    "sounds": [
+      {
+        "name": "ivf:weapons/m2",
+        "preload": true
+      }
+    ]
+  },
+  "weapon_dshk": {
+    "subtitle": "subtitles.ivf.weapon_dshk",
+    "sounds": [
+      {
+        "name": "ivf:weapons/dshk",
+        "preload": true
+      }
+    ]
+  },
+  "weapon_mk19": {
+    "subtitle": "subtitles.ivf.weapon_mk19",
+    "sounds": [
+      {
+        "name": "ivf:weapons/mk19",
+        "preload": true
+      }
+    ]
+  },
+  "weapon_tow": {
+    "subtitle": "subtitles.ivf.weapon_tow",
+    "sounds": [
+      {
+        "name": "ivf:weapons/tow",
+        "preload": true
+      }
+    ]
+  },
+  "weapon_smoke": {
+    "subtitle": "subtitles.ivf.weapon_smoke",
+    "sounds": [
+      {
+        "name": "ivf:weapons/smoke",
+        "preload": true
+      }
+    ]
+  },
+  "weapon_reload": {
+    "subtitle": "subtitles.ivf.weapon_reload",
+    "sounds": [
+      {
+        "name": "ivf:weapons/reload",
+        "preload": true
+      }
+    ]
+  },
+  "weapon_impact": {
+    "sounds": [
+      {
+        "name": "minecraft:block.stone.hit",
+        "type": "event"
+      }
+    ]
+  },
+  "spatial_explosion": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.explode",
+        "type": "event"
+      }
+    ]
+  },
+  "tow_launcher_0_0": {
+    "sounds": [
+      {
+        "name": "ivf:tow/launcher_0_0",
+        "preload": true
+      }
+    ]
+  },
+  "tow_launcher_1_0": {
+    "sounds": [
+      {
+        "name": "ivf:tow/launcher_1_0",
+        "preload": true
+      }
+    ]
+  },
+  "tow_launcher_2_0": {
+    "sounds": [
+      {
+        "name": "ivf:tow/launcher_2_0",
+        "preload": true
+      }
+    ]
+  },
+  "tow_launcher_3_0": {
+    "sounds": [
+      {
+        "name": "ivf:tow/launcher_3_0",
+        "preload": true
+      }
+    ]
+  },
+  "bmp2.idle": {
+    "sounds": [
+      {
+        "name": "ivf:bmp2/idle",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "bmp2.start": {
+    "sounds": [
+      {
+        "name": "ivf:bmp2/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "bmp2.stop": {
+    "sounds": [
+      {
+        "name": "ivf:bmp2/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "s60.cannon": {
+    "sounds": [
+      {
+        "name": "ivf:s60/cannon",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "bmp2.cannon": {
+    "sounds": [
+      {
+        "name": "ivf:bmp2/cannon",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "bmp2.reload": {
+    "sounds": [
+      {
+        "name": "ivf:bmp2/reload",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "t72.idle": {
+    "sounds": [
+      {
+        "name": "ivf:t72/idle",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "t72.start": {
+    "sounds": [
+      {
+        "name": "ivf:t72/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "t72.stop": {
+    "sounds": [
+      {
+        "name": "ivf:t72/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "t72.cannon": {
+    "sounds": [
+      {
+        "name": "ivf:t72/cannon",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "bradley.idle": {
+    "sounds": [
+      {
+        "name": "ivf:bradley/idle",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "bradley.start": {
+    "sounds": [
+      {
+        "name": "ivf:bradley/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "bradley.stop": {
+    "sounds": [
+      {
+        "name": "ivf:bradley/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "bradley.cannon": {
+    "sounds": [
+      {
+        "name": "ivf:bradley/cannon",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "abrams.idle": {
+    "sounds": [
+      {
+        "name": "ivf:abrams/idle",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "abrams.cannon": {
+    "sounds": [
+      {
+        "name": "ivf:abrams/cannon",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "leopard.idle": {
+    "sounds": [
+      {
+        "name": "ivf:leopard/idle",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "leopard.start": {
+    "sounds": [
+      {
+        "name": "ivf:leopard/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "leopard.stop": {
+    "sounds": [
+      {
+        "name": "ivf:leopard/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "pitbike.engine_low": {
+    "sounds": [
+      {
+        "name": "ivf:spatial/pitbike/low",
+        "preload": true
+      }
+    ]
+  },
+  "pitbike.engine_mid": {
+    "sounds": [
+      {
+        "name": "ivf:spatial/pitbike/mid",
+        "preload": true
+      }
+    ]
+  },
+  "pitbike.engine_high": {
+    "sounds": [
+      {
+        "name": "ivf:spatial/pitbike/high",
+        "preload": true
+      }
+    ]
+  },
+  "pitbike.start": {
+    "sounds": [
+      {
+        "name": "ivf:spatial/pitbike/start",
+        "preload": true
+      }
+    ]
+  },
+  "pitbike.stop": {
+    "sounds": [
+      {
+        "name": "ivf:spatial/pitbike/stop",
+        "preload": true
+      }
+    ]
+  },
+  "weapon_kpvt": {
+    "subtitle": "subtitles.ivf.weapon_kpvt",
+    "sounds": [
+      {
+        "name": "ivf:weapons/kpvt",
+        "preload": true
+      }
+    ]
+  },
+  "launcher.fire_rpg": {
+    "sounds": [
+      {
+        "name": "ivf:launchers/rocketlauncher0",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "ivf:launchers/rocketlauncher1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "ivf:launchers/rocketlauncher2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "launcher.fire_rpg29": {
+    "sounds": [
+      {
+        "name": "ivf:launchers/rpg29_fire_close_initial_01",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "ivf:launchers/rpg29_fire_mid_initial_01",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "launcher.fire_west": {
+    "sounds": [
+      {
+        "name": "ivf:launchers/rpg28_fire_initial_1p_01",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "ivf:launchers/rocketlauncher1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "launcher.fire_javelin": {
+    "sounds": [
+      {
+        "name": "ivf:launchers/javelin_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "launcher.fire_sam": {
+    "sounds": [
+      {
+        "name": "ivf:launchers/javelin_shot",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "ivf:launchers/rocketlauncher2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "launcher.fire_far": {
+    "sounds": [
+      {
+        "name": "ivf:launchers/rpg29_fire_far_initial_01",
+        "attenuation_distance": 192
+      }
+    ]
+  },
+  "launcher.boom": {
+    "sounds": [
+      {
+        "name": "ivf:launchers/rocketboom0",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "ivf:launchers/rocketboom1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "ivf:launchers/rocketboom2",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "ivf:launchers/rocketboom3",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "launcher.boom_far": {
+    "sounds": [
+      {
+        "name": "ivf:launchers/rocketboom_distant0",
+        "attenuation_distance": 256
+      },
+      {
+        "name": "ivf:launchers/rocketboom_distant1",
+        "attenuation_distance": 256
+      },
+      {
+        "name": "ivf:launchers/rocketboom_distant2",
+        "attenuation_distance": 256
+      },
+      {
+        "name": "ivf:launchers/rocketboom_distant3",
+        "attenuation_distance": 256
+      }
+    ]
+  },
+  "launcher.reload": {
+    "sounds": [
+      {
+        "name": "ivf:launchers/rpg_reload_insert_rocket_01",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "launcher.equip": {
+    "sounds": [
+      {
+        "name": "ivf:launchers/rocketlauncher_equip0",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "ivf:launchers/rocketlauncher_equip1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "launcher.click": {
+    "sounds": [
+      {
+        "name": "ivf:launchers/triggerclick",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "zu23.shot": {
+    "sounds": [
+      {
+        "name": "ivf:zu23/zu_23_shot_close-001",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "zu23.last": {
+    "sounds": [
+      {
+        "name": "ivf:zu23/zu_23_last_close-001",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "bradley.low": {
+    "sounds": [
+      {
+        "name": "ivf:bradley/low",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "bradley.high": {
+    "sounds": [
+      {
+        "name": "ivf:bradley/high",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "su25.whine": {
+    "sounds": [
+      {
+        "name": "ivf:su25/whine",
+        "preload": true
+      }
+    ]
+  },
+  "su25.roar": {
+    "sounds": [
+      {
+        "name": "ivf:su25/roar",
+        "preload": true
+      }
+    ]
+  },
+  "su25.rumble": {
+    "sounds": [
+      {
+        "name": "ivf:su25/rumble",
+        "preload": true
+      }
+    ]
+  },
+  "su25.cabin": {
+    "sounds": [
+      {
+        "name": "ivf:su25/cabin",
+        "preload": true
+      }
+    ]
+  },
+  "su25.wind_low": {
+    "sounds": [
+      {
+        "name": "ivf:su25/wind_low",
+        "preload": true
+      }
+    ]
+  },
+  "su25.wind_high": {
+    "sounds": [
+      {
+        "name": "ivf:su25/wind_high",
+        "preload": true
+      }
+    ]
+  },
+  "su25.wind_cabin": {
+    "sounds": [
+      {
+        "name": "ivf:su25/wind_cabin",
+        "preload": true
+      }
+    ]
+  },
+  "su25.roll": {
+    "sounds": [
+      {
+        "name": "ivf:su25/roll",
+        "preload": true
+      }
+    ]
+  },
+  "su25.gear_move": {
+    "sounds": [
+      {
+        "name": "ivf:su25/gear_move",
+        "preload": true
+      }
+    ]
+  },
+  "su25.gear_lock": {
+    "sounds": [
+      {
+        "name": "ivf:su25/gear_lock",
+        "preload": true
+      }
+    ]
+  },
+  "su25.touchdown": {
+    "sounds": [
+      {
+        "name": "ivf:su25/touchdown1",
+        "preload": true
+      },
+      {
+        "name": "ivf:su25/touchdown2",
+        "preload": true
+      },
+      {
+        "name": "ivf:su25/touchdown3",
+        "preload": true
+      },
+      {
+        "name": "ivf:su25/touchdown4",
+        "preload": true
+      }
+    ]
+  },
+  "su25.airbrake": {
+    "sounds": [
+      {
+        "name": "ivf:su25/airbrake",
+        "preload": true
+      }
+    ]
+  },
+  "su25.release": {
+    "sounds": [
+      {
+        "name": "ivf:su25/release",
+        "preload": true
+      }
+    ]
+  },
+  "su25.canopy_open": {
+    "sounds": [
+      {
+        "name": "ivf:su25/canopy_open",
+        "preload": true
+      }
+    ]
+  },
+  "su25.canopy_close": {
+    "sounds": [
+      {
+        "name": "ivf:su25/canopy_close",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.engine": {
+    "sounds": [
+      {
+        "name": "ivf:ah1z/engine",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.start": {
+    "sounds": [
+      {
+        "name": "ivf:ah1z/start",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.stop": {
+    "sounds": [
+      {
+        "name": "ivf:ah1z/stop",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.rotor_chop": {
+    "sounds": [
+      {
+        "name": "ivf:ah1z/rotor_chop",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.rotor_slap": {
+    "sounds": [
+      {
+        "name": "ivf:ah1z/rotor_slap",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.rotor_wash": {
+    "sounds": [
+      {
+        "name": "ivf:ah1z/rotor_wash",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.rotor_cabin": {
+    "sounds": [
+      {
+        "name": "ivf:ah1z/rotor_cabin",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.tail": {
+    "sounds": [
+      {
+        "name": "ivf:ah1z/tail",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.skid_slide": {
+    "sounds": [
+      {
+        "name": "ivf:ah1z/skid_slide",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.wind_low": {
+    "sounds": [
+      {
+        "name": "ivf:su25/wind_low",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.wind_high": {
+    "sounds": [
+      {
+        "name": "ivf:su25/wind_high",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.wind_cabin": {
+    "sounds": [
+      {
+        "name": "ivf:su25/wind_cabin",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.touch_soft": {
+    "sounds": [
+      {
+        "name": "ivf:ah1z/touch_soft1",
+        "preload": true
+      },
+      {
+        "name": "ivf:ah1z/touch_soft2",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.touch_hard": {
+    "sounds": [
+      {
+        "name": "ivf:ah1z/touch_hard1",
+        "preload": true
+      },
+      {
+        "name": "ivf:ah1z/touch_hard2",
+        "preload": true
+      }
+    ]
+  },
+  "ah1z.liftoff": {
+    "sounds": [
+      {
+        "name": "ivf:ah1z/liftoff",
+        "preload": true
+      }
+    ]
+  },
+  "weaponfx.bomb_whistle": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/bomb_whistle",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.bomb_whistle"
+  },
+  "weaponfx.blast_heavy_close": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/blast_heavy_close",
+        "preload": false
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.blast_heavy"
+  },
+  "weaponfx.blast_heavy_body": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/blast_heavy_body",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.blast_heavy_far": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/blast_heavy_far_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/blast_heavy_far_1",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/blast_heavy_far_2",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.blast_close": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/blast_close_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/blast_close_1",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/blast_close_2",
+        "preload": false
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.blast"
+  },
+  "weaponfx.blast_far": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/blast_far_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/blast_far_1",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/blast_far_2",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.rocket_close": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/rocket_close_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/rocket_close_1",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/rocket_close_2",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/rocket_close_3",
+        "preload": false
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.rocket_blast"
+  },
+  "weaponfx.rocket_far": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/rocket_far_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/rocket_far_1",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/rocket_far_2",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/rocket_far_3",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.air_far": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/air_far_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/air_far_1",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/air_far_2",
+        "preload": false
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.air_blast"
+  },
+  "weaponfx.fire": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/fire",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.debris_dirt": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/debris_dirt_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/debris_dirt_1",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.debris_sand": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/debris_sand_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/debris_sand_1",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/debris_sand_2",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.debris_stone": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/debris_stone_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/debris_stone_1",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.debris_wood": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/debris_wood_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/debris_wood_1",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.debris_water": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/debris_water_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/debris_water_1",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.water_impact": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/water_impact_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/water_impact_1",
+        "preload": false
+      },
+      {
+        "name": "ivf:weaponfx/water_impact_2",
+        "preload": false
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.water_blast"
+  },
+  "weaponfx.rocket_launch": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/rocket_launch",
+        "preload": false
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.rocket_launch"
+  },
+  "weaponfx.rocket_launch_far": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/rocket_launch_far",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.flare_pop": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/flare_pop",
+        "preload": false
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.flares"
+  },
+  "weaponfx.flare_burn": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/flare_burn",
+        "preload": false
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.flare_burn"
+  },
+  "weaponfx.flare_burn_far": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/flare_burn_far",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.gsh30_loop": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/gsh30_loop",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.gsh30"
+  },
+  "weaponfx.gsh30_last": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/gsh30_last",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.gsh30_far": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/gsh30_far",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.gsh30"
+  },
+  "weaponfx.gsh30_far_last": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/gsh30_far_last",
+        "preload": false
+      }
+    ]
+  },
+  "alerts.ru.max_aoa": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/ru/max_aoa",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.ru.max_g": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/ru/max_g",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.ru.fire_left": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/ru/fire_left",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.ru.fire_right": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/ru/fire_right",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.ru.terrain": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/ru/terrain",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.ru.engine_left_out": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/ru/engine_left_out",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.ru.engine_right_out": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/ru/engine_right_out",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.ru.structure": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/ru/structure",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.ru.fuel_low": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/ru/fuel_low",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.ru.missile": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/ru/missile",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.ru.radar_launch": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/ru/radar_launch",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.tones.aua": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/tones/aua",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.tones.spo_search": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/tones/spo_search",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.tones.spo_lock": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/tones/spo_lock",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.tones.spo_launch": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/tones/spo_launch",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.tones.apr_search": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/tones/apr_search",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.tones.apr_track": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/tones/apr_track",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.tones.apr_launch": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/tones/apr_launch",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.tones.maws": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/tones/maws",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.tones.rotor": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/tones/rotor",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "alerts.tones.master": {
+    "sounds": [
+      {
+        "name": "ivf:alerts/tones/master",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.ivf.aircraft_warning"
+  },
+  "ah1z.m197": {
+    "sounds": [
+      "ivf:ah1z/m197"
+    ]
+  },
+  "impact.car_light": {
+    "sounds": [
+      "ivf:impact/car_light_0",
+      "ivf:impact/car_light_1",
+      "ivf:impact/car_light_2",
+      "ivf:impact/car_light_3"
+    ]
+  },
+  "impact.car_side": {
+    "sounds": [
+      "ivf:impact/car_side_0",
+      "ivf:impact/car_side_1",
+      "ivf:impact/car_side_2",
+      "ivf:impact/car_side_3"
+    ]
+  },
+  "impact.car_heavy": {
+    "sounds": [
+      "ivf:impact/car_heavy_0",
+      "ivf:impact/car_heavy_1",
+      "ivf:impact/car_heavy_2",
+      "ivf:impact/car_heavy_3",
+      "ivf:impact/car_heavy_4",
+      "ivf:impact/car_heavy_5",
+      "ivf:impact/car_heavy_6",
+      "ivf:impact/car_heavy_7"
+    ]
+  },
+  "impact.car_bottom": {
+    "sounds": [
+      "ivf:impact/car_bottom_0",
+      "ivf:impact/car_bottom_1",
+      "ivf:impact/car_bottom_2",
+      "ivf:impact/car_bottom_3",
+      "ivf:impact/car_bottom_4"
+    ]
+  },
+  "impact.truck_light": {
+    "sounds": [
+      "ivf:impact/truck_light_0",
+      "ivf:impact/truck_light_1",
+      "ivf:impact/truck_light_2"
+    ]
+  },
+  "impact.truck_medium": {
+    "sounds": [
+      "ivf:impact/truck_medium_0",
+      "ivf:impact/truck_medium_1",
+      "ivf:impact/truck_medium_2",
+      "ivf:impact/truck_medium_3",
+      "ivf:impact/truck_medium_4"
+    ]
+  },
+  "impact.truck_heavy": {
+    "sounds": [
+      "ivf:impact/truck_heavy_0",
+      "ivf:impact/truck_heavy_1",
+      "ivf:impact/truck_heavy_2",
+      "ivf:impact/truck_heavy_3",
+      "ivf:impact/truck_heavy_4",
+      "ivf:impact/truck_heavy_5",
+      "ivf:impact/truck_heavy_6",
+      "ivf:impact/truck_heavy_7",
+      "ivf:impact/truck_heavy_8"
+    ]
+  },
+  "impact.truck_bottom": {
+    "sounds": [
+      "ivf:impact/truck_bottom_0",
+      "ivf:impact/truck_bottom_1",
+      "ivf:impact/truck_bottom_2",
+      "ivf:impact/truck_bottom_3",
+      "ivf:impact/truck_bottom_4"
+    ]
+  },
+  "impact.armour_light": {
+    "sounds": [
+      "ivf:impact/armour_light_0",
+      "ivf:impact/armour_light_1",
+      "ivf:impact/armour_light_2",
+      "ivf:impact/armour_light_3",
+      "ivf:impact/armour_light_4",
+      "ivf:impact/armour_light_5"
+    ]
+  },
+  "impact.armour_heavy": {
+    "sounds": [
+      "ivf:impact/armour_heavy_0",
+      "ivf:impact/armour_heavy_1",
+      "ivf:impact/armour_heavy_2",
+      "ivf:impact/armour_heavy_3",
+      "ivf:impact/armour_heavy_4",
+      "ivf:impact/armour_heavy_5",
+      "ivf:impact/armour_heavy_6",
+      "ivf:impact/armour_heavy_7"
+    ]
+  },
+  "impact.armour_bottom": {
+    "sounds": [
+      "ivf:impact/armour_bottom_0",
+      "ivf:impact/armour_bottom_1",
+      "ivf:impact/armour_bottom_2",
+      "ivf:impact/armour_bottom_3",
+      "ivf:impact/armour_bottom_4",
+      "ivf:impact/armour_bottom_5",
+      "ivf:impact/armour_bottom_6",
+      "ivf:impact/armour_bottom_7"
+    ]
+  },
+  "impact.parts": {
+    "sounds": [
+      "ivf:impact/parts_0",
+      "ivf:impact/parts_1",
+      "ivf:impact/parts_2",
+      "ivf:impact/parts_3",
+      "ivf:impact/parts_4",
+      "ivf:impact/parts_5",
+      "ivf:impact/parts_6",
+      "ivf:impact/parts_7"
+    ]
+  },
+  "impact.armour_parts": {
+    "sounds": [
+      "ivf:impact/armour_parts_0",
+      "ivf:impact/armour_parts_1",
+      "ivf:impact/armour_parts_2",
+      "ivf:impact/armour_parts_3",
+      "ivf:impact/armour_parts_4",
+      "ivf:impact/armour_parts_5",
+      "ivf:impact/armour_parts_6",
+      "ivf:impact/armour_parts_7"
+    ]
+  },
+  "impact.concrete": {
+    "sounds": [
+      "ivf:impact/concrete_0",
+      "ivf:impact/concrete_1",
+      "ivf:impact/concrete_2"
+    ]
+  },
+  "impact.stone": {
+    "sounds": [
+      "ivf:impact/stone_0",
+      "ivf:impact/stone_1",
+      "ivf:impact/stone_2"
+    ]
+  },
+  "impact.wood": {
+    "sounds": [
+      "ivf:impact/wood_0",
+      "ivf:impact/wood_1",
+      "ivf:impact/wood_2"
+    ]
+  },
+  "impact.dirt": {
+    "sounds": [
+      "ivf:impact/dirt_0",
+      "ivf:impact/dirt_1",
+      "ivf:impact/dirt_2"
+    ]
+  },
+  "impact.damper_car": {
+    "sounds": [
+      "ivf:impact/damper_car_0",
+      "ivf:impact/damper_car_1",
+      "ivf:impact/damper_car_2",
+      "ivf:impact/damper_car_3",
+      "ivf:impact/damper_car_4",
+      "ivf:impact/damper_car_5",
+      "ivf:impact/damper_car_6",
+      "ivf:impact/damper_car_7"
+    ]
+  },
+  "impact.damper_truck": {
+    "sounds": [
+      "ivf:impact/damper_truck_0",
+      "ivf:impact/damper_truck_1",
+      "ivf:impact/damper_truck_2",
+      "ivf:impact/damper_truck_3",
+      "ivf:impact/damper_truck_4",
+      "ivf:impact/damper_truck_5"
+    ]
+  },
+  "impact.damper_armour": {
+    "sounds": [
+      "ivf:impact/damper_armour_0",
+      "ivf:impact/damper_armour_1",
+      "ivf:impact/damper_armour_2",
+      "ivf:impact/damper_armour_3",
+      "ivf:impact/damper_armour_4",
+      "ivf:impact/damper_armour_5",
+      "ivf:impact/damper_armour_6",
+      "ivf:impact/damper_armour_7"
+    ]
+  },
+  "impact.scrape": {
+    "sounds": [
+      "ivf:impact/scrape_0",
+      "ivf:impact/scrape_1",
+      "ivf:impact/scrape_2",
+      "ivf:impact/scrape_3"
+    ]
+  },
+  "mi8.engine": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/engine",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.start": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/start",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.stop": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/stop",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.rotor_chop": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/rotor_chop",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.rotor_slap": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/rotor_slap",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.rotor_wash": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/rotor_wash",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.rotor_cabin": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/rotor_cabin",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.tail": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/tail",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.rotor_slow": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/rotor_slow",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.rotor_far": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/rotor_far",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.gearbox": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/gearbox",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/door_open",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/door_close",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.ramp_open": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/ramp_open",
+        "preload": true
+      }
+    ]
+  },
+  "mi8.ramp_close": {
+    "sounds": [
+      {
+        "name": "ivf:mi8/ramp_close",
+        "preload": true
+      }
+    ]
+  },
+  "weaponfx.zu23_far": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/zu23_far",
+        "preload": true
+      }
+    ]
+  },
+  "weaponfx.cannon30_far": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/cannon30_far",
+        "preload": true
+      }
+    ]
+  },
+  "weaponfx.cannon25_far": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/cannon25_far",
+        "preload": true
+      }
+    ]
+  },
+  "weaponfx.tank_far": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/tank_far",
+        "preload": true
+      }
+    ]
+  },
+  "weaponfx.hmg_far": {
+    "sounds": [
+      {
+        "name": "ivf:weaponfx/hmg_far",
+        "preload": true
+      }
+    ]
+  },
+  "mortar.shot": {
+    "sounds": [
+      {
+        "name": "ivf:mortar/shot_close_0",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "ivf:mortar/shot_close_1",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "weaponfx.mortar_far": {
+    "sounds": [
+      {
+        "name": "ivf:mortar/shot_far_0",
+        "preload": true
+      },
+      {
+        "name": "ivf:mortar/shot_far_1",
+        "preload": true
+      }
+    ]
+  },
+  "mortar.blast": {
+    "sounds": [
+      {
+        "name": "ivf:mortar/blast_close_0",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "ivf:mortar/blast_close_1",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "weaponfx.mortar_blast_far": {
+    "sounds": [
+      {
+        "name": "ivf:mortar/blast_far_0",
+        "preload": true
+      },
+      {
+        "name": "ivf:mortar/blast_far_1",
+        "preload": true
+      }
+    ]
+  },
+  "mortar.drop": {
+    "sounds": [
+      {
+        "name": "ivf:mortar/drop",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "mortar.incoming": {
+    "sounds": [
+      {
+        "name": "ivf:incoming/mortar_0",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "ivf:incoming/mortar_1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "tos.launch": {
+    "sounds": [
+      {
+        "name": "ivf:tos/launch",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "weaponfx.blast_small_close": {
+    "sounds": [
+      {
+        "name": "ivf:blast/small_close_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:blast/small_close_1",
+        "preload": false
+      },
+      {
+        "name": "ivf:blast/small_close_2",
+        "preload": false
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.blast"
+  },
+  "weaponfx.blast_small_mid": {
+    "sounds": [
+      {
+        "name": "ivf:blast/small_mid_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:blast/small_mid_1",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.blast_small_far": {
+    "sounds": [
+      {
+        "name": "ivf:blast/small_far_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:blast/small_far_1",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.blast_shell_close": {
+    "sounds": [
+      {
+        "name": "ivf:blast/shell_close_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:blast/shell_close_1",
+        "preload": false
+      },
+      {
+        "name": "ivf:blast/shell_close_2",
+        "preload": false
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.blast"
+  },
+  "weaponfx.blast_shell_mid": {
+    "sounds": [
+      {
+        "name": "ivf:blast/shell_mid_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:blast/shell_mid_1",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.blast_shell_far": {
+    "sounds": [
+      {
+        "name": "ivf:blast/shell_far_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:blast/shell_far_1",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.blast_tank_body": {
+    "sounds": [
+      {
+        "name": "ivf:blast/tank_body_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:blast/tank_body_1",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.blast_tank_far": {
+    "sounds": [
+      {
+        "name": "ivf:blast/tank_far_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:blast/tank_far_1",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.blast_vehicle_close": {
+    "sounds": [
+      {
+        "name": "ivf:blast/vehicle_close_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:blast/vehicle_close_1",
+        "preload": false
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.blast"
+  },
+  "weaponfx.blast_vehicle_far": {
+    "sounds": [
+      {
+        "name": "ivf:blast/vehicle_far_0",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.blast_fragments": {
+    "sounds": [
+      {
+        "name": "ivf:blast/fragments_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:blast/fragments_1",
+        "preload": false
+      },
+      {
+        "name": "ivf:blast/fragments_2",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.shell_incoming": {
+    "sounds": [
+      {
+        "name": "ivf:incoming/shell_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:incoming/shell_1",
+        "preload": false
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.incoming"
+  },
+  "weaponfx.shell_incoming_far": {
+    "sounds": [
+      {
+        "name": "ivf:incoming/shell_far",
+        "preload": false
+      }
+    ]
+  },
+  "weaponfx.rocket_incoming": {
+    "sounds": [
+      {
+        "name": "ivf:incoming/rocket_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:incoming/rocket_1",
+        "preload": false
+      }
+    ],
+    "subtitle": "subtitles.ivf.weaponfx.incoming"
+  },
+  "acoustics.crack_small": {
+    "subtitle": "subtitles.ivf.acoustics.crack_small",
+    "sounds": [
+      {
+        "name": "ivf:acoustics/crack_small_0",
+        "preload": true
+      },
+      {
+        "name": "ivf:acoustics/crack_small_1",
+        "preload": true
+      },
+      {
+        "name": "ivf:acoustics/crack_small_2",
+        "preload": true
+      }
+    ]
+  },
+  "acoustics.crack_medium": {
+    "subtitle": "subtitles.ivf.acoustics.crack_medium",
+    "sounds": [
+      {
+        "name": "ivf:acoustics/crack_medium_0",
+        "preload": true
+      },
+      {
+        "name": "ivf:acoustics/crack_medium_1",
+        "preload": true
+      },
+      {
+        "name": "ivf:acoustics/crack_medium_2",
+        "preload": true
+      }
+    ]
+  },
+  "acoustics.crack_large": {
+    "subtitle": "subtitles.ivf.acoustics.crack_large",
+    "sounds": [
+      {
+        "name": "ivf:acoustics/crack_large_0",
+        "preload": true
+      },
+      {
+        "name": "ivf:acoustics/crack_large_1",
+        "preload": true
+      }
+    ]
+  },
+  "acoustics.whiz": {
+    "subtitle": "subtitles.ivf.acoustics.whiz",
+    "sounds": [
+      {
+        "name": "ivf:acoustics/whiz_0",
+        "preload": true
+      },
+      {
+        "name": "ivf:acoustics/whiz_1",
+        "preload": true
+      }
+    ]
+  },
+  "acoustics.fragment": {
+    "subtitle": "subtitles.ivf.acoustics.fragment",
+    "sounds": [
+      {
+        "name": "ivf:acoustics/fragment_0",
+        "preload": true
+      },
+      {
+        "name": "ivf:acoustics/fragment_1",
+        "preload": true
+      },
+      {
+        "name": "ivf:acoustics/fragment_2",
+        "preload": true
+      }
+    ]
+  },
+  "acoustics.rocket_motor": {
+    "subtitle": "subtitles.ivf.acoustics.rocket_motor",
+    "sounds": [
+      {
+        "name": "ivf:acoustics/rocket_motor",
+        "preload": true
+      }
+    ]
+  },
+  "acoustics.rocket_motor_far": {
+    "sounds": [
+      {
+        "name": "ivf:acoustics/rocket_motor_far",
+        "preload": true
+      }
+    ]
+  },
+  "acoustics.missile_motor": {
+    "subtitle": "subtitles.ivf.acoustics.missile_motor",
+    "sounds": [
+      {
+        "name": "ivf:acoustics/missile_motor",
+        "preload": true
+      }
+    ]
+  },
+  "acoustics.rocket_coast": {
+    "sounds": [
+      {
+        "name": "ivf:acoustics/rocket_coast",
+        "preload": true
+      }
+    ]
+  },
+  "acoustics.sonic_boom": {
+    "subtitle": "subtitles.ivf.acoustics.sonic_boom",
+    "sounds": [
+      {
+        "name": "ivf:acoustics/sonic_boom_0",
+        "preload": false
+      },
+      {
+        "name": "ivf:acoustics/sonic_boom_1",
+        "preload": false
+      }
+    ]
+  },
+  "acoustics.tinnitus": {
+    "sounds": [
+      {
+        "name": "ivf:acoustics/tinnitus",
+        "preload": true
+      }
+    ]
+  },
+  "arma.brdm2.rpm0": {
+    "sounds": [
+      {
+        "name": "ivf:arma/brdm2/rpm0",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.brdm2.rpm1": {
+    "sounds": [
+      {
+        "name": "ivf:arma/brdm2/rpm1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.brdm2.rpm2": {
+    "sounds": [
+      {
+        "name": "ivf:arma/brdm2/rpm2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.brdm2.rpm3": {
+    "sounds": [
+      {
+        "name": "ivf:arma/brdm2/rpm3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.brdm2.rpm4": {
+    "sounds": [
+      {
+        "name": "ivf:arma/brdm2/rpm4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.brdm2.rpm5": {
+    "sounds": [
+      {
+        "name": "ivf:arma/brdm2/rpm5",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.brdm2.start": {
+    "sounds": [
+      {
+        "name": "ivf:arma/brdm2/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.brdm2.stop": {
+    "sounds": [
+      {
+        "name": "ivf:arma/brdm2/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.brdm2.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:arma/brdm2/door_open",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.brdm2.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:arma/brdm2/door_close_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/brdm2/door_close_1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.brdm2.gear": {
+    "sounds": [
+      {
+        "name": "ivf:arma/brdm2/gear_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/brdm2/gear_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/brdm2/gear_2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.btr70.rpm0": {
+    "sounds": [
+      {
+        "name": "ivf:arma/btr70/rpm0",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.btr70.rpm1": {
+    "sounds": [
+      {
+        "name": "ivf:arma/btr70/rpm1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.btr70.rpm2": {
+    "sounds": [
+      {
+        "name": "ivf:arma/btr70/rpm2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.btr70.rpm3": {
+    "sounds": [
+      {
+        "name": "ivf:arma/btr70/rpm3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.btr70.rpm4": {
+    "sounds": [
+      {
+        "name": "ivf:arma/btr70/rpm4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.btr70.rpm5": {
+    "sounds": [
+      {
+        "name": "ivf:arma/btr70/rpm5",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.btr70.start": {
+    "sounds": [
+      {
+        "name": "ivf:arma/btr70/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.btr70.stop": {
+    "sounds": [
+      {
+        "name": "ivf:arma/btr70/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.btr70.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:arma/btr70/door_open",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.btr70.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:arma/btr70/door_close_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/btr70/door_close_1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.btr70.gear": {
+    "sounds": [
+      {
+        "name": "ivf:arma/btr70/gear_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/btr70/gear_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/btr70/gear_2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.lav25.rpm0": {
+    "sounds": [
+      {
+        "name": "ivf:arma/lav25/rpm0",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.lav25.rpm1": {
+    "sounds": [
+      {
+        "name": "ivf:arma/lav25/rpm1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.lav25.rpm2": {
+    "sounds": [
+      {
+        "name": "ivf:arma/lav25/rpm2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.lav25.rpm3": {
+    "sounds": [
+      {
+        "name": "ivf:arma/lav25/rpm3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.lav25.rpm4": {
+    "sounds": [
+      {
+        "name": "ivf:arma/lav25/rpm4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.lav25.rpm5": {
+    "sounds": [
+      {
+        "name": "ivf:arma/lav25/rpm5",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.lav25.start": {
+    "sounds": [
+      {
+        "name": "ivf:arma/lav25/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.lav25.stop": {
+    "sounds": [
+      {
+        "name": "ivf:arma/lav25/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.lav25.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:arma/lav25/door_open",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.lav25.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:arma/lav25/door_close_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/lav25/door_close_1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.lav25.gear": {
+    "sounds": [
+      {
+        "name": "ivf:arma/lav25/gear_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/lav25/gear_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/lav25/gear_2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m151.rpm0": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m151/rpm0",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m151.rpm1": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m151/rpm1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m151.rpm2": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m151/rpm2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m151.rpm3": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m151/rpm3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m151.rpm4": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m151/rpm4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m151.rpm5": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m151/rpm5",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m151.rpm6": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m151/rpm6",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m151.start": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m151/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m151.stop": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m151/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m151.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m151/door_open",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m151.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m151/door_close_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/m151/door_close_1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m151.gear": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m151/gear_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/m151/gear_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/m151/gear_2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m939.rpm0": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m939/rpm0",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m939.rpm1": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m939/rpm1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m939.rpm2": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m939/rpm2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m939.rpm3": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m939/rpm3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m939.rpm4": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m939/rpm4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m939.rpm5": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m939/rpm5",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m939.start": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m939/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m939.stop": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m939/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m939.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m939/door_open",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m939.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m939/door_close_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/m939/door_close_1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m939.gear": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m939/gear_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/m939/gear_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/m939/gear_2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m998.rpm0": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m998/rpm0",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m998.rpm1": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m998/rpm1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m998.rpm2": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m998/rpm2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m998.rpm3": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m998/rpm3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m998.rpm4": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m998/rpm4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m998.rpm5": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m998/rpm5",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m998.rpm6": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m998/rpm6",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m998.start": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m998/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m998.stop": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m998/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m998.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m998/door_open",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m998.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m998/door_close_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/m998/door_close_1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.m998.gear": {
+    "sounds": [
+      {
+        "name": "ivf:arma/m998/gear_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/m998/gear_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/m998/gear_2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s105.rpm0": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s105/rpm0",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s105.rpm1": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s105/rpm1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s105.rpm2": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s105/rpm2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s105.rpm3": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s105/rpm3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s105.rpm4": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s105/rpm4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s105.rpm5": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s105/rpm5",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s105.rpm6": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s105/rpm6",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s105.start": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s105/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s105.stop": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s105/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s105.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s105/door_open",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s105.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s105/door_close_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/s105/door_close_1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s105.gear": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s105/gear_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/s105/gear_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/s105/gear_2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s1203.rpm0": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s1203/rpm0",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s1203.rpm1": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s1203/rpm1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s1203.rpm2": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s1203/rpm2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s1203.rpm3": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s1203/rpm3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s1203.rpm4": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s1203/rpm4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s1203.rpm5": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s1203/rpm5",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s1203.rpm6": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s1203/rpm6",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s1203.start": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s1203/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s1203.stop": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s1203/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s1203.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s1203/door_open",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s1203.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s1203/door_close_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/s1203/door_close_1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.s1203.gear": {
+    "sounds": [
+      {
+        "name": "ivf:arma/s1203/gear_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/s1203/gear_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/s1203/gear_2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.t601.rpm0": {
+    "sounds": [
+      {
+        "name": "ivf:arma/t601/rpm0",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.t601.rpm1": {
+    "sounds": [
+      {
+        "name": "ivf:arma/t601/rpm1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.t601.rpm2": {
+    "sounds": [
+      {
+        "name": "ivf:arma/t601/rpm2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.t601.rpm3": {
+    "sounds": [
+      {
+        "name": "ivf:arma/t601/rpm3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.t601.rpm4": {
+    "sounds": [
+      {
+        "name": "ivf:arma/t601/rpm4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.t601.rpm5": {
+    "sounds": [
+      {
+        "name": "ivf:arma/t601/rpm5",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.t601.rpm6": {
+    "sounds": [
+      {
+        "name": "ivf:arma/t601/rpm6",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.t601.start": {
+    "sounds": [
+      {
+        "name": "ivf:arma/t601/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.t601.stop": {
+    "sounds": [
+      {
+        "name": "ivf:arma/t601/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.t601.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:arma/t601/door_open",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.t601.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:arma/t601/door_close_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/t601/door_close_1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.t601.gear": {
+    "sounds": [
+      {
+        "name": "ivf:arma/t601/gear_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/t601/gear_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/t601/gear_2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz452.rpm0": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz452/rpm0",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz452.rpm1": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz452/rpm1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz452.rpm2": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz452/rpm2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz452.rpm3": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz452/rpm3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz452.rpm4": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz452/rpm4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz452.rpm5": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz452/rpm5",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz452.rpm6": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz452/rpm6",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz452.start": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz452/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz452.stop": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz452/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz452.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz452/door_open",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz452.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz452/door_close_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/uaz452/door_close_1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz452.gear": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz452/gear_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/uaz452/gear_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/uaz452/gear_2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz469.rpm0": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz469/rpm0",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz469.rpm1": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz469/rpm1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz469.rpm2": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz469/rpm2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz469.rpm3": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz469/rpm3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz469.rpm4": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz469/rpm4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz469.rpm5": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz469/rpm5",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz469.rpm6": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz469/rpm6",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz469.start": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz469/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz469.stop": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz469/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz469.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz469/door_open",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz469.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz469/door_close_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/uaz469/door_close_1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.uaz469.gear": {
+    "sounds": [
+      {
+        "name": "ivf:arma/uaz469/gear_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/uaz469/gear_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/uaz469/gear_2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.ural.rpm0": {
+    "sounds": [
+      {
+        "name": "ivf:arma/ural/rpm0",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.ural.rpm1": {
+    "sounds": [
+      {
+        "name": "ivf:arma/ural/rpm1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.ural.rpm2": {
+    "sounds": [
+      {
+        "name": "ivf:arma/ural/rpm2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.ural.rpm3": {
+    "sounds": [
+      {
+        "name": "ivf:arma/ural/rpm3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.ural.rpm4": {
+    "sounds": [
+      {
+        "name": "ivf:arma/ural/rpm4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.ural.start": {
+    "sounds": [
+      {
+        "name": "ivf:arma/ural/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.ural.stop": {
+    "sounds": [
+      {
+        "name": "ivf:arma/ural/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.ural.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:arma/ural/door_open",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.ural.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:arma/ural/door_close_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/ural/door_close_1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.ural.gear": {
+    "sounds": [
+      {
+        "name": "ivf:arma/ural/gear_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/ural/gear_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/ural/gear_2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.v2101.rpm0": {
+    "sounds": [
+      {
+        "name": "ivf:arma/v2101/rpm0",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.v2101.rpm1": {
+    "sounds": [
+      {
+        "name": "ivf:arma/v2101/rpm1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.v2101.rpm2": {
+    "sounds": [
+      {
+        "name": "ivf:arma/v2101/rpm2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.v2101.rpm3": {
+    "sounds": [
+      {
+        "name": "ivf:arma/v2101/rpm3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.v2101.rpm4": {
+    "sounds": [
+      {
+        "name": "ivf:arma/v2101/rpm4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.v2101.rpm5": {
+    "sounds": [
+      {
+        "name": "ivf:arma/v2101/rpm5",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.v2101.rpm6": {
+    "sounds": [
+      {
+        "name": "ivf:arma/v2101/rpm6",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.v2101.start": {
+    "sounds": [
+      {
+        "name": "ivf:arma/v2101/start",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.v2101.stop": {
+    "sounds": [
+      {
+        "name": "ivf:arma/v2101/stop",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.v2101.door_open": {
+    "sounds": [
+      {
+        "name": "ivf:arma/v2101/door_open",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.v2101.door_close": {
+    "sounds": [
+      {
+        "name": "ivf:arma/v2101/door_close_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/v2101/door_close_1",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.v2101.gear": {
+    "sounds": [
+      {
+        "name": "ivf:arma/v2101/gear_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/v2101/gear_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/v2101/gear_2",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.brake": {
+    "sounds": [
+      {
+        "name": "ivf:arma/shared/brake_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/shared/brake_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/shared/brake_2",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/shared/brake_3",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/shared/brake_4",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "arma.air": {
+    "sounds": [
+      {
+        "name": "ivf:arma/shared/air_0",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/shared/air_1",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/shared/air_2",
+        "attenuation_distance": 64,
+        "stream": false
+      },
+      {
+        "name": "ivf:arma/shared/air_3",
+        "attenuation_distance": 64,
+        "stream": false
+      }
+    ]
+  },
+  "f16.whine": {
+    "sounds": [
+      {
+        "name": "ivf:f16/whine",
+        "preload": true
+      }
+    ]
+  },
+  "f16.roar": {
+    "sounds": [
+      {
+        "name": "ivf:f16/roar",
+        "preload": true
+      }
+    ]
+  },
+  "f16.rumble": {
+    "sounds": [
+      {
+        "name": "ivf:f16/rumble",
+        "preload": true
+      }
+    ]
+  },
+  "f16.cabin": {
+    "sounds": [
+      {
+        "name": "ivf:f16/cabin",
+        "preload": true
+      }
+    ]
+  },
+  "f16.growl": {
+    "sounds": [
+      {
+        "name": "ivf:f16/growl",
+        "preload": true
+      }
+    ]
+  },
+  "alerts.f16.missile": {
+    "sounds": [
+      {
+        "name": "ivf:f16/alert_missile",
+        "preload": true
+      }
+    ]
+  },
+  "alerts.f16.fire_left": {
+    "sounds": [
+      {
+        "name": "ivf:f16/alert_fire",
+        "preload": true
+      }
+    ]
+  },
+  "alerts.f16.engine_left_out": {
+    "sounds": [
+      {
+        "name": "ivf:f16/alert_engine_out",
+        "preload": true
+      }
+    ]
+  },
+  "alerts.f16.structure": {
+    "sounds": [
+      {
+        "name": "ivf:f16/alert_structure",
+        "preload": true
+      }
+    ]
+  },
+  "alerts.f16.fire_right": {
+    "sounds": [
+      {
+        "name": "ivf:f16/alert_fire",
+        "preload": true
+      }
+    ]
+  },
+  "alerts.f16.engine_right_out": {
+    "sounds": [
+      {
+        "name": "ivf:f16/alert_engine_out",
+        "preload": true
+      }
+    ]
+  }
+}

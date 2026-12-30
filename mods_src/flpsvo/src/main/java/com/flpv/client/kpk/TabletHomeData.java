@@ -1,0 +1,46 @@
+package com.flpv.client.kpk;
+
+public final class TabletHomeData {
+   public static final int ROWS = 3;
+   public String name = "";
+   public String unit = "";
+   public String clock = "";
+   public String date = "";
+   public int flag;
+   public int dollars;
+   public int trophies;
+   public String title = "";
+   public String line = "";
+   public String left = "";
+   public String button = "";
+   public boolean fight;
+   public int blue;
+   public int red;
+   public String mapNote = "";
+   public boolean chatsKnown;
+   public int unread;
+   public int chats;
+   public final long[] chat = new long[3];
+   public final String[] who = new String[]{"", "", ""};
+   public final String[] said = new String[]{"", "", ""};
+   public final String[] when = new String[]{"", "", ""};
+   public final int[] fresh = new int[3];
+   public boolean goalsKnown;
+   public boolean side;
+   public boolean manage;
+   public String goalsTitle = "";
+   public int goals;
+   public int open;
+   public final int[] goalId = new int[3];
+   public final int[] goalKind = new int[3];
+   public final String[] goal = new String[]{"", "", ""};
+   public final String[] goalLeft = new String[]{"", "", ""};
+   public final long[] got = new long[3];
+   public final long[] need = new long[3];
+   public final boolean[] done = new boolean[3];
+   public int sections;
+   public final int[] section = new int[MenuSection.values().length];
+   public final int[] badge = new int[MenuSection.values().length];
+   public final String[] caption = new String[MenuSection.values().length];
+   public int hint = -1;
+}

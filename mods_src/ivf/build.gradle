@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+
+version = '0.1.0'
+group = 'ivf'
+
+layout.buildDirectory.set(file('E:/fpmc-build/ivf'))
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    compileOnly files(
+            'E:/fpmc-libs/oshi-core-6.2.2.jar',
+            'E:/fpmc-libs/mixin-0.8.5.jar',
+            'E:/fpmc-libs/mixinextras-core-0.3.5.jar'
+    )
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes([
+                'MixinConfigs': 'ivf.mixins.json'
+        ])
+    }
+    from(zipTree('C:/Users/windows/Desktop/fpmc/decrypted/ivf-1.20.1-0.1.0.jar')) {
+        exclude '**/*.class', 'META-INF/MANIFEST.MF', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+    }
+    finalizedBy 'reobfJar'
+}

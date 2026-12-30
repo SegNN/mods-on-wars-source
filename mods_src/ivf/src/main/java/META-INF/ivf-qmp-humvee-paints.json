@@ -1,0 +1,38 @@
+{
+  "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+  "archiveSha256": "8066fe03b2e357d6f697b01e06684a892e1954011404ac19d372cd706013cdb4",
+  "assets": [
+    {
+      "entry": "assets/qmp_d/textures/parts/btr80sand.png",
+      "target": "assets/ivf/textures/qmp/wheels/btr80sand.png",
+      "sha256": "e2166c383472f0aceaaa780cd0d1cc620051b32c0be5467fe87728829358c1c2"
+    },
+    {
+      "entry": "assets/qmp_d/textures/parts/maxxg11.png",
+      "target": "assets/ivf/textures/qmp/wheels/maxxg11.png",
+      "sha256": "741810fe613b805357126c2b6492cffefef5beaf519f14ed026dad75d83daed8"
+    },
+    {
+      "entry": "assets/qmp_d/textures/parts/maxxg3.png",
+      "target": "assets/ivf/textures/qmp/weapons/maxxg3.png",
+      "sha256": "e5a0a665a689d79e7c903abeb04ebb3c1eaf45c39e90e1d0b095ece530eaf01c"
+    }
+  ],
+  "selection": {
+    "sand": {
+      "wheel": "btr80sand",
+      "m2_dshk_mk19": "maxxg3"
+    },
+    "z": {
+      "wheel": "maxxg11",
+      "m2_dshk_mk19": "maxp"
+    },
+    "other": {
+      "wheel": "maxxg12",
+      "m2_dshk_mk19": "maxp"
+    },
+    "crows": "Humvee body atlas, original useVehicleTexture=true",
+    "tow": "original bgmtow; QMP contains no alternate TOW livery",
+    "smoke_launchers_and_spare_wheel": "part of the original Humvee body mesh"
+  }
+}

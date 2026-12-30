@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/decor/wreath.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "wreath": "flpv:block/decor/wreath",
+  "particle": "flpv:block/decor/wreath",
+  "lights": "flpv:block/decor/lights"
+ }
+}

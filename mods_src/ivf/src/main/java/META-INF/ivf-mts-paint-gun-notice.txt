@@ -1,0 +1,7 @@
+The paint gun item model and inventory texture are assets from Immersive Vehicles / Minecraft Transport Simulator by don_bruce.
+Local reference: D:/Downloads/MinecraftTransportSimulator-master/MinecraftTransportSimulator-master/mcinterfaceforge1201/src/main/resources/assets/mts/
+  textures/item/paintgun.png -> assets/ivf/textures/item/paint_gun.png, bytes unchanged, SHA-256: d3341ff1aee58050405b557855254fcb0927c058e77bb42cc93c9a5663f34aa4
+  models/item/mts.paintgun.json -> assets/ivf/models/item/paint_gun.json, only the texture reference changed to ivf:item/paint_gun
+The crafting recipe is the MTS one (bucket, dispenser, iron ingot, stick).
+Imported for the author's IVF rework as authorized in the project conversation. Original ownership is retained.
+The paint screen, the network and the painting of IVF vehicles are IVF code; no MTS runtime is included.

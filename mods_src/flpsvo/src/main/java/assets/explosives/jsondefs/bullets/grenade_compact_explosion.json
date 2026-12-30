@@ -1,0 +1,215 @@
+{
+  "bullet": {
+    "types": ["EXPLOSIVE"]
+  },
+  "rendering": {
+    "particles": [
+      {
+        "type": "generic",
+        "isBright": true,
+        "ignoreCollision": true,
+        "spawningOrientation": "facing",
+        "renderingOrientation": "player",
+        "quantity": 1,
+        "duration": 2,
+        "transparency": 0.85,
+        "scale": 12.0,
+        "toScale": 1.2,
+        "hitboxSize": 0.1,
+        "texture": "mtsofficialpack:textures/bullets/bombflare_translucent.png",
+        "color": "FFD496",
+        "pos": [0.0, 0.35, 0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "isBright": true,
+        "ignoreCollision": true,
+        "spawningOrientation": "facing",
+        "renderingOrientation": "player",
+        "quantity": 8,
+        "duration": 6,
+        "transparency": 1.0,
+        "scale": 1.5,
+        "toScale": 0.1,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/bang0.png",
+          "mtsofficialpack:textures/bullets/bang0d.png",
+          "mtsofficialpack:textures/bullets/bang0b.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0, 0.25, 0.0],
+        "spreadRandomness": [1.8, 1.2, 1.8],
+        "initialVelocity": [0.0, 2.6, 0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "isBright": true,
+        "ignoreCollision": true,
+        "spawningOrientation": "facing",
+        "renderingOrientation": "player",
+        "quantity": 14,
+        "duration": 12,
+        "movementDuration": 8,
+        "transparency": 0.9,
+        "toTransparency": 0.001,
+        "scale": 0.75,
+        "toScale": 0.05,
+        "hitboxSize": 0.05,
+        "texture": "qmp_a:textures/particles/oskolki.png",
+        "colorList": ["D0D0C8", "B7B2A8", "F2D49C"],
+        "randomColor": true,
+        "pos": [0.0, 0.35, 0.0],
+        "spreadRandomness": [5.0, 3.2, 5.0],
+        "initialVelocity": [0.0, 3.0, 0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "spawningOrientation": "facing",
+        "renderingOrientation": "player",
+        "quantity": 4,
+        "duration": 42,
+        "movementDuration": 9,
+        "transparency": 0.52,
+        "toTransparency": 0.001,
+        "scale": 0.9,
+        "toScale": 3.0,
+        "hitboxSize": 0.2,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png"
+        ],
+        "randomTexture": true,
+        "colorList": ["5C5954", "4B4844", "6A655D"],
+        "randomColor": true,
+        "pos": [0.0, 0.25, 0.0],
+        "spreadRandomness": [0.9, 1.2, 0.9],
+        "initialVelocity": [0.0, 2.2, 0.0],
+        "movementVelocity": [0.0, 0.006, 0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "ignoreCollision": true,
+        "spawningOrientation": "facing",
+        "renderingOrientation": "player",
+        "quantity": 5,
+        "duration": 24,
+        "transparency": 1.0,
+        "scale": 0.9,
+        "toScale": 0.45,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/dirt0.png",
+          "mtsofficialpack:textures/bullets/ground/dirt1.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0, 0.08, 0.0],
+        "spreadRandomness": [1.4, 2.4, 1.4],
+        "initialVelocity": [0.0, 3.2, 0.0],
+        "movementVelocity": [0.0, -0.045, 0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "blockmaterial_dirt",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "ignoreCollision": true,
+        "spawningOrientation": "facing",
+        "renderingOrientation": "player",
+        "quantity": 5,
+        "duration": 24,
+        "transparency": 1.0,
+        "scale": 0.9,
+        "toScale": 0.45,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/dirt0.png",
+          "mtsofficialpack:textures/bullets/ground/dirt1.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0, 0.08, 0.0],
+        "spreadRandomness": [1.4, 2.4, 1.4],
+        "initialVelocity": [0.0, 3.2, 0.0],
+        "movementVelocity": [0.0, -0.045, 0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "blockmaterial_grass",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      },
+      {
+        "type": "generic",
+        "ignoreCollision": true,
+        "spawningOrientation": "facing",
+        "renderingOrientation": "player",
+        "quantity": 5,
+        "duration": 24,
+        "transparency": 1.0,
+        "scale": 0.8,
+        "toScale": 0.35,
+        "hitboxSize": 0.1,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/ground/pebble0.png",
+          "mtsofficialpack:textures/bullets/ground/pebble1.png",
+          "mtsofficialpack:textures/bullets/ground/pebble2.png"
+        ],
+        "randomTexture": true,
+        "pos": [0.0, 0.08, 0.0],
+        "spreadRandomness": [1.6, 2.8, 1.6],
+        "initialVelocity": [0.0, 3.4, 0.0],
+        "movementVelocity": [0.0, -0.055, 0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "blockmaterial_stone",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ]
+      }
+    ]
+  }
+}
+

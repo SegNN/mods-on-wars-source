@@ -1,0 +1,73 @@
+variant,livery,source_name,model,texture,source_empty_mass,weapon,mount_x,mount_y,mount_z,definition_sha256
+humvee,default,HMMWV M1167A1 1985 obr. [Green],humvee,humvee,2400,none,0.01705,2.1882,-0.17731,54bccdb24e9ceb1898918ef530892d6af32fc32765f45ea138b5242a2e03137a
+humvee,_green,HMMWV M1167A1 1985 obr. [Green 2],humvee,humvee2,2400,none,0.01705,2.1882,-0.17731,54bccdb24e9ceb1898918ef530892d6af32fc32765f45ea138b5242a2e03137a
+humvee,_camo,HMMWV M1167A1 1985 obr. [Camo],humvee,humvee5,2400,none,0.01705,2.1882,-0.17731,54bccdb24e9ceb1898918ef530892d6af32fc32765f45ea138b5242a2e03137a
+humvee,_sand,HMMWV M1167A1 1985 obr. [Sand],humvee,humvee1,2400,none,0.01705,2.1882,-0.17731,54bccdb24e9ceb1898918ef530892d6af32fc32765f45ea138b5242a2e03137a
+humvee,_vsy,HMMWV M1167A1 1985 obr. [VSY],humvee,humvee4,2400,none,0.01705,2.1882,-0.17731,54bccdb24e9ceb1898918ef530892d6af32fc32765f45ea138b5242a2e03137a
+humvee,_greenz,HMMWV M1167A1 1985 obr. [Z],humvee,humvee3,2400,none,0.01705,2.1882,-0.17731,54bccdb24e9ceb1898918ef530892d6af32fc32765f45ea138b5242a2e03137a
+humvee_1,default,HMMWV M1167A1 M2 Browning 1985 obr. [Green],humvee,humvee,2400,qmp_d:m2_mrap2,0.01705,2.1882,-0.17731,78a24aafa34fb4cfbb980f75bfb22f6ec7eee566b07c86b338956ac4ada226dd
+humvee_1,_green,HMMWV M1167A1 M2 Browning 1985 obr. [Green 2],humvee,humvee2,2400,qmp_d:m2_mrap2,0.01705,2.1882,-0.17731,78a24aafa34fb4cfbb980f75bfb22f6ec7eee566b07c86b338956ac4ada226dd
+humvee_1,_camo,HMMWV M1167A1 M2 Browning 1985 obr. [Camo],humvee,humvee5,2400,qmp_d:m2_mrap2,0.01705,2.1882,-0.17731,78a24aafa34fb4cfbb980f75bfb22f6ec7eee566b07c86b338956ac4ada226dd
+humvee_1,_sand,HMMWV M1167A1 M2 Browning 1985 obr. [Sand],humvee,humvee1,2400,qmp_d:m2_mrap2,0.01705,2.1882,-0.17731,78a24aafa34fb4cfbb980f75bfb22f6ec7eee566b07c86b338956ac4ada226dd
+humvee_1,_vsy,HMMWV M1167A1 M2 Browning 1985 obr. [VSY],humvee,humvee4,2400,qmp_d:m2_mrap2,0.01705,2.1882,-0.17731,78a24aafa34fb4cfbb980f75bfb22f6ec7eee566b07c86b338956ac4ada226dd
+humvee_1,_greenz,HMMWV M1167A1 M2 Browning 1985 obr. [Z],humvee,humvee3,2400,qmp_d:m2_mrap2,0.01705,2.1882,-0.17731,78a24aafa34fb4cfbb980f75bfb22f6ec7eee566b07c86b338956ac4ada226dd
+humvee_2,default,HMMWV M1167A1 DSHK 1985 obr. [Green],humvee,humvee,2400,qmp_d:dshk_mrap2,0.01705,2.1882,-0.17731,fa8ffec73bb9849cfc30f59393f2a9c33c852a1e1ff057ab8905a057e19d2f05
+humvee_2,_green,HMMWV M1167A1 DSHK 1985 obr. [Green 2],humvee,humvee2,2400,qmp_d:dshk_mrap2,0.01705,2.1882,-0.17731,fa8ffec73bb9849cfc30f59393f2a9c33c852a1e1ff057ab8905a057e19d2f05
+humvee_2,_camo,HMMWV M1167A1 DSHK 1985 obr. [Camo],humvee,humvee5,2400,qmp_d:dshk_mrap2,0.01705,2.1882,-0.17731,fa8ffec73bb9849cfc30f59393f2a9c33c852a1e1ff057ab8905a057e19d2f05
+humvee_2,_sand,HMMWV M1167A1 DSHK 1985 obr. [Sand],humvee,humvee1,2400,qmp_d:dshk_mrap2,0.01705,2.1882,-0.17731,fa8ffec73bb9849cfc30f59393f2a9c33c852a1e1ff057ab8905a057e19d2f05
+humvee_2,_vsy,HMMWV M1167A1 DSHK 1985 obr. [VSY],humvee,humvee4,2400,qmp_d:dshk_mrap2,0.01705,2.1882,-0.17731,fa8ffec73bb9849cfc30f59393f2a9c33c852a1e1ff057ab8905a057e19d2f05
+humvee_2,_greenz,HMMWV M1167A1 DSHK 1985 obr. [Z],humvee,humvee3,2400,qmp_d:dshk_mrap2,0.01705,2.1882,-0.17731,fa8ffec73bb9849cfc30f59393f2a9c33c852a1e1ff057ab8905a057e19d2f05
+humvee_3,default,HMMWV M1167A1 MK-19 1985 obr. [Green],humvee,humvee,2400,qmp_d:mk19_mrap2,0.01705,2.1882,-0.17731,8a4e8176d4106e6f472e8fc31aabefeaeff47cd518630b3eb38c20c609c5762a
+humvee_3,_green,HMMWV M1167A1 MK-19 1985 obr. [Green 2],humvee,humvee2,2400,qmp_d:mk19_mrap2,0.01705,2.1882,-0.17731,8a4e8176d4106e6f472e8fc31aabefeaeff47cd518630b3eb38c20c609c5762a
+humvee_3,_camo,HMMWV M1167A1 MK-19 1985 obr. [Camo],humvee,humvee5,2400,qmp_d:mk19_mrap2,0.01705,2.1882,-0.17731,8a4e8176d4106e6f472e8fc31aabefeaeff47cd518630b3eb38c20c609c5762a
+humvee_3,_sand,HMMWV M1167A1 MK-19 1985 obr. [Sand],humvee,humvee1,2400,qmp_d:mk19_mrap2,0.01705,2.1882,-0.17731,8a4e8176d4106e6f472e8fc31aabefeaeff47cd518630b3eb38c20c609c5762a
+humvee_3,_vsy,HMMWV M1167A1 MK-19 1985 obr. [VSY],humvee,humvee4,2400,qmp_d:mk19_mrap2,0.01705,2.1882,-0.17731,8a4e8176d4106e6f472e8fc31aabefeaeff47cd518630b3eb38c20c609c5762a
+humvee_3,_greenz,HMMWV M1167A1 MK-19 1985 obr. [Z],humvee,humvee3,2400,qmp_d:mk19_mrap2,0.01705,2.1882,-0.17731,8a4e8176d4106e6f472e8fc31aabefeaeff47cd518630b3eb38c20c609c5762a
+humvee_4,default,HMMWV M1167A1 M2 CROWS 1985 obr. [Green],humvee_4,humvee,2400,qmp_d:m2humv_turr,0.0,2.20186,0.90306,1619d14848a05f2ec09936f0d84704a30c1de020df6b9a4fff437898687be189
+humvee_4,_green,HMMWV M1167A1 M2 CROWS 1985 obr. [Green 2],humvee_4,humvee2,2400,qmp_d:m2humv_turr,0.0,2.20186,0.90306,1619d14848a05f2ec09936f0d84704a30c1de020df6b9a4fff437898687be189
+humvee_4,_camo,HMMWV M1167A1 M2 CROWS 1985 obr. [Camo],humvee_4,humvee5,2400,qmp_d:m2humv_turr,0.0,2.20186,0.90306,1619d14848a05f2ec09936f0d84704a30c1de020df6b9a4fff437898687be189
+humvee_4,_sand,HMMWV M1167A1 M2 CROWS 1985 obr. [Sand],humvee_4,humvee1,2400,qmp_d:m2humv_turr,0.0,2.20186,0.90306,1619d14848a05f2ec09936f0d84704a30c1de020df6b9a4fff437898687be189
+humvee_4,_vsy,HMMWV M1167A1 M2 CROWS 1985 obr. [VSY],humvee_4,humvee4,2400,qmp_d:m2humv_turr,0.0,2.20186,0.90306,1619d14848a05f2ec09936f0d84704a30c1de020df6b9a4fff437898687be189
+humvee_4,_greenz,HMMWV M1167A1 M2 CROWS 1985 obr. [Z],humvee_4,humvee3,2400,qmp_d:m2humv_turr,0.0,2.20186,0.90306,1619d14848a05f2ec09936f0d84704a30c1de020df6b9a4fff437898687be189
+humvee_5,default,HMMWV M1036 BGM-71 TOW 1985 obr. [Green],humvee,humvee,2400,qmp_d:towhamve,-0.42438,2.38033,0.40368,7deeb40b3e81bdb8ed9d7500ee99469bf4b89f371b83580def046f4d42e33b11
+humvee_5,_green,HMMWV M1036 BGM-71 TOW 1985 obr. [Green 2],humvee,humvee2,2400,qmp_d:towhamve,-0.42438,2.38033,0.40368,7deeb40b3e81bdb8ed9d7500ee99469bf4b89f371b83580def046f4d42e33b11
+humvee_5,_camo,HMMWV M1036 BGM-71 TOW 1985 obr. [Camo],humvee,humvee5,2400,qmp_d:towhamve,-0.42438,2.38033,0.40368,7deeb40b3e81bdb8ed9d7500ee99469bf4b89f371b83580def046f4d42e33b11
+humvee_5,_sand,HMMWV M1036 BGM-71 TOW 1985 obr. [Sand],humvee,humvee1,2400,qmp_d:towhamve,-0.42438,2.38033,0.40368,7deeb40b3e81bdb8ed9d7500ee99469bf4b89f371b83580def046f4d42e33b11
+humvee_5,_vsy,HMMWV M1036 BGM-71 TOW 1985 obr. [VSY],humvee,humvee4,2400,qmp_d:towhamve,-0.42438,2.38033,0.40368,7deeb40b3e81bdb8ed9d7500ee99469bf4b89f371b83580def046f4d42e33b11
+humvee_5,_greenz,HMMWV M1036 BGM-71 TOW 1985 obr. [Z],humvee,humvee3,2400,qmp_d:towhamve,-0.42438,2.38033,0.40368,7deeb40b3e81bdb8ed9d7500ee99469bf4b89f371b83580def046f4d42e33b11
+humvee4,default,HMMWV M1114 1994 obr. [Green],humvee4,humvee,4200,none,0.01705,2.1882,-0.17731,2fdd92ca4dd4826d1fa2b6520b8d2ac872d506f4955b0b90f07803dd93422bba
+humvee4,_green,HMMWV M1114 1994 obr. [Green 2],humvee4,humvee2,4200,none,0.01705,2.1882,-0.17731,2fdd92ca4dd4826d1fa2b6520b8d2ac872d506f4955b0b90f07803dd93422bba
+humvee4,_camo,HMMWV M1114 1994 obr. [Camo],humvee4,humvee5,4200,none,0.01705,2.1882,-0.17731,2fdd92ca4dd4826d1fa2b6520b8d2ac872d506f4955b0b90f07803dd93422bba
+humvee4,_sand,HMMWV M1114 1994 obr. [Sand],humvee4,humvee1,4200,none,0.01705,2.1882,-0.17731,2fdd92ca4dd4826d1fa2b6520b8d2ac872d506f4955b0b90f07803dd93422bba
+humvee4,_vsy,HMMWV M1114 1994 obr. [VSY],humvee4,humvee4,4200,none,0.01705,2.1882,-0.17731,2fdd92ca4dd4826d1fa2b6520b8d2ac872d506f4955b0b90f07803dd93422bba
+humvee4,_greenz,HMMWV M1114 1994 obr. [Z],humvee4,humvee3,4200,none,0.01705,2.1882,-0.17731,2fdd92ca4dd4826d1fa2b6520b8d2ac872d506f4955b0b90f07803dd93422bba
+humvee4_1,default,HMMWV M1114 M2 Browning 1994 obr. [Green],humvee4,humvee,4200,qmp_d:m2_mrap2,0.01705,2.1882,-0.17731,8257f34ecc951ce1349f6b89eedd6cc09628489573ff81aa47e92e85e5d37956
+humvee4_1,_green,HMMWV M1114 M2 Browning 1994 obr. [Green 2],humvee4,humvee2,4200,qmp_d:m2_mrap2,0.01705,2.1882,-0.17731,8257f34ecc951ce1349f6b89eedd6cc09628489573ff81aa47e92e85e5d37956
+humvee4_1,_camo,HMMWV M1114 M2 Browning 1994 obr. [Camo],humvee4,humvee5,4200,qmp_d:m2_mrap2,0.01705,2.1882,-0.17731,8257f34ecc951ce1349f6b89eedd6cc09628489573ff81aa47e92e85e5d37956
+humvee4_1,_sand,HMMWV M1114 M2 Browning 1994 obr. [Sand],humvee4,humvee1,4200,qmp_d:m2_mrap2,0.01705,2.1882,-0.17731,8257f34ecc951ce1349f6b89eedd6cc09628489573ff81aa47e92e85e5d37956
+humvee4_1,_vsy,HMMWV M1114 M2 Browning 1994 obr. [VSY],humvee4,humvee4,4200,qmp_d:m2_mrap2,0.01705,2.1882,-0.17731,8257f34ecc951ce1349f6b89eedd6cc09628489573ff81aa47e92e85e5d37956
+humvee4_1,_greenz,HMMWV M1114 M2 Browning 1994 obr. [Z],humvee4,humvee3,4200,qmp_d:m2_mrap2,0.01705,2.1882,-0.17731,8257f34ecc951ce1349f6b89eedd6cc09628489573ff81aa47e92e85e5d37956
+humvee4_2,default,HMMWV M1114 DSHK 1994 obr. [Green],humvee4,humvee,4200,qmp_d:dshk_mrap2,0.01705,2.1882,-0.17731,bbb5de7937986ae59b6c341e4167fdec881dfc16a09ede483783ca754be249ee
+humvee4_2,_green,HMMWV M1114 DSHK 1994 obr. [Green 2],humvee4,humvee2,4200,qmp_d:dshk_mrap2,0.01705,2.1882,-0.17731,bbb5de7937986ae59b6c341e4167fdec881dfc16a09ede483783ca754be249ee
+humvee4_2,_camo,HMMWV M1114 DSHK 1994 obr. [Camo],humvee4,humvee5,4200,qmp_d:dshk_mrap2,0.01705,2.1882,-0.17731,bbb5de7937986ae59b6c341e4167fdec881dfc16a09ede483783ca754be249ee
+humvee4_2,_sand,HMMWV M1114 DSHK 1994 obr. [Sand],humvee4,humvee1,4200,qmp_d:dshk_mrap2,0.01705,2.1882,-0.17731,bbb5de7937986ae59b6c341e4167fdec881dfc16a09ede483783ca754be249ee
+humvee4_2,_vsy,HMMWV M1114 DSHK 1994 obr. [VSY],humvee4,humvee4,4200,qmp_d:dshk_mrap2,0.01705,2.1882,-0.17731,bbb5de7937986ae59b6c341e4167fdec881dfc16a09ede483783ca754be249ee
+humvee4_2,_greenz,HMMWV M1114 DSHK 1994 obr. [Z],humvee4,humvee3,4200,qmp_d:dshk_mrap2,0.01705,2.1882,-0.17731,bbb5de7937986ae59b6c341e4167fdec881dfc16a09ede483783ca754be249ee
+humvee4_3,default,HMMWV M1114 MK-19 1994 obr. [Green],humvee4,humvee,4200,qmp_d:mk19_mrap2,0.01705,2.1882,-0.17731,aea293e5fcaf5e669154b8299827ac61923944dd73ec4bf4726e0d6a15e160fd
+humvee4_3,_green,HMMWV M1114 MK-19 1994 obr. [Green 2],humvee4,humvee2,4200,qmp_d:mk19_mrap2,0.01705,2.1882,-0.17731,aea293e5fcaf5e669154b8299827ac61923944dd73ec4bf4726e0d6a15e160fd
+humvee4_3,_camo,HMMWV M1114 MK-19 1994 obr. [Camo],humvee4,humvee5,4200,qmp_d:mk19_mrap2,0.01705,2.1882,-0.17731,aea293e5fcaf5e669154b8299827ac61923944dd73ec4bf4726e0d6a15e160fd
+humvee4_3,_sand,HMMWV M1114 MK-19 1994 obr. [Sand],humvee4,humvee1,4200,qmp_d:mk19_mrap2,0.01705,2.1882,-0.17731,aea293e5fcaf5e669154b8299827ac61923944dd73ec4bf4726e0d6a15e160fd
+humvee4_3,_vsy,HMMWV M1114 MK-19 1994 obr. [VSY],humvee4,humvee4,4200,qmp_d:mk19_mrap2,0.01705,2.1882,-0.17731,aea293e5fcaf5e669154b8299827ac61923944dd73ec4bf4726e0d6a15e160fd
+humvee4_3,_greenz,HMMWV M1114 MK-19 1994 obr. [Z],humvee4,humvee3,4200,qmp_d:mk19_mrap2,0.01705,2.1882,-0.17731,aea293e5fcaf5e669154b8299827ac61923944dd73ec4bf4726e0d6a15e160fd
+humvee4_4,default,HMMWV M1114 M2 CROWS 1994 obr. [Green],humvee4_4,humvee,4200,qmp_d:m2humv_turr,0.0,2.20186,0.90306,723e48ffb1d6d4f03a511788f3264c68f5168489cdce845a6e24f356e2b33db9
+humvee4_4,_green,HMMWV M1114 M2 CROWS 1994 obr. [Green 2],humvee4_4,humvee2,4200,qmp_d:m2humv_turr,0.0,2.20186,0.90306,723e48ffb1d6d4f03a511788f3264c68f5168489cdce845a6e24f356e2b33db9
+humvee4_4,_camo,HMMWV M1114 M2 CROWS 1994 obr. [Camo],humvee4_4,humvee5,4200,qmp_d:m2humv_turr,0.0,2.20186,0.90306,723e48ffb1d6d4f03a511788f3264c68f5168489cdce845a6e24f356e2b33db9
+humvee4_4,_sand,HMMWV M1114 M2 CROWS 1994 obr. [Sand],humvee4_4,humvee1,4200,qmp_d:m2humv_turr,0.0,2.20186,0.90306,723e48ffb1d6d4f03a511788f3264c68f5168489cdce845a6e24f356e2b33db9
+humvee4_4,_vsy,HMMWV M1114 M2 CROWS 1994 obr. [VSY],humvee4_4,humvee4,4200,qmp_d:m2humv_turr,0.0,2.20186,0.90306,723e48ffb1d6d4f03a511788f3264c68f5168489cdce845a6e24f356e2b33db9
+humvee4_4,_greenz,HMMWV M1114 M2 CROWS 1994 obr. [Z],humvee4_4,humvee3,4200,qmp_d:m2humv_turr,0.0,2.20186,0.90306,723e48ffb1d6d4f03a511788f3264c68f5168489cdce845a6e24f356e2b33db9
+humvee4_5,default,HMMWV M1046 BGM-71 TOW 1994 obr. [Green],humvee4,humvee,4200,qmp_d:towhamve,-0.42438,2.38033,0.40368,8c9f813813ffa05c3c975933b7902ff309e61f3243025fe14ceb810c9dbd9703
+humvee4_5,_green,HMMWV M1046 BGM-71 TOW 1994 obr. [Green 2],humvee4,humvee2,4200,qmp_d:towhamve,-0.42438,2.38033,0.40368,8c9f813813ffa05c3c975933b7902ff309e61f3243025fe14ceb810c9dbd9703
+humvee4_5,_camo,HMMWV M1046 BGM-71 TOW 1994 obr. [Camo],humvee4,humvee5,4200,qmp_d:towhamve,-0.42438,2.38033,0.40368,8c9f813813ffa05c3c975933b7902ff309e61f3243025fe14ceb810c9dbd9703
+humvee4_5,_sand,HMMWV M1046 BGM-71 TOW 1994 obr. [Sand],humvee4,humvee1,4200,qmp_d:towhamve,-0.42438,2.38033,0.40368,8c9f813813ffa05c3c975933b7902ff309e61f3243025fe14ceb810c9dbd9703
+humvee4_5,_vsy,HMMWV M1046 BGM-71 TOW 1994 obr. [VSY],humvee4,humvee4,4200,qmp_d:towhamve,-0.42438,2.38033,0.40368,8c9f813813ffa05c3c975933b7902ff309e61f3243025fe14ceb810c9dbd9703
+humvee4_5,_greenz,HMMWV M1046 BGM-71 TOW 1994 obr. [Z],humvee4,humvee3,4200,qmp_d:towhamve,-0.42438,2.38033,0.40368,8c9f813813ffa05c3c975933b7902ff309e61f3243025fe14ceb810c9dbd9703

@@ -1,0 +1,25 @@
+{
+  "binding": "stephengold/jolt-jni@6.1.1",
+  "backend": "stephengold/JoltPhysics@sg260915",
+  "precision": "double",
+  "build": "Release without profiling",
+  "policy": "conservative full-path moving-compound AABB culling, leaves found through the hull's own tree in their original order, one CCD body per job, JVM-attached worker threads, batched body state reads (IvfBodyReads)",
+  "patch": "physics-core/tools/prepare_native_ccd.py, applied to the pinned upstream archives",
+  "comparison_control": "IVF_COMPOUND_CULL=0 disables the culling (both the tree and the per-leaf test) in the same binary",
+  "production_dependency_changed": false,
+  "windows64": {
+    "file": "windows64/joltjni.dll",
+    "sha256": "0309f58ec5797d9943af1d72a45f29f2f36da2bc60701f6850c7bcc72b046246",
+    "built_by": "physics-core/tools/build_native_ccd.ps1, MSVC (Visual Studio 2022 Build Tools), JDK 17, jolt-jni flavor Windows64 (SSE2, cross-platform deterministic)",
+    "bytes": 3674112
+  },
+  "linux64": {
+    "file": "linux64/libjoltjni.so",
+    "sha256": "7d3c60335b1bdf8f85348e0d38a1d9f530373cdddd862ce2b67fb8e6c4735e96",
+    "built_by": "physics-core/tools/build_native_ccd_linux.sh on Ubuntu 22.04.5 (WSL distro ivf-jammy), GCC 11.4.0, JDK 17, jolt-jni flavor Linux64 (x86-64, cross-platform deterministic)",
+    "requires": "GLIBC <= 2.35, GLIBCXX <= 3.4.30: Ubuntu 22.04+, Debian 12+",
+    "bytes": 4674368
+  },
+  "rebuilt_on": "2026-10-24",
+  "patch_sha256": "a48e072b665052eaeb793fd5333da7b20f18b1845bb4af0f628ddf86c106c634"
+}

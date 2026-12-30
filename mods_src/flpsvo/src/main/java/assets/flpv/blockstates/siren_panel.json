@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,active=false": {
+      "model": "flpv:block/siren_panel"
+    },
+    "facing=north,active=true": {
+      "model": "flpv:block/siren_panel_on"
+    },
+    "facing=east,active=false": {
+      "model": "flpv:block/siren_panel",
+      "y": 90
+    },
+    "facing=east,active=true": {
+      "model": "flpv:block/siren_panel_on",
+      "y": 90
+    },
+    "facing=south,active=false": {
+      "model": "flpv:block/siren_panel",
+      "y": 180
+    },
+    "facing=south,active=true": {
+      "model": "flpv:block/siren_panel_on",
+      "y": 180
+    },
+    "facing=west,active=false": {
+      "model": "flpv:block/siren_panel",
+      "y": 270
+    },
+    "facing=west,active=true": {
+      "model": "flpv:block/siren_panel_on",
+      "y": 270
+    }
+  }
+}

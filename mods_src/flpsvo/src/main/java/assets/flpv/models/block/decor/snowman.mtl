@@ -1,0 +1,12 @@
+newmtl snowman
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #snowman
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #snowman
+newmtl lights
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #lights

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "flpv:block/fixed_launcher_side",
+    "top": "flpv:block/fixed_launcher_top",
+    "bottom": "flpv:block/fixed_launcher_bottom"
+  }
+}

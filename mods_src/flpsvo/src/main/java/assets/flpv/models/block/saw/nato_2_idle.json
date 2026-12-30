@@ -1,0 +1,23 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/saw/saw.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "saw": "flpv:block/saw_nato",
+  "particle": "minecraft:block/iron_block"
+ },
+ "visibility": {
+  "p0_m": false,
+  "p0_s": false,
+  "p1_off": false,
+  "p1_on": false,
+  "p1_m": false,
+  "p1_s": false,
+  "p2_on": false
+ }
+}

@@ -1,0 +1,273 @@
+{
+  "bullet": {
+    "types": [
+      "EXPLOSIVE"
+    ]
+  },
+  "rendering": {
+    "particles": [
+      {
+        "type": "generic",
+        "isBright": true,
+        "ignoreCollision": true,
+        "spawningOrientation": "facing",
+        "renderingOrientation": "player",
+        "quantity": 4,
+        "duration": 10,
+        "transparency": 1.0,
+        "scale": 350.0,
+        "toScale": 20.0,
+        "hitboxSize": 0.2,
+        "texture": "mtsofficialpack:textures/bullets/bombflare_translucent.png",
+        "color": "FFFFFF",
+        "pos": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "initialVelocity": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "movementVelocity": [
+          0.0,
+          -0.1,
+          0.0
+        ]
+      },
+      {
+        "type": "generic",
+        "isBright": true,
+        "ignoreCollision": true,
+        "spawningOrientation": "facing",
+        "renderingOrientation": "player",
+        "quantity": 6,
+        "duration": 24,
+        "transparency": 0.95,
+        "toTransparency": 0.001,
+        "scale": 36.0,
+        "toScale": 140.0,
+        "hitboxSize": 0.2,
+        "texture": "qmp_d:textures/particles/fireball3.png",
+        "color": "FFA03C",
+        "pos": [
+          0.0,
+          2.0,
+          0.0
+        ],
+        "initialVelocity": [
+          0.0,
+          4.0,
+          0.0
+        ],
+        "movementVelocity": [
+          0.0,
+          0.05,
+          0.0
+        ],
+        "spreadRandomness": [
+          4.0,
+          6.0,
+          4.0
+        ]
+      },
+      {
+        "type": "generic",
+        "spawningOrientation": "facing",
+        "renderingOrientation": "player",
+        "quantity": 32,
+        "duration": 400,
+        "movementDuration": 60,
+        "transparency": 0.85,
+        "toTransparency": 0.001,
+        "scale": 14.0,
+        "toScale": 48.0,
+        "hitboxSize": 0.2,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png"
+        ],
+        "randomTexture": true,
+        "colorList": [
+          "363432",
+          "43413D",
+          "4D4942",
+          "53504B",
+          "2E2A28",
+          "58544D"
+        ],
+        "randomColor": true,
+        "pos": [
+          0.0,
+          1.5,
+          0.0
+        ],
+        "spreadRandomness": [
+          6.0,
+          16.0,
+          6.0
+        ],
+        "initialVelocity": [
+          0.0,
+          8.0,
+          0.0
+        ],
+        "movementVelocity": [
+          0.0,
+          0.05,
+          0.0
+        ]
+      },
+      {
+        "type": "generic",
+        "spawningOrientation": "facing",
+        "renderingOrientation": "player",
+        "quantity": 24,
+        "duration": 420,
+        "movementDuration": 80,
+        "transparency": 0.85,
+        "toTransparency": 0.001,
+        "scale": 24.0,
+        "toScale": 68.0,
+        "hitboxSize": 0.2,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/smokecluster0_translucent.png",
+          "mtsofficialpack:textures/bullets/smokecluster1_translucent.png",
+          "mtsofficialpack:textures/bullets/smokecluster2_translucent.png",
+          "mtsofficialpack:textures/bullets/smokecluster3_translucent.png",
+          "mtsofficialpack:textures/bullets/smokecluster4_translucent.png"
+        ],
+        "randomTexture": true,
+        "colorList": [
+          "363432",
+          "43413D",
+          "4D4942",
+          "53504B",
+          "2E2A28",
+          "58544D"
+        ],
+        "randomColor": true,
+        "pos": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "spreadRandomness": [
+          16.0,
+          5.0,
+          16.0
+        ],
+        "initialVelocity": [
+          0.0,
+          6.0,
+          0.0
+        ],
+        "movementVelocity": [
+          0.03,
+          0.015,
+          0.03
+        ]
+      },
+      {
+        "type": "generic",
+        "spawningOrientation": "facing",
+        "renderingOrientation": "player",
+        "quantity": 18,
+        "duration": 240,
+        "transparency": 0.7,
+        "toTransparency": 0.001,
+        "scale": 16.0,
+        "toScale": 40.0,
+        "hitboxSize": 0.2,
+        "textureList": [
+          "mtsofficialpack:textures/bullets/smokecluster0_translucent.png",
+          "mtsofficialpack:textures/bullets/smokecluster1_translucent.png",
+          "mtsofficialpack:textures/bullets/smokecluster2_translucent.png",
+          "mtsofficialpack:textures/bullets/smokecluster3_translucent.png"
+        ],
+        "randomTexture": true,
+        "colorList": [
+          "4E4C49",
+          "3A3733",
+          "43413D",
+          "4D4942"
+        ],
+        "randomColor": true,
+        "pos": [
+          0.0,
+          0.8,
+          0.0
+        ],
+        "spreadRandomness": [
+          26.0,
+          1.0,
+          26.0
+        ],
+        "initialVelocity": [
+          0.0,
+          0.5,
+          0.0
+        ],
+        "movementVelocity": [
+          0.04,
+          0.001,
+          0.04
+        ]
+      },
+      {
+        "type": "generic",
+        "spawningOrientation": "facing",
+        "renderingOrientation": "player",
+        "quantity": 22,
+        "duration": 380,
+        "transparency": 0.75,
+        "toTransparency": 0.001,
+        "scale": 12.0,
+        "toScale": 28.0,
+        "hitboxSize": 0.2,
+        "textureList": [
+          "mts:textures/particles/dirt_0.png",
+          "mts:textures/particles/dirt_1.png",
+          "mts:textures/particles/dirt_2.png",
+          "mts:textures/particles/dirt_3.png"
+        ],
+        "randomTexture": true,
+        "colorList": [
+          "3B2A1E",
+          "4A3728",
+          "5C4432",
+          "302118"
+        ],
+        "randomColor": true,
+        "pos": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "spreadRandomness": [
+          5.0,
+          14.0,
+          5.0
+        ],
+        "initialVelocity": [
+          0.0,
+          12.0,
+          0.0
+        ],
+        "movementVelocity": [
+          0.0,
+          -0.02,
+          0.0
+        ]
+      }
+    ]
+  }
+}

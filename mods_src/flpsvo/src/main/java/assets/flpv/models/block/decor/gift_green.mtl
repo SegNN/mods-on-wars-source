@@ -1,0 +1,12 @@
+newmtl gift_green
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #gift_green
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #gift_green
+newmtl lights
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #lights

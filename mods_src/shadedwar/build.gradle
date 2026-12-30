@@ -1,0 +1,49 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+
+version = '3.0.0-FP.737+forge-1.20.1'
+group = 'com.fullfud.fullfud'
+
+layout.buildDirectory.set(file('E:/fpmc-build/shadedwar'))
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    compileOnly files(
+            'E:/fpmc-libs/[DEF]Immersive Vehicles-1.20.1-24.0.0.jar',
+            'E:/fpmc-libs/[LIB]geckolib-forge-1.20.1-4.8.3.jar',
+            'E:/fpmc-libs/lattice-3.0.1.jar',
+            'E:/fpmc-libs/mixin-0.8.5.jar',
+            'E:/fpmc-libs/mixinextras-core-0.3.5.jar'
+    )
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes([
+                'Specification-Title'   : 'shadedwar',
+                'Specification-Vendor'  : 'fullfud',
+                'Specification-Version' : '3.0.0-FP.737+forge-1.20.1',
+                'Implementation-Title'  : 'Shadedwar',
+                'Implementation-Version': '3.0.0-FP.737+forge-1.20.1',
+                'Implementation-Vendor' : 'fullfud',
+                'MixinConfigs'          : 'mixins.fullfud.json'
+        ])
+    }
+    from(zipTree('C:/Users/windows/Desktop/fpmc/decrypted/shadedwar-3.0.0-FP.737+forge-1.20.1.jar')) {
+        exclude '**/*.class', 'META-INF/MANIFEST.MF', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+    }
+    finalizedBy 'reobfJar'
+}

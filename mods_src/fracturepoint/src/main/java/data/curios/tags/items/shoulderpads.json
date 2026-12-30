@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "fracturepoint:ru_shoulderpads",
+    "fracturepoint:nato_shoulderpads",
+    "fracturepoint:nato_shoulderpads_woodland",
+    "fracturepoint:beta7_shoulderpads",
+    "fracturepoint:beta7_shoulderpads_slate",
+    "fracturepoint:beta7_shoulderpads_ash",
+    "fracturepoint:insurgency_commander_shoulderpads",
+    "fracturepoint:sso_shoulderpads",
+  ]
+}

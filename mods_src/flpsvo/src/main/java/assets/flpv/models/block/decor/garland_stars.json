@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/decor/garland_stars.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "garland_stars": "flpv:block/decor/garland_stars",
+  "particle": "flpv:block/decor/garland_stars",
+  "lights": "flpv:block/decor/frost"
+ }
+}

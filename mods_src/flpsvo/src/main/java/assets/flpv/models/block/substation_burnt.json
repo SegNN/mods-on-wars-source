@@ -1,0 +1,11 @@
+{
+  "parent": "flpv:block/substation",
+  "textures": {
+    "side": "flpv:block/substation_side_burnt",
+    "front": "flpv:block/substation_front_burnt",
+    "top": "flpv:block/substation_top_burnt",
+    "fins": "flpv:block/substation_fins_burnt",
+    "insulator": "flpv:block/substation_insulator_burnt",
+    "particle": "flpv:block/substation_side_burnt"
+  }
+}

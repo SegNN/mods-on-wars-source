@@ -1,0 +1,97 @@
+{
+  "archive_sha256": "8066fe03b2e357d6f697b01e06684a892e1954011404ac19d372cd706013cdb4",
+  "assets": {
+    "assets/ivf/sounds/abrams/cannon.ogg": {
+      "sha256": "121af98d02686384aae3297e7450b9e86f6c4d134cd923f590f3b72774623582",
+      "source": "assets/qmp_d/sounds/abrams_120mm.ogg"
+    },
+    "assets/ivf/sounds/abrams/idle.ogg": {
+      "sha256": "cd31acb0a02b6004ef4f8b16892507debbac8ed4b022a362f2cad90c5c0335a6",
+      "source": "assets/qmp_d/sounds/engines/abrams/EXT/Idle/abrams_engine_ext_idle_01.ogg"
+    },
+    "assets/ivf/sounds/bradley/cannon.ogg": {
+      "sha256": "1a26a284e4b87171f0356d77eb7a4d05a950486b125e39728b0864b2c5bd6f15",
+      "source": "assets/qmp_d/sounds/bushmasterII_shot.ogg"
+    },
+    "assets/ivf/sounds/bradley/idle.ogg": {
+      "sha256": "25bae48129d24ba75c4a5833b5c958f39c128fb9f29e70d0940468a3180fa4b4",
+      "source": "assets/qmp_d/sounds/bradley/Bradley_IDLE_EXT.ogg"
+    },
+    "assets/ivf/sounds/bradley/start.ogg": {
+      "sha256": "848a896c1c858d0d22b5e77fd9539d1932214a29e67392756ed3aa4d15b90d5f",
+      "source": "assets/qmp_d/sounds/bradley/Bradley_START_EXT.ogg"
+    },
+    "assets/ivf/sounds/bradley/stop.ogg": {
+      "sha256": "6c2372ce47fee1952a0be5d182a6709b537763f8b6136b99561a59f485604b42",
+      "source": "assets/qmp_d/sounds/bradley/Bradley_shut_EXT.ogg"
+    },
+    "assets/ivf/sounds/leopard/idle.ogg": {
+      "note": "stereo mixed to mono (ffmpeg pan, libvorbis q6)",
+      "sha256": "bf74f9ef8c49ffe8688f4eda504ee0fc1489e3a430883ef89f8b49cdcbfbc523",
+      "source": "assets/qmp_d/sounds/t72/Leopard_engine_idle_EXT_01.ogg"
+    },
+    "assets/ivf/sounds/leopard/start.ogg": {
+      "note": "stereo mixed to mono (ffmpeg pan, libvorbis q6)",
+      "sha256": "e51dc54b3924bf6af17ce57b3c414690918c0a7df400da5772c59c38711a87ae",
+      "source": "assets/qmp_d/sounds/t72/Leopard_engine_start_EXT_01.ogg"
+    },
+    "assets/ivf/sounds/leopard/stop.ogg": {
+      "note": "stereo mixed to mono (ffmpeg pan, libvorbis q6)",
+      "sha256": "6f48de3dcfb291bdf4efe407a8f769f36ea83db8d90a404f69eef86e2ce7f7b1",
+      "source": "assets/qmp_d/sounds/t72/Leopard_engine_stop_EXT_01.ogg"
+    },
+    "assets/ivf/sounds/t72/cannon.ogg": {
+      "sha256": "f59a7c14eed94518dace3ef5c432ab552c661e4ef42f3a16806a769998557098",
+      "source": "assets/qmp_d/sounds/2a46_01.ogg"
+    },
+    "assets/ivf/sounds/t72/idle.ogg": {
+      "sha256": "bfb382a945ffc72dbbcf86866b6930d3bf8380bceae46357d84249fdd0172d5c",
+      "source": "assets/qmp_d/sounds/t72/t72_engine_idle_ext_01.ogg"
+    },
+    "assets/ivf/sounds/t72/start.ogg": {
+      "sha256": "9551fb3ed270a536891c4fcc677e0fe788f84b3f8a813e460e29f17627ba4662",
+      "source": "assets/qmp_d/sounds/t72/t72_engine_start_ext_01.ogg"
+    },
+    "assets/ivf/sounds/t72/stop.ogg": {
+      "sha256": "90d11ba76ce387c32e368548e5099825f38f4a82a118d6124152d8e7042ec966",
+      "source": "assets/qmp_d/sounds/t72/t72_engine_stop_ext_01.ogg"
+    },
+    "assets/ivf/textures/item/bmd4m.png": {
+      "rendered": "tools/icon_tracked.py, a front view of the model's own meshes and paint"
+    },
+    "assets/ivf/textures/item/bmp2d.png": {
+      "rendered": "tools/icon_tracked.py, a front view of the model's own meshes and paint"
+    },
+    "assets/ivf/textures/item/bmp2m.png": {
+      "rendered": "tools/icon_tracked.py, a front view of the model's own meshes and paint"
+    },
+    "assets/ivf/textures/item/leopard2a6.png": {
+      "rendered": "tools/icon_tracked.py, a front view of the model's own meshes and paint"
+    },
+    "assets/ivf/textures/item/t64b.png": {
+      "rendered": "tools/icon_tracked.py, a front view of the model's own meshes and paint"
+    },
+    "assets/ivf/textures/item/t64bm2.png": {
+      "rendered": "tools/icon_tracked.py, a front view of the model's own meshes and paint"
+    },
+    "assets/ivf/textures/item/t64bv.png": {
+      "rendered": "tools/icon_tracked.py, a front view of the model's own meshes and paint"
+    },
+    "assets/ivf/textures/item/t72a.png": {
+      "rendered": "tools/icon_tracked.py, a front view of the model's own meshes and paint"
+    },
+    "assets/ivf/textures/item/t72av.png": {
+      "rendered": "tools/icon_tracked.py, a front view of the model's own meshes and paint"
+    },
+    "assets/ivf/textures/item/t84oplot.png": {
+      "rendered": "tools/icon_tracked.py, a front view of the model's own meshes and paint"
+    },
+    "assets/ivf/textures/item/tos1a.png": {
+      "rendered": "tools/icon_qmp.py, a front view of our own model (docs/design/models/tos1)"
+    },
+    "assets/ivf/textures/qmp/t72/t72g.png": {
+      "sha256": "0ac324a68429fbf0c045a5a526962f136d44a2f80ce84192e31c5cb6b794ca47",
+      "source": "assets/qmp_s/textures/vehicles/t72g.png"
+    }
+  }
+}

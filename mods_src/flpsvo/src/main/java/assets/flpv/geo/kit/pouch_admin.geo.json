@@ -1,0 +1,290 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.flpv_kit_pouch_admin",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 3.5,
+    "visible_bounds_offset": [
+     0,
+     1.25,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "bipedHead",
+     "pivot": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "name": "armorHead",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "parent": "bipedHead"
+    },
+    {
+     "name": "bipedBody",
+     "pivot": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "name": "armorBody",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "parent": "bipedBody"
+    },
+    {
+     "name": "bipedRightArm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ]
+    },
+    {
+     "name": "armorRightArm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "parent": "bipedRightArm"
+    },
+    {
+     "name": "bipedLeftArm",
+     "pivot": [
+      5,
+      22,
+      0
+     ]
+    },
+    {
+     "name": "armorLeftArm",
+     "pivot": [
+      5,
+      22,
+      0
+     ],
+     "parent": "bipedLeftArm"
+    },
+    {
+     "name": "bipedRightLeg",
+     "pivot": [
+      -2,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "armorRightLeg",
+     "pivot": [
+      -2,
+      12,
+      0
+     ],
+     "parent": "bipedRightLeg"
+    },
+    {
+     "name": "armorRightBoot",
+     "pivot": [
+      -2,
+      12,
+      0
+     ],
+     "parent": "bipedRightLeg"
+    },
+    {
+     "name": "bipedLeftLeg",
+     "pivot": [
+      2,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "armorLeftLeg",
+     "pivot": [
+      2,
+      12,
+      0
+     ],
+     "parent": "bipedLeftLeg"
+    },
+    {
+     "name": "armorLeftBoot",
+     "pivot": [
+      2,
+      12,
+      0
+     ],
+     "parent": "bipedLeftLeg"
+    },
+    {
+     "name": "kit_piece",
+     "parent": "armorBody",
+     "pivot": [
+      0.0,
+      18.3,
+      -3.0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -3.5,
+        14.5,
+        -4.2
+       ],
+       "size": [
+        7.0,
+        3.8,
+        1.2
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          97.0,
+          9.0
+         ],
+         "uv_size": [
+          7.0,
+          4.0
+         ]
+        },
+        "south": {
+         "uv": [
+          105.0,
+          9.0
+         ],
+         "uv_size": [
+          7.0,
+          4.0
+         ]
+        },
+        "east": {
+         "uv": [
+          118.0,
+          9.0
+         ],
+         "uv_size": [
+          1.0,
+          4.0
+         ]
+        },
+        "west": {
+         "uv": [
+          120.0,
+          9.0
+         ],
+         "uv_size": [
+          1.0,
+          4.0
+         ]
+        },
+        "up": {
+         "uv": [
+          37.0,
+          38.5
+         ],
+         "uv_size": [
+          7.0,
+          1.0
+         ]
+        },
+        "down": {
+         "uv": [
+          45.0,
+          38.5
+         ],
+         "uv_size": [
+          7.0,
+          1.0
+         ]
+        }
+       }
+      },
+      {
+       "origin": [
+        -3.1,
+        14.6,
+        -4.5
+       ],
+       "size": [
+        6.2,
+        1.9,
+        0.3
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          18.5,
+          27.5
+         ],
+         "uv_size": [
+          6.0,
+          2.0
+         ]
+        },
+        "east": {
+         "uv": [
+          13.5,
+          30.5
+         ],
+         "uv_size": [
+          0.5,
+          2.0
+         ]
+        },
+        "west": {
+         "uv": [
+          15.0,
+          30.5
+         ],
+         "uv_size": [
+          0.5,
+          2.0
+         ]
+        },
+        "up": {
+         "uv": [
+          0.5,
+          46.5
+         ],
+         "uv_size": [
+          6.0,
+          0.5
+         ]
+        },
+        "down": {
+         "uv": [
+          7.5,
+          46.5
+         ],
+         "uv_size": [
+          6.0,
+          0.5
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

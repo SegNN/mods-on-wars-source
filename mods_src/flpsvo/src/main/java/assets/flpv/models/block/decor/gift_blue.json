@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/decor/gift_blue.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "gift_blue": "flpv:block/decor/gift_blue",
+  "particle": "flpv:block/decor/gift_blue",
+  "lights": "flpv:block/decor/lights"
+ }
+}

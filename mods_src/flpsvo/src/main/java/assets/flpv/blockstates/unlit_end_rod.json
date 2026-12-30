@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "flpv:block/unlit_end_rod",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "flpv:block/unlit_end_rod",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "flpv:block/unlit_end_rod",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "flpv:block/unlit_end_rod",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "flpv:block/unlit_end_rod"
+    },
+    "facing=west": {
+      "model": "flpv:block/unlit_end_rod",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,17 @@
+source_archive_sha256,8066fe03b2e357d6f697b01e06684a892e1954011404ac19d372cd706013cdb4
+entry,target,sha256
+assets/qmp_d/textures/item/parts/bmd_kustar.png,minecraft-forge: assets/ivf/textures/item/kit_kustar.png,9451605655e7e2942e84fa0e41e1fa6cf1b379db522aef35ced900464a0fde78
+assets/qmp_d/textures/item/parts/yashik.png,minecraft-forge: assets/ivf/textures/item/kit_box.png,001c51304925e099936327c614d3417a8f1c163f13e3d8870c37aa22a506284f
+assets/qmp_d/textures/item/parts/bmd_armor.png,minecraft-forge: assets/ivf/textures/item/kit_slat.png,d56ebb75bdabafd19285810cd07dbca5fc532e463db8897b9a9f3f52174719a2
+assets/qmp_d/textures/item/parts/mangal.png,minecraft-forge: assets/ivf/textures/item/kit_mangal.png,67ce09d8ee0868543c4d86e846449399b1e945ba87f7aa7a86989cd745e78a5f
+assets/qmp_d/textures/item/parts/mask_set.png,minecraft-forge: assets/ivf/textures/item/kit_net.png,725f667baaca7b2c710ea5aa9728a2bc54793aff31ec1fd949e4d34968ccd997
+assets/qmp_d/textures/item/parts/brevno.png,minecraft-forge: assets/ivf/textures/item/kit_logs.png,649b94bc249a82ae0357061b30f7f2f2bb8730fc891c05d64ab0b4cc57f4a62c
+assets/qmp_d/textures/item/parts/mangal.png,minecraft-forge: assets/ivf/textures/item/kit_cage_box.png,67ce09d8ee0868543c4d86e846449399b1e945ba87f7aa7a86989cd745e78a5f
+assets/qmp_d/textures/item/parts/mangal.png,minecraft-forge: assets/ivf/textures/item/kit_cage_roof.png,67ce09d8ee0868543c4d86e846449399b1e945ba87f7aa7a86989cd745e78a5f
+assets/qmp_d/textures/item/parts/trubko.png,minecraft-forge: assets/ivf/textures/item/kit_snorkel.png,35c7a3c8c406510f518365373b1be1b05785bb61b2d3b47c8aa8ecd5f33a4910
+assets/qmp_d/textures/item/parts/zatichko.png,minecraft-forge: assets/ivf/textures/item/kit_muzzle_cover.png,dfb05d03b9d2fd7e23fde79e110de6b378b23ada147436ca2a7261ac74b94104
+assets/qmp_d/textures/item/parts/tent.png,minecraft-forge: assets/ivf/textures/item/kit_tent.png,c895eea0c3bacb6640467694fd414a19c60f43b3779de0c241d6c357cbfd2f0c
+assets/qmp_d/objmodels/parts/mangal2.obj,physics-tracks: assets/ivf/objmodels/qmp/kits/mangal2.obj,88ba66b343e219d5e95662423dcdeffca678e6fd897232ae32bc0ed74649346d
+assets/qmp_d/objmodels/parts/mangal3.obj,physics-tracks: assets/ivf/objmodels/qmp/kits/mangal3.obj,a32dc0c7963cb44c445ee582f842266fda448576f300e6a73494855e66a0fe0f
+assets/qmp_d/textures/parts/t64_1.png,physics-tracks: assets/ivf/textures/qmp/kits/t64_1.png,3444cd206110e1c953ac8f2086394dcbb856939c1ca2d87560754715e67a0eaf
+assets/qmp_d/textures/parts/t84_oplot.png,physics-tracks: assets/ivf/textures/qmp/kits/t84_oplot.png,0e04a66f9b134c784ad9d49ff3fac044be373d7709e6dda95c10db6e044dfd57

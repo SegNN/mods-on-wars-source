@@ -1,0 +1,11 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "kpk:minecraft_ten_two.ttf",
+      "size": 16.0,
+      "oversample": 8.0,
+      "shift": [0.0, 0.0]
+    }
+  ]
+}

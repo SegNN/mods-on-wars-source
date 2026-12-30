@@ -1,0 +1,12 @@
+newmtl swag_mid1
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #swag_mid1
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #swag_mid1
+newmtl lights
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #lights

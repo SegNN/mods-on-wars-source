@@ -1,0 +1,64 @@
+{
+  "jars": [
+    {
+      "identifier": {
+        "group": "com.alrex",
+        "artifact": "parcool"
+      },
+      "version": {
+        "range": "[4.0.1.4,)",
+        "artifactVersion": "4.0.1.4"
+      },
+      "path": "META-INF/jarjar/parcool-1.20.1-4.0.1.4.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "io.github.kosmx",
+        "artifact": "emotecraft"
+      },
+      "version": {
+        "range": "[2.2.7,)",
+        "artifactVersion": "2.2.7"
+      },
+      "path": "META-INF/jarjar/emotecraft-for-MC1.20.1-2.2.7-a.build.49-forge.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "dev.kosmx.player-anim",
+        "artifact": "player-animation-lib-forge"
+      },
+      "version": {
+        "range": "[1.0.2,)",
+        "artifactVersion": "1.0.2"
+      },
+      "path": "META-INF/jarjar/player-animation-lib-forge-1.0.2-rc1_1.20.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "com.locknar",
+        "artifact": "locknar_doorkick"
+      },
+      "version": {
+        "range": "[1.2.12,)",
+        "artifactVersion": "1.2.12"
+      },
+      "path": "META-INF/jarjar/locknar_doorkick-1.2.12.jar",
+      "isObfuscated": false
+    },
+    {
+      "identifier": {
+        "group": "com.senko",
+        "artifact": "senkosgunfirelight"
+      },
+      "version": {
+        "range": "[0.2.7,)",
+        "artifactVersion": "0.2.7"
+      },
+      "path": "META-INF/jarjar/senkosgunfirelight-0.2.7.jar",
+      "isObfuscated": false
+    }
+  ]
+}

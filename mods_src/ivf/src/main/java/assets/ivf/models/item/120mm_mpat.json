@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ivf:item/ammo/120mm_mpat"
+  }
+}

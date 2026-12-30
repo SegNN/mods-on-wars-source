@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "down": "flpv:block/speaker",
+    "east": "flpv:block/speaker_side",
+    "north": "flpv:block/speaker_side",
+    "particle": "flpv:block/speaker_side",
+    "south": "flpv:block/speaker_side",
+    "up": "flpv:block/speaker",
+    "west": "flpv:block/speaker_side"
+  }
+}

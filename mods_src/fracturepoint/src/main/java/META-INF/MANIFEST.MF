@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Specification-Title: fracturepoint
+Specification-Vendor: Raiiiden
+Specification-Version: 1
+Implementation-Title: frontline-armor
+Implementation-Version: 1.20.1-2.3.9-beta-hotfix1
+Implementation-Vendor: Raiiiden
+Implementation-Timestamp: 2026-08-12T17:16:40+0200
+MixinConfigs: fracturepoint.mixins.json
+

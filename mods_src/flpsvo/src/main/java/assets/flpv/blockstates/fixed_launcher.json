@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "triggered=false": {
+      "model": "flpv:block/fixed_launcher"
+    },
+    "triggered=true": {
+      "model": "flpv:block/fixed_launcher"
+    }
+  }
+}

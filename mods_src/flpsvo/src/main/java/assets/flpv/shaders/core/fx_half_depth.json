@@ -1,0 +1,13 @@
+{
+    "vertex": "flpv:fx_depth",
+    "fragment": "flpv:fx_half_depth",
+    "samplers": [
+        {
+            "name": "Sampler1"
+        }
+    ],
+    "uniforms": [],
+    "attributes": [
+        "Position"
+    ]
+}

@@ -1,0 +1,90 @@
+{
+ "parent": "flpv:block/decor/wreath",
+ "display": {
+  "gui": {
+   "rotation": [
+    20,
+    205,
+    0
+   ],
+   "translation": [
+    0.97,
+    -1.03,
+    1.69
+   ],
+   "scale": [
+    0.566,
+    0.566,
+    0.566
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0.07,
+    -0.42,
+    2.35
+   ],
+   "scale": [
+    0.615,
+    0.615,
+    0.615
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.03,
+    2.29,
+    -1.18
+   ],
+   "scale": [
+    0.307,
+    0.307,
+    0.307
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    70,
+    45,
+    0
+   ],
+   "translation": [
+    -0.87,
+    1.69,
+    -0.48
+   ],
+   "scale": [
+    0.311,
+    0.311,
+    0.311
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    200,
+    0
+   ],
+   "translation": [
+    0.54,
+    1.24,
+    1.37
+   ],
+   "scale": [
+    0.385,
+    0.385,
+    0.385
+   ]
+  }
+ }
+}

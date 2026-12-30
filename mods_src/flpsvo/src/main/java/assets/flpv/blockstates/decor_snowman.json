@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "flpv:block/decor/snowman"
+  },
+  "facing=east": {
+   "model": "flpv:block/decor/snowman",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "flpv:block/decor/snowman",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "flpv:block/decor/snowman",
+   "y": 270
+  }
+ }
+}

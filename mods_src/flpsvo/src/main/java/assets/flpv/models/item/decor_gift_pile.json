@@ -1,0 +1,90 @@
+{
+ "parent": "flpv:block/decor/gift_pile",
+ "display": {
+  "gui": {
+   "rotation": [
+    20,
+    205,
+    0
+   ],
+   "translation": [
+    -0.1,
+    0.21,
+    -0.37
+   ],
+   "scale": [
+    0.636,
+    0.636,
+    0.636
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0.1,
+    0.08,
+    -0.51
+   ],
+   "scale": [
+    0.763,
+    0.763,
+    0.763
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.05,
+    2.54,
+    0.26
+   ],
+   "scale": [
+    0.381,
+    0.381,
+    0.381
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    70,
+    45,
+    0
+   ],
+   "translation": [
+    0.11,
+    0.85,
+    0.09
+   ],
+   "scale": [
+    0.293,
+    0.293,
+    0.293
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    200,
+    0
+   ],
+   "translation": [
+    -0.04,
+    1.54,
+    -0.26
+   ],
+   "scale": [
+    0.389,
+    0.389,
+    0.389
+   ]
+  }
+ }
+}

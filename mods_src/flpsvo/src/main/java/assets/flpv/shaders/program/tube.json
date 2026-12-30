@@ -1,0 +1,20 @@
+{
+    "blend": { "func": "add", "srcrgb": "one", "dstrgb": "zero" },
+    "vertex": "flpv:tube",
+    "fragment": "flpv:tube",
+    "attributes": [ "Position" ],
+    "samplers": [
+        { "name": "DiffuseSampler" },
+        { "name": "SoftSampler" },
+        { "name": "HeatSampler" }
+    ],
+    "uniforms": [
+        { "name": "InSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "OutSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+        { "name": "Time", "type": "float", "count": 1, "values": [ 0.0 ] },
+        { "name": "Dark", "type": "float", "count": 3, "values": [ 0.004, 0.016, 0.006 ] },
+        { "name": "Mid", "type": "float", "count": 3, "values": [ 0.03, 0.30, 0.08 ] },
+        { "name": "Light", "type": "float", "count": 3, "values": [ 0.25, 0.78, 0.28 ] },
+        { "name": "Peak", "type": "float", "count": 3, "values": [ 0.80, 1.0, 0.72 ] }
+    ]
+}

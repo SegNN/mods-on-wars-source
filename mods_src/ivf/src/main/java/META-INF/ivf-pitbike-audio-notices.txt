@@ -1,0 +1,2 @@
+Pit bike engine, start and stop sounds (round 36) are derived from the single-cylinder ATV/quad recordings of the MTS Official Pack (enginequad_*, engine_atv_*)
+that the owner of this private server already runs in his modpack: cut, mixed to mono, looped and levelled by tools/make_pitbike_audio.py. See ivf-pitbike-audio.csv.

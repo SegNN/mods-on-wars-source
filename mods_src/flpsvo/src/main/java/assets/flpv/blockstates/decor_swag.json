@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "facing=north,part=one": {
+   "model": "flpv:block/decor/swag_one"
+  },
+  "facing=north,part=minus": {
+   "model": "flpv:block/decor/swag_minus"
+  },
+  "facing=north,part=plus": {
+   "model": "flpv:block/decor/swag_plus"
+  },
+  "facing=north,part=mid,hang=0": {
+   "model": "flpv:block/decor/swag_mid0"
+  },
+  "facing=north,part=mid,hang=1": {
+   "model": "flpv:block/decor/swag_mid1"
+  },
+  "facing=north,part=mid,hang=2": {
+   "model": "flpv:block/decor/swag_mid2"
+  },
+  "facing=east,part=one": {
+   "model": "flpv:block/decor/swag_one",
+   "y": 90
+  },
+  "facing=east,part=minus": {
+   "model": "flpv:block/decor/swag_minus",
+   "y": 90
+  },
+  "facing=east,part=plus": {
+   "model": "flpv:block/decor/swag_plus",
+   "y": 90
+  },
+  "facing=east,part=mid,hang=0": {
+   "model": "flpv:block/decor/swag_mid0",
+   "y": 90
+  },
+  "facing=east,part=mid,hang=1": {
+   "model": "flpv:block/decor/swag_mid1",
+   "y": 90
+  },
+  "facing=east,part=mid,hang=2": {
+   "model": "flpv:block/decor/swag_mid2",
+   "y": 90
+  },
+  "facing=south,part=one": {
+   "model": "flpv:block/decor/swag_one",
+   "y": 180
+  },
+  "facing=south,part=minus": {
+   "model": "flpv:block/decor/swag_minus",
+   "y": 180
+  },
+  "facing=south,part=plus": {
+   "model": "flpv:block/decor/swag_plus",
+   "y": 180
+  },
+  "facing=south,part=mid,hang=0": {
+   "model": "flpv:block/decor/swag_mid0",
+   "y": 180
+  },
+  "facing=south,part=mid,hang=1": {
+   "model": "flpv:block/decor/swag_mid1",
+   "y": 180
+  },
+  "facing=south,part=mid,hang=2": {
+   "model": "flpv:block/decor/swag_mid2",
+   "y": 180
+  },
+  "facing=west,part=one": {
+   "model": "flpv:block/decor/swag_one",
+   "y": 270
+  },
+  "facing=west,part=minus": {
+   "model": "flpv:block/decor/swag_minus",
+   "y": 270
+  },
+  "facing=west,part=plus": {
+   "model": "flpv:block/decor/swag_plus",
+   "y": 270
+  },
+  "facing=west,part=mid,hang=0": {
+   "model": "flpv:block/decor/swag_mid0",
+   "y": 270
+  },
+  "facing=west,part=mid,hang=1": {
+   "model": "flpv:block/decor/swag_mid1",
+   "y": 270
+  },
+  "facing=west,part=mid,hang=2": {
+   "model": "flpv:block/decor/swag_mid2",
+   "y": 270
+  }
+ }
+}

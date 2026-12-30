@@ -1,0 +1,29 @@
+{
+    "blend": {
+        "func": "add",
+        "srcrgb": "one",
+        "dstrgb": "zero"
+    },
+    "vertex": "flpv_color_grading",
+    "fragment": "flpv_color_grading",
+    "attributes": [
+        "Position"
+    ],
+    "samplers": [
+        { "name": "DiffuseSampler" }
+    ],
+    "uniforms": [
+        { "name": "ProjMat",          "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "InSize",           "type": "float",     "count": 2,  "values": [ 1.0, 1.0 ] },
+        { "name": "OutSize",          "type": "float",     "count": 2,  "values": [ 1.0, 1.0 ] },
+        { "name": "Saturation",       "type": "float",     "count": 1,  "values": [ 0.86 ] },
+        { "name": "Contrast",         "type": "float",     "count": 1,  "values": [ 1.08 ] },
+        { "name": "Brightness",       "type": "float",     "count": 1,  "values": [ 0.00 ] },
+        { "name": "ShadowTint",       "type": "float",     "count": 3,  "values": [ 0.94, 0.97, 1.05 ] },
+        { "name": "HighlightTint",    "type": "float",     "count": 3,  "values": [ 1.02, 1.01, 0.98 ] },
+        { "name": "VignetteStrength", "type": "float",     "count": 1,  "values": [ 0.30 ] },
+        { "name": "OliveShift",       "type": "float",     "count": 1,  "values": [ 0.28 ] },
+        { "name": "SkyDesat",         "type": "float",     "count": 1,  "values": [ 0.22 ] },
+        { "name": "GrainStrength",    "type": "float",     "count": 1,  "values": [ 0.004 ] }
+    ]
+}

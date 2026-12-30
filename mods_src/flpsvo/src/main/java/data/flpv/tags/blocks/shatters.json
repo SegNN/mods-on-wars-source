@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#forge:glass",
+    "#forge:glass_panes",
+    {
+      "id": "#minecraft:impermeable",
+      "required": false
+    }
+  ]
+}

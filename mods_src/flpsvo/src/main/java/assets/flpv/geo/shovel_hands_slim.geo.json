@@ -1,0 +1,46 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.flpv.shovel_hands_slim",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 2.5,
+        "visible_bounds_offset": [0, 0.75, 0]
+      },
+      "bones": [
+        {
+          "name": "group",
+          "pivot": [0.74863, 4.07403, 2.82853]
+        },
+        {
+          "name": "Waist",
+          "parent": "group",
+          "pivot": [0, -1, 7]
+        },
+        {
+          "name": "Right Arm",
+          "parent": "Waist",
+          "pivot": [-5.11004, 1.40745, 6.52685],
+          "rotation": [-110.8181, 9.74734, 63.38357],
+          "cubes": [
+            {"origin": [-6.61004, -4.59255, 4.52685], "size": [3, 12, 4], "uv": [40, 16]},
+            {"origin": [-6.61004, -4.59255, 4.52685], "size": [3, 12, 4], "inflate": 0.25, "uv": [40, 32]}
+          ]
+        },
+        {
+          "name": "Left Arm",
+          "parent": "Waist",
+          "pivot": [1.6309, 4.14386, 4.63817],
+          "rotation": [-88.6176, 31.37238, 49.91981],
+          "cubes": [
+            {"origin": [0.1309, -1.85614, 2.63817], "size": [3, 12, 4], "uv": [32, 48]},
+            {"origin": [0.1309, -1.85614, 2.63817], "size": [3, 12, 4], "inflate": 0.25, "uv": [48, 48]}
+          ]
+        }
+      ]
+    }
+  ]
+}

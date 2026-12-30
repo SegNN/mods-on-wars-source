@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "fracturepoint:plate_carrier_sso_chestplate",
+      "required": false
+    },
+    {
+      "id": "flpv:kit_vest_carrier",
+      "required": false
+    },
+    {
+      "id": "fracturepoint:frontline_nato_armor_2_chestplate_maskalat",
+      "required": false
+    },
+    {
+      "id": "fracturepoint:frontline_russian_armor_2_chestplate_maskalat",
+      "required": false
+    }
+  ]
+}

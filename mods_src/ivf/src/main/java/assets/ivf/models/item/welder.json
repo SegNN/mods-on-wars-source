@@ -1,0 +1,498 @@
+{
+ "credit": "The owner's welder model (svarka.geo.json), converted for IVF; the 12.5 and -15 degree tilts rounded to the 22.5 degree steps item models allow",
+ "texture_size": [
+  16,
+  16
+ ],
+ "textures": {
+  "0": "ivf:item/welder",
+  "particle": "ivf:item/welder"
+ },
+ "elements": [
+  {
+   "from": [
+    8,
+    11,
+    7
+   ],
+   "to": [
+    9,
+    14,
+    8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      10,
+      11,
+      11,
+      14
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      11,
+      11,
+      12,
+      14
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      12,
+      0,
+      13,
+      3
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      12,
+      3,
+      13,
+      6
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      14,
+      1,
+      13,
+      0
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      14,
+      2,
+      13,
+      1
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    0,
+    6
+   ],
+   "to": [
+    10,
+    11,
+    9
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      3,
+      11
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      3,
+      0,
+      6,
+      11
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      6,
+      0,
+      9,
+      11
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      9,
+      0,
+      12,
+      11
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      3,
+      14,
+      0,
+      11
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      6,
+      14,
+      3,
+      11
+     ],
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "from": [
+    7.79541,
+    13.86808,
+    7.025
+   ],
+   "to": [
+    8.79541,
+    15.86808,
+    7.975
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12,
+      6,
+      13,
+      8
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      12,
+      8,
+      13,
+      10
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      12,
+      10,
+      13,
+      12
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      12,
+      12,
+      13,
+      14
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      14,
+      3,
+      13,
+      2
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      14,
+      4,
+      13,
+      3
+     ],
+     "texture": "#0"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.29541,
+     14.86808,
+     7.5
+    ],
+    "axis": "z",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    7.83261,
+    15.57267,
+    7
+   ],
+   "to": [
+    8.83261,
+    20.572670000000002,
+    8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6,
+      11,
+      7,
+      16
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      7,
+      11,
+      8,
+      16
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      8,
+      11,
+      9,
+      16
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      9,
+      11,
+      10,
+      16
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      14,
+      5,
+      13,
+      4
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      14,
+      6,
+      13,
+      5
+     ],
+     "texture": "#0"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.33261,
+     16.57267,
+     7.5
+    ],
+    "axis": "z",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    7,
+    12,
+    7
+   ],
+   "to": [
+    8,
+    13,
+    8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      13,
+      6,
+      14,
+      7
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      13,
+      7,
+      14,
+      8
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      13,
+      8,
+      14,
+      9
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      13,
+      9,
+      14,
+      10
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      14,
+      11,
+      13,
+      10
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      14,
+      12,
+      13,
+      11
+     ],
+     "texture": "#0"
+    }
+   },
+   "rotation": {
+    "origin": [
+     7.5,
+     12.5,
+     7.5
+    ],
+    "axis": "x",
+    "angle": 45
+   }
+  }
+ ],
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    1.5,
+    1
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    1.5,
+    1
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    -20,
+    0,
+    -10
+   ],
+   "translation": [
+    1,
+    1,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    -20,
+    0,
+    10
+   ],
+   "translation": [
+    1,
+    1,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "gui": {
+   "rotation": [
+    0,
+    0,
+    -45
+   ],
+   "translation": [
+    0,
+    -1,
+    0
+   ],
+   "scale": [
+    0.75,
+    0.75,
+    0.75
+   ]
+  },
+  "ground": {
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    -45
+   ],
+   "scale": [
+    0.75,
+    0.75,
+    0.75
+   ]
+  },
+  "head": {
+   "translation": [
+    0,
+    10,
+    0
+   ]
+  }
+ }
+}

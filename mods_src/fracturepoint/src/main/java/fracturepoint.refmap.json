@@ -1,0 +1,30 @@
+{
+  "mappings": {
+    "com/raiiiden/warborn/mixin/MixinLivingEntityRenderer": {
+      "Lnet/minecraft/client/model/EntityModel;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V": "Lnet/minecraft/client/model/EntityModel;m_7695_(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V",
+      "render": "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;m_7392_(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
+    },
+    "com/raiiiden/warborn/mixin/client/ShaderProtectionMixin": {
+      "checkEntityPostEffect": "Lnet/minecraft/client/renderer/GameRenderer;m_109106_(Lnet/minecraft/world/entity/Entity;)V",
+      "shutdownEffect": "Lnet/minecraft/client/renderer/GameRenderer;m_109086_()V"
+    },
+    "com/raiiiden/warborn/mixin/client/PlayerModelMixin": {
+      "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V": "Lnet/minecraft/client/model/PlayerModel;m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V"
+    }
+  },
+  "data": {
+    "searge": {
+      "com/raiiiden/warborn/mixin/MixinLivingEntityRenderer": {
+        "Lnet/minecraft/client/model/EntityModel;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V": "Lnet/minecraft/client/model/EntityModel;m_7695_(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V",
+        "render": "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;m_7392_(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
+      },
+      "com/raiiiden/warborn/mixin/client/ShaderProtectionMixin": {
+        "checkEntityPostEffect": "Lnet/minecraft/client/renderer/GameRenderer;m_109106_(Lnet/minecraft/world/entity/Entity;)V",
+        "shutdownEffect": "Lnet/minecraft/client/renderer/GameRenderer;m_109086_()V"
+      },
+      "com/raiiiden/warborn/mixin/client/PlayerModelMixin": {
+        "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V": "Lnet/minecraft/client/model/PlayerModel;m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V"
+      }
+    }
+  }
+}

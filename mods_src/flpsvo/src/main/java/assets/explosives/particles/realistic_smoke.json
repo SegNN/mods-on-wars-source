@@ -1,0 +1,12 @@
+{
+  "textures": [
+    "explosives:particle/generic_0",
+    "explosives:particle/generic_1",
+    "explosives:particle/generic_2",
+    "explosives:particle/generic_3",
+    "explosives:particle/generic_4",
+    "explosives:particle/generic_5",
+    "explosives:particle/generic_6",
+    "explosives:particle/generic_7"
+  ]
+}

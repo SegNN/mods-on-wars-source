@@ -1,0 +1,67 @@
+{
+  "explosion_close": {
+    "subtitle": "subtitles.explosives.explosion_close",
+    "sounds": [
+      { "name": "explosives:explosion_close_1" },
+      { "name": "explosives:explosion_close_2" },
+      { "name": "explosives:explosion_close_3" },
+      { "name": "explosives:explosion_close_4" }
+    ]
+  },
+  "explosion_medium": {
+    "sounds": [
+      { "name": "explosives:explosion_medium_distance_1" },
+      { "name": "explosives:explosion_medium_distance_2" },
+      { "name": "explosives:explosion_medium_distance_3" },
+      { "name": "explosives:explosion_medium_distance_4" }
+    ]
+  },
+  "explosion_far": {
+    "sounds": [
+      { "name": "explosives:explosion_far_distance_1" },
+      { "name": "explosives:explosion_far_distance_2" },
+      { "name": "explosives:explosion_far_distance_3" },
+      { "name": "explosives:explosion_far_distance_4" }
+    ]
+  },
+  "explosion_veryfar": {
+    "sounds": [
+      { "name": "explosives:explosion_veryfar_distance_1" },
+      { "name": "explosives:explosion_veryfar_distance_2" },
+      { "name": "explosives:explosion_veryfar_distance_3" },
+      { "name": "explosives:explosion_veryfar_distance_4" }
+    ]
+  },
+  "pinpull": {
+    "sounds": [
+      { "name": "explosives:pinpull_01" },
+      { "name": "explosives:pinpull_02" },
+      { "name": "explosives:pinpull_03" }
+    ]
+  },
+  "throw_overhand": {
+    "sounds": [
+      { "name": "explosives:throw_overhand" }
+    ]
+  },
+  "throw_pop": {
+    "sounds": [
+      { "name": "explosives:throw_pop_01" },
+      { "name": "explosives:throw_pop_02" },
+      { "name": "explosives:throw_pop_03" },
+      { "name": "explosives:throw_pop_04" }
+    ]
+  },
+  "shrapnel_hit": {
+    "sounds": [
+      { "name": "explosives:shrapnel_1" },
+      { "name": "explosives:shrapnel_2" },
+      { "name": "explosives:shrapnel_3" },
+      { "name": "explosives:shrapnel_4" },
+      { "name": "explosives:shrapnel_5" },
+      { "name": "explosives:shrapnel_6" },
+      { "name": "explosives:shrapnel_7" },
+      { "name": "explosives:shrapnel_8" }
+    ]
+  }
+}

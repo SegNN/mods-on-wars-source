@@ -1,0 +1,14 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "fullfud:item/fpv_drone_strike"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "fullfud:no_battery": 1
+      },
+      "model": "fullfud:item/fpv_drone_strike_no_battery"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Manifest-Version: 1.0
+Specification-Title: shadedwar
+Specification-Vendor: fullfud
+Specification-Version: 3.0.0-FP.737+forge-1.20.1
+Implementation-Title: Shadedwar
+Implementation-Version: 3.0.0-FP.737+forge-1.20.1
+Implementation-Vendor: fullfud
+MixinConfigs: mixins.fullfud.json
+

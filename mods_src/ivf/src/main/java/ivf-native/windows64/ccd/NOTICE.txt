@@ -1,0 +1,14 @@
+IVF optional native CCD build
+
+When the native library is present beside this notice (joltjni.dll under
+windows64, libjoltjni.so under linux64), the x86-64 runtime of that platform
+uses the pinned jolt-jni 6.1.1 / Jolt sg260915 ReleaseDp build with conservative
+moving-compound sweep bounds, hull leaves found through the hull's own tree,
+one CCD body per job and Jolt worker threads kept attached to the JVM.
+manifest.json and prepare_native_ccd.py describe the modification. The
+libraries are committed in physics-core/natives of the IVF repository; builds
+with -PstockNative contain only this notice and use the published native
+dependency for that platform.
+
+The original MIT notices for Stephen Gold's jolt-jni and Jorrit Rouwe's Jolt
+Physics are preserved in META-INF/ivf-third-party-notices.txt in the Forge JAR.

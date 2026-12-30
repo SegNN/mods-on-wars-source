@@ -1,0 +1,23 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/cargo/cargo.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "cargo": "flpv:block/cargo",
+  "particle": "minecraft:block/spruce_planks"
+ },
+ "visibility": {
+  "crate_a": false,
+  "crate_b": false,
+  "pallet": false,
+  "crate_tie": false,
+  "ply": false,
+  "bearers": false,
+  "pack_tie": false
+ }
+}

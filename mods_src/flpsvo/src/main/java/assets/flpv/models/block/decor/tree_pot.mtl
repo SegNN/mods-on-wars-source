@@ -1,0 +1,12 @@
+newmtl tree_pot
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #tree_pot
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #tree_pot
+newmtl lights
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #lights

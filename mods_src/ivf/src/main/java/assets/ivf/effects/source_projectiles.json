@@ -1,0 +1,713 @@
+{
+  "ap": {
+    "model": "qmp_a:objmodels/bullets/zov_qaw_ap_30mm.obj",
+    "texture": "qmp_a:textures/bullets/zov_qaw_ap_30mm.png",
+    "animatedObjects": [
+      {
+        "objectName": "cube",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit",
+            "clampMin": -1.0,
+            "clampMax": -1.0
+          }
+        ]
+      },
+      {
+        "objectName": "#flare",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit"
+          }
+        ]
+      },
+      {
+        "objectName": "#bodyModel",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit"
+          }
+        ]
+      }
+    ],
+    "lightObjects": [
+      {
+        "objectName": "#bodyModel",
+        "emissive": true,
+        "color": "FFE4E4",
+        "brightnessAnimations": [],
+        "blendableComponents": []
+      },
+      {
+        "objectName": "#flare",
+        "emissive": true,
+        "color": "FF9696",
+        "brightnessAnimations": [],
+        "blendableComponents": [
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "flareHeight": 4.5,
+            "flareWidth": 0.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "flareHeight": 4.5,
+            "flareWidth": 0.4
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "flareHeight": 9.5,
+            "flareWidth": 0.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "flareHeight": 9.5,
+            "flareWidth": 0.4
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "flareHeight": 0.4,
+            "flareWidth": 4.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "flareHeight": 0.4,
+            "flareWidth": 4.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "flareHeight": 0.4,
+            "flareWidth": 9.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "flareHeight": 0.4,
+            "flareWidth": 9.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              -90.0
+            ],
+            "flareHeight": 0.5,
+            "flareWidth": 0.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              90.0
+            ],
+            "flareHeight": 0.5,
+            "flareWidth": 0.5
+          }
+        ]
+      }
+    ],
+    "origin": {
+      "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+      "entry": "assets/qmp_a/jsondefs/bullets/ammo_127x108mm_ap.json",
+      "sha256": "0e7eebee5b603b07a4480abd2beac54c711bbd5fe892eecf755e6320ad1df331"
+    }
+  },
+  "grenade": {
+    "model": "qmp_a:objmodels/bullets/30mm_casing.obj",
+    "texture": "qmp_a:textures/bullets/30mm_casing.png",
+    "animatedObjects": [
+      {
+        "objectName": "bullet",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit"
+          }
+        ]
+      }
+    ],
+    "lightObjects": [],
+    "origin": {
+      "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+      "entry": "assets/qmp_a/jsondefs/bullets/sov_ammo_40mm_grenade.json",
+      "sha256": "be2069624d8390ad30d4dc6a4c8880b7e92b002f0346d6fc72f6b6c06f12be15"
+    }
+  },
+  "tow": {
+    "model": "qmp_a:objmodels/bullets/usa_bgm71tow_ammo.obj",
+    "texture": "qmp_a:textures/bullets/usa_bgm71tow_ammo.png",
+    "animatedObjects": [],
+    "lightObjects": [],
+    "origin": {
+      "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+      "entry": "assets/qmp_a/jsondefs/bullets/usa_bgm71tow_ammo.json",
+      "sha256": "296887905e9100ec9beab5a9056c9c31591c3243e23e2b8c141ab09e65530634"
+    }
+  },
+  "smoke": {
+    "model": "qmp_a:objmodels/bullets/40mm_smoke.obj",
+    "texture": "qmp_a:textures/bullets/40mm_smoke.png",
+    "animatedObjects": [],
+    "lightObjects": [],
+    "origin": {
+      "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+      "entry": "assets/qmp_a/jsondefs/bullets/40mm_smoke.json",
+      "sha256": "3dbff27dd8910fe8dcf40c4db32c3ad507d8fed64ed077cdbe59283b2ebb5690"
+    }
+  },
+  "ocp762": {
+    "model": "mtsofficialpack:objmodels/bullets/bullet762.obj",
+    "texture": "mtsofficialpack:textures/bullets/bullet762.png",
+    "animatedObjects": [
+      {
+        "objectName": "cube",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit",
+            "clampMin": -1.0,
+            "clampMax": -1.0
+          }
+        ]
+      },
+      {
+        "objectName": "#flare",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      },
+      {
+        "objectName": "#bodyModel",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      }
+    ],
+    "lightObjects": [
+      {
+        "objectName": "#bodyModel",
+        "emissive": true,
+        "color": "fff4e4",
+        "brightnessAnimations": [],
+        "blendableComponents": []
+      },
+      {
+        "objectName": "#flare",
+        "emissive": true,
+        "color": "FFD496",
+        "brightnessAnimations": [],
+        "blendableComponents": [
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "flareHeight": 4.5,
+            "flareWidth": 0.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              -1.0,
+              0
+            ],
+            "flareHeight": 4.5,
+            "flareWidth": 0.4
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "flareHeight": 9.5,
+            "flareWidth": 0.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              -1.0,
+              0
+            ],
+            "flareHeight": 9.5,
+            "flareWidth": 0.4
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0
+            ],
+            "flareHeight": 0.4,
+            "flareWidth": 4.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              -1.0,
+              0.0,
+              0
+            ],
+            "flareHeight": 0.4,
+            "flareWidth": 4.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0
+            ],
+            "flareHeight": 0.4,
+            "flareWidth": 9.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              -1.0,
+              0.0,
+              0
+            ],
+            "flareHeight": 0.4,
+            "flareWidth": 9.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              -90.0
+            ],
+            "flareHeight": 0.5,
+            "flareWidth": 0.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              90.0
+            ],
+            "flareHeight": 0.5,
+            "flareWidth": 0.5
+          }
+        ]
+      }
+    ],
+    "origin": {
+      "archive": "MTS Official Pack-1.20.1-V29.jar",
+      "entry": "assets/mtsofficialpack/jsondefs/bullets/bullet762.json",
+      "sha256": "377d9adbb3d6170d9703d49785fa1e78c004f420a11e3d5f42ed3dd6be6c9db6"
+    }
+  },
+  "bmp2_ap": {
+    "model": "qmp_a:objmodels/bullets/zov_qaw_ap_30mm.obj",
+    "texture": "qmp_a:textures/bullets/zov_qaw_ap_30mm.png",
+    "animatedObjects": [
+      {
+        "objectName": "cube",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit",
+            "clampMin": -1.0,
+            "clampMax": -1.0
+          }
+        ]
+      },
+      {
+        "objectName": "#flare",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit"
+          }
+        ]
+      },
+      {
+        "objectName": "#bodyModel",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit"
+          }
+        ]
+      }
+    ],
+    "lightObjects": [
+      {
+        "objectName": "#bodyModel",
+        "emissive": true,
+        "color": "FFE4E4",
+        "brightnessAnimations": [],
+        "blendableComponents": []
+      },
+      {
+        "objectName": "#flare",
+        "emissive": true,
+        "color": "FF9696",
+        "brightnessAnimations": [],
+        "blendableComponents": [
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "flareHeight": 4.5,
+            "flareWidth": 0.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "flareHeight": 4.5,
+            "flareWidth": 0.4
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "flareHeight": 9.5,
+            "flareWidth": 0.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "flareHeight": 9.5,
+            "flareWidth": 0.4
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "flareHeight": 0.4,
+            "flareWidth": 4.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "flareHeight": 0.4,
+            "flareWidth": 4.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "flareHeight": 0.4,
+            "flareWidth": 9.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              -1.0,
+              0.0,
+              0.0
+            ],
+            "flareHeight": 0.4,
+            "flareWidth": 9.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              -90.0
+            ],
+            "flareHeight": 0.5,
+            "flareWidth": 0.5
+          },
+          {
+            "pos": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "axis": [
+              0.0,
+              0.0,
+              90.0
+            ],
+            "flareHeight": 0.5,
+            "flareWidth": 0.5
+          }
+        ]
+      }
+    ],
+    "origin": {
+      "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+      "entry": "assets/qmp_a/jsondefs/bullets/sov_ammo_30mm.json",
+      "sha256": "c41996fcf118f79477cf12cc6fe9632d94a187ccd93a86ca9b7ad65f1500a055"
+    }
+  },
+  "hellfire": {
+    "model": "qmp_a:objmodels/bullets/agm114.obj",
+    "texture": "qmp_a:textures/bullets/agm114.png",
+    "animatedObjects": [],
+    "lightObjects": []
+  },
+  "sidewinder": {
+    "model": "qmp_a:objmodels/bullets/aim9l.obj",
+    "texture": "qmp_a:textures/bullets/agm114.png",
+    "animatedObjects": [],
+    "lightObjects": []
+  },
+  "mortar": {
+    "model": "qmp_a:objmodels/bullets/82mm_high.obj",
+    "texture": "qmp_a:textures/bullets/82mm_high.png",
+    "animatedObjects": [],
+    "lightObjects": [],
+    "origin": {
+      "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+      "entry": "assets/qmp_a/jsondefs/bullets/82mm_high.json"
+    }
+  },
+  "tos": {
+    "model": "qmp_a:objmodels/bullets/bulletrocket.obj",
+    "texture": "qmp_a:textures/bullets/bulletrocket.png",
+    "animatedObjects": [
+      {
+        "objectName": "flameo",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "ivf_motor_drawn_by_trail",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      },
+      {
+        "objectName": "flamei",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "ivf_motor_drawn_by_trail",
+            "clampMin": 1,
+            "clampMax": 1
+          }
+        ]
+      }
+    ],
+    "lightObjects": [],
+    "origin": {
+      "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+      "entry": "assets/qmp_a/jsondefs/bullets/mo10104m.json"
+    }
+  },
+  "grad": {
+    "model": "ivf:objmodels/bm21/rocket.obj",
+    "texture": "ivf:textures/bm21/rocket.png",
+    "animatedObjects": [],
+    "lightObjects": []
+  },
+  "fab250": {
+    "model": "ivf:objmodels/qmp/su25/stores/fab250_l.obj",
+    "texture": "ivf:textures/qmp/su25/stores/stores_all.png",
+    "animatedObjects": [],
+    "lightObjects": []
+  },
+  "fab500": {
+    "model": "ivf:objmodels/mi8/stores/fab500.obj",
+    "texture": "ivf:textures/aircraft/stores_all.png",
+    "animatedObjects": [],
+    "lightObjects": []
+  }
+}

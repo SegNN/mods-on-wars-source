@@ -1,0 +1,12 @@
+newmtl icicles
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #icicles
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #icicles
+newmtl lights
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #lights

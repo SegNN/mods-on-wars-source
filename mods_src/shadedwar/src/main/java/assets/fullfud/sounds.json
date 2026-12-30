@@ -1,0 +1,399 @@
+{
+  "shahed.engine_start": {
+    "sounds": [
+      {
+        "name": "fullfud:shahed136_start",
+        "attenuation_distance": 300,
+        "stream": false,
+        "volume": 1.2
+      }
+    ]
+  },
+  "shahed.engine_loop": {
+    "sounds": [
+      {
+        "name": "fullfud:shahed136_engine",
+        "attenuation_distance": 16,
+        "stream": true,
+        "volume": 1.0
+      }
+    ]
+  },
+  "shahed.engine_dive": {
+    "sounds": [
+      {
+        "name": "fullfud:shahed136_engine",
+        "attenuation_distance": 16,
+        "stream": false,
+        "volume": 1.5,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "shahed.engine_end": {
+    "sounds": [
+      {
+        "name": "fullfud:shahed136_engine_end",
+        "attenuation_distance": 300,
+        "stream": false,
+        "volume": 1.5
+      }
+    ]
+  },
+  "shahed.flyby": {
+    "sounds": [
+      {
+        "name": "fullfud:shahed136_engine",
+        "attenuation_distance": 600,
+        "stream": false,
+        "volume": 1.3,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "fpv.engine_start": {
+    "subtitle": "subtitles.fullfud.fpv.start",
+    "sounds": [
+      {
+        "name": "fullfud:fpv_start_full",
+        "attenuation_distance": 200
+      }
+    ]
+  },
+  "fpv.engine_loop": {
+    "subtitle": "subtitles.fullfud.fpv.loop",
+    "sounds": [
+      {
+        "name": "fullfud:fpv_rotor_2",
+        "stream": true,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "fpv.engine_interior": {
+    "sounds": [
+      {
+        "name": "fullfud:quad_engine_full_int",
+        "stream": false,
+        "attenuation_distance": 8
+      }
+    ]
+  },
+  "fpv.rotor_0": {
+    "subtitle": "subtitles.fullfud.fpv.loop",
+    "sounds": [
+      { "name": "fullfud:fpv_rotor_0", "stream": false }
+    ]
+  },
+  "fpv.rotor_1": {
+    "subtitle": "subtitles.fullfud.fpv.loop",
+    "sounds": [
+      { "name": "fullfud:fpv_rotor_1", "stream": false }
+    ]
+  },
+  "fpv.rotor_2": {
+    "subtitle": "subtitles.fullfud.fpv.loop",
+    "sounds": [
+      { "name": "fullfud:fpv_rotor_2", "stream": false }
+    ]
+  },
+  "fpv.rotor_3": {
+    "subtitle": "subtitles.fullfud.fpv.loop",
+    "sounds": [
+      { "name": "fullfud:fpv_rotor_3", "stream": false }
+    ]
+  },
+  "fpv.rotor_4": {
+    "subtitle": "subtitles.fullfud.fpv.loop",
+    "sounds": [
+      { "name": "fullfud:fpv_rotor_4", "stream": false }
+    ]
+  },
+  "p1sun.rotor_0": {
+    "subtitle": "subtitles.fullfud.p1sun.loop",
+    "sounds": [
+      { "name": "fullfud:p1sun_rotor_0", "stream": false }
+    ]
+  },
+  "p1sun.rotor_1": {
+    "subtitle": "subtitles.fullfud.p1sun.loop",
+    "sounds": [
+      { "name": "fullfud:p1sun_rotor_1", "stream": false }
+    ]
+  },
+  "p1sun.rotor_2": {
+    "subtitle": "subtitles.fullfud.p1sun.loop",
+    "sounds": [
+      { "name": "fullfud:p1sun_rotor_2", "stream": false }
+    ]
+  },
+  "p1sun.rotor_3": {
+    "subtitle": "subtitles.fullfud.p1sun.loop",
+    "sounds": [
+      { "name": "fullfud:p1sun_rotor_3", "stream": false }
+    ]
+  },
+  "p1sun.rotor_4": {
+    "subtitle": "subtitles.fullfud.p1sun.loop",
+    "sounds": [
+      { "name": "fullfud:p1sun_rotor_4", "stream": false }
+    ]
+  },
+  "p1sun.airflow": {
+    "subtitle": "subtitles.fullfud.p1sun.loop",
+    "sounds": [
+      { "name": "fullfud:p1sun_airflow", "stream": false }
+    ]
+  },
+  "fpv.engine_stop": {
+    "subtitle": "subtitles.fullfud.fpv.stop",
+    "sounds": [
+      {
+        "name": "fullfud:fpv_stop_full",
+        "attenuation_distance": 200
+      }
+    ]
+  },
+  "concussion_ring": {
+    "sounds": [
+      { "name": "fullfud:concussion_ring" }
+    ]
+  },
+  "explosion_close": {
+    "sounds": [
+      { "name": "fullfud:explosion_close_1" },
+      { "name": "fullfud:explosion_close_2" },
+      { "name": "fullfud:explosion_close_3" },
+      { "name": "fullfud:explosion_close_4" }
+    ]
+  },
+  "explosion_medium": {
+    "sounds": [
+      { "name": "fullfud:explosion_medium_distance_1" },
+      { "name": "fullfud:explosion_medium_distance_2" },
+      { "name": "fullfud:explosion_medium_distance_3" },
+      { "name": "fullfud:explosion_medium_distance_4" }
+    ]
+  },
+  "explosion_far": {
+    "sounds": [
+      { "name": "fullfud:explosion_far_distance_1" },
+      { "name": "fullfud:explosion_far_distance_2" },
+      { "name": "fullfud:explosion_far_distance_3" },
+      { "name": "fullfud:explosion_far_distance_4" }
+    ]
+  },
+  "explosion_veryfar": {
+    "sounds": [
+      { "name": "fullfud:explosion_veryfar_distance_1" },
+      { "name": "fullfud:explosion_veryfar_distance_2" },
+      { "name": "fullfud:explosion_veryfar_distance_3" },
+      { "name": "fullfud:explosion_veryfar_distance_4" }
+    ]
+  },
+  "shrapnel_hit": {
+    "sounds": [
+      { "name": "fullfud:shrapnel_1" },
+      { "name": "fullfud:shrapnel_2" },
+      { "name": "fullfud:shrapnel_3" },
+      { "name": "fullfud:shrapnel_4" },
+      { "name": "fullfud:shrapnel_5" },
+      { "name": "fullfud:shrapnel_6" },
+      { "name": "fullfud:shrapnel_7" },
+      { "name": "fullfud:shrapnel_8" }
+    ]
+  },
+  "explosion_heavy": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:blast/heavy_1", "attenuation_distance": 350 },
+      { "name": "fullfud:blast/heavy_2", "attenuation_distance": 350 },
+      { "name": "fullfud:blast/heavy_3", "attenuation_distance": 350 },
+      { "name": "fullfud:blast/heavy_4", "attenuation_distance": 350 },
+      { "name": "fullfud:blast/heavy_5", "attenuation_distance": 350 }
+    ]
+  },
+  "explosion_flamingo": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:blast/flamingo_1", "attenuation_distance": 350 },
+      { "name": "fullfud:blast/flamingo_2", "attenuation_distance": 350 },
+      { "name": "fullfud:blast/flamingo_3", "attenuation_distance": 350 }
+    ]
+  },
+  "explosion_roll": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:blast/roll_1", "attenuation_distance": 1200 },
+      { "name": "fullfud:blast/roll_2", "attenuation_distance": 1200 },
+      { "name": "fullfud:blast/roll_3", "attenuation_distance": 1200 }
+    ]
+  },
+  "debris_settle_dirt": {
+    "category": "neutral",
+    "sounds": [
+      "fullfud:blast/debris_dirt_1",
+      "fullfud:blast/debris_dirt_2",
+      "fullfud:blast/debris_dirt_3",
+      "fullfud:blast/debris_dirt_4"
+    ]
+  },
+  "debris_settle_stone": {
+    "category": "neutral",
+    "sounds": [
+      "fullfud:blast/debris_stone_1",
+      "fullfud:blast/debris_stone_2",
+      "fullfud:blast/debris_stone_3",
+      "fullfud:blast/debris_stone_4"
+    ]
+  },
+  "debris_settle_sand": {
+    "category": "neutral",
+    "sounds": [
+      "fullfud:blast/debris_sand_1",
+      "fullfud:blast/debris_sand_2",
+      "fullfud:blast/debris_sand_3"
+    ]
+  },
+  "debris_settle_water": {
+    "category": "neutral",
+    "sounds": [
+      "fullfud:blast/debris_water_1",
+      "fullfud:blast/debris_water_2"
+    ]
+  },
+  "debris_settle_wood": {
+    "category": "neutral",
+    "sounds": [
+      "fullfud:blast/debris_wood_1",
+      "fullfud:blast/debris_wood_2",
+      "fullfud:blast/debris_wood_3"
+    ]
+  },
+  "fire_crackle": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:blast/fire_1", "attenuation_distance": 64 },
+      { "name": "fullfud:blast/fire_2", "attenuation_distance": 64 }
+    ]
+  },
+  "geran5.launch_boost": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:geran5_booster_loop", "attenuation_distance": 80 }
+    ]
+  },
+  "geran5.booster_loop": {
+    "sounds": [{ "name": "fullfud:geran5_booster_loop", "attenuation_distance": 360, "stream": false }]
+  },
+  "geran5.engine_loop": {
+    "sounds": [{ "name": "fullfud:geran5_jet_loop", "attenuation_distance": 288, "stream": false }]
+  },
+  "geran5.engine_inlet": {
+    "sounds": [{ "name": "fullfud:geran5_jet_inlet", "attenuation_distance": 288, "stream": false }]
+  },
+  "shahed.booster": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:shahed_booster_01", "attenuation_distance": 240 },
+      { "name": "fullfud:shahed_booster_02", "attenuation_distance": 240 }
+    ]
+  },
+  "fp5.launch_boost": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:fp5_launch_boost_01", "attenuation_distance": 500 },
+      { "name": "fullfud:fp5_launch_boost_02", "attenuation_distance": 500 }
+    ]
+  },
+  "fp5.booster_loop": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:fp5_booster_loop", "attenuation_distance": 600, "stream": false }
+    ]
+  },
+  "shahed238.engine_loop": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:shahed238_engine_loop", "attenuation_distance": 600, "stream": true }
+    ]
+  },
+  "fp5.engine_loop": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:fp5_cruise_loop", "attenuation_distance": 500, "stream": false }
+    ]
+  },
+  "fp5.engine_distant": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:fp5_cruise_loop", "attenuation_distance": 800, "stream": false }
+    ]
+  },
+  "fp5.flyby": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:fp5_flyby", "attenuation_distance": 600, "stream": false }
+    ]
+  },
+  "fp5.cruise_whistle": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:fp5_cruise_whistle", "attenuation_distance": 600, "stream": false }
+    ]
+  },
+  "fp5.cruise_rumble": {
+    "category": "neutral",
+    "sounds": [
+      { "name": "fullfud:fp5_cruise_rumble", "attenuation_distance": 600, "stream": false }
+    ]
+  },
+  "fpv.beeper": {
+    "subtitle": "subtitles.fullfud.fpv.beeper",
+    "sounds": [
+      { "name": "fullfud:fpv_beeper", "stream": false }
+    ]
+  },
+  "fpv.goggles_alarm": {
+    "subtitle": "subtitles.fullfud.fpv.goggles_alarm",
+    "sounds": [
+      { "name": "fullfud:fpv_goggles_alarm", "stream": false }
+    ]
+  },
+  "rpg26.launch": {
+    "category": "players",
+    "subtitle": "subtitles.fullfud.rpg26.launch",
+    "sounds": [
+      { "name": "fullfud:rpg26_launch_01", "attenuation_distance": 100 },
+      { "name": "fullfud:rpg26_launch_02", "attenuation_distance": 100 }
+    ]
+  },
+  "rpg26.launch_far": {
+    "category": "players",
+    "sounds": [
+      { "name": "fullfud:rpg26_launch_far_01", "attenuation_distance": 350 },
+      { "name": "fullfud:rpg26_launch_far_02", "attenuation_distance": 350 }
+    ]
+  },
+  "camera_drone.motor_loop": {
+    "subtitle": "subtitles.fullfud.camera_drone.motor",
+    "sounds": [
+      { "name": "fullfud:camera_drone_motor", "stream": false, "attenuation_distance": 40 }
+    ]
+  },
+  "camera_drone.hit": {
+    "subtitle": "subtitles.fullfud.camera_drone.hit",
+    "sounds": [
+      { "name": "fullfud:camera_drone_hit1", "attenuation_distance": 24 },
+      { "name": "fullfud:camera_drone_hit2", "attenuation_distance": 24 },
+      { "name": "fullfud:camera_drone_hit3", "attenuation_distance": 24 }
+    ]
+  },
+  "camera_drone.crash": {
+    "subtitle": "subtitles.fullfud.camera_drone.crash",
+    "sounds": [
+      { "name": "fullfud:camera_drone_crash1", "attenuation_distance": 32 },
+      { "name": "fullfud:camera_drone_crash2", "attenuation_distance": 32 }
+    ]
+  }
+}

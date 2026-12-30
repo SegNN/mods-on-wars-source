@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "ivf:item/ammo/100mm_3of32"
+  }
+}

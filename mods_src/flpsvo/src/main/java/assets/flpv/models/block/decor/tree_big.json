@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/decor/tree_big.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "tree_big": "flpv:block/decor/tree_big",
+  "particle": "flpv:block/decor/tree_big",
+  "lights": "flpv:block/decor/lights"
+ }
+}

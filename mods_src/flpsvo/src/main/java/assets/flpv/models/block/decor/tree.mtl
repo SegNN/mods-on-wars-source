@@ -1,0 +1,12 @@
+newmtl tree
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #tree
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #tree
+newmtl lights
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #lights

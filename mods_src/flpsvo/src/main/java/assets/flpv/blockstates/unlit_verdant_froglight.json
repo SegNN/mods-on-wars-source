@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "flpv:block/unlit_verdant_froglight_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "flpv:block/unlit_verdant_froglight"
+    },
+    "axis=z": {
+      "model": "flpv:block/unlit_verdant_froglight_horizontal",
+      "x": 90
+    }
+  }
+}

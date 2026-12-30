@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "qmp_d:item/parts/2xpulon_hellfire"
+  }
+}

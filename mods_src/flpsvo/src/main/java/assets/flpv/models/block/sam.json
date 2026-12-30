@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "flpv:block/sam_side",
+    "down": "flpv:block/sam_base",
+    "up": "flpv:block/sam_top",
+    "north": "flpv:block/sam_radar",
+    "south": "flpv:block/sam_radar",
+    "east": "flpv:block/sam_radar",
+    "west": "flpv:block/sam_radar"
+  }
+}

@@ -1,0 +1,9 @@
+source_archive_sha256,8066fe03b2e357d6f697b01e06684a892e1954011404ac19d372cd706013cdb4
+entry,target,sha256
+assets/qmp_d/textures/parts/maxp.png,assets/ivf/textures/qmp/weapons/maxp.png,d3bd5d8d5d404f41d16ab8faf38039afadc2cc4103cb765d6033c6b75c05e0cb
+assets/qmp_d/sounds/m2-fire-loop-initial-3p-default-01_wR3oUAIw.ogg,assets/ivf/sounds/weapons/m2.ogg,781b9fd731f8bd561860cde362cf9938b8e01bff0094817497f1eeb9922e7dec
+assets/qmp_d/sounds/dshk.ogg,assets/ivf/sounds/weapons/dshk.ogg,a6d64aea0c97c09385a0e9d475b43fc9c971fbd496e40d7604660b98c8027963
+assets/qmp_d/sounds/mk19_shot.ogg,assets/ivf/sounds/weapons/mk19.ogg,36e8ca9862369087c4dc650b91d57061e485a4626b239c70e8e483969c81af58
+assets/qmp_d/sounds/Missile_small_close_2.ogg,assets/ivf/sounds/weapons/tow.ogg,04572418f86413a036260eabc0dd79e39f3c13a59e296fb2869e8e35d2294f85
+assets/qmp_d/sounds/smoke_launcher1.ogg,assets/ivf/sounds/weapons/smoke.ogg,7c5eee28e15fd1102ed1423645dbb1051dc97cefe05097f608503b1f61456efa
+assets/qmp_d/sounds/mg42.ogg,assets/ivf/sounds/weapons/reload.ogg,9491eb3824ea1da18b8f55c496f656464da6a000033fa7218c39204cc81ace1b

@@ -1,0 +1,25 @@
+{
+    "blend": { "func": "add", "srcrgb": "one", "dstrgb": "zero" },
+    "vertex": "kpk:optics",
+    "fragment": "kpk:optics",
+    "attributes": [ "Position" ],
+    "samplers": [ { "name": "DiffuseSampler" } ],
+    "uniforms": [
+        { "name": "ProjMat",    "type": "matrix4x4", "count": 16, "values": [ 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0 ] },
+        { "name": "InSize",     "type": "float",     "count": 2,  "values": [ 1.0, 1.0 ] },
+        { "name": "OutSize",    "type": "float",     "count": 2,  "values": [ 1.0, 1.0 ] },
+        { "name": "Seconds",    "type": "float",     "count": 1,  "values": [ 0.0 ] },
+        { "name": "Strength",   "type": "float",     "count": 1,  "values": [ 0.0 ] },
+        { "name": "Centre",     "type": "float",     "count": 2,  "values": [ 0.5, 0.5 ] },
+        { "name": "Radius",     "type": "float",     "count": 1,  "values": [ 0.5 ] },
+        { "name": "Aberration", "type": "float",     "count": 1,  "values": [ 0.0 ] },
+        { "name": "Sharpen",    "type": "float",     "count": 1,  "values": [ 0.0 ] },
+        { "name": "Bloom",      "type": "float",     "count": 1,  "values": [ 0.0 ] },
+        { "name": "Shade",      "type": "float",     "count": 1,  "values": [ 0.0 ] },
+        { "name": "Grain",      "type": "float",     "count": 1,  "values": [ 0.0 ] },
+        { "name": "Focus",      "type": "float",     "count": 1,  "values": [ 0.0 ] },
+        { "name": "Saturation", "type": "float",     "count": 1,  "values": [ 1.0 ] },
+        { "name": "Contrast",   "type": "float",     "count": 1,  "values": [ 1.0 ] },
+        { "name": "Tint",       "type": "float",     "count": 3,  "values": [ 1.0, 1.0, 1.0 ] }
+    ]
+}

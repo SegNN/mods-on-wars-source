@@ -1,0 +1,13 @@
+{
+  "blend": { "func": "add", "srcrgb": "one", "dstrgb": "zero" },
+  "vertex": "fullfud:fpv_analog",
+  "fragment": "fullfud:fpv_analog",
+  "attributes": [ "Position" ],
+  "samplers": [ { "name": "DiffuseSampler" } ],
+  "uniforms": [
+    { "name": "OutSize", "type": "float", "count": 2, "values": [ 1.0, 1.0 ] },
+    { "name": "NoiseTime", "type": "float", "count": 1, "values": [ 0.0 ] },
+    { "name": "SignalQuality", "type": "float", "count": 1, "values": [ 1.0 ] },
+    { "name": "TearState", "type": "float", "count": 3, "values": [ 0.0, 0.0, 0.0 ] }
+  ]
+}

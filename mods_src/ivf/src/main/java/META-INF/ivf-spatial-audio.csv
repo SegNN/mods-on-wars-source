@@ -1,0 +1,4 @@
+original,original_sha256,derived,derived_sha256,operation
+assets/ivf/sounds/humvee/idle.ogg,22ee7b9c9fd8f04a7cd2084cc8c1db44f85c6ffbe09925a9b04595385c0fe1cb,assets/ivf/sounds/spatial/humvee/idle.ogg,bd2c15a20d4b286dee0f035c1aabee93dd7a76a30e933e55f66b9f291434ef88,QMP stereo to mono: (left+right)/2; Vorbis quality 6
+assets/ivf/sounds/humvee/start.ogg,d0c87a9a6531a4beb9be72773670884fa11709328483094af14c5afc0e3af186,assets/ivf/sounds/spatial/humvee/start.ogg,87639327ecd9182af0610a50d20868000dc0847892b4c1a9e36bdb5e3b36253f,QMP stereo to mono: (left+right)/2; Vorbis quality 6
+assets/ivf/sounds/humvee/stop.ogg,957eca8477f1ed1d9138cf851e10bf03bb8fb8d61de87f478bd213d474fde1ca,assets/ivf/sounds/spatial/humvee/stop.ogg,f4c48385817cde8c4c1687b1c51a1d0f184915d1403d6c22c18f59e5e9c444a9,QMP stereo to mono: (left+right)/2; Vorbis quality 6

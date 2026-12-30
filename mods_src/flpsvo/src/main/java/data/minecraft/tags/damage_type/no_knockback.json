@@ -1,0 +1,10 @@
+{
+  "values": [
+    "flpv:nuclear_thermal",
+    "flpv:player_nuclear_thermal",
+    "flpv:burn_shock",
+    "flpv:nuclear_blast",
+    "flpv:player_nuclear_blast",
+    "flpv:fragment"
+  ]
+}

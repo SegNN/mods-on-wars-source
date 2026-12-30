@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "IOW",
+  "I  ",
+  "S  "
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_bars"
+  },
+  "O": {
+   "item": "minecraft:orange_wool"
+  },
+  "W": {
+   "item": "minecraft:white_wool"
+  },
+  "S": {
+   "item": "minecraft:smooth_stone"
+  }
+ },
+ "result": {
+  "item": "ivf:airfield_windsock",
+  "count": 1
+ }
+}

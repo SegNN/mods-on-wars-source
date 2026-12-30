@@ -1,0 +1,1322 @@
+[
+  {
+    "resource": "mts:textures/particles/big_smoke_0.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/particles/big_smoke_0.png",
+    "sourceEntry": "assets/mts/textures/particles/big_smoke_0.png",
+    "sha256": "816447fb8d8c39caaf0c05643f7fd53acbe5c216ea88331552c7f0a7c9e3d312",
+    "bytes": 244
+  },
+  {
+    "resource": "mts:textures/particles/big_smoke_1.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/particles/big_smoke_1.png",
+    "sourceEntry": "assets/mts/textures/particles/big_smoke_1.png",
+    "sha256": "aad65689af77e0b9081ed909bcabba7981a9dd64f0bf99f517208fc3848bceae",
+    "bytes": 269
+  },
+  {
+    "resource": "mts:textures/particles/big_smoke_10.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/particles/big_smoke_10.png",
+    "sourceEntry": "assets/mts/textures/particles/big_smoke_10.png",
+    "sha256": "ab9784d3f2b91b5a464e154f9cb94ed12b3a755b7f0af35233bfb2a2aa136392",
+    "bytes": 214
+  },
+  {
+    "resource": "mts:textures/particles/big_smoke_11.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/particles/big_smoke_11.png",
+    "sourceEntry": "assets/mts/textures/particles/big_smoke_11.png",
+    "sha256": "404f3b8ef8086c20567df769df3eb741132b67f2ab5a7f8157a7eacea9d939e3",
+    "bytes": 186
+  },
+  {
+    "resource": "mts:textures/particles/big_smoke_2.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/particles/big_smoke_2.png",
+    "sourceEntry": "assets/mts/textures/particles/big_smoke_2.png",
+    "sha256": "d0722584d68c0b007e49dbcc09fd90fa69dadebe45e8ff2add3cfcfb84fd403b",
+    "bytes": 315
+  },
+  {
+    "resource": "mts:textures/particles/big_smoke_3.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/particles/big_smoke_3.png",
+    "sourceEntry": "assets/mts/textures/particles/big_smoke_3.png",
+    "sha256": "24f29e23153b76ca54f6482c8fe6732fee76409bfbb6fa797f55a9dd949b55fc",
+    "bytes": 305
+  },
+  {
+    "resource": "mts:textures/particles/big_smoke_4.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/particles/big_smoke_4.png",
+    "sourceEntry": "assets/mts/textures/particles/big_smoke_4.png",
+    "sha256": "e662f374d3ffc7414cf59f31c490c73b740b08cf8a550b74ab8f27922102c2d5",
+    "bytes": 317
+  },
+  {
+    "resource": "mts:textures/particles/big_smoke_5.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/particles/big_smoke_5.png",
+    "sourceEntry": "assets/mts/textures/particles/big_smoke_5.png",
+    "sha256": "d7ba7efa628eec240b4ef7c9873dfe31d95084c27a9be3598e7c37a76496ad43",
+    "bytes": 304
+  },
+  {
+    "resource": "mts:textures/particles/big_smoke_6.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/particles/big_smoke_6.png",
+    "sourceEntry": "assets/mts/textures/particles/big_smoke_6.png",
+    "sha256": "c4f2a81f657fa042b35d84499694cc7d35054f56b785c3542c5a1602dcdf892b",
+    "bytes": 288
+  },
+  {
+    "resource": "mts:textures/particles/big_smoke_7.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/particles/big_smoke_7.png",
+    "sourceEntry": "assets/mts/textures/particles/big_smoke_7.png",
+    "sha256": "eedaf2a1e8dd526d8b6ed7ab6974e94b389a89f50a20aa7cf3bb755214c26c08",
+    "bytes": 271
+  },
+  {
+    "resource": "mts:textures/particles/big_smoke_8.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/particles/big_smoke_8.png",
+    "sourceEntry": "assets/mts/textures/particles/big_smoke_8.png",
+    "sha256": "00ae905ce8e8ddf52aa9d843e17a80076501f23585d4646b8d9d0770e1792603",
+    "bytes": 269
+  },
+  {
+    "resource": "mts:textures/particles/big_smoke_9.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/particles/big_smoke_9.png",
+    "sourceEntry": "assets/mts/textures/particles/big_smoke_9.png",
+    "sha256": "e2c466e5e1543a424920235d10062fc4a3843c62c9f5bc64b89c689df5dc1f5b",
+    "bytes": 235
+  },
+  {
+    "resource": "mtsofficialpack:objmodels/bullets/3dscrap/groundglass.obj",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/objmodels/bullets/3dscrap/groundglass.obj",
+    "sourceEntry": "assets/mtsofficialpack/objmodels/bullets/3dscrap/groundglass.obj",
+    "sha256": "74285160f6fc405a431e8886bb575f61231556d545439259b80e04349ddb1e68",
+    "bytes": 231
+  },
+  {
+    "resource": "mtsofficialpack:objmodels/bullets/3dscrap/metalscrap1.obj",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/objmodels/bullets/3dscrap/metalscrap1.obj",
+    "sourceEntry": "assets/mtsofficialpack/objmodels/bullets/3dscrap/metalscrap1.obj",
+    "sha256": "5b71537df7153276a28006df3ae206ee11aa4df252c679b6c108a15870f99e4d",
+    "bytes": 21599
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/3dscrap/groundscrap1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/3dscrap/groundscrap1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/3dscrap/groundscrap1.png",
+    "sha256": "5ff5b8cd43a5a67b5d17fcd9e1abdfb38762c75907ba0daa36cccc2b6b7ed0f5",
+    "bytes": 729
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/3dscrap/groundscrap2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/3dscrap/groundscrap2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/3dscrap/groundscrap2.png",
+    "sha256": "4690ea18b00ac5f9c2df90cdce6514edfa210309839930c7b9667de21112efbe",
+    "bytes": 913
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/3dscrap/groundscrap3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/3dscrap/groundscrap3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/3dscrap/groundscrap3.png",
+    "sha256": "9504831821db7ba4f4a8e5e7cd8ff2614dc88fcb5322984c9919c5088175b2c3",
+    "bytes": 857
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/3dscrap/metalscrap1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap1.png",
+    "sha256": "5f11d62bee39a197342459331b68e8094aa65e555ace687fa3b35a985f5fbe4c",
+    "bytes": 747
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/3dscrap/metalscrap10.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap10.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap10.png",
+    "sha256": "f0e167f53008b0c9ec6dd7748b28c0ada12cbb71d19ed6b4f9e52f96fdaf7423",
+    "bytes": 604
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/3dscrap/metalscrap2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap2.png",
+    "sha256": "990c16a7485be31deda81b75583fd27a3d6cc345895b6afbc50b3aedb82041b4",
+    "bytes": 558
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/3dscrap/metalscrap3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap3.png",
+    "sha256": "990c16a7485be31deda81b75583fd27a3d6cc345895b6afbc50b3aedb82041b4",
+    "bytes": 558
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/3dscrap/metalscrap4.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap4.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap4.png",
+    "sha256": "b3b6d23cf741fcb080d8641a8ab9a93498e1eea2669e47bf149aad427082ac95",
+    "bytes": 590
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/3dscrap/metalscrap5.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap5.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap5.png",
+    "sha256": "edc19d6f9f084a2325f049b38b28c8e3f329db81704a89cb41508d1e0d129c5e",
+    "bytes": 788
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/3dscrap/metalscrap6.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap6.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap6.png",
+    "sha256": "b243be39094d8487084cbfd407f89d1e86e55ebdbcc00327717e79d979cf44d3",
+    "bytes": 847
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/3dscrap/metalscrap7.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap7.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap7.png",
+    "sha256": "624a64d8ae770b190697f5cdb2504b8e65e26f0c7640ad7ca54e21eae61d627b",
+    "bytes": 643
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/3dscrap/metalscrap8.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap8.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap8.png",
+    "sha256": "edb6904c82b066627e383e18b51d8ff4fddc34b5cc3bc311f6f2b4f8bc0a969e",
+    "bytes": 616
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/3dscrap/metalscrap9.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap9.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/3dscrap/metalscrap9.png",
+    "sha256": "a4b4710ae01225829c5e6303fedc5d26d77318f4c2aba64290a0cd2e154e93f8",
+    "bytes": 576
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/aa_smoke.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/aa_smoke.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/aa_smoke.png",
+    "sha256": "3fec6c299465103cabc434f1b31c62c09cb91ea4c6ac3d4abad71716889355d1",
+    "bytes": 817
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/alt01.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/alt01.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/alt01.png",
+    "sha256": "d446ecffcda4351cbfcf60a2f58e8275e34670679a778dacd8a6ad3786aa454d",
+    "bytes": 1512
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/alt02.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/alt02.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/alt02.png",
+    "sha256": "36df432c4b7fe7b853ab9fcf3f791eade075f607e607b5f396a51fae0efd8534",
+    "bytes": 1653
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/alt03.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/alt03.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/alt03.png",
+    "sha256": "b7f3980c8b61e02dce4ff3f076af2a1698339aa5d69fa56ac2647406a2043eee",
+    "bytes": 1576
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/alt04.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/alt04.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/alt04.png",
+    "sha256": "e7fb522487c62f7e319845f0e5ef85f6561a114186fc5a0c1467e8312b47c79c",
+    "bytes": 1509
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/alt0_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/alt0_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/alt0_translucent.png",
+    "sha256": "41436e1e79a0b48216d9a46b5ec299487873af52fe2d8dd0fd26ee510ab78fa2",
+    "bytes": 17203
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/alt4.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/alt4.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/alt4.png",
+    "sha256": "f6719a64c6fb262d145113423ebdf40b310797bfc39a810b28db8b834a5ada30",
+    "bytes": 2170
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bang0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bang0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bang0.png",
+    "sha256": "99c680c68ef244c2800e6e80176f53c9bb0949449fa050150fc31ab9a301c21c",
+    "bytes": 231
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bang0a.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bang0a.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bang0a.png",
+    "sha256": "907c0bffaa3f2791dfbade6a4f6ae77289c7757079e3416be500eb1a925cd966",
+    "bytes": 205
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bang0b.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bang0b.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bang0b.png",
+    "sha256": "16fa2f74771f1d7fcf148768ffae9bd94fd9a96cb76862743f22e403a0b2c27c",
+    "bytes": 213
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bang0c.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bang0c.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bang0c.png",
+    "sha256": "bbe531d699be6356b29f466678fb1f2abd4a1cae256721d2246e108daa35cde7",
+    "bytes": 229
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bang0d.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bang0d.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bang0d.png",
+    "sha256": "4b5c957a48981000b5c587e3d4911827eeb427f3d88848cb5484fa8a98da40a4",
+    "bytes": 186
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bang1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bang1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bang1.png",
+    "sha256": "960ae62d96bb27d5c6ecd8bcc517142ed87031b48d8cc20ecdc1c3a568b26893",
+    "bytes": 376
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bang2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bang2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bang2.png",
+    "sha256": "ce2ba0ad018200552861d0b6d2b3c607802d2f5169814fa437da30fe1cf89cd4",
+    "bytes": 275
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bang3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bang3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bang3.png",
+    "sha256": "e268c7f50383271a29cf128b4c2af87a76a1a831006a7f4e053b012ee7da49ae",
+    "bytes": 230
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bang4.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bang4.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bang4.png",
+    "sha256": "e1337a39ac1bfe66a44fb72d6370f2dc94d585cfbad608295a762d364ca2104e",
+    "bytes": 192
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bombflare_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bombflare_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bombflare_translucent.png",
+    "sha256": "d458ca79952f0a107f498afe8fb20931884746a670429f02f19418d2ca570666",
+    "bytes": 15320
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_clay0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_clay0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_clay0.png",
+    "sha256": "a5d8e85b6a3110ce17559ec87d98f55a0e62b23a49c14869545f4194bef99a2a",
+    "bytes": 301
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_clay1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_clay1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_clay1.png",
+    "sha256": "a36df7d354945b2a1033f612afd2e008ce8f5a324f6b21e6148de3b70980f2c9",
+    "bytes": 331
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_clay2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_clay2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_clay2.png",
+    "sha256": "435fdd7e11e532584681401ac774dd4fa051e68dad6b8ec6a648c11b109203e3",
+    "bytes": 325
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_clay3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_clay3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_clay3.png",
+    "sha256": "4a07a4abda0d1ebb6549c52390d8d6b36f8b545f912d4232b737425f3ff5ba64",
+    "bytes": 315
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_dirt0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_dirt0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_dirt0.png",
+    "sha256": "a2141507ab0892e9f77e87992412dd34ee138ec31d7f30f0c38f8148fd61ff26",
+    "bytes": 295
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_dirt1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_dirt1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_dirt1.png",
+    "sha256": "a062844d91f1ed8da010927a86c391c42c5a920c01dda6590da7a91a1e565c7f",
+    "bytes": 304
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_dirt3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_dirt3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_dirt3.png",
+    "sha256": "9c52adef6e42285a12e68bd0ebf82da3fa689b4ca08cee1e3369c4b07001bcfa",
+    "bytes": 328
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_dirt4.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_dirt4.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_dirt4.png",
+    "sha256": "0716f525bcb37caceaf8e3acb5f56f74f665a7726620c831813b6a28c9eec774",
+    "bytes": 327
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_glass0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_glass0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_glass0_translucent.png",
+    "sha256": "23ec7b670b64582789a42f708fcd091da884c4d8722b8ed6fc6345ae05e0b226",
+    "bytes": 475
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_glass1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_glass1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_glass1_translucent.png",
+    "sha256": "0a9479a21402983e8b50c04abdb522f1416840a4cb2243102413c947cc475b6a",
+    "bytes": 264
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_metal0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_metal0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_metal0.png",
+    "sha256": "8bbd44799c0f8df858be28764a342e7e0afff772c1fb93a82fad47d66b380138",
+    "bytes": 253
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_metal1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_metal1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_metal1.png",
+    "sha256": "bac495df014893144f603b99f15dc2cfadb9fcffb6e364f848f32d53ee1883e3",
+    "bytes": 234
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_metal2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_metal2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_metal2.png",
+    "sha256": "86eddaef37f2443cecca11020c4f42dffbe0f818c3724138a5dc1569da086c55",
+    "bytes": 258
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_metal3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_metal3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_metal3.png",
+    "sha256": "9f83ad1398a256aa05f35b2925525fe273fa34f8d91154ba7210918e99f9d6f4",
+    "bytes": 246
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_stone0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_stone0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_stone0.png",
+    "sha256": "a4fad35fbed45ab17b50ee42d0bc72867140b3bae825aae87eb7028c7bdd8a59",
+    "bytes": 263
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_stone1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_stone1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_stone1.png",
+    "sha256": "d464cfc4494666b16cc0ff4b47e3c1cfd94ad33f7a4f35e5dff89a7520444539",
+    "bytes": 256
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_stone2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_stone2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_stone2.png",
+    "sha256": "56e008e8514c7ba52c97c897aacec70529e75edbb886b1e9e36b1ee3dcc008ae",
+    "bytes": 266
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_stone3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_stone3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_stone3.png",
+    "sha256": "7fc613b5831794c366d78810a0d946ba4514a459ffc247cf1cc4628689a1d07a",
+    "bytes": 270
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_wood0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_wood0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_wood0.png",
+    "sha256": "c1730dd9b70c5364b55e3f13ea82429192e3ddadf8feee158d6f7bcc342fb829",
+    "bytes": 258
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_wood1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_wood1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_wood1.png",
+    "sha256": "89279fa396f7f7fa15e95c96d70c2c360ef3b439a859a0c12c811112bc0a5334",
+    "bytes": 267
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_wood2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_wood2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_wood2.png",
+    "sha256": "c02a8308d3ac2dbc8f64846c49d438bdd3472ec6ee0601ef997da6119f5ad555",
+    "bytes": 264
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullethole_wood3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullethole_wood3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullethole_wood3.png",
+    "sha256": "8be14595a4ceaf057347e0d86cd745d7ac1c5d2f50ef702060156ec0bac8d043",
+    "bytes": 265
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/debris1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/debris1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/debris1.png",
+    "sha256": "81ef213857f0c60c7e3464eaf7ba1a13ba7ac7c1f4ab0fc318086f62660c7376",
+    "bytes": 743
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/debris2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/debris2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/debris2.png",
+    "sha256": "9febb2d2418ac5c85d5599e2bb687a87ad6bac56704b48e0169c9eff54492c23",
+    "bytes": 871
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/debris3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/debris3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/debris3.png",
+    "sha256": "cf338b979ffce88e14346deba754e91252ba79bc4622bfdad7d59b6ba479cba7",
+    "bytes": 691
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/debris4.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/debris4.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/debris4.png",
+    "sha256": "515e0f95a0992f1b5cbf8b9171320730d81743a3506797dd79834f27e4820054",
+    "bytes": 608
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/fire0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/fire0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/fire0.png",
+    "sha256": "afef9fce3a4ca14cdff258634cfeb5350e46e53c65474b302b7631c071d4e4d8",
+    "bytes": 485
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/fire1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/fire1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/fire1.png",
+    "sha256": "6e0277363a1cf6a076e340e146445e03a85d55969aca743152dc6de461d0d698",
+    "bytes": 517
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/fire2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/fire2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/fire2.png",
+    "sha256": "874f088f0f1d01c32e951271cb101a77d18add7a9cd7686e83f9755b0270c0ee",
+    "bytes": 465
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/fire3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/fire3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/fire3.png",
+    "sha256": "a8fdfde03c26651ea0452d6ca22b3621db9ca5d883272898c8040e1d80500910",
+    "bytes": 473
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/fire4.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/fire4.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/fire4.png",
+    "sha256": "c7bce73e57ba227fad3401ddf2530042544fcf5cbbf8c28f506c43b76c2e86a3",
+    "bytes": 488
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/fire5.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/fire5.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/fire5.png",
+    "sha256": "0568037c1ef5e4e922d5eb69aec9818a85de8fb5c43038feda2dc3e99b5d02ce",
+    "bytes": 466
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/fire6.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/fire6.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/fire6.png",
+    "sha256": "ca36b0c67dd733c4b83d20f60c92e83380ad9b256d2b62846079f3f54e78443f",
+    "bytes": 482
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/blank/sandsmall0_blank.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/blank/sandsmall0_blank.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/blank/sandsmall0_blank.png",
+    "sha256": "5e86b1ff19b54180683c231e99d46a4264c947204d97477950bb1cf272cc6d79",
+    "bytes": 245
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/blank/sandsmall1_blank.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/blank/sandsmall1_blank.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/blank/sandsmall1_blank.png",
+    "sha256": "a56a1435dbe73b95a8281b0c0142fd0dfaa9f3151fc6283651e99ba707de39bb",
+    "bytes": 242
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/blank/sandsmall2_blank.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/blank/sandsmall2_blank.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/blank/sandsmall2_blank.png",
+    "sha256": "0037e496c9639bc8ad1fff6fb72339a5c1de6229c81f42cb1883a130fd84bafb",
+    "bytes": 245
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/blank/sandsmalldusty0_translucent_blank.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/blank/sandsmalldusty0_translucent_blank.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/blank/sandsmalldusty0_translucent_blank.png",
+    "sha256": "9e2cfd8a1900c6304abec4ae0ce8e7c95731221a2e9aad892a2d45bacee3b67c",
+    "bytes": 578
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/blank/sandsmalldusty1_translucent_blank.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/blank/sandsmalldusty1_translucent_blank.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/blank/sandsmalldusty1_translucent_blank.png",
+    "sha256": "022f203d0d7de8c5b41c179a96eef15ff7069ee044f65ca27e6572a06efae85c",
+    "bytes": 609
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/blank/sandsmalldusty2_translucent_blank.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/blank/sandsmalldusty2_translucent_blank.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/blank/sandsmalldusty2_translucent_blank.png",
+    "sha256": "b652c9d50653e4f0b6a1e9d685bf8e0e704cf55d5b988b867200d6103b137c06",
+    "bytes": 628
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/dirt0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/dirt0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/dirt0.png",
+    "sha256": "0f4de6d3127fcb146a2ca95e328cae6822def8dddc126f33281121779d0cea9d",
+    "bytes": 283
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/dirt1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/dirt1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/dirt1.png",
+    "sha256": "08b9299aaec9d073b89edfc17707910ee56eec483612722c764c98ccd480d5ac",
+    "bytes": 295
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/dirt2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/dirt2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/dirt2.png",
+    "sha256": "54b7f04cc21f6562409f60dc85c8be6193060671a24f9ddffe6032ddd0290812",
+    "bytes": 300
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/dirt3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/dirt3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/dirt3.png",
+    "sha256": "dcb5a85374567a2b477f7fbc923fdefe92ee470e02788a324c36e25ecc2bd6f0",
+    "bytes": 318
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/glass0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/glass0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/glass0.png",
+    "sha256": "5ed3f22147d076eb0c7822e89f021a5cb3612a374b69023ab6a1f83ba35946b2",
+    "bytes": 290
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/glass1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/glass1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/glass1.png",
+    "sha256": "0838d63f94a57c0e52dae7c09853e2a5405f7e711ed3d59e967c56fe4aebe4f0",
+    "bytes": 225
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/glass2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/glass2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/glass2.png",
+    "sha256": "2767299e74f8b1dbf3a98828b524009c0e885eb003c4a20c202b78d70a3fec3e",
+    "bytes": 266
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/glasscluster0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/glasscluster0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/glasscluster0.png",
+    "sha256": "3ae3dd7ed3392daee257332d533a61692aeb9cb20b9a3702866ef040dc3fa8fb",
+    "bytes": 508
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/glasscluster1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/glasscluster1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/glasscluster1.png",
+    "sha256": "660991e710c48700471d7968a7f4cba1d99030756b128fd2c7fcb6e29a369970",
+    "bytes": 540
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/gravel0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/gravel0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/gravel0.png",
+    "sha256": "1a6e0c9e3bd73f36d531d2b082c35058ab523e2a953c9dd623a5f63df5ae6ebd",
+    "bytes": 348
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/gravel1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/gravel1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/gravel1.png",
+    "sha256": "fbf5c835012f31f48bce85ff2e3b7d1a01dc030d47b03a304cad6f4a092f16b1",
+    "bytes": 357
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/gravel2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/gravel2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/gravel2.png",
+    "sha256": "8cd98d063bfc87d5ae8777b8e6080c4c790de59199138b4f511e1bee4cbe5821",
+    "bytes": 334
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/leafcluster0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/leafcluster0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/leafcluster0.png",
+    "sha256": "a804d0f7f9bd1b232f57f7b56624bf78995db314f4f6f151e58de6c21b874eec",
+    "bytes": 1433
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/leafcluster1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/leafcluster1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/leafcluster1.png",
+    "sha256": "d7186028b7f217c7b610c25585c6a2260b8fc24844d55653626dc6178a320889",
+    "bytes": 1286
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/leafcluster2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/leafcluster2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/leafcluster2.png",
+    "sha256": "2e9f398fdd0afd8137aee1bca610ed09ec200e8883275f54bfc853e00c325526",
+    "bytes": 1199
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/leaves0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/leaves0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/leaves0.png",
+    "sha256": "ac8d6c79e9dad18cab4cdb9af100d032f8b8fe7359d9222876622fc789db8fc4",
+    "bytes": 234
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/leaves1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/leaves1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/leaves1.png",
+    "sha256": "dd271a5bbf0b7107fc15193f31f17b0e2e590fa192af0560d06c6d6a831de818",
+    "bytes": 243
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/leaves2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/leaves2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/leaves2.png",
+    "sha256": "ac2fe99f47993bb4d528aca9a6f193d24125dddaf6d74c1b159293867e4c7220",
+    "bytes": 243
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/leaves3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/leaves3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/leaves3.png",
+    "sha256": "2bbce8efe06049986e74d347a792345fb38edf8d3a5dd21bc525c0744d474229",
+    "bytes": 877
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/pebble0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/pebble0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/pebble0.png",
+    "sha256": "5295119a36feae06dd213317e940abb3e76c0b0503710c0211855c4fd8b1d3e3",
+    "bytes": 258
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/pebble1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/pebble1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/pebble1.png",
+    "sha256": "2a79461a9262a2b2d57924db98e5245f4d428f8915659d265c67cebcd7659374",
+    "bytes": 228
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/pebble2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/pebble2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/pebble2.png",
+    "sha256": "c097243a9dbe67dd2ca005f47b2e9d7281ab412e50edceea23fbc3eeca6a2860",
+    "bytes": 219
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/ripple0_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/ripple0_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/ripple0_translucent.png",
+    "sha256": "e90db6d837e14aac6af3e11a44556ca9aa63f77bcdc8f153b12e3f876dfd848f",
+    "bytes": 5707
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/ripple1_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/ripple1_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/ripple1_translucent.png",
+    "sha256": "4dc26169a74efc1d84e4ec9075eb4e7129e1759e78ef147a4458a41a480334f6",
+    "bytes": 7301
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/ripple2_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/ripple2_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/ripple2_translucent.png",
+    "sha256": "390b73db24037d0afdeba3d94971a8d5f24a61cf4eabd6e9f71460a5ed3ed4b4",
+    "bytes": 4532
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/sand0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/sand0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/sand0.png",
+    "sha256": "095e3f4195643041f5f1c433b6763c538fbd11a8e13d9c78d634be523d52d715",
+    "bytes": 471
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/sand1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/sand1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/sand1.png",
+    "sha256": "f45481b280c160f747a842201da21f822e41cb4c480a7fca3e0b64ecc2fc6822",
+    "bytes": 567
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/sand2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/sand2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/sand2.png",
+    "sha256": "5e68dbcdc836b323c87d3a884bb77de7525c760e3f85d71ef2f400c4969c93ea",
+    "bytes": 543
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/sandsmall0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/sandsmall0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/sandsmall0.png",
+    "sha256": "bccb5c98c927838c2e04a43009f341fe9787a70473ff94480db6b9a96378f7d3",
+    "bytes": 246
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/sandsmall1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/sandsmall1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/sandsmall1.png",
+    "sha256": "0a9b23ccfddb50c62414e3e6a3ed5dacb942a60bee66d9000d979c537c7eaf67",
+    "bytes": 242
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/sandsmall2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/sandsmall2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/sandsmall2.png",
+    "sha256": "de3a977041bdf7c6a84bb171e0250372fda6f9902db80951f2423384a845dd2a",
+    "bytes": 249
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/sandsmalldusty0_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/sandsmalldusty0_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/sandsmalldusty0_translucent.png",
+    "sha256": "ed3943caf3209597914c2b20d26fe6736d94970e935fcf9c80e90900d5955ead",
+    "bytes": 865
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/sandsmalldusty1_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/sandsmalldusty1_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/sandsmalldusty1_translucent.png",
+    "sha256": "c25ada2d9e1fc0dc1bc220fa9581fac210670e294935f31aab6214e7d24f5362",
+    "bytes": 951
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/sandsmalldusty2_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/sandsmalldusty2_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/sandsmalldusty2_translucent.png",
+    "sha256": "a7fb97d6b29b1dc70b25ec1422efa0809f42285f59a17d48ba0bc8dec0326e62",
+    "bytes": 918
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/snow0_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/snow0_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/snow0_translucent.png",
+    "sha256": "811345a7ba4266fad6afa75fa85fa3cf55cec09d3e258622b11a0aaea8b1e8ee",
+    "bytes": 746
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/snow1_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/snow1_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/snow1_translucent.png",
+    "sha256": "1172451792292710cc6c54a82550bbcb2d26c4de20f41f13ef1e114db4c1214a",
+    "bytes": 765
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/snow2_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/snow2_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/snow2_translucent.png",
+    "sha256": "d784d873c71dbd1ec97c811b71b7e44cc2c3b5ffa32fa9dc46ea3ca4df762419",
+    "bytes": 734
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/snow3_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/snow3_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/snow3_translucent.png",
+    "sha256": "571230f09e99a0c10442bebdd42312b92b45f8e9a590e37c36f3c6566678f4e0",
+    "bytes": 743
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/snow4_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/snow4_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/snow4_translucent.png",
+    "sha256": "d784d873c71dbd1ec97c811b71b7e44cc2c3b5ffa32fa9dc46ea3ca4df762419",
+    "bytes": 734
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/snowno0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/snowno0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/snowno0.png",
+    "sha256": "5cb0db3373501db6b5be7ce063c8710161fcfad5585ea96f2cc3189b63949b33",
+    "bytes": 207
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/snowno1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/snowno1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/snowno1.png",
+    "sha256": "15f722a436fbed915e82f3c7b6f9ed0c9ce9b09603a75019519f2d6a4a2cbd83",
+    "bytes": 224
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/snowno2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/snowno2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/snowno2.png",
+    "sha256": "9ad85cd0040f2b7ac4a4bb4e0a5890a65d06534df4060fb147066f6c76e47821",
+    "bytes": 229
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/snowno3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/snowno3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/snowno3.png",
+    "sha256": "920b6450c00bb01833269351b77ebb41c09b0cb88a3bcfee6d1229281b908f2e",
+    "bytes": 259
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/snowno4.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/snowno4.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/snowno4.png",
+    "sha256": "db2c1076d82c9742519ceef873c593dd3b5e5db8d81fb570d24da6352b97b957",
+    "bytes": 227
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/splinter0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/splinter0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/splinter0.png",
+    "sha256": "81748a55f83e2cea94746351978c8def58915362fc4b262b9b5ede5d701d45e3",
+    "bytes": 256
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/splinter1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/splinter1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/splinter1.png",
+    "sha256": "87d235eca97fa99013ae6125a3ca34dd26c3b73bdf6538ab8479172db3fc16a6",
+    "bytes": 233
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/splinter2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/splinter2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/splinter2.png",
+    "sha256": "cbf18f01f54925351a38a9af6c5468c91bc10a9507b832a06636f4f2d3f374d1",
+    "bytes": 185
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/splinter3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/splinter3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/splinter3.png",
+    "sha256": "d2defeb435b5952af669caf676a3df1429f36cae28a66a14f7f62dd0534e2b1d",
+    "bytes": 227
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/splinter4.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/splinter4.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/splinter4.png",
+    "sha256": "28d0c4f56805ff721838aea6ce1b637da44dbdc2919a64be37066f50905ce20f",
+    "bytes": 230
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/waterfoam0_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/waterfoam0_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/waterfoam0_translucent.png",
+    "sha256": "21706c24dbbe4ba51c49c277618e09d4140f9c701ce51c1a74ff5029d8adf0d4",
+    "bytes": 9488
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/waterfoam1_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/waterfoam1_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/waterfoam1_translucent.png",
+    "sha256": "7e78eb41aeefeeaede14aba3cbd8eed0f97b5403cbd234d262d6bdad472dffa1",
+    "bytes": 9881
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/watermist0_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/watermist0_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/watermist0_translucent.png",
+    "sha256": "a6973ecf48f9d76786821e0617e87d4dcfb30a358a53b6c33c6802f80bd6ae98",
+    "bytes": 3221
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/ground/watermist1_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/ground/watermist1_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/ground/watermist1_translucent.png",
+    "sha256": "bcfceeebd4a4d14e55d77f65b863b3b1d20cd06e189cb8e2edad676d9fc4001b",
+    "bytes": 3706
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/lugnut.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/lugnut.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/lugnut.png",
+    "sha256": "262c5c95fc40f1e040eb3173a5e8f95b45658ea2352bb49a5bfa51e92da7d11a",
+    "bytes": 193
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/rainmark_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/rainmark_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/rainmark_translucent.png",
+    "sha256": "8a16767a82ba73924fe9eac7750e05c23edd86792f9cdc4595429f6f974f3dc9",
+    "bytes": 916
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/shockwave_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/shockwave_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/shockwave_translucent.png",
+    "sha256": "bd6d488ff96609fec9a56b7d5e08e6005b059276557ce3b6b6234abca6847f05",
+    "bytes": 3755
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/skid3_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/skid3_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/skid3_translucent.png",
+    "sha256": "ddd4b3b09fa2ebed04b8d970300f33aa0a8b8801a4e84ef71597476b2cceffd3",
+    "bytes": 875
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/skidblank_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/skidblank_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/skidblank_translucent.png",
+    "sha256": "44776a8ccbce87c1752da5829391d1e97b36241912cd04695671223abbe00900",
+    "bytes": 578
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/smokecluster0_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/smokecluster0_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/smokecluster0_translucent.png",
+    "sha256": "ccba79fdfbb9b0017ab68c0f3901fa5237d691c9ae0c72e55e722f630d5dd416",
+    "bytes": 2761
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/smokecluster1_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/smokecluster1_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/smokecluster1_translucent.png",
+    "sha256": "6b53f9231ec0b2f35d96af59915ed62727a16886adac51e83f3642947f95a50f",
+    "bytes": 2719
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/smokecluster2_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/smokecluster2_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/smokecluster2_translucent.png",
+    "sha256": "f962953a3296b171615b4f3a2e483dd8a420b71b134f500b0a497f3a926b7240",
+    "bytes": 2315
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/smokecluster3_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/smokecluster3_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/smokecluster3_translucent.png",
+    "sha256": "25f4eb535fef8489958ad7b0bd7bec83e49fe44e12a35eaa62c9bbe86af1dd98",
+    "bytes": 1587
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/smokecluster4_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/smokecluster4_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/smokecluster4_translucent.png",
+    "sha256": "81135187e2b94956518b9075b9bb1fd65d4e990571c6f2b498432bf30b0b1eeb",
+    "bytes": 4701
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/sparkbullet0_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/sparkbullet0_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/sparkbullet0_translucent.png",
+    "sha256": "30c23192872c278e124167778dd7ce092e75f06b2a26722f92896ae0306648c8",
+    "bytes": 1894
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/sparkbullet1_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/sparkbullet1_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/sparkbullet1_translucent.png",
+    "sha256": "d9530384d59acba96ced8affb3f96a9d7eb4a6570ca8b2b9b5438e458a70d165",
+    "bytes": 1147
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/sparkbullet2_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/sparkbullet2_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/sparkbullet2_translucent.png",
+    "sha256": "cb30d063d52cab82bc1941a42c06afc768ec12ee0c58c96d83939236e97e4f04",
+    "bytes": 1727
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/sparkcluster0_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/sparkcluster0_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/sparkcluster0_translucent.png",
+    "sha256": "35e677bfbae2be3ea77b3f4bc450f4ba6b8266affa2a0b8903f764abc1e6a346",
+    "bytes": 73852
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/sparkcluster1_translucent.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/sparkcluster1_translucent.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/sparkcluster1_translucent.png",
+    "sha256": "04bc299ad8e3c7f2623bc107eaaf0a90dfde98140666d1a2ca4f55441a60a565",
+    "bytes": 76494
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/sparkclusters/spark0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/sparkclusters/spark0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/sparkclusters/spark0.png",
+    "sha256": "38ff4f681cfeb3036f089787bc9f9904fff45a92a51cc11ff019219812132e4e",
+    "bytes": 694
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/sparkclusters/spark1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/sparkclusters/spark1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/sparkclusters/spark1.png",
+    "sha256": "4b1d49af2421a32d9e67b7eb920fdf566c39dd2d7f7d4e9a876a60c20615654a",
+    "bytes": 743
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/sparkclusters/spark2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/sparkclusters/spark2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/sparkclusters/spark2.png",
+    "sha256": "92d475c1c1279aef9d330ea0c2632a0978b4a16802e7eb5e89fbd6eb3cb82532",
+    "bytes": 708
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/sparkclusters/spark3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/sparkclusters/spark3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/sparkclusters/spark3.png",
+    "sha256": "702166a4ef84f8a22c271e6d3378a19762a30e8bc99d53f89655e1f694497cff",
+    "bytes": 720
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/splash_0.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/splash_0.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/splash_0.png",
+    "sha256": "8e791388f2bbbed05f57d6f6bfca5522929126331dd949b281b4772fad8db592",
+    "bytes": 222
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/splash_1.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/splash_1.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/splash_1.png",
+    "sha256": "5c18a1e5bb9efa9531d401bb969a1e474f7c6325d560e0154a5d37ee7dc7b0a3",
+    "bytes": 232
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/splash_2.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/splash_2.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/splash_2.png",
+    "sha256": "c4d267a82905d54be0280d5000938c878e2009b4cfcfd90c8a72fb4fc71577dc",
+    "bytes": 197
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/splash_3.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/splash_3.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/splash_3.png",
+    "sha256": "d4a7999341bd5e039ce9967c50da53167c06e8a289fa393f9b188e86115c282c",
+    "bytes": 209
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/splash_4.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/splash_4.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/splash_4.png",
+    "sha256": "18ef53248afbfa2d5185d80bcfb5946ceecba9458e6a3e70df021c131ea9f017",
+    "bytes": 182
+  },
+  {
+    "resource": "qmp_a:objmodels/bullets/40mm_smoke.obj",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/objmodels/bullets/40mm_smoke.obj",
+    "sourceEntry": "assets/qmp_a/objmodels/bullets/40mm_smoke.obj",
+    "sha256": "9118034194e4d6f937f85738ac62bdd34ed6e2eefe73a1f79bc92270b148919f",
+    "bytes": 2122
+  },
+  {
+    "resource": "qmp_a:textures/bullets/40mm_smoke.png",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/textures/bullets/40mm_smoke.png",
+    "sourceEntry": "assets/qmp_a/textures/bullets/40mm_smoke.png",
+    "sha256": "36216c7fc272efdbc2b22f030ce7fc5d165350b8564c588df6453ccf5eead8c5",
+    "bytes": 3959
+  },
+  {
+    "resource": "qmp_d:objmodels/tubetow.obj",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_d/objmodels/tubetow.obj",
+    "sourceEntry": "assets/qmp_d/objmodels/tubetow.obj",
+    "sha256": "be091673c595218aedb03b3cddd80702026af0bd69f43c2aa0ee50e8b12315cb",
+    "bytes": 2142
+  },
+  {
+    "resource": "qmp_d:textures/particles/fireball3.png",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_d/textures/particles/fireball3.png",
+    "sourceEntry": "assets/qmp_d/textures/particles/fireball3.png",
+    "sha256": "31a4cfcb997cf9f37923b6129ece72fdf9ce1901482d7fb9a76ea08885c6d2b6",
+    "bytes": 214
+  },
+  {
+    "resource": "qmp_n:textures/parts/bgmtow.png",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_n/textures/parts/bgmtow.png",
+    "sourceEntry": "assets/qmp_n/textures/parts/bgmtow.png",
+    "sha256": "b09415b103f44adc3cd09ded09211e027b02149195e9e18c14d54594c3cf1ee7",
+    "bytes": 3335
+  }
+]

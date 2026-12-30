@@ -1,0 +1,12 @@
+newmtl berries
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #berries
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #berries
+newmtl lights
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #lights

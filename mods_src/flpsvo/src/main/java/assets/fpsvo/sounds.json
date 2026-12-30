@@ -1,0 +1,10 @@
+{
+  "wind": {
+    "category": "weather",
+    "sounds": [{ "name": "fpsvo:wind", "stream": true }]
+  },
+  "blizzard": {
+    "category": "weather",
+    "sounds": [{ "name": "fpsvo:blizzard", "stream": true }]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "archive_sha256": "8066fe03b2e357d6f697b01e06684a892e1954011404ac19d372cd706013cdb4",
+  "assets": [
+    {
+      "source": "assets/qmp_d/sounds/bmd/BMP_IDLE_EXT.ogg",
+      "target": "assets/ivf/sounds/bmp2/original/idle.ogg",
+      "sha256": "13fd6ef4d64878eaf6fbf8c91c76ae4af44264ca89dff0b3126f2ae6668d2032"
+    },
+    {
+      "source": "assets/qmp_d/sounds/bmd/BMP_START_INT.ogg",
+      "target": "assets/ivf/sounds/bmp2/original/start.ogg",
+      "sha256": "601ee85fbada9a28918b1c7b897a600d1cd1e123d815e7574ffbc4549cb78cbd"
+    },
+    {
+      "source": "assets/qmp_d/sounds/bmd/BMP_shut_EXT.ogg",
+      "target": "assets/ivf/sounds/bmp2/original/stop.ogg",
+      "sha256": "af1b6721ffa6732214819edd437ada7569da07afecc0a496563e45e68007a9e4"
+    },
+    {
+      "source": "assets/qmp_d/sounds/2a42_0.ogg",
+      "target": "assets/ivf/sounds/bmp2/original/cannon.ogg",
+      "sha256": "4392ffefdf5d789d06f0a10525cf0455ab196f9d23c50707e06cd4c27e0fb494"
+    },
+    {
+      "source": "assets/qmp_d/sounds/reload_37mm_cannon_0.ogg",
+      "target": "assets/ivf/sounds/bmp2/original/reload.ogg",
+      "sha256": "0b53c68c573a60bde7f58b242abe5e552d9fba0c60dba5fbe7f9cbf436fd6692"
+    }
+  ],
+  "geometry": {
+    "hull": 266,
+    "gun": 4,
+    "turret": 126
+  }
+}

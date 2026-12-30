@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/decor/garland_tinsel.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "garland_tinsel": "flpv:block/decor/garland_tinsel",
+  "particle": "flpv:block/decor/garland_tinsel",
+  "lights": "flpv:block/decor/lights"
+ }
+}

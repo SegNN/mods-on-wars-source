@@ -1,0 +1,10 @@
+{
+  "blend": { "func": "add", "srcrgb": "srcalpha", "dstrgb": "1-srcalpha" },
+  "vertex": "flpv:wake_blur",
+  "fragment": "flpv:wake_blur",
+  "attributes": [ "Position", "UV0" ],
+  "samplers": [ { "name": "SceneSampler" } ],
+  "uniforms": [
+    { "name": "Step", "type": "float", "count": 4, "values": [ 0.0, 0.0, 0.0, 1.0 ] }
+  ]
+}

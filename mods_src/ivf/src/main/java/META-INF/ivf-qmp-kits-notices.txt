@@ -1,0 +1,5 @@
+Round 54: the Q.M.P. attachments ("kits": cages, grilles, boxes, nets, logs, cope cages, snorkel, muzzle cover, tent) from Q.M.P 1.20.1 Beta 0.0.4.9 by Rit (Rit Pennachio).
+Copied byte for byte (hashes in ivf-qmp-kits-assets.csv): the part items' pictures (IVF's kit items ivf:kit_<id>), the two cope cage models qmp_d:mangal2 / mangal3 and their atlases.
+Every other kit is drawn from objects ("#...") of the vehicle models already copied for the vehicles (see the vehicles' own notices); the slot table is read from the pack's vehicle
+and part JSON (generic_* slots and their part_present visibility). No MTS/QMP definitions, code or runtime are shipped; the protection, masses and the cope cages on the M1A2 are IVF's.
+The assets are for the owner's private use, as the other Q.M.P. assets of IVF.

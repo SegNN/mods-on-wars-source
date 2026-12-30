@@ -1,0 +1,2 @@
+M939 5-ton 6x6 truck: model (Bedrock geometry) and atlas supplied by the owner of this private server for the IVF rework.
+The texture is copied unchanged; the OBJ and M939Geometry.java are generated from the geometry by tools/import_cube_vehicle.py (scaled by 1.269098 to the outer box (9.313, 3.375, 3.392) m).

@@ -1,0 +1,45 @@
+{
+  "music.menu": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "fpsvo:music/menu",
+        "stream": true
+      }
+    ]
+  },
+  "entity.generic.explode": {
+    "replace": true,
+    "subtitle": "subtitles.entity.generic.explode",
+    "sounds": [
+      {
+        "name": "fpsvo:explode/blast_1",
+        "pitch": 1.0
+      },
+      {
+        "name": "fpsvo:explode/blast_2",
+        "pitch": 1.0
+      },
+      {
+        "name": "fpsvo:explode/blast_3",
+        "pitch": 1.0
+      },
+      {
+        "name": "fpsvo:explode/blast_4",
+        "pitch": 1.0
+      },
+      {
+        "name": "fpsvo:explode/blast_5",
+        "pitch": 1.0
+      },
+      {
+        "name": "fpsvo:explode/blast_6",
+        "pitch": 1.0
+      },
+      {
+        "name": "fpsvo:explode/blast_7",
+        "pitch": 1.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+Tracked vehicle models (hulls, turrets, parts), textures, item art and sounds from Q.M.P 1.20.1 Beta 0.0.4.9 by Rit (Rit Pennachio).
+Original bytes unchanged (except faces noted as reduced); provenance and hashes are in ivf-qmp-tracked.json.
+Collision solids and nearest armor groups are exported to assets/ivf/tracked/<model>.solids.
+No MTS/QMP vehicle definitions, animation code, physics or runtime are shipped.

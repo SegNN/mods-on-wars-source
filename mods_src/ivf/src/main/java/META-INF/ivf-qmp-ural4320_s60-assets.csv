@@ -1,0 +1,5 @@
+source_archive_sha256,8066fe03b2e357d6f697b01e06684a892e1954011404ac19d372cd706013cdb4
+entry,target,sha256,note
+assets/qmp_d/sounds/ch51_shot.ogg,assets/ivf/sounds/s60/cannon.ogg,f744f14d0caf552a65fa907d73225e99b4889454b751cba83b0a0460f50a426a
+assets/qmp_a/textures/item/bullets/sov_ammo_57mm_he.png,assets/ivf/textures/item/ammo/s60_he_clip.png,8319e6dd9e89bfd548c05700d3a5d2a9b30593b320b4aeeaa552378925670240
+assets/qmp_a/textures/item/bullets/sov_ammo_57mm_apds.png,assets/ivf/textures/item/ammo/s60_ap_clip.png,1d35fa277506b532e668769e5a23ec8330c9d34dff76fda1ab559460b8f6e5ef

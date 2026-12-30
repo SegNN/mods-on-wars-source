@@ -1,0 +1,6 @@
+{
+  "parent": "flpv:block/siren_panel",
+  "textures": {
+    "front": "flpv:block/siren/panel_front_on"
+  }
+}

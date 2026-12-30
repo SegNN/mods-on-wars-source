@@ -1,0 +1,90 @@
+{
+ "parent": "flpv:block/decor/swag_one",
+ "display": {
+  "gui": {
+   "rotation": [
+    20,
+    205,
+    0
+   ],
+   "translation": [
+    0.72,
+    0.12,
+    1.96
+   ],
+   "scale": [
+    0.498,
+    0.498,
+    0.498
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    -0.11,
+    0.75,
+    1.85
+   ],
+   "scale": [
+    0.476,
+    0.476,
+    0.476
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.05,
+    2.88,
+    -0.93
+   ],
+   "scale": [
+    0.238,
+    0.238,
+    0.238
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    70,
+    45,
+    0
+   ],
+   "translation": [
+    -0.67,
+    1.84,
+    0.13
+   ],
+   "scale": [
+    0.257,
+    0.257,
+    0.257
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    200,
+    0
+   ],
+   "translation": [
+    0.33,
+    1.96,
+    1.09
+   ],
+   "scale": [
+    0.293,
+    0.293,
+    0.293
+   ]
+  }
+ }
+}

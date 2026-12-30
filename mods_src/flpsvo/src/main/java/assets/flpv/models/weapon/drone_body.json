@@ -1,0 +1,10 @@
+{
+  "loader": "forge:obj",
+  "model": "flpv:models/weapon/drone_body.obj",
+  "flip_v": false,
+  "emissive_ambient": true,
+  "automatic_culling": false,
+  "textures": {
+    "particle": "flpv:block/weapon/drone"
+  }
+}

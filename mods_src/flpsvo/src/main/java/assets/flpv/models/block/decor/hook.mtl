@@ -1,0 +1,12 @@
+newmtl hook
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #hook
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #hook
+newmtl lights
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #lights

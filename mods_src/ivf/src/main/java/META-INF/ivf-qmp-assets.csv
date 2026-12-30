@@ -1,0 +1,7 @@
+source_archive_sha256,8066fe03b2e357d6f697b01e06684a892e1954011404ac19d372cd706013cdb4
+entry,target,sha256
+assets/qmp_d/sounds/btr/hmmwv_01_idle_ext.ogg,assets/ivf/sounds/humvee/idle.ogg,22ee7b9c9fd8f04a7cd2084cc8c1db44f85c6ffbe09925a9b04595385c0fe1cb
+assets/qmp_d/sounds/btr/hmmwv_01_start_ext.ogg,assets/ivf/sounds/humvee/start.ogg,d0c87a9a6531a4beb9be72773670884fa11709328483094af14c5afc0e3af186
+assets/qmp_d/sounds/btr/hmmwv_01_shut_ext.ogg,assets/ivf/sounds/humvee/stop.ogg,957eca8477f1ed1d9138cf851e10bf03bb8fb8d61de87f478bd213d474fde1ca
+assets/qmp_d/sounds/htc/Hatch5_Open.ogg,assets/ivf/sounds/humvee/door_open.ogg,bb3641db493611a34fb09d573f7326f9f271b8f794b3b29c3b329e7e39d772a1
+assets/qmp_d/sounds/htc/Hatch3_Close.ogg,assets/ivf/sounds/humvee/door_close.ogg,6c64d26584567b9ceb406cf08f1f00e69f276202bbbab6f6601594480a60c516

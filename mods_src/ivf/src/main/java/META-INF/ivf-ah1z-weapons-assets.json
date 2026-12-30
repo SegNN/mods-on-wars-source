@@ -1,0 +1,48 @@
+{
+  "source": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+  "assets": [
+    {
+      "source": "assets/qmp_a/objmodels/bullets/agm114.obj",
+      "target": "minecraft-forge/src/main/resources/assets/qmp_a/objmodels/bullets/agm114.obj",
+      "sha256": "cf10bfb15ae2747597b7f811720f7a18d5a9e6ed5101f568d7eec2287f5efaae",
+      "operation": "copied unchanged"
+    },
+    {
+      "source": "assets/qmp_a/objmodels/bullets/aim9l.obj",
+      "target": "minecraft-forge/src/main/resources/assets/qmp_a/objmodels/bullets/aim9l.obj",
+      "sha256": "02bf51455d1550d5af28e1ccf85c0fdf101c62b3bfc398416d3bbc6ce1a54e8b",
+      "operation": "copied unchanged"
+    },
+    {
+      "source": "assets/qmp_a/textures/bullets/agm114.png",
+      "target": "minecraft-forge/src/main/resources/assets/qmp_a/textures/bullets/agm114.png",
+      "sha256": "121599084cd78b7382abe437fd4f3e38f40f2f48702ede34e9d4b21d211e7eb3",
+      "operation": "copied unchanged"
+    },
+    {
+      "source": "assets/qmp_d/textures/item/parts/2xpulon_hellfire.png",
+      "target": "minecraft-forge/src/main/resources/assets/qmp_d/textures/item/parts/2xpulon_hellfire.png",
+      "sha256": "93c51b30c4f908f334a9b778ad3690f5d6d82990e96704b65a73918994b91f91",
+      "operation": "copied unchanged"
+    },
+    {
+      "source": "assets/qmp_d/textures/item/parts/4xpulon_hellfire.png",
+      "target": "minecraft-forge/src/main/resources/assets/qmp_d/textures/item/parts/4xpulon_hellfire.png",
+      "sha256": "ae34ca7c187eb3ee9a2db517b9685df6a6e56537a30e3f9bab4328ce0e332cbb",
+      "operation": "copied unchanged"
+    },
+    {
+      "source": "assets/qmp_d/textures/item/parts/aim9_pilon.png",
+      "target": "minecraft-forge/src/main/resources/assets/qmp_d/textures/item/parts/aim9_pilon.png",
+      "sha256": "7a25186d2b825e51f59e16d0cac16331ef4ea3e1c19bd7946b668821d2faca9b",
+      "operation": "copied unchanged"
+    },
+    {
+      "source": "assets/qmp_d/sounds/gau22.ogg",
+      "target": "vehicle-humvee/src/main/resources/assets/ivf/sounds/ah1z/m197.ogg",
+      "source_sha256": "529aa7d2e8ededd401324eb5f520a3a8f74256cf1e8ce98601a79f267289be2b",
+      "sha256": "6b50214165d13b5dce71e66e785a18c78bdb17bd79b4ce4966a2b1728c00a553",
+      "operation": "first 90 ms, 15 ms fade, mono; pack gun sample, not authenticated M197 recording"
+    }
+  ]
+}

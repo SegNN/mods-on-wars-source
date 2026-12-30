@@ -1,0 +1,8 @@
+newmtl binoculars
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #binoculars
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #binoculars

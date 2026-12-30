@@ -1,0 +1,13 @@
+{
+  "vertex": "ivf:headlight_post",
+  "fragment": "ivf:headlight_copy",
+  "attributes": [
+    "Position"
+  ],
+  "samplers": [
+    {
+      "name": "Source"
+    }
+  ],
+  "uniforms": []
+}

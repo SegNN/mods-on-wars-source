@@ -1,0 +1,22 @@
+{
+  "item.fracturepoint.beta7_helmet": "Шлем «Бета-7» чёрный",
+  "item.fracturepoint.beta7_nvg_helmet": "Шлем «Бета-7» чёрный с ПНВ",
+  "item.fracturepoint.beta7_chestplate": "Бронежилет «Бета-7» чёрный",
+  "item.fracturepoint.beta7_leggings": "Штаны «Бета-7» чёрные",
+  "item.fracturepoint.frontline_nato_armor_helmet": "Шлем фронтовой НАТО",
+  "item.fracturepoint.frontline_nato_armor_chestplate": "Бронежилет фронтовой НАТО",
+  "item.fracturepoint.frontline_nato_armor_2_helmet": "Шлем фронтовой НАТО II",
+  "item.fracturepoint.frontline_nato_armor_2_chestplate": "Бронежилет фронтовой НАТО II",
+  "item.fracturepoint.elite_frontline_nato_armor_helmet": "Шлем элитный НАТО",
+  "item.fracturepoint.elite_frontline_nato_armor_chestplate": "Бронежилет элитный НАТО",
+  "item.fracturepoint.frontline_russian_armor_helmet": "Шлем фронтовой РФ",
+  "item.fracturepoint.frontline_russian_armor_chestplate": "Бронежилет фронтовой РФ",
+  "item.fracturepoint.frontline_russian_armor_2_helmet": "Шлем фронтовой РФ II",
+  "item.fracturepoint.frontline_russian_armor_2_chestplate": "Бронежилет фронтовой РФ II",
+  "item.fracturepoint.elite_frontline_russian_armor_helmet": "Шлем элитный РФ",
+  "item.fracturepoint.elite_frontline_russian_armor_chestplate": "Бронежилет элитный РФ",
+  "item.fracturepoint.frontline_nato_armor_2_helmet_maskalat": "Капюшон белый (НАТО)",
+  "item.fracturepoint.frontline_nato_armor_2_chestplate_maskalat": "Маскхалат с бронёй (НАТО)",
+  "item.fracturepoint.frontline_russian_armor_2_helmet_maskalat": "Капюшон белый (РФ)",
+  "item.fracturepoint.frontline_russian_armor_2_chestplate_maskalat": "Маскхалат с бронёй (РФ)"
+}

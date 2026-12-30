@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/decor/snowman.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "snowman": "flpv:block/decor/snowman",
+  "particle": "flpv:block/decor/snowman",
+  "lights": "flpv:block/decor/lights"
+ }
+}

@@ -1,0 +1,3 @@
+Original Humvee, wheel, textures and sounds from Q.M.P 1.20.1 Beta 0.0.4.9 by Rit (Rit Pennachio).
+Unchanged asset bytes, imported for the authorized IVF rework. Source entries/hashes are recorded alongside.
+MTS/QMP runtime, JSON vehicle definitions, animation/physics logic are not included.

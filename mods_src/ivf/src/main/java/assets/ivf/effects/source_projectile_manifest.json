@@ -1,0 +1,154 @@
+[
+  {
+    "resource": "qmp_a:objmodels/bullets/zov_qaw_ap_30mm.obj",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/objmodels/bullets/zov_qaw_ap_30mm.obj",
+    "sourceEntry": "assets/qmp_a/objmodels/bullets/zov_qaw_ap_30mm.obj",
+    "sha256": "cc28ff936df9accd254d45e3cfe24760f2191e0221b068f7a5548ff9c4c81c40",
+    "bytes": 15831
+  },
+  {
+    "resource": "qmp_a:textures/bullets/zov_qaw_ap_30mm.png",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/textures/bullets/zov_qaw_ap_30mm.png",
+    "sourceEntry": "assets/qmp_a/textures/bullets/zov_qaw_ap_30mm.png",
+    "sha256": "98f1e495e55fc07cb7e273a640bac93924cce5f01d9a04a21b5441d31a7615f4",
+    "bytes": 17429
+  },
+  {
+    "resource": "qmp_a:objmodels/bullets/30mm_casing.obj",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/objmodels/bullets/30mm_casing.obj",
+    "sourceEntry": "assets/qmp_a/objmodels/bullets/30mm_casing.obj",
+    "sha256": "89fb64567b5c8356339a924c9bca3b046131dbd14306f7addeddb9a172c709df",
+    "bytes": 1192
+  },
+  {
+    "resource": "qmp_a:textures/bullets/30mm_casing.png",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/textures/bullets/30mm_casing.png",
+    "sourceEntry": "assets/qmp_d/textures/bullets/d30mm_casing.png",
+    "sha256": "6207021c0aafa2b61130f411f1c2739c30de32e476411ffbe285a10bee6355c1",
+    "bytes": 6301
+  },
+  {
+    "resource": "qmp_a:objmodels/bullets/usa_bgm71tow_ammo.obj",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/objmodels/bullets/usa_bgm71tow_ammo.obj",
+    "sourceEntry": "assets/qmp_a/objmodels/bullets/usa_bgm71tow_ammo.obj",
+    "sha256": "bece9ca183fb57f765e1a836d2a0d68c26b65355579a4e02947a613073cb9543",
+    "bytes": 6451
+  },
+  {
+    "resource": "qmp_a:textures/bullets/usa_bgm71tow_ammo.png",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/textures/bullets/usa_bgm71tow_ammo.png",
+    "sourceEntry": "assets/qmp_a/textures/bullets/usa_bgm71tow_ammo.png",
+    "sha256": "a6b858a74ddc49d54b1e9bae449ee0f563ce8f0508814a5b354fa0a0875d380c",
+    "bytes": 697
+  },
+  {
+    "resource": "qmp_a:objmodels/bullets/40mm_smoke.obj",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/objmodels/bullets/40mm_smoke.obj",
+    "sourceEntry": "assets/qmp_a/objmodels/bullets/40mm_smoke.obj",
+    "sha256": "9118034194e4d6f937f85738ac62bdd34ed6e2eefe73a1f79bc92270b148919f",
+    "bytes": 2122
+  },
+  {
+    "resource": "qmp_a:textures/bullets/40mm_smoke.png",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/textures/bullets/40mm_smoke.png",
+    "sourceEntry": "assets/qmp_a/textures/bullets/40mm_smoke.png",
+    "sha256": "36216c7fc272efdbc2b22f030ce7fc5d165350b8564c588df6453ccf5eead8c5",
+    "bytes": 3959
+  },
+  {
+    "resource": "mtsofficialpack:objmodels/bullets/bullet762.obj",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/objmodels/bullets/bullet762.obj",
+    "sourceEntry": "assets/mtsofficialpack/objmodels/bullets/bullet762.obj",
+    "sha256": "6aca9ed34aef4677b23caf3da9001be5db041346c3d768d8d4f01452fb394411",
+    "bytes": 15962
+  },
+  {
+    "resource": "mtsofficialpack:textures/bullets/bullet762.png",
+    "archive": "MTS Official Pack-1.20.1-V29.jar",
+    "entry": "assets/mtsofficialpack/textures/bullets/bullet762.png",
+    "sourceEntry": "assets/mtsofficialpack/textures/bullets/bullet762.png",
+    "sha256": "ad7a740e1ccabfa3cfb0cecb6d39b7632173941dd6eff42fb6c7f662eb8b9241",
+    "bytes": 400
+  },
+  {
+    "resource": "mts:textures/rendering/light.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/rendering/light.png",
+    "sourceEntry": "assets/mts/textures/rendering/light.png",
+    "sha256": "bca856402a77aa8d5d30a1ba7422ed38fcae01da1fbe34de1c0ab33db53016eb",
+    "bytes": 159
+  },
+  {
+    "resource": "mts:textures/rendering/lensflare.png",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/textures/rendering/lensflare.png",
+    "sourceEntry": "assets/mts/textures/rendering/lensflare.png",
+    "sha256": "bba1b063c5f36ef4f65af0090a58acb8a0e726d3f601469829fbeaf643510ad4",
+    "bytes": 12859
+  },
+  {
+    "resource": "mts:shaders/core/mts_entity_lights.json",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/shaders/core/mts_entity_lights.json",
+    "sourceEntry": "assets/mts/shaders/core/mts_entity_lights.json",
+    "sha256": "ffeb1fa150f9b5a78e8f5475b9d7ba6f570b81247b9f21b8ba8684060e379a1f",
+    "bytes": 1531
+  },
+  {
+    "resource": "mts:shaders/core/mts_entity_lights.vsh",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/shaders/core/mts_entity_lights.vsh",
+    "sourceEntry": "assets/mts/shaders/core/mts_entity_lights.vsh",
+    "sha256": "83d44804e7fe48ca4e93572fdb1e54ceb4b785b83fbae25d87b050e82b1317d0",
+    "bytes": 851
+  },
+  {
+    "resource": "mts:shaders/core/mts_entity_lights.fsh",
+    "archive": "Immersive Vehicles-1.20.1-24.0.0.jar",
+    "entry": "assets/mts/shaders/core/mts_entity_lights.fsh",
+    "sourceEntry": "assets/mts/shaders/core/mts_entity_lights.fsh",
+    "sha256": "64e7210aecebf9eb9a6a196fa4ef31f8ed865e4b0374d5ebbe6348cb66c82e53",
+    "bytes": 548
+  },
+  {
+    "resource": "qmp_a:objmodels/bullets/82mm_high.obj",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/objmodels/bullets/82mm_high.obj",
+    "sourceEntry": "assets/qmp_a/objmodels/bullets/82mm_high.obj",
+    "sha256": "d138fcb83dec8d741e717ffd2fc7a9bf07f61081edeff10a2be04e5fe7234dd1",
+    "bytes": 4052
+  },
+  {
+    "resource": "qmp_a:textures/bullets/82mm_high.png",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/textures/bullets/82mm_high.png",
+    "sourceEntry": "assets/qmp_a/textures/bullets/82mm_high.png",
+    "sha256": "dd232cf295099d36f7cab41ee331907db16fbe848151d3ee41bb6626918d98d7",
+    "bytes": 1702
+  },
+  {
+    "resource": "qmp_a:objmodels/bullets/bulletrocket.obj",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/objmodels/bullets/bulletrocket.obj",
+    "sourceEntry": "assets/qmp_a/objmodels/bullets/bulletrocket.obj",
+    "sha256": "7ae85fabc9fc81d32c962a0fb084baa63d72ded48a0381d4efdf22ee1aee74f3",
+    "bytes": 6133
+  },
+  {
+    "resource": "qmp_a:textures/bullets/bulletrocket.png",
+    "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "entry": "assets/qmp_a/textures/bullets/bulletrocket.png",
+    "sourceEntry": "assets/qmp_a/textures/bullets/bulletrocket.png",
+    "sha256": "7b2edcfbe2022b20d3a79fdb3027f0116f7422196ac9f44d6a41faa13686133e",
+    "bytes": 260
+  }
+]

@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/decor/swag_mid0.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "swag_mid0": "flpv:block/decor/swag_mid0",
+  "particle": "flpv:block/decor/swag_mid0",
+  "lights": "flpv:block/decor/warm"
+ }
+}

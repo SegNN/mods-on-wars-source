@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "ivf:block/airfield_threshold",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "ivf:block/airfield_threshold",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "ivf:block/airfield_threshold",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "ivf:block/airfield_threshold",
+   "y": 270
+  }
+ }
+}

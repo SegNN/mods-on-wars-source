@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/item/pickaxe.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "pickaxe": "flpv:item/pickaxe_3d",
+  "particle": "flpv:item/pickaxe_3d"
+ },
+ "visibility": {}
+}

@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/decor/berries.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "berries": "flpv:block/decor/berries",
+  "particle": "flpv:block/decor/berries",
+  "lights": "flpv:block/decor/lights"
+ }
+}

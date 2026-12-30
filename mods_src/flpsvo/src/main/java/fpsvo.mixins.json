@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.fpsvo.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "BiomeWinterMixin"
+  ],
+  "client": [
+    "client.BiomeColorWinterMixin",
+    "client.FoliageColorWinterMixin",
+    "client.FogRendererMixin",
+    "client.LevelRainMixin",
+    "client.GameRendererVeilMixin",
+    "client.LevelRendererSnowMixin",
+    "client.LightTextureNightMixin",
+    "client.PostChainBlendMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

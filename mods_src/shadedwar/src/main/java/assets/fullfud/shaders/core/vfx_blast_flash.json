@@ -1,0 +1,15 @@
+{
+  "vertex": "fullfud:vfx_blast_flash",
+  "fragment": "fullfud:vfx_blast_flash",
+  "attributes": ["Position"],
+  "blend": { "func": "add", "srcrgb": "one", "dstrgb": "one" },
+  "uniforms": [
+    { "name": "FlashColor", "type": "float", "count": 3, "values": [1.0, 0.98, 0.92] },
+    { "name": "FlashAlpha", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "Pass", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "SourceCenter", "type": "float", "count": 2, "values": [0.5, 0.5] },
+    { "name": "SourceRadius", "type": "float", "count": 2, "values": [0.1, 0.1] },
+    { "name": "SourceGlow", "type": "float", "count": 1, "values": [0.0] },
+    { "name": "SourceCore", "type": "float", "count": 1, "values": [1.0] }
+  ]
+}

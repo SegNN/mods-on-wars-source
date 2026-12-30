@@ -1,0 +1,68 @@
+{
+ "variants": {
+  "facing=north,setting=0": {
+   "model": "ivf:block/airfield_papi",
+   "y": 0
+  },
+  "facing=north,setting=1": {
+   "model": "ivf:block/airfield_papi",
+   "y": 0
+  },
+  "facing=north,setting=2": {
+   "model": "ivf:block/airfield_papi",
+   "y": 0
+  },
+  "facing=north,setting=3": {
+   "model": "ivf:block/airfield_papi",
+   "y": 0
+  },
+  "facing=east,setting=0": {
+   "model": "ivf:block/airfield_papi",
+   "y": 90
+  },
+  "facing=east,setting=1": {
+   "model": "ivf:block/airfield_papi",
+   "y": 90
+  },
+  "facing=east,setting=2": {
+   "model": "ivf:block/airfield_papi",
+   "y": 90
+  },
+  "facing=east,setting=3": {
+   "model": "ivf:block/airfield_papi",
+   "y": 90
+  },
+  "facing=south,setting=0": {
+   "model": "ivf:block/airfield_papi",
+   "y": 180
+  },
+  "facing=south,setting=1": {
+   "model": "ivf:block/airfield_papi",
+   "y": 180
+  },
+  "facing=south,setting=2": {
+   "model": "ivf:block/airfield_papi",
+   "y": 180
+  },
+  "facing=south,setting=3": {
+   "model": "ivf:block/airfield_papi",
+   "y": 180
+  },
+  "facing=west,setting=0": {
+   "model": "ivf:block/airfield_papi",
+   "y": 270
+  },
+  "facing=west,setting=1": {
+   "model": "ivf:block/airfield_papi",
+   "y": 270
+  },
+  "facing=west,setting=2": {
+   "model": "ivf:block/airfield_papi",
+   "y": 270
+  },
+  "facing=west,setting=3": {
+   "model": "ivf:block/airfield_papi",
+   "y": 270
+  }
+ }
+}

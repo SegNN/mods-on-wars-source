@@ -1,0 +1,4 @@
+Pit bike: model (Bedrock geometry) and its two atlases (green, black) supplied by the owner of this private server for the IVF rework.
+The textures are copied unchanged; the OBJ, the item icon and PitBikeGeometry.java are generated from the geometry by tools/import_pitbike.py
+(frame scaled uniformly by 1.039141 to a 1.755 m wheelbase at the owner's request; driver foot pegs raised 0.120 m for the standard player).
+Export resized with tools/import_pitbike.py --resize-existing; original source and atlas hashes retained.

@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/decor/nutcracker.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "nutcracker": "flpv:block/decor/nutcracker",
+  "particle": "flpv:block/decor/nutcracker",
+  "lights": "flpv:block/decor/lights"
+ }
+}

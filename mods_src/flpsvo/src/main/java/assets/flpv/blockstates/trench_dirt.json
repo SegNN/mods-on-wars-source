@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "layers=1": {"model": "flpv:block/trench_dirt_4"},
+    "layers=2": {"model": "flpv:block/trench_dirt_8"},
+    "layers=3": {"model": "flpv:block/trench_dirt_12"}
+  }
+}

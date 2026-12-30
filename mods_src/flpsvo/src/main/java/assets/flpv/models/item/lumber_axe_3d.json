@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/item/lumber_axe.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "lumber_axe": "flpv:item/lumber_axe_3d",
+  "particle": "flpv:item/lumber_axe_3d"
+ },
+ "visibility": {}
+}

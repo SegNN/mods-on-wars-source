@@ -1,0 +1,50 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0.24,6.2)'
+}
+
+version = '2.3.9-beta-hotfix1'
+group = 'com.raiiiden.warborn'
+
+layout.buildDirectory.set(file('E:/fpmc-build/fracturepoint'))
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.3.0'
+    compileOnly files(
+            'E:/fpmc-libs/[LIB]geckolib-forge-1.20.1-4.8.3.jar',
+            'E:/fpmc-libs/[DEF]tacz-forge-1.20.1-1.2.0-hotfix2.jar',
+            'E:/fpmc-libs/curios-forge-5.14.1.jar',
+            'E:/fpmc-libs/mixinextras-forge-0.4.1.jar',
+            'E:/fpmc-libs/mixinextras-core-0.3.5.jar',
+            'E:/fpmc-libs/mixin-0.8.5.jar'
+    )
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes([
+                'Specification-Title'   : 'fracturepoint',
+                'Specification-Vendor'  : 'Raiiiden',
+                'Specification-Version' : '1',
+                'Implementation-Title'  : 'frontline-armor',
+                'Implementation-Version': '1.20.1-2.3.9-beta-hotfix1',
+                'Implementation-Vendor' : 'Raiiiden',
+                'MixinConfigs'          : 'fracturepoint.mixins.json'
+        ])
+    }
+    from(zipTree('C:/Users/windows/Desktop/fpmc/decrypted/[DEF]fracturepoint-1.20.1-2.3.9-beta-hotfix1-all-32px.jar')) {
+        exclude '**/*.class', 'META-INF/MANIFEST.MF', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+    }
+    finalizedBy 'reobfJar'
+}

@@ -1,0 +1,8 @@
+newmtl vape
+Ka 0 0 0
+Kd 1 1 1
+map_Kd #vape
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd #vape

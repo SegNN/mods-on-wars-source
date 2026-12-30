@@ -1,0 +1,300 @@
+{
+  "mappings": {
+    "ivf/forge/mixin/MovePacketAccess": {
+      "x": "f_134118_:D",
+      "y": "f_134119_:D",
+      "z": "f_134120_:D",
+      "hasPos": "f_134124_:Z"
+    },
+    "ivf/forge/mixin/AudioCaptureEngineMixin": {
+      "updateSource": "Lnet/minecraft/client/sounds/SoundEngine;m_120270_(Lnet/minecraft/client/Camera;)V"
+    },
+    "ivf/forge/mixin/EntityCollisionMixin": {
+      "move": "Lnet/minecraft/world/entity/Entity;m_6478_(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V",
+      "collide": "Lnet/minecraft/world/entity/Entity;m_20272_(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;"
+    },
+    "ivf/forge/mixin/NetLagMixin": {
+      "sendPacket": "Lnet/minecraft/network/Connection;m_129520_(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketSendListener;)V",
+      "channelRead0(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/protocol/Packet;)V": "Lnet/minecraft/network/Connection;channelRead0(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/protocol/Packet;)V"
+    },
+    "ivf/forge/mixin/GunnerPoseMixin": {
+      "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V": "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;m_7392_(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
+    },
+    "ivf/forge/mixin/DriverPlayerRenderMixin": {
+      "render(Lnet/minecraft/client/player/AbstractClientPlayer;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V": "Lnet/minecraft/client/renderer/entity/player/PlayerRenderer;m_7392_(Lnet/minecraft/client/player/AbstractClientPlayer;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
+    },
+    "ivf/forge/mixin/AudioLibraryMixin": {
+      "init": "Lcom/mojang/blaze3d/audio/Library;m_231084_(Ljava/lang/String;Z)V",
+      "cleanup": "Lcom/mojang/blaze3d/audio/Library;m_83699_()V"
+    },
+    "ivf/forge/mixin/VehicleHitboxMixin": {
+      "renderHitbox": "Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;m_114441_(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/world/entity/Entity;F)V"
+    },
+    "ivf/forge/mixin/VehiclePlayerSaveMixin": {
+      "addAdditionalSaveData": "Lnet/minecraft/server/level/ServerPlayer;m_7380_(Lnet/minecraft/nbt/CompoundTag;)V",
+      "readAdditionalSaveData": "Lnet/minecraft/server/level/ServerPlayer;m_7378_(Lnet/minecraft/nbt/CompoundTag;)V"
+    },
+    "ivf/forge/mixin/DriverHeldItemMixin": {
+      "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V": "Lnet/minecraft/client/renderer/entity/layers/ItemInHandLayer;m_6494_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V"
+    },
+    "ivf/forge/mixin/StandingRiderMixin": {
+      "isPassenger()Z": "Lnet/minecraft/world/entity/Entity;m_20159_()Z"
+    },
+    "ivf/forge/mixin/PerformanceWindowMixin": {
+      "updateDisplay": "Lcom/mojang/blaze3d/platform/Window;m_85435_()V"
+    },
+    "ivf/forge/mixin/DriverBodyYawMixin": {
+      "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;setupRotations(Lnet/minecraft/world/entity/LivingEntity;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V": "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;m_7523_(Lnet/minecraft/world/entity/LivingEntity;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V",
+      "Lnet/minecraft/client/model/EntityModel;setupAnim(Lnet/minecraft/world/entity/Entity;FFFFF)V": "Lnet/minecraft/client/model/EntityModel;m_6973_(Lnet/minecraft/world/entity/Entity;FFFFF)V",
+      "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V": "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;m_7392_(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
+    },
+    "ivf/forge/mixin/CameraPositionAccess": {
+      "setPosition": "m_90584_(DDD)V"
+    },
+    "ivf/forge/mixin/MountedEmitterMixin": {
+      "Lnet/minecraft/client/renderer/entity/EntityRenderer;render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V": "Lnet/minecraft/client/renderer/entity/EntityRenderer;m_7392_(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+      "render": "Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;m_114384_(Lnet/minecraft/world/entity/Entity;DDDFFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
+    },
+    "ivf/forge/mixin/SoundManagerAccess": {
+      "soundEngine": "f_120349_:Lnet/minecraft/client/sounds/SoundEngine;"
+    },
+    "ivf/forge/mixin/CloudsBeforeParticlesMixin": {
+      "renderLevel": "Lnet/minecraft/client/renderer/LevelRenderer;m_109599_(Lcom/mojang/blaze3d/vertex/PoseStack;FJZLnet/minecraft/client/Camera;Lnet/minecraft/client/renderer/GameRenderer;Lnet/minecraft/client/renderer/LightTexture;Lorg/joml/Matrix4f;)V",
+      "renderClouds": "Lnet/minecraft/client/renderer/LevelRenderer;m_253054_(Lcom/mojang/blaze3d/vertex/PoseStack;Lorg/joml/Matrix4f;FDDD)V"
+    },
+    "ivf/forge/mixin/CockpitWeatherMixin": {
+      "Lnet/minecraft/world/level/biome/Biome;getPrecipitationAt(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;": "Lnet/minecraft/world/level/biome/Biome;m_264600_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;",
+      "tickRain": "Lnet/minecraft/client/renderer/LevelRenderer;m_109693_(Lnet/minecraft/client/Camera;)V",
+      "renderSnowAndRain": "Lnet/minecraft/client/renderer/LevelRenderer;m_109703_(Lnet/minecraft/client/renderer/LightTexture;FDDD)V",
+      "Lnet/minecraft/client/multiplayer/ClientLevel;playLocalSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V": "Lnet/minecraft/client/multiplayer/ClientLevel;m_245747_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"
+    },
+    "ivf/forge/mixin/StandingMoveMixin": {
+      "handleMovePlayer": "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;m_7185_(Lnet/minecraft/network/protocol/game/ServerboundMovePlayerPacket;)V"
+    },
+    "ivf/forge/mixin/AudioChannelMixin": {
+      "destroy": "Lcom/mojang/blaze3d/audio/Channel;m_83665_()V",
+      "setVolume": "Lcom/mojang/blaze3d/audio/Channel;m_83666_(F)V"
+    },
+    "ivf/forge/mixin/GunnerAimMixin": {
+      "turn": "Lnet/minecraft/world/entity/Entity;m_19884_(DD)V"
+    },
+    "ivf/forge/mixin/ParachutistArmsMixin": {
+      "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V": "Lnet/minecraft/client/model/HumanoidModel;m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V"
+    },
+    "ivf/forge/mixin/RiderShadowMixin": {
+      "renderShadow": "Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;m_114457_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/entity/Entity;FFLnet/minecraft/world/level/LevelReader;F)V"
+    },
+    "ivf/forge/mixin/SoundEngineAccess": {
+      "loaded": "f_120219_:Z",
+      "channelAccess": "f_120224_:Lnet/minecraft/client/sounds/ChannelAccess;"
+    },
+    "ivf/forge/mixin/FarPlaneMixin": {
+      "getDepthFar": "Lnet/minecraft/client/renderer/GameRenderer;m_172790_()F"
+    },
+    "ivf/forge/mixin/KeyboardHandlerMixin": {
+      "keyPress": "Lnet/minecraft/client/KeyboardHandler;m_90893_(JIIII)V"
+    },
+    "ivf/forge/mixin/ZoomMouseMixin": {
+      "turn": "Lnet/minecraft/world/entity/Entity;m_19884_(DD)V"
+    },
+    "ivf/forge/mixin/LivingRendererModelAccess": {
+      "model": "f_115290_:Lnet/minecraft/client/model/EntityModel;"
+    },
+    "ivf/forge/mixin/StandingSendMixin": {
+      "sendPosition": "Lnet/minecraft/client/player/LocalPlayer;m_108640_()V"
+    },
+    "ivf/forge/mixin/ServerEntitiesAccess": {
+      "entityManager": "f_143244_:Lnet/minecraft/world/level/entity/PersistentEntitySectionManager;"
+    },
+    "ivf/forge/mixin/ExplosionPowerMixin": {
+      "finalizeExplosion": "Lnet/minecraft/world/level/Explosion;m_46075_(Z)V"
+    },
+    "ivf/forge/mixin/DriverModelPartAccess": {
+      "cubes": "f_104212_:Ljava/util/List;"
+    },
+    "ivf/forge/mixin/VehiclePickingMixin": {
+      "pick": "Lnet/minecraft/client/renderer/GameRenderer;m_109087_(F)V",
+      "Lnet/minecraft/world/entity/projectile/ProjectileUtil;getEntityHitResult(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;D)Lnet/minecraft/world/phys/EntityHitResult;": "Lnet/minecraft/world/entity/projectile/ProjectileUtil;m_37287_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;D)Lnet/minecraft/world/phys/EntityHitResult;"
+    },
+    "ivf/forge/mixin/DriverHumanoidMixin": {
+      "translateToHand(Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;)V": "Lnet/minecraft/client/model/HumanoidModel;m_6002_(Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;)V",
+      "copyPropertiesTo(Lnet/minecraft/client/model/HumanoidModel;)V": "Lnet/minecraft/client/model/HumanoidModel;m_102872_(Lnet/minecraft/client/model/HumanoidModel;)V",
+      "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V": "Lnet/minecraft/client/model/HumanoidModel;m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V"
+    },
+    "ivf/forge/mixin/SourceParticleBatchMixin": {
+      "Lnet/minecraft/client/particle/Particle;render(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/client/Camera;F)V": "Lnet/minecraft/client/particle/Particle;m_5744_(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/client/Camera;F)V",
+      "Lnet/minecraft/client/particle/ParticleRenderType;end(Lcom/mojang/blaze3d/vertex/Tesselator;)V": "Lnet/minecraft/client/particle/ParticleRenderType;m_6294_(Lcom/mojang/blaze3d/vertex/Tesselator;)V"
+    },
+    "ivf/forge/mixin/ChunkTerrainMixin": {
+      "replaceWithPacketData": "Lnet/minecraft/world/level/chunk/LevelChunk;m_187971_(Lnet/minecraft/network/FriendlyByteBuf;Lnet/minecraft/nbt/CompoundTag;Ljava/util/function/Consumer;)V",
+      "setBlockState": "Lnet/minecraft/world/level/chunk/LevelChunk;m_6978_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)Lnet/minecraft/world/level/block/state/BlockState;"
+    },
+    "ivf/forge/mixin/EntitySectionsAccess": {
+      "chunkVisibility": "f_157497_:Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;"
+    },
+    "ivf/forge/mixin/DriverPartMixin": {
+      "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V": "Lnet/minecraft/client/model/geom/ModelPart;m_104306_(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V"
+    },
+    "ivf/forge/mixin/AudioCaptureLibraryMixin": {
+      "openDeviceOrFallback": "Lcom/mojang/blaze3d/audio/Library;m_193472_(Ljava/lang/String;)J",
+      "init": "Lcom/mojang/blaze3d/audio/Library;m_231084_(Ljava/lang/String;Z)V",
+      "setHrtf": "Lcom/mojang/blaze3d/audio/Library;m_241879_(Z)V"
+    },
+    "ivf/forge/mixin/BufferBuilderFormatAccess": {
+      "format": "f_85658_:Lcom/mojang/blaze3d/vertex/VertexFormat;"
+    },
+    "ivf/forge/mixin/ServerLevelEntityTickMixin": {
+      "tickNonPassenger": "Lnet/minecraft/server/level/ServerLevel;m_8647_(Lnet/minecraft/world/entity/Entity;)V"
+    }
+  },
+  "data": {
+    "searge": {
+      "ivf/forge/mixin/MovePacketAccess": {
+        "x": "f_134118_:D",
+        "y": "f_134119_:D",
+        "z": "f_134120_:D",
+        "hasPos": "f_134124_:Z"
+      },
+      "ivf/forge/mixin/AudioCaptureEngineMixin": {
+        "updateSource": "Lnet/minecraft/client/sounds/SoundEngine;m_120270_(Lnet/minecraft/client/Camera;)V"
+      },
+      "ivf/forge/mixin/EntityCollisionMixin": {
+        "move": "Lnet/minecraft/world/entity/Entity;m_6478_(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V",
+        "collide": "Lnet/minecraft/world/entity/Entity;m_20272_(Lnet/minecraft/world/phys/Vec3;)Lnet/minecraft/world/phys/Vec3;"
+      },
+      "ivf/forge/mixin/NetLagMixin": {
+        "sendPacket": "Lnet/minecraft/network/Connection;m_129520_(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketSendListener;)V",
+        "channelRead0(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/protocol/Packet;)V": "Lnet/minecraft/network/Connection;channelRead0(Lio/netty/channel/ChannelHandlerContext;Lnet/minecraft/network/protocol/Packet;)V"
+      },
+      "ivf/forge/mixin/GunnerPoseMixin": {
+        "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V": "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;m_7392_(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
+      },
+      "ivf/forge/mixin/DriverPlayerRenderMixin": {
+        "render(Lnet/minecraft/client/player/AbstractClientPlayer;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V": "Lnet/minecraft/client/renderer/entity/player/PlayerRenderer;m_7392_(Lnet/minecraft/client/player/AbstractClientPlayer;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
+      },
+      "ivf/forge/mixin/AudioLibraryMixin": {
+        "init": "Lcom/mojang/blaze3d/audio/Library;m_231084_(Ljava/lang/String;Z)V",
+        "cleanup": "Lcom/mojang/blaze3d/audio/Library;m_83699_()V"
+      },
+      "ivf/forge/mixin/VehicleHitboxMixin": {
+        "renderHitbox": "Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;m_114441_(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/world/entity/Entity;F)V"
+      },
+      "ivf/forge/mixin/VehiclePlayerSaveMixin": {
+        "addAdditionalSaveData": "Lnet/minecraft/server/level/ServerPlayer;m_7380_(Lnet/minecraft/nbt/CompoundTag;)V",
+        "readAdditionalSaveData": "Lnet/minecraft/server/level/ServerPlayer;m_7378_(Lnet/minecraft/nbt/CompoundTag;)V"
+      },
+      "ivf/forge/mixin/DriverHeldItemMixin": {
+        "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V": "Lnet/minecraft/client/renderer/entity/layers/ItemInHandLayer;m_6494_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/LivingEntity;FFFFFF)V"
+      },
+      "ivf/forge/mixin/StandingRiderMixin": {
+        "isPassenger()Z": "Lnet/minecraft/world/entity/Entity;m_20159_()Z"
+      },
+      "ivf/forge/mixin/PerformanceWindowMixin": {
+        "updateDisplay": "Lcom/mojang/blaze3d/platform/Window;m_85435_()V"
+      },
+      "ivf/forge/mixin/DriverBodyYawMixin": {
+        "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;setupRotations(Lnet/minecraft/world/entity/LivingEntity;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V": "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;m_7523_(Lnet/minecraft/world/entity/LivingEntity;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V",
+        "Lnet/minecraft/client/model/EntityModel;setupAnim(Lnet/minecraft/world/entity/Entity;FFFFF)V": "Lnet/minecraft/client/model/EntityModel;m_6973_(Lnet/minecraft/world/entity/Entity;FFFFF)V",
+        "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V": "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;m_7392_(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
+      },
+      "ivf/forge/mixin/CameraPositionAccess": {
+        "setPosition": "m_90584_(DDD)V"
+      },
+      "ivf/forge/mixin/MountedEmitterMixin": {
+        "Lnet/minecraft/client/renderer/entity/EntityRenderer;render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V": "Lnet/minecraft/client/renderer/entity/EntityRenderer;m_7392_(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
+        "render": "Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;m_114384_(Lnet/minecraft/world/entity/Entity;DDDFFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
+      },
+      "ivf/forge/mixin/SoundManagerAccess": {
+        "soundEngine": "f_120349_:Lnet/minecraft/client/sounds/SoundEngine;"
+      },
+      "ivf/forge/mixin/CloudsBeforeParticlesMixin": {
+        "renderLevel": "Lnet/minecraft/client/renderer/LevelRenderer;m_109599_(Lcom/mojang/blaze3d/vertex/PoseStack;FJZLnet/minecraft/client/Camera;Lnet/minecraft/client/renderer/GameRenderer;Lnet/minecraft/client/renderer/LightTexture;Lorg/joml/Matrix4f;)V",
+        "renderClouds": "Lnet/minecraft/client/renderer/LevelRenderer;m_253054_(Lcom/mojang/blaze3d/vertex/PoseStack;Lorg/joml/Matrix4f;FDDD)V"
+      },
+      "ivf/forge/mixin/CockpitWeatherMixin": {
+        "Lnet/minecraft/world/level/biome/Biome;getPrecipitationAt(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;": "Lnet/minecraft/world/level/biome/Biome;m_264600_(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;",
+        "tickRain": "Lnet/minecraft/client/renderer/LevelRenderer;m_109693_(Lnet/minecraft/client/Camera;)V",
+        "renderSnowAndRain": "Lnet/minecraft/client/renderer/LevelRenderer;m_109703_(Lnet/minecraft/client/renderer/LightTexture;FDDD)V",
+        "Lnet/minecraft/client/multiplayer/ClientLevel;playLocalSound(Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V": "Lnet/minecraft/client/multiplayer/ClientLevel;m_245747_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V"
+      },
+      "ivf/forge/mixin/StandingMoveMixin": {
+        "handleMovePlayer": "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;m_7185_(Lnet/minecraft/network/protocol/game/ServerboundMovePlayerPacket;)V"
+      },
+      "ivf/forge/mixin/AudioChannelMixin": {
+        "destroy": "Lcom/mojang/blaze3d/audio/Channel;m_83665_()V",
+        "setVolume": "Lcom/mojang/blaze3d/audio/Channel;m_83666_(F)V"
+      },
+      "ivf/forge/mixin/GunnerAimMixin": {
+        "turn": "Lnet/minecraft/world/entity/Entity;m_19884_(DD)V"
+      },
+      "ivf/forge/mixin/ParachutistArmsMixin": {
+        "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V": "Lnet/minecraft/client/model/HumanoidModel;m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V"
+      },
+      "ivf/forge/mixin/RiderShadowMixin": {
+        "renderShadow": "Lnet/minecraft/client/renderer/entity/EntityRenderDispatcher;m_114457_(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/world/entity/Entity;FFLnet/minecraft/world/level/LevelReader;F)V"
+      },
+      "ivf/forge/mixin/SoundEngineAccess": {
+        "loaded": "f_120219_:Z",
+        "channelAccess": "f_120224_:Lnet/minecraft/client/sounds/ChannelAccess;"
+      },
+      "ivf/forge/mixin/FarPlaneMixin": {
+        "getDepthFar": "Lnet/minecraft/client/renderer/GameRenderer;m_172790_()F"
+      },
+      "ivf/forge/mixin/KeyboardHandlerMixin": {
+        "keyPress": "Lnet/minecraft/client/KeyboardHandler;m_90893_(JIIII)V"
+      },
+      "ivf/forge/mixin/ZoomMouseMixin": {
+        "turn": "Lnet/minecraft/world/entity/Entity;m_19884_(DD)V"
+      },
+      "ivf/forge/mixin/LivingRendererModelAccess": {
+        "model": "f_115290_:Lnet/minecraft/client/model/EntityModel;"
+      },
+      "ivf/forge/mixin/StandingSendMixin": {
+        "sendPosition": "Lnet/minecraft/client/player/LocalPlayer;m_108640_()V"
+      },
+      "ivf/forge/mixin/ServerEntitiesAccess": {
+        "entityManager": "f_143244_:Lnet/minecraft/world/level/entity/PersistentEntitySectionManager;"
+      },
+      "ivf/forge/mixin/ExplosionPowerMixin": {
+        "finalizeExplosion": "Lnet/minecraft/world/level/Explosion;m_46075_(Z)V"
+      },
+      "ivf/forge/mixin/DriverModelPartAccess": {
+        "cubes": "f_104212_:Ljava/util/List;"
+      },
+      "ivf/forge/mixin/VehiclePickingMixin": {
+        "pick": "Lnet/minecraft/client/renderer/GameRenderer;m_109087_(F)V",
+        "Lnet/minecraft/world/entity/projectile/ProjectileUtil;getEntityHitResult(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;D)Lnet/minecraft/world/phys/EntityHitResult;": "Lnet/minecraft/world/entity/projectile/ProjectileUtil;m_37287_(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;D)Lnet/minecraft/world/phys/EntityHitResult;"
+      },
+      "ivf/forge/mixin/DriverHumanoidMixin": {
+        "translateToHand(Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;)V": "Lnet/minecraft/client/model/HumanoidModel;m_6002_(Lnet/minecraft/world/entity/HumanoidArm;Lcom/mojang/blaze3d/vertex/PoseStack;)V",
+        "copyPropertiesTo(Lnet/minecraft/client/model/HumanoidModel;)V": "Lnet/minecraft/client/model/HumanoidModel;m_102872_(Lnet/minecraft/client/model/HumanoidModel;)V",
+        "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V": "Lnet/minecraft/client/model/HumanoidModel;m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V"
+      },
+      "ivf/forge/mixin/SourceParticleBatchMixin": {
+        "Lnet/minecraft/client/particle/Particle;render(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/client/Camera;F)V": "Lnet/minecraft/client/particle/Particle;m_5744_(Lcom/mojang/blaze3d/vertex/VertexConsumer;Lnet/minecraft/client/Camera;F)V",
+        "Lnet/minecraft/client/particle/ParticleRenderType;end(Lcom/mojang/blaze3d/vertex/Tesselator;)V": "Lnet/minecraft/client/particle/ParticleRenderType;m_6294_(Lcom/mojang/blaze3d/vertex/Tesselator;)V"
+      },
+      "ivf/forge/mixin/ChunkTerrainMixin": {
+        "replaceWithPacketData": "Lnet/minecraft/world/level/chunk/LevelChunk;m_187971_(Lnet/minecraft/network/FriendlyByteBuf;Lnet/minecraft/nbt/CompoundTag;Ljava/util/function/Consumer;)V",
+        "setBlockState": "Lnet/minecraft/world/level/chunk/LevelChunk;m_6978_(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)Lnet/minecraft/world/level/block/state/BlockState;"
+      },
+      "ivf/forge/mixin/EntitySectionsAccess": {
+        "chunkVisibility": "f_157497_:Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;"
+      },
+      "ivf/forge/mixin/DriverPartMixin": {
+        "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V": "Lnet/minecraft/client/model/geom/ModelPart;m_104306_(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;IIFFFF)V"
+      },
+      "ivf/forge/mixin/AudioCaptureLibraryMixin": {
+        "openDeviceOrFallback": "Lcom/mojang/blaze3d/audio/Library;m_193472_(Ljava/lang/String;)J",
+        "init": "Lcom/mojang/blaze3d/audio/Library;m_231084_(Ljava/lang/String;Z)V",
+        "setHrtf": "Lcom/mojang/blaze3d/audio/Library;m_241879_(Z)V"
+      },
+      "ivf/forge/mixin/BufferBuilderFormatAccess": {
+        "format": "f_85658_:Lcom/mojang/blaze3d/vertex/VertexFormat;"
+      },
+      "ivf/forge/mixin/ServerLevelEntityTickMixin": {
+        "tickNonPassenger": "Lnet/minecraft/server/level/ServerLevel;m_8647_(Lnet/minecraft/world/entity/Entity;)V"
+      }
+    }
+  }
+}

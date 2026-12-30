@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/decor/gift_pile.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "gift_pile": "flpv:block/decor/gift_pile",
+  "particle": "flpv:block/decor/gift_pile",
+  "lights": "flpv:block/decor/lights"
+ }
+}

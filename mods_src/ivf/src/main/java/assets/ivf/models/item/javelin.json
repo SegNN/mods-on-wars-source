@@ -1,0 +1,18 @@
+{
+  "loader": "forge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:builtin/entity"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "ivf:item/launchers/javelin"
+      }
+    }
+  },
+  "textures": {
+    "particle": "ivf:item/launchers/javelin"
+  }
+}

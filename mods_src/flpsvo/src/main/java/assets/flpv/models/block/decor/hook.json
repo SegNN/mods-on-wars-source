@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/decor/hook.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "hook": "flpv:block/decor/hook",
+  "particle": "flpv:block/decor/hook",
+  "lights": "flpv:block/decor/lights"
+ }
+}

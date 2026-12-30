@@ -1,0 +1,15 @@
+{
+ "loader": "forge:obj",
+ "model": "flpv:models/block/decor/houses.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "emissive_ambient": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "houses": "flpv:block/decor/houses",
+  "particle": "flpv:block/decor/houses",
+  "lights": "flpv:block/decor/lights"
+ }
+}

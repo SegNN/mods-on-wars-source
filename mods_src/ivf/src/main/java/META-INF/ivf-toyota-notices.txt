@@ -1,0 +1,2 @@
+Toyota pickup: model (Bedrock geometry) and atlas supplied by the owner of this private server for the IVF rework.
+The texture is copied unchanged; the OBJ and ToyotaGeometry.java are generated from the geometry by tools/import_cube_vehicle.py.

@@ -1,0 +1,257 @@
+{
+  "qmp": "C:\\Users\\Administrator\\AppData\\Roaming\\ElyPrismLauncher\\instances\\1.20.1\\minecraft\\mods\\Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+  "qmp_sha256": "8066fe03b2e357d6f697b01e06684a892e1954011404ac19d372cd706013cdb4",
+  "profiles": {
+    "launcher": [
+      {
+        "soundVariations": [
+          "qmp_d:9m37_001"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 4.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 8.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "soundVariations": [
+          "qmp_d:Missile_small_close_2"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 4.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 8.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "soundVariations": [
+          "qmp_d:Missile_small_dist_2"
+        ],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_fired",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 64.0,
+        "middleDistanceVolume": 1.0,
+        "maxDistance": 256.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "qmp_d:kornet_reload_boltback_01",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "gun_reload",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 3.0,
+        "middleDistanceVolume": 0.5,
+        "maxDistance": 6.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "missile": [
+      {
+        "name": "mtsofficialpack:rocket_running",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit"
+          },
+          {
+            "animationType": "visibility",
+            "variable": "bullet_burntime",
+            "clampMin": 1.0,
+            "clampMax": 500.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "!true",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "offset": 1.0
+          }
+        ],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "!true",
+            "axis": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "offset": 1.0
+          }
+        ],
+        "looping": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 24.0,
+        "middleDistanceVolume": 0.25,
+        "maxDistance": 48.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "mtsofficialpack:explode_missile",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "bullet_hit",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "!true",
+            "axis": [
+              0.0,
+              2.0,
+              0.0
+            ]
+          }
+        ],
+        "pitchAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "random",
+            "axis": [
+              0.0,
+              0.5,
+              0.0
+            ],
+            "offset": 0.75
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 2.0,
+        "middleDistance": 64.0,
+        "middleDistanceVolume": 0.25,
+        "maxDistance": 192.0,
+        "maxDistanceVolume": 0.0
+      }
+    ]
+  },
+  "resolved": {
+    "launcher": [
+      [
+        {
+          "original": "qmp_d:9m37_001",
+          "entry": "assets/qmp_d/sounds/9m37_001.ogg",
+          "event": "tow_launcher_0_0",
+          "target": "assets/ivf/sounds/tow/launcher_0_0.ogg",
+          "available": true,
+          "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+          "sha256": "16dee1eb60cfba6aa0656492c2a61923648f68530a08f2d94b127b0777a992f3"
+        }
+      ],
+      [
+        {
+          "original": "qmp_d:Missile_small_close_2",
+          "entry": "assets/qmp_d/sounds/Missile_small_close_2.ogg",
+          "event": "tow_launcher_1_0",
+          "target": "assets/ivf/sounds/tow/launcher_1_0.ogg",
+          "available": true,
+          "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+          "sha256": "04572418f86413a036260eabc0dd79e39f3c13a59e296fb2869e8e35d2294f85"
+        }
+      ],
+      [
+        {
+          "original": "qmp_d:Missile_small_dist_2",
+          "entry": "assets/qmp_d/sounds/Missile_small_dist_2.ogg",
+          "event": "tow_launcher_2_0",
+          "target": "assets/ivf/sounds/tow/launcher_2_0.ogg",
+          "available": true,
+          "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+          "sha256": "52682ef7cb3ff6fc220273e5b1c9568f93af215ede98401df3b48871ca28dd51"
+        }
+      ],
+      [
+        {
+          "original": "qmp_d:kornet_reload_boltback_01",
+          "entry": "assets/qmp_d/sounds/kornet_reload_boltback_01.ogg",
+          "event": "tow_launcher_3_0",
+          "target": "assets/ivf/sounds/tow/launcher_3_0.ogg",
+          "available": true,
+          "archive": "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+          "sha256": "1d3d199f5c38eb5bf72238d5a7e73a950bf8746979a4903b76ccdf8ea9d08b98"
+        }
+      ]
+    ],
+    "missile": [
+      [
+        {
+          "original": "mtsofficialpack:rocket_running",
+          "entry": "assets/mtsofficialpack/sounds/rocket_running.ogg",
+          "event": "tow_missile_0_0",
+          "target": "assets/ivf/sounds/tow/missile_0_0.ogg",
+          "available": false
+        }
+      ],
+      [
+        {
+          "original": "mtsofficialpack:explode_missile",
+          "entry": "assets/mtsofficialpack/sounds/explode_missile.ogg",
+          "event": "tow_missile_1_0",
+          "target": "assets/ivf/sounds/tow/missile_1_0.ogg",
+          "available": false
+        }
+      ]
+    ]
+  },
+  "scanned": [
+    "geckolib-forge-1.20.1-4.8.4.jar",
+    "Immersive Vehicles-1.20.1-25.0.0-physics-slope-rounding-fix.jar",
+    "kpk-forge-1.20.1-1.0.0.jar",
+    "minecraft-forge-0.1.0-SNAPSHOT.jar",
+    "MTS Official Pack-1.20.1-V29.jar",
+    "Q.M.P 1.20.1 Beta 0.0.4.9.jar",
+    "shadedwar-2.4.0-BETA.607.jar"
+  ],
+  "origins": {
+    "launcher": {
+      "entry": "assets/qmp_d/jsondefs/parts/10 - guns/towhamve.json",
+      "sha256": "5681f3448e995129344279af8516a6abb67cc07206c9b832a58c9ff62ffda114"
+    },
+    "missile": {
+      "entry": "assets/qmp_a/jsondefs/bullets/usa_bgm71tow_ammo.json",
+      "sha256": "296887905e9100ec9beab5a9056c9c31591c3243e23e2b8c141ab09e65530634"
+    }
+  }
+}

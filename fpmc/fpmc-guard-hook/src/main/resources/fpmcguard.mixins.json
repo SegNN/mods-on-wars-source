@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.frontlinemc.guard.hook.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["ConnectionMixin", "VoiceConnectionMixin", "VoiceSocketMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

@@ -52,7 +52,7 @@ public final class DistantModelRendering {
       float share = farPlaneShare(distance);
       float pixels = (float)(size / Math.max(1.0, distance)) * event.getProjectionMatrix().m11() * minecraft.getWindow().getHeight() * 0.5F;
       float grow = flying ? Mth.clamp(2.5F / pixels, 1.0F, 8.0F) : 1.0F;
-      if (flying && distance > 150.0 && FAR.size() < 64) {
+      if (flying && !VfxRenderPipeline.isShaderPackActive() && distance > 150.0 && FAR.size() < 64) {
          VIEW.set(poseStack.last().pose());
          VIEW_NORMAL.set(poseStack.last().normal());
          float weather = 1.0F - 0.35F * minecraft.level.getRainLevel(event.getPartialTick()) - 0.35F * minecraft.level.getThunderLevel(event.getPartialTick());
@@ -162,6 +162,8 @@ public final class DistantModelRendering {
    public static <T extends Entity & GeoAnimatable> void drawWithoutFog(
       GeoEntityRenderer<T> renderer, T entity, MultiBufferSource bufferSource, float partialTick
    ) {
+      // Shader packs own entity fog, material routing and batch lifetime.
+      if (VfxRenderPipeline.isShaderPackActive()) return;
       if (bufferSource instanceof BufferSource buffers) {
          RenderType renderType = renderer.getRenderType(entity, ((EntityRenderer<T>)renderer).getTextureLocation(entity), bufferSource, partialTick);
          if (renderType != null) {

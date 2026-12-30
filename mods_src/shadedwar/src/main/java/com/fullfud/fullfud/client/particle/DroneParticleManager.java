@@ -4128,9 +4128,15 @@ public final class DroneParticleManager {
                   float ambient = lit > 0.0F && px.blendMode == DroneParticleManager.BlendMode.ALPHA
                      ? Mth.lerp(nightAmount, 1.0F, 0.3F)
                      : Mth.lerp(lit, 1.0F, 0.34F + dayFactor * 0.66F);
-                  float shadedR = baseR * ambient + LIGHT_SAMPLE[0] * lit;
-                  float shadedG = baseG * ambient + LIGHT_SAMPLE[1] * lit;
-                  float shadedB = baseB * ambient + LIGHT_SAMPLE[2] * lit;
+                  // Smoke reflects incident light through its albedo. Adding radiance
+                  // directly makes soot glow white when several VFX lights overlap.
+                  boolean reflective = px.blendMode == DroneParticleManager.BlendMode.ALPHA;
+                  float shadedR = reflective ? baseR * Math.min(1.35F, ambient + LIGHT_SAMPLE[0] * lit)
+                     : baseR * ambient + LIGHT_SAMPLE[0] * lit;
+                  float shadedG = reflective ? baseG * Math.min(1.35F, ambient + LIGHT_SAMPLE[1] * lit)
+                     : baseG * ambient + LIGHT_SAMPLE[1] * lit;
+                  float shadedB = reflective ? baseB * Math.min(1.35F, ambient + LIGHT_SAMPLE[2] * lit)
+                     : baseB * ambient + LIGHT_SAMPLE[2] * lit;
                   int r = Mth.clamp((int)(shadedR * 255.0F), 0, 255);
                   int g = Mth.clamp((int)(shadedG * 255.0F), 0, 255);
                   int b = Mth.clamp((int)(shadedB * 255.0F), 0, 255);

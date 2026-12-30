@@ -32,7 +32,7 @@ public class Shahed238DroneRenderer extends GeoEntityRenderer<Shahed238DroneEnti
       poseStack.scale(1.25F, 1.25F, 1.25F);
       int skyLight = Math.max(LightTexture.sky(packedLight), 11);
       int blockLight = Math.max(LightTexture.block(packedLight), 4);
-      int effectiveLight = LightTexture.pack(blockLight, skyLight);
+      int effectiveLight = VfxRenderPipeline.isShaderPackActive() ? packedLight : LightTexture.pack(blockLight, skyLight);
       super.render(entity, entityYaw, partialTick, poseStack, bufferSource, effectiveLight);
       if (!entity.isOnLauncher() && !VfxRenderPipeline.isShaderShadowPass()) {
          DistantModelRendering.drawWithoutFog(this, entity, bufferSource, partialTick);

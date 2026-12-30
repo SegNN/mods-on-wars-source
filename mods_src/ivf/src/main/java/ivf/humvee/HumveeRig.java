@@ -58,6 +58,7 @@ public final class HumveeRig implements AutoCloseable {
    private double restingSeconds;
    private boolean fastSuspension;
    private double slowSuspensionSeconds;
+   private boolean runningGearFailed;
    private final Set<String> detachedPanels = new HashSet<>();
    private final Map<HumveeDamage.Part, BodyHandle> detachedWeapons = new EnumMap<>(HumveeDamage.Part.class);
    private boolean engineFailed;
@@ -207,6 +208,7 @@ public final class HumveeRig implements AutoCloseable {
       }
 
       int flat = 0;
+      this.runningGearFailed = false;
 
       for (WheeledVehicle.Wheel wheel : this.car.wheels()) {
          HumveeDamage.Part part = HumveeDamage.Part.named(wheel.definition().id());
@@ -216,6 +218,7 @@ public final class HumveeRig implements AutoCloseable {
             }
 
             if (damage.broken(part)) {
+               this.runningGearFailed = true;
                this.car.detachWheel(wheel);
             } else if ((damage.puncturedMask() & part.bit()) != 0) {
                flat++;
@@ -1059,7 +1062,7 @@ public final class HumveeRig implements AutoCloseable {
       this.applyPush();
       if (this.bike != null) {
          this.output = this.bike
-            .beforeStep(this.input, this.occupied[0], this.engineFailed || this.gearboxFailed, this.righting != null && this.righting.active());
+            .beforeStep(this.input, this.occupied[0], this.engineFailed || this.gearboxFailed || this.runningGearFailed, this.righting != null && this.righting.active());
          this.bikeSlices(this.bike.fallen() && !this.occupied[0] ? 1 : (Math.abs(this.speed()) > 0.5 ? 4 : 2));
          this.bikeStand();
       } else {
@@ -1158,12 +1161,12 @@ public final class HumveeRig implements AutoCloseable {
             this.engine.stop();
          }
 
-         double torque = !this.engineFailed && !this.gearboxFailed ? this.output.torquePerWheel() * this.enginePower * this.engineWater.power() : 0.0;
+         double torque = !this.engineFailed && !this.gearboxFailed && !this.runningGearFailed ? this.output.torquePerWheel() * this.enginePower * this.engineWater.power() : 0.0;
          this.car.drive(torque);
          this.car.setDriverBraking(this.input.brake() > 0.05 || this.input.parking());
          this.car
             .updateLedgeAssist(
-               this.engine.running() && !this.engineFailed && !this.gearboxFailed ? this.input.throttle() * (this.engine.reverse() ? -1 : 1) : 0.0
+               this.engine.running() && !this.engineFailed && !this.gearboxFailed && !this.runningGearFailed ? this.input.throttle() * (this.engine.reverse() ? -1 : 1) : 0.0
             );
          this.applyBrakes();
          double authority = this.profile.steeringAuthority(speed, this.car.maximumSteeringAngle())

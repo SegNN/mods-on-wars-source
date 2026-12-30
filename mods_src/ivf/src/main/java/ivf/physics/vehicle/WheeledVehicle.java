@@ -103,7 +103,7 @@ public final class WheeledVehicle implements AutoCloseable {
       this.driven = false;
 
       for (WheeledVehicle.DriveMotor motor : this.drives) {
-         this.driven = this.driven | motor.torque != 0.0;
+         this.driven = this.driven | (motor.enabled && motor.torque != 0.0);
       }
    }
 
@@ -212,6 +212,8 @@ public final class WheeledVehicle implements AutoCloseable {
          if (this.ledges != null) {
             this.ledges.close();
             this.ledges = null;
+            // Obstacle assistance must never survive the loss of its controller.
+            for (DriveMotor motor : this.drives) motor.boost = 1.0;
          }
 
          int index = this.wheels.indexOf(wheel);

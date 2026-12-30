@@ -48,3 +48,10 @@ shadedwar/src/main/java/assets/fullfud/shaders/core/vfx_particle.fsh
 shadedwar/src/main/java/assets/fullfud/shaders/core/vfx_particle.vsh
 flpsvo/src/main/java/com/fpsvo/client/menu/SvoMenuData.java
 flpsvo/src/main/java/com/flpv/client/FLPVDefaultServers.java
+
+ivf/src/main/java/ivf/physics/vehicle/WheeledVehicle.java
+ivf/src/main/java/ivf/humvee/HumveeRig.java
+
+shadedwar/src/main/java/com/fullfud/fullfud/client/render/ShahedDroneRenderer.java
+shadedwar/src/main/java/com/fullfud/fullfud/client/render/Shahed238DroneRenderer.java
+shadedwar/src/main/java/com/fullfud/fullfud/client/render/DistantModelRendering.java

@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8","package":"example.skins.mixin","compatibilityLevel":"JAVA_17","client":["PlayerSkin","Registration","Passport","MenuNotice"],"injectors":{"defaultRequire":1}}

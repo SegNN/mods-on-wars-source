@@ -258,6 +258,18 @@ public final class VfxRenderPipeline {
       return nightAmount;
    }
 
+   public static boolean hasBlastFrame() {
+      return blastFrameReady;
+   }
+
+   public static Matrix4f blastProjection() {
+      return blastProjection;
+   }
+
+   public static Matrix4f blastView() {
+      return blastView;
+   }
+
    public static boolean isShaderPackActive() {
       try {
          if (!irisApiResolved) {

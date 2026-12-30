@@ -26,6 +26,7 @@ import com.mojang.blaze3d.vertex.BufferUploader;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexSorting;
 import com.mojang.blaze3d.vertex.BufferBuilder.RenderedBuffer;
 import com.mojang.blaze3d.vertex.VertexFormat.Mode;
 import com.mojang.math.Axis;
@@ -3596,11 +3597,26 @@ public final class DroneParticleManager {
          if (hasParticles) {
             Camera camera = event.getCamera();
             Vec3 camPos = camera.getPosition();
-            PoseStack poseStack = event.getPoseStack();
+            boolean useSavedFrame = stage == Stage.AFTER_LEVEL && VfxRenderPipeline.hasBlastFrame();
+            PoseStack poseStack;
+            Matrix4f projMatrix;
+            if (useSavedFrame) {
+               poseStack = new PoseStack();
+               poseStack.last().pose().set(VfxRenderPipeline.blastView());
+               projMatrix = VfxRenderPipeline.blastProjection();
+            } else {
+               poseStack = event.getPoseStack();
+               projMatrix = event.getProjectionMatrix();
+            }
             float partialTicks = event.getPartialTick();
             LongRangeVisibility visibility = VfxRenderPipeline.isShaderShadowPass()
                ? null
-               : new LongRangeVisibility(poseStack.last().pose(), event.getProjectionMatrix(), camPos.x, camPos.y, camPos.z);
+               : new LongRangeVisibility(poseStack.last().pose(), projMatrix, camPos.x, camPos.y, camPos.z);
+            Matrix4f savedProj = useSavedFrame ? new Matrix4f(RenderSystem.getProjectionMatrix()) : null;
+            VertexSorting savedSort = useSavedFrame ? RenderSystem.getVertexSorting() : null;
+            if (useSavedFrame) {
+               RenderSystem.setProjectionMatrix(projMatrix, VertexSorting.DISTANCE_TO_ORIGIN);
+            }
             PoseStack modelView = RenderSystem.getModelViewStack();
             modelView.pushPose();
             modelView.setIdentity();
@@ -3611,6 +3627,9 @@ public final class DroneParticleManager {
             } finally {
                modelView.popPose();
                RenderSystem.applyModelViewMatrix();
+               if (useSavedFrame && savedProj != null) {
+                  RenderSystem.setProjectionMatrix(savedProj, savedSort);
+               }
             }
          }
       }

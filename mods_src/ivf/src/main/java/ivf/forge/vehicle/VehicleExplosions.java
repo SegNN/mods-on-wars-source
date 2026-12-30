@@ -44,9 +44,9 @@ import org.slf4j.LoggerFactory;
 )
 public final class VehicleExplosions {
    private static final Logger LOG = LoggerFactory.getLogger(VehicleExplosions.class);
-   public static Consumer<String> applied = VehicleExplosions.NOTHING;
-   public static Consumer<String> detonations = VehicleExplosions.NOTHING;
    private static final Consumer<String> NOTHING = line -> {};
+   public static Consumer<String> applied = NOTHING;
+   public static Consumer<String> detonations = NOTHING;
    static final double MIN_POWER = 0.3;
    static final double MAX_POWER = 20.0;
    public static final double HAND_GRENADE_POWER = 1.3;
@@ -71,7 +71,7 @@ public final class VehicleExplosions {
    }
 
    private static boolean listened() {
-      return detonations != NOTHING;
+      return detonations != null && detonations != NOTHING;
    }
 
    public static double power(Explosion explosion) {

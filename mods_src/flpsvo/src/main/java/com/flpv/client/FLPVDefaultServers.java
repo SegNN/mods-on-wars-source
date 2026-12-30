@@ -8,7 +8,7 @@ import net.minecraft.client.multiplayer.ServerList;
 
 public final class FLPVDefaultServers {
    private static final String[][] DEFAULTS = new String[][]{
-      {"FrontPole — МСК прокси", "playru.frontpole.ru"}, {"FrontPole — аникаст (международный)", "play.frontpole.ru"}
+      {"Example", "31.77.120.180:25567"}
    };
 
    private FLPVDefaultServers() {

@@ -46,3 +46,5 @@ shadedwar/src/main/java/com/fullfud/fullfud/client/vfx/VfxRenderPipeline.java
 shadedwar/src/main/java/assets/fullfud/shaders/core/vfx_blast_flash.fsh
 shadedwar/src/main/java/assets/fullfud/shaders/core/vfx_particle.fsh
 shadedwar/src/main/java/assets/fullfud/shaders/core/vfx_particle.vsh
+flpsvo/src/main/java/com/fpsvo/client/menu/SvoMenuData.java
+flpsvo/src/main/java/com/flpv/client/FLPVDefaultServers.java

@@ -51,6 +51,17 @@ public final class SvoMenuData {
             cfg = new SvoMenuData.Config();
          }
 
+         // Keep custom endpoints, migrate only the previous defaults.
+         if ("playru.frontpole.ru".equalsIgnoreCase(cfg.serverAddress)
+               || "play.frontpole.ru".equalsIgnoreCase(cfg.serverAddress)) {
+            Config defaults = new Config();
+            cfg.serverAddress = defaults.serverAddress;
+            cfg.title = defaults.title;
+            cfg.serverName = defaults.serverName;
+            cfg.statusUrl = defaults.statusUrl;
+            cfg.newsUrl = defaults.newsUrl;
+         }
+
          if (cfg.fights == null) {
             cfg.fights = "";
          }
@@ -210,15 +221,15 @@ public final class SvoMenuData {
 
    public static final class Config {
       public int version = 1;
-      public String title = "FRONTPOLE";
+      public String title = "Example";
       public String subtitle = "ЗИМНИЙ РУБЕЖ";
-      public String serverName = "FRONTPOLE";
-      public String serverAddress = "playru.frontpole.ru";
+      public String serverName = "Example";
+      public String serverAddress = "31.77.120.180:25567";
       public String slogan = "Россия против НАТО. Зима. Один фронт.";
       public String discord = "https://discord.gg/KNNWqJr3Ta";
       public String telegram = "https://t.me/frontpole";
-      public String newsUrl = "";
-      public String statusUrl = "";
+      public String newsUrl = "https://31-77-120-180.sslip.io/api/news";
+      public String statusUrl = "https://31-77-120-180.sslip.io/api/status";
       public String fights = "13-18,19-24";
       public boolean snow = true;
       public boolean newYear = true;

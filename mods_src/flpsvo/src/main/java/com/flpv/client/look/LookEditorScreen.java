@@ -1116,7 +1116,7 @@ public final class LookEditorScreen extends Screen {
          RenderSystem.defaultBlendFunc();
          RenderSystem.setShaderTexture(0, LockerScene.tex("white"));
          var1.face(var2, 0.1F, 0.775F, 0.1F + 0.48F * var3, 0.78F, 0.004F, 0.0F, 0.0F, 1.0F, 1.0F, 0.86F * var4, 0.8F * var4, 0.66F * var4, 1.0F);
-         float var5 = (this.tall - 170.0F) / 30.0F;
+         float var5 = (this.tall - LookData.MIN_CM) / (LookData.MAX_CM - LookData.MIN_CM);
          float var6 = Mth.lerp(clamp01(var5), 0.1F, 0.58F);
 
          for (int var7 = 0; var7 <= 15; var7++) {
@@ -1481,7 +1481,7 @@ public final class LookEditorScreen extends Screen {
             float[] var9 = var2.at(var5, 0.1F, 0.885F, 0.0F);
             float[] var10 = var2.at(var5, 0.58F, 0.885F, 0.0F);
             float var11 = (float)Math.atan2(var10[1] - var9[1], var10[0] - var9[0]) * (180.0F / (float)Math.PI);
-            this.leaning(var1, String.valueOf(170), var9, var11, 4.6F, -3160910, FLPVPixelCanvas.Align.LEFT);
+            this.leaning(var1, String.valueOf(LookData.MIN_CM), var9, var11, 4.6F, -3160910, FLPVPixelCanvas.Align.LEFT);
             this.leaning(var1, String.valueOf(200), var10, var11, 4.6F, -3160910, FLPVPixelCanvas.Align.RIGHT);
             int var12 = Math.round(this.tall);
             if (this.cmFor != var12) {
@@ -2633,9 +2633,9 @@ public final class LookEditorScreen extends Screen {
             }
          }
 
-         int var12 = Math.round(Mth.lerp(clamp01((var11 - 0.1F) / 0.48F), 170.0F, 200.0F));
+         int var12 = Math.round(Mth.lerp(clamp01((var11 - 0.1F) / 0.48F), (float)LookData.MIN_CM, (float)LookData.MAX_CM));
          if (var12 != this.edit.height) {
-            UiSounds.notch((var12 - 170) / 30.0F);
+            UiSounds.notch((var12 - LookData.MIN_CM) / (float)(LookData.MAX_CM - LookData.MIN_CM));
          }
 
          this.edit.height = var12;

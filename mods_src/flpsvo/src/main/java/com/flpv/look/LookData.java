@@ -5,7 +5,7 @@ import net.minecraft.network.FriendlyByteBuf;
 
 public final class LookData {
    public static final int NONE = -1;
-   public static final int MIN_CM = 170;
+   public static final int MIN_CM = 160;
    public static final int MAX_CM = 200;
    public static final int BASE_CM = 180;
    public static final int BUST_MAX = 100;
@@ -155,7 +155,7 @@ public final class LookData {
       var2.skin = skinTone(colour(this.skin));
       var2.hair = colour(this.hair);
       var2.eyes = colour(this.eyes);
-      var2.height = clamp(this.height, 170, 200);
+      var2.height = clamp(this.height, MIN_CM, MAX_CM);
 
       for (LookSlot var6 : LookSlot.ALL) {
          String var7 = var2.accessory(var6);

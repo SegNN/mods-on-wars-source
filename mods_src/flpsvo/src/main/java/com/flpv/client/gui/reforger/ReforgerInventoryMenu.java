@@ -63,6 +63,7 @@ public class ReforgerInventoryMenu extends AbstractContainerMenu {
    public static final int QUICK_START = 60;
    public static final int QUICK_COUNT = 9;
    public static final int CORPSE_START = 69;
+   public int bodycamSlot = -1;
    private final Inventory playerInventory;
    private final Player player;
    private final Entity corpseEntity;
@@ -329,6 +330,18 @@ public class ReforgerInventoryMenu extends AbstractContainerMenu {
       }
 
       this.corpseSlotsCount = var25;
+      var cameraHandler=CuriosApi.getCuriosInventory(this.player).resolve()
+          .flatMap(inv->inv.getStacksHandler("bodycam")).orElse(null);
+      if(cameraHandler!=null && cameraHandler.getStacks().getSlots()>0) {
+          this.bodycamSlot=this.slots.size();
+          this.addSlot(new net.minecraftforge.items.SlotItemHandler(cameraHandler.getStacks(),0,252,196) {
+              @Override public boolean mayPlace(ItemStack stack) {
+                  return ForgeRegistries.ITEMS.getKey(stack.getItem()).equals(new ResourceLocation("bodycam","g0"))
+                      && super.mayPlace(stack);
+              }
+              @Override public int getMaxStackSize(){return 1;}
+          });
+      }
       this.updateBackpackHandler();
    }
 
@@ -425,6 +438,20 @@ public class ReforgerInventoryMenu extends AbstractContainerMenu {
    }
 
    public ItemStack quickMoveStack(Player var1, int var2) {
+      if(this.bodycamSlot>=0) {
+          Slot source=this.slots.get(var2);
+          if(var2==this.bodycamSlot) {
+              ItemStack copy=source.getItem().copy();
+              if(!this.moveItemStackTo(source.getItem(),6,33,false))return ItemStack.EMPTY;
+              source.setChanged();source.onTake(var1,copy);return copy;
+          }
+          if(source.hasItem() && this.slots.get(this.bodycamSlot).mayPlace(source.getItem())) {
+              ItemStack copy=source.getItem().copy();
+              if(this.moveItemStackTo(source.getItem(),this.bodycamSlot,this.bodycamSlot+1,false)){
+                  source.setChanged();source.onTake(var1,copy);return copy;
+              }
+          }
+      }
       ItemStack var3 = ItemStack.EMPTY;
       Slot var4 = (Slot)this.slots.get(var2);
       if (var4 != null && var4.hasItem()) {

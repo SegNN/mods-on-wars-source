@@ -13,3 +13,4 @@ cdd6d02a3f03c0cb26d2fdc7eeed45cead43e1e11b643e6aa3d9e444edfd56f9  ivf-0.1.0.jar
 18040efebd29b7807e4df6fd1460f6e5ea256ed9fd40d11d98eec05b1da062e6  shadedwar-3.0.0-FP.737+forge-1.20.1.jar
 02c527ba47e90c455f2c6b49407b59bf9235c41d23797de427975695a198e47a  tacz-forge-1.20.1-1.2.0-hotfix2.jar
 9e85b97a69ef1bced0b5632b934db1d04e8fbe420343290ad70b5d7396dbd1ed  voicechat-forge-1.20.1-2.6.25.jar
+c05cc483cb4a8ca852a0b3b1095b604c45f4a0d237d3773e9f50b61ad6e1a95a  [DEF]ragdollifiedpc-1.20.1-0.1.1-BETA.jar

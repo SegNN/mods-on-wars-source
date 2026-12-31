@@ -91,3 +91,7 @@ ivf/src/main/resources/assets/ivf/shaders/weather/surface.fsh
 ivf/src/main/java/ivf/forge/aircraft/airfield/client/CanopySmoke.java
 flpsvo/src/main/java/com/flpv/client/setup/GraphicsSetup.java
 flpsvo/src/main/java/com/flpv/client/atmo/FLPVShaderPack.java
+
+flpsvo/src/main/java/com/flpv/client/gui/reforger/ReforgerInventoryMenu.java
+
+flpsvo/src/main/java/com/flpv/client/gui/reforger/ReforgerInventoryScreen.java

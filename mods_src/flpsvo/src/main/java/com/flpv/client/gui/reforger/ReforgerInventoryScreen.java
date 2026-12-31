@@ -718,7 +718,15 @@ public class ReforgerInventoryScreen<T extends AbstractContainerMenu> extends Ab
       return 15;
    }
 
+   private boolean bodycam(Slot slot) {
+       return this.menu instanceof ReforgerInventoryMenu m && m.bodycamSlot>=0 && slot.index==m.bodycamSlot;
+   }
+   private int[] bodycamBox(){
+       int[] card=this.eqCard(3);
+       return new int[]{card[0],card[1]+card[3]+7,card[2],28};
+   }
    public int getSlotItemX(Slot var1) {
+      if(bodycam(var1))return bodycamBox()[0]+5;
       int var2 = var1.index;
       int var3 = this.getRightPanelX();
       int var4 = this.getSlotSize();
@@ -809,6 +817,7 @@ public class ReforgerInventoryScreen<T extends AbstractContainerMenu> extends Ab
    }
 
    public int getSlotItemY(Slot var1) {
+      if(bodycam(var1))return bodycamBox()[1]+6;
       int var2 = var1.index;
       int var3 = this.getSlotSize();
       int var4 = this.getSlotGap();
@@ -981,6 +990,11 @@ public class ReforgerInventoryScreen<T extends AbstractContainerMenu> extends Ab
          InventoryCards.fighter(var1, this.minecraft.player, var5 + 9, var6 + var8 - 44, var7 - 18, var4);
       }
 
+      if(this.menu instanceof ReforgerInventoryMenu m && m.bodycamSlot>=0) {
+          int[] b=bodycamBox();
+          this.renderCustomSlot(var1,b[0],b[1],b[2],b[3],var2,var3,var4);
+          var1.drawString(this.font,"G-0",b[0]+26,b[1]+10,0xffded8cb,false);
+      }
       String[] var19 = new String[]{"Шлем", "Броня", "Ноги", "Рюкзак"};
       int var10 = this.getCenterPlayerX();
       int var11 = this.getCenterPlayerY();
@@ -1664,6 +1678,9 @@ public class ReforgerInventoryScreen<T extends AbstractContainerMenu> extends Ab
    }
 
    private boolean isMouseOverSlot(Slot var1, double var2, double var4) {
+      if(bodycam(var1)){
+          int[] b=bodycamBox();return this.hit(var2,var4,b[0],b[1],b[2],b[3]);
+      }
       int var6 = var1.index;
       int var7 = this.getRightPanelX();
       int var8 = this.getSlotSize();

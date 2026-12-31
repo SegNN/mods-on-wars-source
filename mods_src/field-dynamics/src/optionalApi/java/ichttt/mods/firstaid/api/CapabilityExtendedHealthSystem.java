@@ -1,0 +1,1 @@
+package ichttt.mods.firstaid.api; public class CapabilityExtendedHealthSystem {public static net.minecraftforge.common.capabilities.Capability<ichttt.mods.firstaid.api.damagesystem.AbstractPlayerDamageModel> INSTANCE;}

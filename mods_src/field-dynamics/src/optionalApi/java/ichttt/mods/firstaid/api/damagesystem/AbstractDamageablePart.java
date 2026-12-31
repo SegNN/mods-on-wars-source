@@ -1,0 +1,1 @@
+package ichttt.mods.firstaid.api.damagesystem; public abstract class AbstractDamageablePart {public float currentHealth;public abstract int getMaxHealth();}

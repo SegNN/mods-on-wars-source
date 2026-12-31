@@ -89,3 +89,9 @@ tasks.register('verifyPhysics', JavaExec) {
     jvmArgs '-ea'
 }
 check.dependsOn verifyPhysics
+
+def optionalApi = sourceSets.create('optionalApi')
+optionalApi.java.srcDir('src/optionalApi/java')
+optionalApi.compileClasspath = sourceSets.main.compileClasspath
+sourceSets.main.compileClasspath += optionalApi.output
+compileJava.dependsOn compileOptionalApiJava

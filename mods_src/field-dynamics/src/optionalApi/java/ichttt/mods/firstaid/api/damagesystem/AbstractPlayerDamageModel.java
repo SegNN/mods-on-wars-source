@@ -1,0 +1,1 @@
+package ichttt.mods.firstaid.api.damagesystem; public abstract class AbstractPlayerDamageModel {public AbstractDamageablePart HEAD,BODY,RIGHT_ARM,LEFT_ARM,RIGHT_LEG,LEFT_LEG,RIGHT_FOOT,LEFT_FOOT;}

@@ -332,7 +332,7 @@ public final class FLPVDronePusk {
       for (double side : new double[]{-1.5,0,1.5}) for(double up : new double[]{-0.65,0,0.65}) {
          Vec3 offset=new Vec3(-launch.dz*side,up,launch.dx*side);
          BlockHitResult hit=FLPVSafeClip.clip(launch.level,
-            new ClipContext(start.add(offset),end.add(offset),Block.COLLIDER,Fluid.NONE,launch.real));
+            new ClipContext(start.add(offset),end.add(offset),Block.COLLIDER,Fluid.NONE,launch.real != null ? launch.real : launch.collisionProbe));
          if(hit.getType()==Type.BLOCK) {
             double d=start.add(offset).distanceToSqr(hit.getLocation());
             if(d<distance) {distance=d;closest=hit;}
@@ -656,6 +656,7 @@ public final class FLPVDronePusk {
       double z;
       PuskAnimation animation;
       PuskClearance clearance;
+      final Entity collisionProbe;
       double dx, dz, height, extra;
       int frame, holdTicks, pictures;
       Entity real;
@@ -667,6 +668,7 @@ public final class FLPVDronePusk {
       Launch(FLPVDronePusk.Kind var1, ServerLevel var2, ServerPlayer var3, Vec3 var4) {
          this.kind = var1;
          this.level = var2;
+         this.collisionProbe = new net.minecraft.world.entity.Marker(EntityType.MARKER, var2);
          this.operator = var3.getUUID();
          this.operatorName = var3.getGameProfile().getName();
          this.side = SirenAlarm.sideOf(var3.getUUID());

@@ -1,0 +1,41 @@
+name: Validate Mac application
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/mac-acceptance.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: mods_src/example-platform/Example/launcher
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: test "$(uname -m)" = arm64
+      - run: rustup update stable && rustup default stable
+      - run: bash macos/build.sh
+        working-directory: mods_src/example-platform/Example/launcher
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-arm64
+          path: |
+            mods_src/example-platform/Example/launcher/target/mac-aarch64/*.zip
+            mods_src/example-platform/Example/launcher/target/mac-aarch64/*.sha256
+          if-no-files-found: error
+      - name: Test native WebView startup
+        working-directory: mods_src/example-platform/Example/launcher
+        run: |
+          python3 - <<'PY'
+          import subprocess,pathlib
+          exe=pathlib.Path('target/mac-aarch64/ExampleLaucnher.app/Contents/MacOS/ExampleLaucnher')
+          subprocess.run([str(exe),'--smoke-test'],timeout=70,check=True)
+          log=pathlib.Path.home()/'Library/Application Support/Example/launcher.log'
+          assert 'IPC OK' in log.read_text()
+          PY

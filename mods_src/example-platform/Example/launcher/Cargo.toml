@@ -1,0 +1,25 @@
+[package]
+name = "example-launcher"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+
+[dependencies]
+aes-gcm = "0.10"
+ed25519-dalek = "2.2"
+hex = "0.4"
+windows-sys = {version="0.61",features=["Win32_System_SystemInformation","Win32_Security_Cryptography","Win32_Foundation"]}
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tao = "0.34"
+wry = "0.53"
+sha2 = "0.10"
+zip = { version = "2.4", default-features = false, features = ["deflate"] }
+ureq = {version = "3", default-features = false, features = ["native-tls-no-default","json"]}
+socket2 = { version = "0.6", features = ["all"] }
+ 
+[profile.release]
+lto = "thin"
+opt-level = 2
+strip = true

@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "ui": "esbuild src/ui/app.jsx --bundle --external:./components.js --format=esm --charset=utf8 --outfile=src/ui/app.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

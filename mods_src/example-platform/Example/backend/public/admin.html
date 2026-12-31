@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Example · Управление</title>
+    <link rel="icon" href="/ui/logo.png" />
+    <link rel="stylesheet" href="/ui/admin.css" />
+    <script defer src="/admin.js"></script>
+  </head>
+  <body>
+    <form id="login" hidden>
+      <img src="/ui/logo.png" alt="" />
+      <h1>Управление Example</h1>
+      <label
+        >Код администратора<input
+          id="code"
+          type="password"
+          autocomplete="off"
+          required
+      /></label>
+      <button class="primary">Открыть панель</button>
+    </form>
+    <div id="editor" hidden>
+      <aside>
+        <div class="brand">
+          <img src="/ui/logo.png" alt="" />
+          <div>Example<small>Панель управления</small></div>
+        </div>
+        <button
+          type="button"
+          id="sections"
+          aria-controls="sections-list"
+          aria-expanded="false"
+        ></button>
+        <nav id="sections-list" aria-label="Разделы"></nav>
+        <button id="logout"></button>
+      </aside>
+      <main>
+        <header>
+          <div class="crumb">
+            <span>Управление</span><span class="slash">/</span
+            ><b id="current"></b>
+          </div>
+          <a id="website" href="/" target="_blank" rel="noopener"
+            >Открыть сайт</a
+          >
+        </header>
+        <div class="toolbar">
+          <div>
+            <h1 id="title"></h1>
+            <p id="subtitle"></p>
+          </div>
+          <div class="actions">
+            <button type="button" id="undo" hidden>Отменить</button>
+            <button type="button" id="save" class="primary">Сохранить</button>
+          </div>
+        </div>
+        <section id="content"></section>
+      </main>
+    </div>
+    <output role="status" hidden></output>
+  </body>
+</html>

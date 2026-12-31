@@ -1,0 +1,17 @@
+[Unit]
+Description=Example Minecraft player count
+After=network.target example-forge.service
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/example/forge_status.py
+User=1000
+Group=1000
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectHome=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/example/state
+[Install]
+WantedBy=multi-user.target

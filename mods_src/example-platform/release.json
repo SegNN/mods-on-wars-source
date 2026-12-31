@@ -1,0 +1,6 @@
+{
+  "packSha256": "312e3ca7b30a012862b4b05196a237916eaa069aaedbd7996ccd778af8087ea0",
+  "launcherSha256": "4d1e221b22717df046a0af37961f22da3b4bda488d824754eafd27efaf1a004a",
+  "skinsSha256": "5bf48aa98908f767ffe578ae428622ee77b120748d50c94398a6c025198d0e26",
+  "backendSource": "deployed /opt/example/app/backend"
+}

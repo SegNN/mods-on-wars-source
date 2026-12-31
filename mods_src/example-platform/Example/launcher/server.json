@@ -1,0 +1,23 @@
+{
+  "name": "Example",
+  "version": "1.20.1",
+  "loader": "forge",
+  "server": "",
+  "port": 25565,
+  "news": "",
+  "url": "",
+  "hash": "",
+  "program": "client.jar",
+  "java": "javaw.exe",
+  "jvm": [],
+  "main_class": "",
+  "classpath": [],
+  "args": [],
+  "username": "Player",
+  "ram": 4096,
+  "auto": true,
+  "fullscreen": false,
+  "connect": true,
+  "language": "ru_ru",
+  "reduced": false
+}

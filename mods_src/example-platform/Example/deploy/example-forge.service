@@ -1,0 +1,19 @@
+[Unit]
+Description=Example Forge 1.20.1
+After=network.target
+[Service]
+User=minecraft
+Group=minecraft
+WorkingDirectory=/opt/minecraft/ExampleForge
+ExecStart=/opt/minecraft/ExampleForge/jre17/usr/lib/jvm/java-17-openjdk-amd64/bin/java -Xms512M -Xmx8G -Dfile.encoding=UTF-8 @libraries/net/minecraftforge/forge/1.20.1-47.4.28/unix_args.txt nogui
+KillSignal=SIGINT
+SuccessExitStatus=130
+TimeoutStopSec=150
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/minecraft/ExampleForge
+MemoryMax=9G
+[Install]
+WantedBy=multi-user.target

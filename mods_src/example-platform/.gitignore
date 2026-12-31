@@ -1,0 +1,10 @@
+target/
+node_modules/
+__pycache__/
+*.log
+*.part
+*.exe
+*.dll
+*.pem
+.env
+state/

@@ -1,0 +1,177 @@
+/* Winter-only layers. The drifts meet at the bottom of the hero. */
+.snowy #root {
+  isolation: isolate;
+}
+.snowy #root > .w-snow {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+.snowy:not(.landing) .w-snow {
+  opacity: 0.5;
+}
+.snowy:not(.landing) {
+  background: radial-gradient(
+    ellipse 52% 460px at 76% 0,
+    #12263588,
+    transparent
+  );
+}
+.snowy.landing .l-hero.landingHero {
+  padding-bottom: 190px;
+  background:
+    radial-gradient(ellipse 79% 60% at 50% 20%, #13554e66, transparent 74%),
+    radial-gradient(
+      ellipse 64% 57% at 50% 93%,
+      #33517c94,
+      #14204266 58%,
+      transparent 86%
+    );
+}
+[data-winter="1"] .snowy .l-hero.landingHero {
+  padding-bottom: 214px;
+}
+[data-winter="1"] .snowy .l-hero.landingHero:after {
+  height: calc(var(--w-slope) - var(--w-tail));
+  background:
+    var(--w-bank) 50% calc(100% + var(--w-tail)) / calc(var(--w-cell) * 240)
+      var(--w-slope) repeat-x,
+    var(--w-drift-back) 30% 100% / 2100px 192px repeat-x;
+}
+.snowy .landingHero > canvas {
+  z-index: -2;
+}
+.snowy .wordmark > span {
+  position: relative;
+}
+.snowy .wordmark .letter-cap {
+  position: absolute;
+  inset: -16px -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 32px);
+  pointer-events: none;
+  z-index: 3;
+}
+.wordmark .emblem {
+  position: relative;
+}
+.snowy .wordmark .emblem {
+  filter: none;
+}
+.wordmark .emblem:has(.particle-mark.ready) i {
+  visibility: hidden;
+  animation: none;
+}
+.wordmark .emblem .particle-mark {
+  position: absolute;
+  inset: -56.25% auto auto -50%;
+  width: 200%;
+  height: 206.25%;
+  z-index: 1;
+  pointer-events: none;
+}
+.snowy .w-frost {
+  z-index: 4;
+  position: absolute;
+  top: -21px;
+  left: 9px;
+  width: calc(100% - 18px);
+  height: 32px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.snowy .l-modes article {
+  position: relative;
+  overflow: visible;
+}
+.snowy .l-modes figure {
+  border-radius: inherit;
+  overflow: hidden;
+}
+.snowy .l-modes article:first-child img {
+  filter: saturate(0.38) brightness(1.34) contrast(0.96);
+}
+.snowy .f-vtabs button,
+.snowy .f-card,
+.snowy .l-hot {
+  overflow: visible;
+}
+.snowy .l-hot > .w-frost {
+  z-index: 5;
+}
+.snowy .l-hot button span {
+  bottom: calc(100% + 40px);
+}
+.snowy #garage.showroom .f-vtabs {
+  padding-top: 20px;
+}
+.snowy #garage .l-ghost {
+  background-image: linear-gradient(#22324a, #0b111b 88%);
+}
+.snowy #garage .l-stage:before {
+  display: none;
+}
+.l-bar .w-switch.season {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--sec);
+  background: #ffffff0d;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.l-bar .season[aria-pressed="true"] {
+  color: #eaf3ff;
+  background: #bed7ff29;
+}
+.l-bar .season .snow-icon {
+  width: 22px;
+  height: 22px;
+  image-rendering: pixelated;
+  opacity: 0.68;
+}
+.l-bar .season:is([aria-pressed="true"], :hover) .snow-icon {
+  opacity: 1;
+}
+.l-bar .season:hover {
+  background: #bed7ff36;
+}
+@media (max-width: 700px) {
+  .l-bar .w-switch.season {
+    width: 44px;
+    height: 44px;
+  }
+  .snowy.landing .l-hero.landingHero {
+    padding-bottom: 120px;
+  }
+  [data-winter="1"] .snowy .l-hero.landingHero {
+    padding-bottom: 128px;
+  }
+  .snowy .landingHero .wordmark .emblem {
+    --side: clamp(104px, calc(100svh - 656px), min(58vw, 250px));
+    width: var(--side);
+    margin: 0 calc((100% - var(--side)) / 2) 16px;
+  }
+  .snowy .w-frost {
+    height: 24px;
+    top: -16px;
+  }
+}
+@media (max-width: 365px) {
+  .l-bar .w-switch.season {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.snowy.landing #garage.showroom {
+  scroll-margin-top: calc(var(--w-tail) * -0.5);
+}
+@media (min-width: 1081px) {
+  .snowy #garage.showroom .l-stage {
+    height: clamp(280px, min(45vw, calc(100svh - 306px)), 700px);
+  }
+}

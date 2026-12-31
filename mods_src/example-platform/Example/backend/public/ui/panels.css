@@ -1,0 +1,718 @@
+/* Shared account forms, dialogues and page layout */
+:root {
+  --surface-edge: rgb(255 255 255/0.094);
+  --surface-low: rgb(255 255 255/0.043);
+  --panel-halo: #ff73151e;
+}
+body.snowy {
+  --panel-halo: #589dff24;
+}
+body:has(.accessPage) {
+  background:
+    radial-gradient(ellipse 52% 56% at 50% 40%, var(--panel-halo), transparent),
+    var(--bg);
+  padding-bottom: 0;
+}
+body:has(.accessPage) .l-foot {
+  padding-bottom: 32px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.accessPage {
+  min-height: calc(100svh - 88px);
+  padding: 32px 16px 76px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.accessPage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(
+      circle at center,
+      var(--acc) 1px,
+      transparent 1.4px
+    )
+    center / 18px 18px;
+  mask-image: radial-gradient(
+    ellipse 53% 54% at center,
+    #000 0%,
+    transparent 98%
+  );
+  opacity: 0.24;
+}
+.snowy .accessPage::before {
+  background-image: radial-gradient(
+    circle at center,
+    #83caff 1px,
+    transparent 1.4px
+  );
+}
+.accessDialog {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+  width: min(454px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 28px;
+}
+.accessDialog::backdrop,
+dialog.pane::backdrop {
+  background: rgb(5 5 7/0.72);
+  backdrop-filter: blur(11px) saturate(0.78);
+}
+.accessPanel {
+  position: relative;
+  width: min(100%, 454px);
+  min-width: 0;
+  padding: 34px 36px 29px;
+  border: 1px solid var(--surface-edge);
+  border-radius: 28px;
+  overflow-wrap: anywhere;
+  background:
+    radial-gradient(
+      ellipse 65% 145px at 10% 0%,
+      var(--panel-halo),
+      transparent 91%
+    ),
+    var(--card);
+  box-shadow:
+    0 24px 80px #0005,
+    inset 0 1px 0 #ffffff08;
+}
+.accessDialog .accessPanel {
+  box-shadow: none;
+}
+.accessPanel .dismiss,
+dialog.pane .dismiss {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  font: 400 25px/1 system-ui;
+  color: var(--sec);
+  background: var(--surface-low);
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+.accessPanel .dismiss {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+}
+.dismiss:hover {
+  background: #ffffff16;
+  color: var(--ink);
+}
+.accessTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 24px;
+  margin-bottom: 26px;
+}
+.accessTitle img {
+  width: 37px;
+  height: 42px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 13px #fa6f0033);
+}
+.accessTitle :is(h1, h2) {
+  font: 700 clamp(26px, 4.2vw, 36px) / 1.07 var(--head);
+  letter-spacing: -0.052em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.accessTip:empty,
+.fieldIssue:empty {
+  display: none;
+}
+.accessPanel .accessTip {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--sec);
+  margin: -9px 0 22px;
+}
+.accessTip.success {
+  color: var(--ok);
+}
+.accessPanel .fields {
+  margin: 0;
+  gap: 19px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.inputColumn {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fields label {
+  font-size: 14px;
+  cursor: pointer;
+}
+.fields :is(input:not([type="checkbox"]), textarea, select),
+.content .findPlayer {
+  background: var(--surface-low);
+  border: 1px solid var(--surface-edge);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 14px 16px;
+  min-height: 52px;
+  transition:
+    border-color 0.17s,
+    background 0.17s,
+    box-shadow 0.17s;
+}
+.fields :is(input, textarea)::placeholder {
+  color: var(--sec);
+  opacity: 0.78;
+}
+.fields :is(input, textarea, select):hover {
+  background-color: #ffffff0e;
+}
+.fields :is(input, textarea, select):focus,
+.content .findPlayer:focus {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 12%, transparent);
+  outline: 0;
+}
+.fields input:not([type="checkbox"])[aria-invalid="true"] {
+  border-color: var(--bad);
+}
+.fields option {
+  background: var(--card);
+  color: var(--ink);
+}
+.fields .fieldIssue,
+.fields output {
+  color: var(--bad);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.fields output:not(:empty) {
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #ff665415;
+}
+.secret-entry {
+  position: relative;
+}
+.fields .secret-entry input:not([type="checkbox"]) {
+  padding-right: 52px;
+}
+.reveal {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: var(--sec);
+}
+.reveal:hover {
+  color: var(--ink);
+}
+.reveal svg {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 21px;
+  height: 21px;
+}
+.reveal[aria-pressed="false"] path:last-child {
+  display: none;
+}
+.accessOptions,
+.accessAlternate {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.accessOptions {
+  justify-content: space-between;
+}
+.accessOptions .remember {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 450;
+}
+.remember input[type="checkbox"] {
+  appearance: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  border: 1px solid #ffffff3d;
+  border-radius: 5px;
+  width: 18px;
+  height: 18px;
+  background: var(--surface-low);
+  cursor: pointer;
+}
+.remember input:checked {
+  background: var(--acc);
+  border-color: var(--acc);
+}
+.remember input:checked::before {
+  content: "";
+  width: 9px;
+  height: 5px;
+  transform: translateY(-1px) rotate(-45deg);
+  border-bottom: 2px solid #111;
+  border-left: 2px solid #111;
+}
+.accessLink {
+  color: var(--acc);
+  font-weight: 550;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+}
+.accessLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.accessPanel .fields .f-btn {
+  width: 100%;
+  margin-top: 3px;
+  min-height: 54px;
+  font-size: 17px;
+}
+.accessAlternate {
+  justify-content: center;
+  margin-top: 24px;
+  color: var(--sec);
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  line-height: 1.45;
+}
+.accessDialog[open] {
+  animation: s-pop 0.32s var(--ease);
+}
+dialog.pane {
+  padding: 30px;
+}
+dialog.pane h3 {
+  margin: 4px 44px 20px 0;
+  letter-spacing: -0.04em;
+}
+dialog.pane .fields {
+  margin-bottom: 0;
+}
+dialog.pane .fields .f-btn {
+  width: 100%;
+}
+dialog.pane .fields + .s-link {
+  display: block;
+  margin: 18px auto 0;
+}
+dialog.pane .dismiss {
+  margin: -3px -4px 0 0;
+}
+dialog.pane .notice {
+  position: static;
+  transform: none;
+  width: auto;
+  color: var(--bad);
+  padding: 12px;
+  margin: 12px 0;
+  background: #ff665415;
+  font-size: 14px;
+}
+@media (max-width: 550px) {
+  .accessPage {
+    padding: 22px 14px 48px;
+    min-height: calc(100svh - 76px);
+  }
+  .accessPanel,
+  dialog.pane {
+    padding: 25px 20px 23px;
+    border-radius: 22px;
+  }
+  .accessPanel .dismiss {
+    top: 18px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+  }
+  .accessTitle {
+    gap: 9px;
+    padding-right: 31px;
+    margin-bottom: 23px;
+  }
+  .accessTitle :is(h1, h2) {
+    font-size: clamp(20px, 6.6vw, 29px);
+  }
+  .accessTitle img {
+    width: 29px;
+    height: 32px;
+  }
+  .accessPanel .fields {
+    gap: 16px;
+  }
+  .accessOptions,
+  .accessOptions .remember {
+    font-size: 13px;
+  }
+  .accessAlternate {
+    gap: 4px 8px;
+  }
+  .accessPanel .fields .f-btn {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .accessDialog[open],
+  dialog.pane {
+    animation: none;
+  }
+}
+/* Keep controls reachable on narrow displays and above the navigation. */
+body:not(.landing) .l-foot {
+  margin-top: 0;
+}
+body:not(.landing) .l-foot nav {
+  gap: 10px 20px;
+}
+body:not(.landing) .l-hot {
+  position: relative;
+  bottom: auto;
+  width: fit-content;
+  margin: 30px auto 0;
+  left: auto;
+  transform: none;
+}
+body:not(.landing) .l-foot {
+  padding-bottom: 6px;
+}
+body:not(.landing) #root {
+  padding-bottom: 24px;
+}
+body:not(.landing) {
+  padding-bottom: 0;
+}
+body:not(.landing) .content[data-view] {
+  min-height: calc(100svh - 460px);
+  margin: clamp(8px, 2.4vw, 36px) auto 72px;
+}
+body:not(.landing) .content .viewBanner {
+  margin-bottom: clamp(25px, 3.8vw, 52px);
+}
+.content .viewBanner h1 {
+  max-width: 100%;
+}
+.content .viewBanner img {
+  width: clamp(54px, 8vw, 96px);
+}
+.content .findPlayer {
+  margin: 0 0 18px;
+}
+.content .steps .f-card {
+  height: auto;
+  min-height: 200px;
+}
+.content .steps p {
+  line-height: 1.55;
+}
+.content .l-shop {
+  margin-top: 36px;
+}
+.content .l-shop .f-card {
+  min-width: 0;
+}
+.content .bulletin .copy {
+  color: var(--sec);
+}
+.content[data-view="status"] meter {
+  appearance: none;
+  display: block;
+  margin-top: 18px;
+}
+.content[data-view="status"] meter::-webkit-meter-bar {
+  background: var(--surface-edge);
+  border: 0;
+  height: 9px;
+  border-radius: 12px;
+}
+.content[data-view="status"] .f-card {
+  height: auto;
+}
+.content[data-view="head"] .faceEditor {
+  max-width: 780px;
+  margin: auto;
+  overflow: clip;
+}
+.content[data-view="head"] .faceEditor h3 {
+  display: none;
+}
+.content[data-view="head"] .faceEditor canvas {
+  max-width: 100%;
+}
+.cab {
+  min-height: calc(100svh - 360px);
+  padding: 10px var(--gut) 50px;
+}
+.cab .intro {
+  min-height: 174px;
+}
+.cab .balance {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gold);
+}
+.balance::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: url("/ui/fp-coin.png") center / contain no-repeat;
+  image-rendering: pixelated;
+}
+.cabTabs {
+  margin-block: 18px 28px;
+}
+.cabTabs a,
+.cabTabs button {
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.cabTabs .active {
+  color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 13%, transparent);
+}
+.cab .offer h3,
+.area h3 {
+  letter-spacing: -0.035em;
+}
+.cab .metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  margin: 20px 0 26px;
+}
+.metrics > div,
+.columns > article,
+.emptyHistory {
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+}
+.cab .metrics h2 {
+  margin-bottom: 6px;
+  font-size: clamp(26px, 3.1vw, 44px);
+}
+.cab .metrics small {
+  font-size: 14px;
+}
+.cab .columns {
+  align-items: start;
+  gap: 18px;
+}
+.columns article {
+  min-width: 0;
+}
+.cab .columns .fields {
+  margin-bottom: 10px;
+}
+.cab .emptyHistory {
+  text-align: center;
+  padding: 32px;
+}
+.emptyHistory img {
+  display: block;
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  margin: 0 auto 15px;
+}
+.emptyHistory p {
+  margin: 10px 0 22px;
+}
+.cab .ticket {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.cab .ticket small {
+  flex-shrink: 0;
+  max-width: 48%;
+}
+.fields input[type="file"] {
+  font-size: 13px;
+  padding: 10px;
+}
+.fields input::file-selector-button {
+  border: 0;
+  color: var(--ink);
+  background: #ffffff12;
+  border-radius: 9px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .cab .metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cab .intro {
+    min-height: 136px;
+  }
+  .cabTabs {
+    flex-wrap: wrap;
+    white-space: normal;
+    overflow: visible;
+    gap: 4px;
+    margin-block: 14px 20px;
+  }
+  .cabTabs > * {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .cabTabs .exit {
+    margin: 0;
+  }
+}
+@media (max-width: 700px) {
+  .l-bar .l-bar-right .userLink:has(canvas) {
+    max-width: 40vw;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: flex;
+  }
+  .l-bar .userLink canvas {
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  .cab .intro h1 {
+    font-size: clamp(26px, 7vw, 34px);
+    margin-bottom: 12px;
+  }
+  .content .steps .f-card {
+    min-height: 0;
+  }
+  .content .steps {
+    gap: 12px;
+  }
+  .content[data-view] .viewBanner img {
+    display: block;
+    width: 50px;
+  }
+  .content[data-view] .viewBanner h1 {
+    font-size: clamp(23px, 7vw, 38px);
+  }
+  .content[data-view="privacy"] .viewBanner img {
+    display: none;
+  }
+  .cab .ticket {
+    flex-wrap: wrap;
+  }
+  body:not(.landing) .l-hot {
+    max-width: calc(100vw - 16px);
+  }
+  .cab .columns .fields .f-btn {
+    width: 100%;
+  }
+}
+
+.l-bar .l-bar-right .userLink:has(canvas) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(42vw, 260px);
+}
+.l-bar .l-bar-right .userLink canvas {
+  margin: 0;
+  flex: none;
+}
+.l-bar .userLink span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.accessPanel .remember input[type="checkbox"] {
+  padding: 0;
+}
+.accessPanel input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+.accessPanel .accessOptions .accessLink,
+.accessPanel .remember {
+  min-height: 30px;
+}
+@media (max-width: 365px) {
+  .accessOptions {
+    gap: 4px;
+  }
+  .accessOptions .remember,
+  .accessOptions .accessLink {
+    font-size: 12px;
+  }
+  .accessPanel {
+    padding-inline: 16px;
+  }
+}
+/* Edge labels must stay inside the navigation while the viewport is resized. */
+.l-hot li:first-child button span {
+  left: 0;
+}
+.l-hot li:last-child button span {
+  right: 0;
+}
+@media (max-width: 700px) {
+  .cab .intro b {
+    vertical-align: middle;
+  }
+  .content[data-view="head"] .faceEditor {
+    padding: 18px;
+  }
+  .accessTitle:has(+ .accessTip:not(:empty)) {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 700px) {
+  body:not(.landing) .l-hot {
+    width: min(355px, calc(100vw - 20px));
+  }
+  body:not(.landing) .l-hot ul {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  body:not(.landing) .l-hot button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+/* Avoid interpolating viewport-dependent widths during a resize. */
+body:not(.landing) .l-hot,
+body:not(.landing) .l-hot ul,
+body:not(.landing) .l-hot li {
+  transition-property: none !important;
+}

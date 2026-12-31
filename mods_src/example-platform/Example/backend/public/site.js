@@ -725,7 +725,7 @@ function downloadDialog(){
       variants.append(el("small","Процессор указан в меню Apple → «Об этом Mac». Для установки откройте DMG и перетащите лаунчер в «Программы»."));
     }catch{variants.textContent="Не удалось загрузить список. Откройте раздел ещё раз."}
   };
-  const linux=row("Linux","Ubuntu 24.04+ · x86_64 · AppImage","/ExampleLaucnher-x86_64.AppImage","M9 2h6v2h2v5l3 6-2 2 2 4h-7l-1-2-1 2H4l2-4-2-2 3-6V4h2zm1 3v2h1V5zm3 0v2h1V5zm-4 5-2 5 2 2h6l2-2-2-5z");
+  const linux=row("Linux","x86_64 · Flatpak","/ExampleLaucnher-x86_64.flatpak","M9 2h6v2h2v5l3 6-2 2 2 4h-7l-1-2-1 2H4l2-4-2-2 3-6V4h2zm1 3v2h1V5zm3 0v2h1V5zm-4 5-2 5 2 2h6l2-2-2-5z");
   d.append(el("p","Выберите операционную систему"),win,mac,variants,linux);
 }
 fetch("/api/site")

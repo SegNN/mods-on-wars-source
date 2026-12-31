@@ -313,9 +313,9 @@ function service(admin) {
           if(path==="/api/linux-builds"){
             return send(res,200,linuxVersion("x86_64") && fs.existsSync(join(root,"ExampleLaucnher-linux-x86_64.tar.gz")) ? ["x86_64"] : []);
           }
-          if((path==="/ExampleLaucnher-linux-x86_64.tar.gz" || path==="/ExampleLaucnher-x86_64.AppImage") && linuxVersion("x86_64")){
+          if((path==="/ExampleLaucnher-linux-x86_64.tar.gz" || path==="/ExampleLaucnher-x86_64.AppImage" || path==="/ExampleLaucnher-x86_64.flatpak") && linuxVersion("x86_64")){
             res.setHeader("Content-Disposition",'attachment; filename="'+path.slice(1)+'"');
-            res.setHeader("Content-Type",path.endsWith(".AppImage") ? "application/octet-stream" : "application/gzip");
+            res.setHeader("Content-Type",path.endsWith(".flatpak") ? "application/vnd.flatpak" : path.endsWith(".AppImage") ? "application/octet-stream" : "application/gzip");
             return asset(res,join(root,path.slice(1)));
           }
           if (path === "/api/mac-builds") {

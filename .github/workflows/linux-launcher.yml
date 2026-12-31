@@ -22,10 +22,18 @@ jobs:
         run: |
           docker build -t example-linux-build -f linux/Dockerfile .
           docker run --rm --cpus=3 --memory=6g -v "$PWD:/work" example-linux-build bash linux/build.sh
+      - name: Package Flatpak
+        working-directory: mods_src/example-platform/Example/launcher
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak libsecret-tools
+          sudo chown -R "$(id -u):$(id -g)" target/linux-x86_64
+          bash linux/flatpak.sh
       - uses: actions/upload-artifact@v4
         with:
           name: ExampleLaucnher-linux-x86_64
           path: |
+            mods_src/example-platform/Example/launcher/target/linux-x86_64/*.flatpak
             mods_src/example-platform/Example/launcher/target/linux-x86_64/*.AppImage
             mods_src/example-platform/Example/launcher/target/linux-x86_64/*.tar.gz
             mods_src/example-platform/Example/launcher/target/linux-x86_64/*.sha256

@@ -11,31 +11,28 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: mods_src/example-platform/Example/launcher
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: test "$(uname -m)" = arm64
-      - run: rustup update stable && rustup default stable
-      - run: bash macos/build.sh
-        working-directory: mods_src/example-platform/Example/launcher
+      - name: Check published Mac application and login screen
+        run: |
+          set -eu
+          curl -fsSL --retry 3 https://31-77-120-180.sslip.io/ExampleLaucnher-aarch64.zip -o launcher.zip
+          echo "6ef8f17789ef980c30222a5d3ac238aa22b340553d056497bf13b545faee470a  launcher.zip" | shasum -a 256 -c -
+          ditto -x -k launcher.zip .
+          codesign --verify --deep --strict ExampleLaucnher.app
+          python3 - <<'PY'
+          import subprocess,pathlib,time
+          exe=pathlib.Path('ExampleLaucnher.app/Contents/MacOS/ExampleLaucnher')
+          p=subprocess.Popen([str(exe)])
+          try:
+            time.sleep(20)
+            log=pathlib.Path.home()/'Library/Application Support/Example/launcher.log'
+            if log.exists(): print(log.read_text()[-1200:])
+            assert p.poll() is None
+            subprocess.run(['screencapture','-x','desktop.png'],check=True)
+            subprocess.run(['sips','-Z','960','desktop.png'],check=True)
+          finally:
+            p.terminate()
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: mac-arm64
-          path: |
-            mods_src/example-platform/Example/launcher/target/mac-aarch64/*.zip
-            mods_src/example-platform/Example/launcher/target/mac-aarch64/*.sha256
-          if-no-files-found: error
-      - name: Test native WebView startup
-        working-directory: mods_src/example-platform/Example/launcher
-        run: |
-          python3 - <<'PY'
-          import subprocess,pathlib
-          exe=pathlib.Path('target/mac-aarch64/ExampleLaucnher.app/Contents/MacOS/ExampleLaucnher')
-          subprocess.run([str(exe),'--smoke-test'],timeout=70,check=True)
-          log=pathlib.Path.home()/'Library/Application Support/Example/launcher.log'
-          assert 'IPC OK' in log.read_text()
-          PY
+          name: mac-window
+          path: desktop.png

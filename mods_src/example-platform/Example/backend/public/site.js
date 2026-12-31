@@ -201,31 +201,16 @@ function homePage(root, s) {
     offer = el("span", "Купить проходку");
   start.append(el("em", "бесплатный доступ"));
   offer.append(el("em", "бонусы каждый вайп"));
-  const note = el("small", "Windows, версия " + s.version);
+  const note = el("small", "Minecraft " + s.version);
   note.role = "status";
   download.append(el("b", "↓"), start);
   shop.append(offer);
-  download.onclick = () =>
-    note.replaceChildren(
-      "Загрузка началась. ",
-      link("Как установить лаунчер", "/start", "s-link"),
-    );
   actions.append(download, shop);
   const subtitle =
     s.description === "Соберите отряд, выберите снаряжение и вступайте в бой."
       ? "Военный сервер Minecraft с собственной техникой и дронами. Каждый вайп — новая карта."
       : s.description;
   hero.append(wordmark(s.name), el("p", subtitle), actions, note);
-  fetch("/api/mac-builds").then(r=>r.json()).then(arches=>{
-    if(!Array.isArray(arches)||!arches.length)return;
-    const mac=el("small","macOS 12+ · ");
-    for(const [arch,label] of [["aarch64","Apple Silicon"],["x86_64","Intel"]]){
-      if(!arches.includes(arch))continue;
-      if(mac.children.length)mac.append("  ·  ");
-      mac.append(link(label,"/ExampleLaucnher-"+arch+".zip","s-link"));
-    }
-    hero.append(mac);
-  }).catch(()=>{});
   root.append(hero);
   drawField(hero);
   const main = el("main");
@@ -676,8 +661,64 @@ const el = (tag, text, cls) => {
 const link = (text, path, cls) => {
   const n = el("a", text, cls);
   n.href = path;
+  if(path==="/ExampleLaucnher.exe"){
+    n.setAttribute("aria-haspopup","dialog");
+    n.onclick=e=>{e.preventDefault();downloadDialog()};
+  }
   return n;
 };
+function downloadDialog(){
+  if(document.querySelector(".download-picker[open]"))return;
+  const d=modal("Скачать лаунчер");
+  d.classList.add("download-picker");
+  d.addEventListener("click",e=>{
+    if(e.target!==d)return;
+    const r=d.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
+  });
+  const row=(system,description,path,shape)=>{
+    const a=el(path?"a":"button",null,"download-os");
+    if(path)a.href=path;
+    const icon=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    icon.setAttribute("viewBox","0 0 24 24");
+    icon.setAttribute("aria-hidden","true");
+    const symbol=document.createElementNS(icon.namespaceURI,"path");
+    symbol.setAttribute("d",shape);
+    icon.append(symbol);
+    const label=el("span");
+    label.append(el("strong","Скачать для "+system),el("small",description));
+    a.append(icon,label,el("b",path?"↓":"⌄"));
+    return a;
+  };
+  const win=row("Windows","Windows 10 и 11 · x64 · EXE","/ExampleLaucnher.exe","M2 4l9-1v8H2zm10-1.2L22 1.5V11H12zM2 12h9v8l-9-1zm10 0h10v10l-10-1.6z");
+  const mac=row("macOS","Выберите процессор Mac · ZIP",null,"M17 12c0-2 1.1-3.5 3-4.5-1.2-1.6-2.8-2.3-4.4-2.3-1.5 0-2.6.9-3.7.9-1.1 0-2.4-.9-3.6-.9C5.1 5.2 3 8 3 11.6c0 3.3 1.6 6.7 3.4 9 1 1.2 1.8 1.7 2.9 1.4 2.2-.8 3.1-1 5.2-.1 1.4.5 2.4-.1 3.3-1.3 1.3-1.5 2.2-3.2 2.7-4.8-2.2-.8-3.5-2.1-3.5-3.8zM12 5c0-2.5 1.9-4.6 4.4-5 0 2.5-1.8 4.8-4.4 5z");
+  const variants=el("div",null,"download-models");
+  variants.hidden=true;
+  variants.id="mac-models";
+  variants.setAttribute("aria-live","polite");
+  mac.setAttribute("aria-controls",variants.id);
+  mac.setAttribute("aria-expanded","false");
+  mac.onclick=async()=>{
+    variants.hidden=!variants.hidden;
+    mac.setAttribute("aria-expanded",String(!variants.hidden));
+    if(variants.hidden)return;
+    variants.textContent="Проверяем версии…";
+    try{
+      const response=await fetch("/api/mac-builds");
+      if(!response.ok)throw Error();
+      const available=await response.json();
+      variants.replaceChildren();
+      for(const [arch,name] of [["aarch64","Apple Silicon (M1 и новее)"],["x86_64","Intel"]]){
+        const enabled=available.includes(arch);
+        const item=el(enabled?"a":"span",name+(enabled?" ↓":" · пока недоступно"));
+        if(enabled)item.href="/ExampleLaucnher-"+arch+".zip";
+        variants.append(item);
+      }
+      variants.append(el("small","Посмотрите тип процессора в меню Apple → «Об этом Mac»."));
+    }catch{variants.textContent="Не удалось загрузить список. Откройте раздел ещё раз."}
+  };
+  d.append(el("p","Выберите операционную систему"),win,mac,variants);
+}
 fetch("/api/site")
   .then((r) => r.json())
   .then(async (s) => {

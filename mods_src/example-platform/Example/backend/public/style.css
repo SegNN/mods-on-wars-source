@@ -838,3 +838,19 @@ th {
     animation: none;
   }
 }
+
+dialog.pane.download-picker{box-sizing:border-box;width:min(460px,calc(100vw - 28px));max-height:90dvh;padding:32px;border-radius:26px;background:#191613;color:#faf5eb;border:1px solid #ffffff17;text-align:left;overflow:auto;box-shadow:0 24px 80px #0009}
+.download-picker::backdrop{background:#080604b8;backdrop-filter:blur(8px)}
+.download-picker h3{margin:0 24px 6px 0;font-size:26px;line-height:1.15}
+.download-picker>p{font-size:15px;color:#b8afa6;margin:0 0 24px}
+.download-picker .download-os{box-sizing:border-box;width:100%;display:flex;align-items:center;text-align:left;gap:15px;border:1px solid #ffffff0f;border-radius:17px;background:#ffffff09;color:inherit;padding:18px;margin-top:10px;font:inherit;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s}
+.download-picker .download-os:is(:hover,:focus-visible,[aria-expanded=true]){background:#ff720012;border-color:#ff770071}
+.download-os svg{flex:none;width:26px;height:26px;fill:#ff7a19}
+.download-os strong,.download-os small{display:block;line-height:1.4}
+.download-os strong{font-size:17px}
+.download-picker small{font-size:13px;color:#baafa6}
+.download-os b{margin-left:auto;color:#ff7a19;font-size:22px}
+.download-models:not([hidden]){display:grid;gap:10px;padding:14px 6px 0;font-size:15px;color:#b5aba1}
+.download-models a{background:#ff750e;color:#1b1005;text-decoration:none;text-align:center;padding:12px;border-radius:14px;font-weight:650}
+.download-models a:hover{background:#ff923f}
+@media(max-width:440px){dialog.pane.download-picker{padding:22px}.download-picker .download-os{padding:13px;gap:10px}.download-os strong{font-size:15px}}

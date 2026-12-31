@@ -2,6 +2,16 @@ package com.flpv.compat;
 
 public final class PuskCheck {
    public static void verify() {
+      PuskClearance wall = new PuskClearance(5400);
+      wall.cover(2800, 100, 10);
+      if(wall.at(2800)<100 || wall.at(0)!=0 || wall.at(5400)!=0 || wall.at(10)!=0)
+         throw new AssertionError("wall clearance/endpoints");
+      wall.cover(2950, 130, 1700);
+      if(wall.at(2950)<130 || wall.at(1700)!=0) throw new AssertionError("new obstacle");
+      for(int i=1;i<5400;i++) {
+         if(!Double.isFinite(wall.at(i)) || wall.at(i)<0) throw new AssertionError("invalid height");
+      }
+      System.out.println("BLOCK HEIGHT CLEARANCE OK");
       int count = 0;
       for (FLPVDronePusk.Kind model : FLPVDronePusk.Kind.values()) {
          double worst = 0, steepest = 0;

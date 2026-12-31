@@ -35,6 +35,7 @@ import net.minecraft.world.level.ClipContext.Block;
 import net.minecraft.world.level.ClipContext.Fluid;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.HitResult.Type;
@@ -113,6 +114,8 @@ public final class FLPVDronePusk {
                var10.x = var9.x + var10.dx * START_DIST;
                var10.z = var9.z + var10.dz * START_DIST;
                var10.y = var9.y + var10.height;
+               var10.clearance = new PuskClearance(var10.animation.ticks);
+               scanClearance(var10);
                synchronized (LAUNCHES) {
                   LAUNCHES.add(var10);
                }
@@ -260,41 +263,22 @@ public final class FLPVDronePusk {
          return;
       }
 
-      if (animation.cruising(next)) {
-         double ahead = animation.remaining(next + 25);
-         double x = target.x + launch.dx * ahead;
-         double z = target.z + launch.dz * ahead;
-         double y = target.y + launch.height + launch.extra;
-         if (solid(level, x, y, z) || solid(level, x, y - 6, z)) {
-            launch.extra += Math.max(0.0, Math.min(0.25, level.getMaxBuildHeight() - 8.0 - y));
-         }
-      }
+      if (launch.frame % 20 == 0) scanClearance(launch);
 
       launch.frame = next;
       double remaining = animation.remaining(next);
-      double height = animation.height(next, launch.height, launch.extra);
+      double height = animation.height(next, launch.height, 0.0) + launch.clearance.at(next);
       Vec3 frame = target.add(launch.dx * remaining, height, launch.dz * remaining);
       Vec3 motion = frame.subtract(launch.position());
+      BlockHitResult hit = sweptBlockHit(launch, frame);
+      if (hit != null) {
+         Vec3 contact = hit.getLocation();
+         impact(server, launch, contact, motion,
+            launch.kind.label + ": столкновение с блоками у " + fmt(contact));
+         return;
+      }
       if (last) {
-         Vec3 contact = target.subtract(motion.normalize().scale(0.75));
-         launch.x = contact.x;
-         launch.y = contact.y;
-         launch.z = contact.z;
-         if (launch.real == null) spawnReal(server, launch, motion.x, motion.y, motion.z);
-         if (launch.real == null) {
-            finish(server, launch, "отменён: не удалось создать " + launch.kind.entity + " у цели", true);
-            return;
-         }
-
-         Entity entity = launch.real;
-         entity.setPos(contact.x, contact.y, contact.z);
-         boolean called = detonate(entity, motion.normalize().scale(launch.kind.speed), contact);
-         if (!FLPVDroneBlast.blasted(entity)) {
-            FLPV.LOGGER.warn("FrontPole: /shadedwar pusk: using fallback blast for {} (detonate called: {})",
-               entity.getClass().getSimpleName(), called);
-            FLPVDroneBlast.onDroneBlast(level, entity, contact);
-         }
-         finish(server, launch, launch.kind.label + " поразил цель " + fmt(target) + ". " + FLPVDroneBlast.report(level), false);
+         impact(server, launch, target, motion, launch.kind.label + " поразил цель " + fmt(target));
          return;
       }
 
@@ -315,6 +299,60 @@ public final class FLPVDronePusk {
          attitude(launch, motion.x, motion.y, motion.z);
       }
       FLPVDroneSight.show(launch, motion.x, motion.y, motion.z);
+   }
+
+   private static void scanClearance(Launch launch) {
+      // Heightmaps are read only from loaded chunks. Never generate terrain for
+      // an off-screen animation. New blocks are also checked by sweptBlockHit.
+      PuskAnimation preview = new PuskAnimation(START_DIST, launch.kind.speed, launch.height);
+      int first = launch.frame;
+      for (int tick=first+30; tick<preview.ticks; tick++) {
+         double remaining = preview.remaining(tick);
+         if (remaining < 20.0) continue;
+         double x=launch.target.x+launch.dx*remaining;
+         double z=launch.target.z+launch.dz*remaining;
+         double roof=Double.NEGATIVE_INFINITY;
+         for (int dx : new int[]{-2,0,2}) for (int dz : new int[]{-2,0,2}) {
+            int bx=Mth.floor(x+dx), bz=Mth.floor(z+dz);
+            LevelChunk chunk=launch.level.getChunkSource().getChunkNow(bx>>4,bz>>4);
+            if(chunk!=null) roof=Math.max(roof,chunk.getHeight(Heightmap.Types.MOTION_BLOCKING,bx&15,bz&15)+1.0);
+         }
+         double base=launch.target.y+preview.height(tick,launch.height,0.0);
+         double extra=Math.min(launch.level.getMaxBuildHeight()-4.0,roof+8.0)-base;
+         launch.clearance.cover(tick,extra,first);
+      }
+   }
+
+   private static BlockHitResult sweptBlockHit(Launch launch, Vec3 end) {
+      Vec3 start=launch.position();
+      BlockHitResult closest=null;
+      double distance=Double.POSITIVE_INFINITY;
+      // Rays include the width and height of the visible model, and cover the
+      // full tick segment even when it travels more than one block per tick.
+      for (double side : new double[]{-1.5,0,1.5}) for(double up : new double[]{-0.65,0,0.65}) {
+         Vec3 offset=new Vec3(-launch.dz*side,up,launch.dx*side);
+         BlockHitResult hit=FLPVSafeClip.clip(launch.level,
+            new ClipContext(start.add(offset),end.add(offset),Block.COLLIDER,Fluid.NONE,launch.real));
+         if(hit.getType()==Type.BLOCK) {
+            double d=start.add(offset).distanceToSqr(hit.getLocation());
+            if(d<distance) {distance=d;closest=hit;}
+         }
+      }
+      return closest;
+   }
+
+   private static void impact(MinecraftServer server, Launch launch, Vec3 contact, Vec3 motion, String message) {
+      launch.x=contact.x;launch.y=contact.y;launch.z=contact.z;
+      if(launch.real==null) spawnReal(server,launch,motion.x,motion.y,motion.z);
+      if(launch.real==null) {
+         finish(server,launch,"отменён: не удалось создать "+launch.kind.entity+" у "+fmt(contact),true);
+         return;
+      }
+      Entity entity=launch.real;
+      entity.setPos(contact.x,contact.y,contact.z);
+      detonate(entity,motion,contact);
+      if(!FLPVDroneBlast.blasted(entity)) FLPVDroneBlast.onDroneBlast(launch.level,entity,contact);
+      finish(server,launch,message+". "+FLPVDroneBlast.report(launch.level),false);
    }
 
    private static void discard(Entity var0) {
@@ -617,6 +655,7 @@ public final class FLPVDronePusk {
       double y;
       double z;
       PuskAnimation animation;
+      PuskClearance clearance;
       double dx, dz, height, extra;
       int frame, holdTicks, pictures;
       Entity real;

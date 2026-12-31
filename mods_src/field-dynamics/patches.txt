@@ -76,3 +76,4 @@ shadedwar/src/main/java/com/fullfud/fullfud/common/entity/FlightPose.java
 shadedwar/src/main/java/com/fullfud/fullfud/core/command/ShadedWarCommands.java
 shadedwar/src/main/java/com/fullfud/fullfud/common/entity/RailLaunch.java
 shadedwar/src/main/java/com/fullfud/fullfud/common/entity/ShahedBroadcast.java
+flpsvo/src/main/java/com/flpv/compat/PuskClearance.java

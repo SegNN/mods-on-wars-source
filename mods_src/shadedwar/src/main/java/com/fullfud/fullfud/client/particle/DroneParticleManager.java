@@ -4300,9 +4300,9 @@ public final class DroneParticleManager {
       BufferBuilder builder, Matrix4f pose, float x, float y, float z, float u, float v, int r, int g, int b, int a, int softUnits
    ) {
       builder.vertex(pose, x, y, z).uv(u, v).color(r, g, b, a);
-      if (softUnits >= 0) {
-         builder.uv2(softUnits & 65535, softUnits >>> 16);
-      }
+      // Packed UV2 contains material bits in the high word and may be negative.
+      // BufferBuilder ignores UV2 when the active format has no lightmap element.
+      builder.uv2(softUnits & 65535, softUnits >>> 16);
 
       builder.endVertex();
    }

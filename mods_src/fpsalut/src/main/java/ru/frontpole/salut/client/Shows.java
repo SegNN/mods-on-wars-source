@@ -1006,7 +1006,7 @@ final class Shows {
                this.fx.add(new Shows.Burst(q, up, 0.0F, C, 0.0F, 330, 28.0F, 4.6F, 1.25F, 3.4F, 40, 2.1F, 0.38F, Shows.BROCADE, 13660192, false, 0.09F));
                this.fx.add(new Shows.Burst(q, up, 0.0F, C, 0.0F, 230, 12.0F, 2.4F, 2.0F, 1.8F, 0, 0.0F, 0.54F, Shows.RED, 16722512, false, 0.05F));
                this.fx.add(new Shows.Burst(q, up + 0.02F, 0.0F, C, 0.0F, 46, 5.0F, 1.7F, 2.4F, 1.5F, 0, 0.0F, 0.4F, Shows.WHITE, 10537215, true, 0.05F));
-               int[][] c = new int[][]{Shows.BLUE, Shows.VIOLET, Shows.GREEN, Shows.CYAN};
+               int[][] colors = new int[][]{Shows.BLUE, Shows.VIOLET, Shows.GREEN, Shows.CYAN};
 
                for (int i = 0; i < 8; i++) {
                   double f = (double)i * Math.PI / 4.0 + 0.2;
@@ -1015,8 +1015,8 @@ final class Shows {
                   float z = w * this.rz;
                   float y = C + (float)Math.sin(f) * 17.0F;
                   float t = up + 1.15F + (float)(i % 4) * 0.13F;
-                  this.fx.add(new Shows.Burst(q, t, x, y, z, 104, 8.0F, 1.9F, 2.2F, 2.4F, 0, 0.0F, 0.46F, c[i % 4], c[i % 4][1], false, 0.06F));
-                  this.fx.add(new Shows.Flash(t, 0.16F, x, y, z, 6.0F, c[i % 4][1], 0.8F));
+                  this.fx.add(new Shows.Burst(q, t, x, y, z, 104, 8.0F, 1.9F, 2.2F, 2.4F, 0, 0.0F, 0.46F, colors[i % 4], colors[i % 4][1], false, 0.06F));
+                  this.fx.add(new Shows.Flash(t, 0.16F, x, y, z, 6.0F, colors[i % 4][1], 0.8F));
                }
 
                this.fx.add(new Shows.Flash(up + 2.5F, 0.4F, 0.0F, C, 0.0F, 22.0F, 14477567, 1.0F));

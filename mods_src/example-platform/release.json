@@ -1,5 +1,5 @@
 {
-  "packSha256": "8d436ffac9ced6b1deff082288e4ec31fa233cdb358c4c8a3f0c2de3c1497ec7",
+  "packSha256": "dc58164c7fdce135c40a9f7ab136d72ec46837f7486d971fecb726182bd4a772",
   "launcherSha256": "4d1e221b22717df046a0af37961f22da3b4bda488d824754eafd27efaf1a004a",
   "skinsSha256": "3fbc24ba3c7cbed6fb707554d54426e31237e454789efcc28e2b64aae889f995",
   "backendSource": "deployed /opt/example/app/backend",
@@ -15,5 +15,6 @@
   "linuxLauncherSha256": "d5e49221efa82bf17b4367d9ca01511a16b84c1f60b9df5fc0b9a24e4a1baa40",
   "linuxAppImageSha256": "82376db0afd1fefb2a0e0cb4385b196ac3c2ced80d8d99c6c6d495c492707da1",
   "linuxArchiveSha256": "8dbfaabfe8bcd7873c10c441b7c748bcf9ca03bf28933518135f9ac20fbc0ce5",
-  "linuxFlatpakSha256": "b7d43f028fa994b7d898be8de33fffa80a7ab821a7fcf29aa4f46a24480809c8"
+  "linuxFlatpakSha256": "b7d43f028fa994b7d898be8de33fffa80a7ab821a7fcf29aa4f46a24480809c8",
+  "fpsalutSha256": "c138be7f03a6af71b54f5a2957f1507f971dbf1bf39f769d9010874be970803c"
 }

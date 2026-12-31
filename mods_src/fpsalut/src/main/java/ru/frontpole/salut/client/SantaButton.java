@@ -1,6 +1,5 @@
 package ru.frontpole.salut.client;
 
-import com.flpv.client.gui.FLPVSantaScreen;
 import com.flpv.client.kpk.AppHostScreen;
 import com.flpv.client.kpk.AppWindow;
 import com.flpv.client.ui.UiFont;
@@ -18,8 +17,8 @@ final class SantaButton {
    private static boolean failed;
 
    static void init() {
-      MinecraftForge.EVENT_BUS.addListener(e -> {
-         if (!failed && e.getScreen() instanceof FLPVSantaScreen) {
+      MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ScreenEvent.Render.Post e) -> {
+         if (!failed && e.getScreen().getClass().getName().equals("com.flpv.client.gui.FLPVSantaScreen")) {
             try {
                if (overlay == null) {
                   overlay = new SantaButton.Overlay();
@@ -35,8 +34,8 @@ final class SantaButton {
             }
          }
       });
-      MinecraftForge.EVENT_BUS.addListener(e -> {
-         if (!failed && overlay != null && e.getScreen() instanceof FLPVSantaScreen s && e.getButton() == 0) {
+      MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ScreenEvent.MouseButtonPressed.Pre e) -> {
+         if (!failed && overlay != null && e.getScreen().getClass().getName().equals("com.flpv.client.gui.FLPVSantaScreen") && e.getButton() == 0) {
             if (overlay.hovered) {
                e.setCanceled(true);
                Net.up(1, new CompoundTag());

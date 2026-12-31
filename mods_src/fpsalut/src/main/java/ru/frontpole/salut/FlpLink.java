@@ -129,7 +129,7 @@ final class FlpLink {
    }
 
    static boolean nearSanta(ServerPlayer p) {
-      return !p.serverLevel().getEntitiesOfClass(FLPVDummyEntity.class, p.getBoundingBox().inflate(8.0), FLPVDummyEntity::isSanta).isEmpty();
+      return !p.serverLevel().getEntitiesOfClass(FLPVDummyEntity.class, p.getBoundingBox().inflate(8.0), entity -> { try { return (boolean)entity.getClass().getMethod("isSanta").invoke(entity); } catch (ReflectiveOperationException ex) { return false; } }).isEmpty();
    }
 
    static String zone(ServerPlayer p, Vec3 at) {

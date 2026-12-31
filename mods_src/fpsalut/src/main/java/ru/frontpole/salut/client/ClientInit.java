@@ -26,7 +26,7 @@ public final class ClientInit {
    private static final String[] ARROWS = new String[]{"↑", "↗", "→", "↘", "↓", "↙", "←", "↖"};
 
    public static void init(IEventBus bus) {
-      bus.addListener(e -> {
+      bus.addListener((net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) -> {
          e.registerEntityRenderer((EntityType)Salut.DEVICE.get(), DeviceRenderer::new);
          e.registerEntityRenderer((EntityType)Salut.STASH.get(), StashRenderer::new);
       });
@@ -35,11 +35,11 @@ public final class ClientInit {
       MinecraftForge.EVENT_BUS.addListener(ClientInit::level);
       MinecraftForge.EVENT_BUS.addListener(ClientInit::shake);
       MinecraftForge.EVENT_BUS.addListener(ClientInit::hud);
-      MinecraftForge.EVENT_BUS.addListener(e -> {
+      MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> {
          on = false;
          Shows.clear();
       });
-      MinecraftForge.EVENT_BUS.addListener(e -> {
+      MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent e) -> {
          if (e.phase == Phase.END) {
             Shows.tick();
          }

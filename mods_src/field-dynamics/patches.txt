@@ -82,6 +82,7 @@ ivf/src/main/java/ivf/forge/aircraft/airfield/client/CockpitRain.java
 ivf/src/main/java/ivf/forge/aircraft/f16/client/F16Model.java
 ivf/src/main/java/ivf/forge/client/ForgePhysicsModelRenderer.java
 ivf/src/main/java/ivf/forge/client/SurfaceClimate.java
+ivf/src/main/java/ivf/forge/client/Rivulets.java
 ivf/src/main/java/ivf/forge/aircraft/airfield/client/AirfieldClient.java
 ivf/src/main/java/ivf/forge/aircraft/airfield/client/VehicleWeather.java
 ivf/src/main/java/ivf/forge/aircraft/airfield/client/WeatherPass.java

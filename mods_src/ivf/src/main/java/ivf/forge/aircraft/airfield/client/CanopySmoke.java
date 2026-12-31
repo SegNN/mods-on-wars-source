@@ -168,9 +168,16 @@ public final class CanopySmoke {
             truck.setLightMode(ivf.humvee.light.LightMode.LOW);
             aircraft=truck.getUUID();
          });
-         wait=ticks+130;
+         wait=ticks+64;
       });
-      look("f16-rain",35,0,0,()->{});
+      look("f16-closing",22,0,0,()->{});
+      SCRIPT.add(mc->{wait=ticks+115;});
+      look("f16-rain",12,0,0,()->{
+         if(!(Minecraft.getInstance().player.getVehicle() instanceof AircraftEntity jet) || !CockpitWeather.closed(jet))
+            throw new IllegalStateException("F-16 canopy must be closed before checking drainage");
+         log("F-16 parked canopy shut");
+      });
+      look("f16-flow",19,0,0,()->{});
       look("f16-outside",30,34,25,()->Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
       SCRIPT.add(mc->{
          UUID id=mc.player.getUUID();
@@ -183,6 +190,13 @@ public final class CanopySmoke {
          wait=ticks+60;
       });
       look("driver-rain",35,0,0,()->Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON));
+      SCRIPT.add(mc->{
+         // Wait for a rendered upward stroke, including slower shader packs.
+         float phase=WeatherPass.driverSweep;
+         if(Math.abs(Math.cos(phase*2*Math.PI))>.38 && ticks-wait<48){index--;return;}
+         log("driver wiper phase "+phase);
+         capture("driver-sweep",mc);
+      });
       look("truck-rain",40,-45,22,()->Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
       look("truck-snow",335,-45,22,()->{});
       look("driver-snow",30,0,0,()->Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON));

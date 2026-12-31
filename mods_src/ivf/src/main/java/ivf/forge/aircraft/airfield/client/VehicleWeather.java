@@ -7,7 +7,6 @@ import ivf.forge.aircraft.frame.client.AircraftClient;
 import ivf.forge.client.SurfaceClimate;
 import ivf.forge.vehicle.Bmp2Entity;
 import ivf.forge.vehicle.HumveeEntity;
-import ivf.humvee.GlassPanes;
 import ivf.humvee.GlassWindows;
 import ivf.humvee.light.Lamp;
 import ivf.humvee.light.LampLayout;
@@ -48,7 +47,7 @@ public final class VehicleWeather {
         if(!"cycle".equals(PREVIEW))return PREVIEW;
         if(previewStart==0) previewStart=System.nanoTime();
         long seconds=(System.nanoTime()-previewStart)/1000000000L;
-        return seconds<18?"rain":seconds<75?"snow":"";
+        return seconds<24?"rain":seconds<75?"snow":"";
     }
     private static void fail(RuntimeException ex) {
         failed=true;
@@ -118,7 +117,7 @@ public final class VehicleWeather {
         var inv=root.rotation().conjugate();
         int steps=Math.max(1,(int)Math.ceil(dt/0.1));
         for(int i=0;i<steps;i++) s.climate.step(dt/steps,t,rain,snow,inv.rotate(wind.subtract(velocity)),
-            inv.rotate(Vec3.Y),engine,brake,lit,e.isVehicle(),closed);
+            inv.rotate(Vec3.Y),engine,brake,lit,e.isVehicle(),closed,s.speed);
     }
 
     static List<Spot> heat(Snapshot s) {
@@ -167,7 +166,7 @@ public final class VehicleWeather {
                     pivot=door.spec().pivot();
                     break;
                 }
-                if(body!=null) WeatherPass.window(w,body,pivot,w.side()==GlassPanes.FRONT);
+                if(body!=null) WeatherPass.window(w,body,pivot,WeatherPass.hasWipers(w));
             }
         } else if(s.entity instanceof AircraftEntity plane) {
             var glazing=CockpitGlazing.of(plane);
@@ -190,7 +189,7 @@ public final class VehicleWeather {
             try {
                 var mc=Minecraft.getInstance();
                 if(eye==null || mc.level==null)return;
-                List<Snapshot> batch=visible.values().stream().filter(s->s.climate.visible() && s.entity.level()==mc.level)
+                List<Snapshot> batch=visible.values().stream().filter(s->(s.climate.visible() || s.entity instanceof HumveeEntity && s.distance<=24*24) && s.entity.level()==mc.level)
                     .sorted(Comparator.comparingDouble(Snapshot::distance)).limit(10).toList();
                 if(!batch.isEmpty()) WeatherPass.render(batch,eye,vp,partial);
                 if(TRACE && System.nanoTime()>traceAt) {

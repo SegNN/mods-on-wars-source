@@ -4,6 +4,7 @@ import com.mojang.blaze3d.pipeline.RenderTarget;
 import ivf.forge.aircraft.frame.AircraftEntity;
 import ivf.forge.client.ForgeModelResources;
 import ivf.forge.client.SurfaceClimate;
+import ivf.forge.client.Rivulets;
 import ivf.humvee.GlassWindows;
 import ivf.physics.body.BodyState;
 import ivf.physics.math.Quat;
@@ -45,7 +46,54 @@ final class WeatherPass {
     }
     private record Part(Buffer buffer,Matrix4f transform,int texture) {}
 
+    private record Sheet(Vec3 right,Vec3 up,double w,double h) {}
+    private record PaneKey(UUID id,Object surface) {}
+    private static final Map<Object,Sheet> sheets=new IdentityHashMap<>();
+    private static final Map<PaneKey,Rivulets> trails=new LinkedHashMap<>(128,.75f,true);
+    private static int trailTex,trailBytes;
+    private static ByteBuffer staging;
+    private static VehicleWeather.Snapshot current;
+    private static void runoff(Object key,Quat rotation) {
+        Sheet sheet=sheets.get(key);
+        Vec3 u=rotation.rotate(sheet.right),v=rotation.rotate(sheet.up);
+        var c=current.climate();
+        double wet=0;
+        for(var f:c.faces)wet=Math.max(wet,f.wet());
+        glUniform2f(u("Span"),(float)sheet.w,(float)sheet.h);
+        glUniform2f(u("Extent"),0,0);
+        if(current.distance()>14*14 || wet<.005)return;
+        var id=new PaneKey(current.entity().getUUID(),key);
+        Rivulets field=trails.get(id);
+        if(field==null) {
+            field=new Rivulets(sheet.w,sheet.h,id.hashCode());
+            trails.put(id,field);
+            trailBytes+=field.width*field.height*2;
+            while(trailBytes>16*1024*1024 || trails.size()>512) {
+                var it=trails.values().iterator();
+                var old=it.next();it.remove();
+                trailBytes-=old.width*old.height*2;
+            }
+        }
+        double time=(current.entity().level().getGameTime()+Minecraft.getInstance().getFrameTime())*.05;
+        // On almost horizontal sloped panes even a light crosswind may reverse
+        // drainage. Limit its tangential component while the vehicle is parked.
+        Vec3 up=inverse.rotate(Vec3.Y);
+        double slope=Math.hypot(u.dot(up),v.dot(up));
+        double wind=c.airflowCoupling+(1-c.airflowCoupling)*Math.min(1,3*slope);
+        Vec3 flow=c.flow.multiply(wind).subtract(up.multiply(.065*(1-wind)));
+        field.advance(time,flow,u,v,wet);
+        field.write(staging);
+        glActiveTexture(GL_TEXTURE3);
+        glTexSubImage2D(GL_TEXTURE_2D,0,0,0,field.width,field.height,GL_RED,GL_UNSIGNED_BYTE,staging);
+        glActiveTexture(GL_TEXTURE2);
+        glUniform2f(u("Extent"),field.width,field.height);
+    }
+
     static void release() {
+        sheets.clear();trails.clear();trailBytes=0;current=null;
+        if(trailTex!=0)glDeleteTextures(trailTex);
+        trailTex=0;
+        if(staging!=null){MemoryUtil.memFree(staging);staging=null;}
         cache.values().forEach(Buffer::close);
         cache.clear(); lenses.clear(); uniforms.clear();bytes=0;
         if(program!=0)glDeleteProgram(program);
@@ -96,6 +144,10 @@ final class WeatherPass {
             glDrawBuffer(GL_NONE);glReadBuffer(GL_NONE);
             if(glCheckFramebufferStatus(GL_FRAMEBUFFER)!=GL_FRAMEBUFFER_COMPLETE)
                 throw new IllegalStateException("IVF weather roof target incomplete");
+            int side=Rivulets.LIMIT;
+            staging=MemoryUtil.memAlloc(side*side);
+            trailTex=texture(GL_LINEAR);
+            glTexImage2D(GL_TEXTURE_2D,0,GL_R8,side,side,0,GL_RED,GL_UNSIGNED_BYTE,0L);
             scene=texture(GL_LINEAR);
             LoggerFactory.getLogger("ivf").info("IVF surface weather linked with depth, refraction and snow displacement");
         }
@@ -138,9 +190,76 @@ final class WeatherPass {
         } finally {MemoryUtil.memFree(a);}
     }
 
+    // Dimensions in metres, with Y along the blade. Keep the hub and rubber
+    // thickness independent of the screen width, including split windshields.
+    static float driverSweep;
+    private static final Object BLADE=new Object();
+    static boolean hasWipers(GlassWindows.Window w) {
+        // Narrow wraparound quarter windows (UAZ-452) are classified as front too.
+        return w.side()==ivf.humvee.GlassPanes.FRONT && w.halfWidth()>=.2;
+    }
+    private record Wipers(int count,double lane,double reach,double limit) {
+        static Wipers fit(GlassWindows.Window w) {
+            double width=w.halfWidth()*2;
+            int count=Math.abs(w.centre().x())<.2 && width>1.16?2:1;
+            double lane=width/count;
+            double reach=Math.min(w.halfHeight()*1.97,lane*.478);
+            return new Wipers(count,lane,reach,Math.acos(Math.min(.27,.036/reach)));
+        }
+        void uniform() {
+            glUniform4f(u("Wipers"),count,(float)lane,(float)reach,(float)limit);
+        }
+    }
+    private static void box(FloatBuffer data,double half,double start,double end,double back,double front,double tone) {
+        Vec3[] p=new Vec3[8];
+        for(int i=0;i<8;i++)p[i]=new Vec3((i&1)==0?-half:half,(i&2)==0?start:end,(i&4)==0?back:front);
+        for(int[] face:new int[][]{{0,2,3,1},{4,5,7,6},{0,1,5,4},{2,6,7,3},{0,4,6,2},{1,3,7,5}}){
+            Vec3 n=p[face[1]].subtract(p[face[0]]).cross(p[face[2]].subtract(p[face[0]])).normalized();
+            for(int i:new int[]{0,1,2,0,2,3})vertex(data,p[face[i]],n,tone,0);
+        }
+    }
+    private static void wipers(VehicleWeather.Snapshot s,float cycle) {
+        if(!(s.entity() instanceof ivf.forge.vehicle.HumveeEntity car) || s.distance()>24*24)return;
+        if(Minecraft.getInstance().player.getVehicle()==car)driverSweep=cycle;
+        Buffer blade=buffer(BLADE,36*10,a->{
+            box(a,.0050,.155,1,.006,.014,.050); // wiping edge
+            box(a,.0080,.16,.996,.014,.022,.167);
+            box(a,.0090,.28,.84,.019,.023,.228);
+            box(a,.0090,.15,.187,.008,.024,.072);
+            box(a,.0090,.967,1,.008,.024,.072);
+            box(a,.0060,.26,.89,.022,.027,.165);
+            box(a,.0110,.51,.627,.022,.039,.096); // hinge
+            box(a,.0070,0,.59,.039,.049,.205);
+            box(a,.0110,.025,.22,.036,.053,.128);
+            box(a,.0185,-.05,.088,.004,.060,.164); // spindle
+        });
+        if(blade==null)return;
+        glUniform1i(u("Mode"),6);
+        glDisable(GL_BLEND);glDepthMask(true);
+        try {
+            for(var w:GlassWindows.of(car.variant())) {
+                if(!hasWipers(w) || car.damageState().glass().out(w.index()))continue;
+                Wipers rig=Wipers.fit(w);
+                Vec3 x=w.right(),y=w.up(),z=w.normal();
+                double angle=-rig.limit*Math.cos(2*Math.PI*cycle);
+                for(int i=0;i<rig.count;i++) {
+                    Vec3 p=w.at((i+.5)*rig.lane-w.halfWidth(),-w.halfHeight()-.009);
+                    model.set((float)x.x(),(float)x.y(),(float)x.z(),0f,
+                              (float)y.x(),(float)y.y(),(float)y.z(),0f,
+                              (float)z.x(),(float)z.y(),(float)z.z(),0f,
+                              (float)p.x(),(float)p.y(),(float)p.z(),1f)
+                        .rotateZ((float)-angle).scale(1f,(float)rig.reach,1f);
+                    mat("Model",model);
+                    blade.draw();
+                }
+            }
+        } finally {glDepthMask(false);glEnable(GL_BLEND);}
+    }
+
     static void window(GlassWindows.Window w,BodyState body,Vec3 pivot,boolean front) {
         double[] xy=w.corners();
         Buffer b=buffer(w,3*(xy.length/2-2),a->{
+            sheets.put(w,new Sheet(w.right(),w.up(),2*w.halfWidth(),2*w.halfHeight()));
             for(int i=1;i<xy.length/2-1;i++) for(int k:new int[]{0,i,i+1}) {
                 double x=xy[2*k],y=xy[2*k+1];
                 vertex(a,w.at(x,y).add(w.normal().multiply(0.005)),w.normal(),0.5+x/(2*w.halfWidth()),0.5+y/(2*w.halfHeight()));
@@ -149,6 +268,8 @@ final class WeatherPass {
         if(b==null)return;
         Vec3 p=body.worldPoint(pivot.multiply(-1));
         mat("Model",transform(model,inverse.rotate(p.subtract(origin)),inverse.multiply(body.rotation()),1));
+        runoff(w,inverse.multiply(body.rotation()));
+        if(front)Wipers.fit(w).uniform();
         glUniform1i(u("Mode"),front?3:2);
         b.draw();
     }
@@ -164,6 +285,7 @@ final class WeatherPass {
                 w=Math.max(w,Math.abs(d.dot(right)));
                 h=Math.max(h,Math.abs(d.dot(up)));
             }
+            sheets.put(pane,new Sheet(right,up,2*w,2*h));
             for(var c:pane.runs)for(Vec3 p:new Vec3[]{c.a(),c.b(),c.c(),c.a(),c.c(),c.d()}) {
                 Vec3 d=p.subtract(pane.middle);
                 vertex(a,p,n,0.5+0.5*d.dot(right)/w,0.5+0.5*d.dot(up)/h);
@@ -171,6 +293,7 @@ final class WeatherPass {
         });
         if(b==null)return;
         mat("Model",pose==null?model.identity():transform(model,pose.offset(),pose.rotation(),1));
+        runoff(pane,pose==null?Quat.IDENTITY:pose.rotation());
         glUniform1i(u("Mode"),4);
         b.draw();
     }
@@ -282,8 +405,6 @@ final class WeatherPass {
     private static void vehicle(VehicleWeather.Snapshot s,Vec3 eye,Matrix4f vp,double sun,float brightness) {
         origin=s.root().position();inverse=s.root().rotation().conjugate();
         var c=s.climate();
-        var parts=body(s);
-        if(parts.isEmpty())return;
         Matrix4f local=transform(new Matrix4f(),origin.subtract(eye),s.root().rotation(),1);
         mat("MVP",new Matrix4f(vp).mul(local));
         v("Eye",inverse.rotate(eye.subtract(origin)));
@@ -294,7 +415,16 @@ final class WeatherPass {
         glUniform3f(u("Motion"),(float)((s.entity().level().getGameTime()+Minecraft.getInstance().getFrameTime())*0.05),
             (float)c.vibration,(float)Math.min(1,c.flow.length()));
         v("Cabin",VehicleWeather.cabin(s.entity()));
-        glUniform4f(u("Climate"),(float)c.fog,c.wiper==0?0:(float)((c.wiper+c.sweepRate*s.interpolation())%1),brightness,(float)Math.max(c.motor,c.lamps));
+        float cycle=c.wiper==0?0:(float)((c.wiper+c.sweepRate*s.interpolation())%1);
+        glUniform4f(u("Climate"),(float)c.fog,cycle,brightness,(float)Math.max(c.motor,c.lamps));
+        if(!c.visible()){
+            glBindFramebuffer(GL_DRAW_FRAMEBUFFER,Minecraft.getInstance().getMainRenderTarget().frameBufferId);
+            glViewport(0,0,width,height);
+            wipers(s,cycle);
+            return;
+        }
+        var parts=body(s);
+        if(parts.isEmpty())return;
         glUniform1f(u("Radius"),s.entity() instanceof AircraftEntity?16f:7f);
         float[] faces=new float[18];
         for(int i=0;i<6;i++) {
@@ -325,8 +455,10 @@ final class WeatherPass {
         glActiveTexture(GL_TEXTURE2);
         glDepthMask(false);glEnable(GL_BLEND);
         draw(parts,1);
-        VehicleWeather.glass(s);
+        current=s;
+        try {VehicleWeather.glass(s);} finally {current=null;}
         lights(s,inverse.rotate(eye.subtract(origin)),brightness);
+        wipers(s,cycle);
     }
 
     private static void enable(int cap,boolean active){if(active)glEnable(cap);else glDisable(cap);}
@@ -342,9 +474,10 @@ final class WeatherPass {
         int func=glGetInteger(GL_DEPTH_FUNC);
         int sr=glGetInteger(GL_BLEND_SRC_RGB),dr=glGetInteger(GL_BLEND_DST_RGB);
         int sa=glGetInteger(GL_BLEND_SRC_ALPHA),da=glGetInteger(GL_BLEND_DST_ALPHA);
-        int[] viewport=new int[4],textures=new int[3],samplers=new int[3];
+        int[] viewport=new int[4],textures=new int[4],samplers=new int[4];
+        int row=glGetInteger(GL_UNPACK_ROW_LENGTH),skipX=glGetInteger(GL_UNPACK_SKIP_PIXELS),skipY=glGetInteger(GL_UNPACK_SKIP_ROWS);
         glGetIntegerv(GL_VIEWPORT,viewport);
-        for(int i=0;i<3;i++) {
+        for(int i=0;i<textures.length;i++) {
             glActiveTexture(GL_TEXTURE0+i);
             textures[i]=glGetInteger(GL_TEXTURE_BINDING_2D);
             samplers[i]=glGetInteger(GL_SAMPLER_BINDING);glBindSampler(i,0);
@@ -353,10 +486,14 @@ final class WeatherPass {
             vertices=0;
             glActiveTexture(GL_TEXTURE0);
             glBindBuffer(GL_PIXEL_UNPACK_BUFFER,0);
+            glPixelStorei(GL_UNPACK_ROW_LENGTH,0);
+            glPixelStorei(GL_UNPACK_SKIP_PIXELS,0);glPixelStorei(GL_UNPACK_SKIP_ROWS,0);
             ensure(main);
             glBindFramebuffer(GL_READ_FRAMEBUFFER,main.frameBufferId);
             glCopyTexSubImage2D(GL_TEXTURE_2D,0,0,0,0,0,width,height);
             glUseProgram(program);
+            glActiveTexture(GL_TEXTURE3);glBindTexture(GL_TEXTURE_2D,trailTex);
+            glUniform1i(u("Trails"),3);
             glUniform1i(u("Scene"),0);glUniform1i(u("Roof"),1);glUniform1i(u("Atlas"),2);
             glDisable(GL_CULL_FACE);glDisable(GL_SCISSOR_TEST);
             glEnable(GL_DEPTH_TEST);glDepthFunc(GL_LEQUAL);
@@ -370,7 +507,9 @@ final class WeatherPass {
             glUseProgram(oldProgram);
             glBindVertexArray(array);glBindBuffer(GL_ARRAY_BUFFER,oldBuffer);
             glBindBuffer(GL_PIXEL_UNPACK_BUFFER,unpack);
-            for(int i=0;i<3;i++) {
+            glPixelStorei(GL_UNPACK_ROW_LENGTH,row);
+            glPixelStorei(GL_UNPACK_SKIP_PIXELS,skipX);glPixelStorei(GL_UNPACK_SKIP_ROWS,skipY);
+            for(int i=0;i<textures.length;i++) {
                 glActiveTexture(GL_TEXTURE0+i);glBindTexture(GL_TEXTURE_2D,textures[i]);glBindSampler(i,samplers[i]);
             }
             glActiveTexture(oldUnit);

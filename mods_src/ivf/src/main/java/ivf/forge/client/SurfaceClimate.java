@@ -10,6 +10,7 @@ public final class SurfaceClimate {
     public final Film[] faces = new Film[6];
     public final Film heated = new Film();
     public double cabin, fog, motor, brakes, lamps, wiper, humidity, sweepRate, vibration;
+    public double airflowCoupling;
     public Vec3 drift = Vec3.ZERO, flow = Vec3.ZERO;
     private double remainingSweep;
     private boolean initial = true;
@@ -54,6 +55,11 @@ public final class SurfaceClimate {
 
     public void step(double dt, double temp, double rain, double snow, Vec3 air, Vec3 up,
                      double throttle, double brake, boolean lit, boolean occupied, boolean sealed) {
+        step(dt,temp,rain,snow,air,up,throttle,brake,lit,occupied,sealed,air.length());
+    }
+
+    public void step(double dt, double temp, double rain, double snow, Vec3 air, Vec3 up,
+                     double throttle, double brake, boolean lit, boolean occupied, boolean sealed,double travelSpeed) {
         double speed=Math.min(220,air.length());
         if(initial){cabin=temp;initial=false;}
         motor=response(motor,throttle,dt,throttle>motor?14:55);
@@ -74,7 +80,11 @@ public final class SurfaceClimate {
             faces[i].step(dt,temp,r*0.085,s*0.067,speed,n.dot(up));
         }
         heated.step(dt,temp+52,rain*0.085,snow*0.067,speed,1);
-        Vec3 pull=air.multiply(0.0025*Math.min(speed,45)).subtract(up.multiply(0.065));
+        // Ambient wind alone should not drive a stream uphill on a parked vehicle.
+        double coupling=airflowCoupling=sat((travelSpeed-1)/9);
+        Vec3 drag=air.multiply(0.0025*Math.min(speed,45));
+        Vec3 pull=drag.multiply(coupling+(1-coupling)*Math.min(1,.008/Math.max(.0001,drag.length())))
+                .subtract(up.multiply(.065));
         flow=pull.multiply(1/Math.max(1,pull.length()/1.6));
         drift=drift.add(flow.multiply(dt));
         if(rain+snow>0.045 && occupied) remainingSweep=1.5;

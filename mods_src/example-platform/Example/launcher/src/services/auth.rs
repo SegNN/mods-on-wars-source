@@ -2,8 +2,36 @@ use super::{DEVICE, NAME, Worker, api, backup, catalog, config, direct, session}
 use anyhow::{Context, Result, bail, ensure};
 use serde_json::{Value, json};
 use std::{fs, ptr, sync::atomic::Ordering};
+#[cfg(windows)]
 use windows_sys::Win32::{Foundation::LocalFree, Security::Cryptography::*};
 
+#[cfg(target_os="macos")]
+fn protect(bytes:&[u8],encrypt:bool)->Result<Vec<u8>> {
+    use aes_gcm::{Aes256Gcm,KeyInit,Nonce,aead::{Aead,OsRng,AeadCore}};
+    use security_framework::passwords::{get_generic_password,set_generic_password};
+    const SERVICE:&str="io.example.launcher";
+    const ACCOUNT:&str="login-encryption";
+    let key=match get_generic_password(SERVICE,ACCOUNT){
+        Ok(k)=>k,
+        Err(e) if encrypt && e.code()==-25300=>{
+            let k=Aes256Gcm::generate_key(&mut OsRng);
+            set_generic_password(SERVICE,ACCOUNT,&k)?;
+            k.to_vec()
+        }
+        Err(e)=>return Err(e.into())
+    };
+    let cipher=Aes256Gcm::new_from_slice(&key).map_err(|_|anyhow::anyhow!("Ошибка ключа входа"))?;
+    if encrypt {
+        let nonce=Aes256Gcm::generate_nonce(&mut OsRng);
+        let mut data=nonce.to_vec();
+        data.extend(cipher.encrypt(&nonce,bytes).map_err(|_|anyhow::anyhow!("Не удалось сохранить вход"))?);
+        Ok(data)
+    }else{
+        ensure!(bytes.len()>=28,"Повреждён файл входа");
+        cipher.decrypt(Nonce::from_slice(&bytes[..12]),&bytes[12..]).map_err(|_|anyhow::anyhow!("Войдите заново"))
+    }
+}
+#[cfg(windows)]
 fn protect(bytes: &[u8], encrypt: bool) -> Result<Vec<u8>> {
     ensure!(
         !bytes.is_empty() && bytes.len() <= 16384,

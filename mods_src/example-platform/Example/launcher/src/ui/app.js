@@ -1,4 +1,4 @@
-// Example/launcher/src/ui/signin.jsx
+// src/ui/signin.jsx
 import { React, Field, Header, logo } from "./components.js";
 var { useState, useRef, useLayoutEffect } = React;
 function SignIn({ controls, busy, status, post: post2, submit, config, notice }) {
@@ -38,7 +38,7 @@ function SignIn({ controls, busy, status, post: post2, submit, config, notice })
   }, maxLength: 128, placeholder: "Пароль от сайта" }), /* @__PURE__ */ React.createElement("button", { type: "button", className: "peek", "aria-label": visible ? "Скрыть пароль" : "Показать пароль", onClick: () => reveal(!visible) }, /* @__PURE__ */ React.createElement("svg", { width: "30", height: "30", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2" }, /* @__PURE__ */ React.createElement("path", { d: "M2 12C6 3 18 3 22 12C18 21 6 21 2 12Z" }), /* @__PURE__ */ React.createElement("circle", { cx: "12", cy: "12", r: "3" }), visible && /* @__PURE__ */ React.createElement("path", { d: "M3 3L21 21" })))), /* @__PURE__ */ React.createElement("label", { className: "remember", title: "На 14 дней с момента входа" }, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: remember, onChange: (e) => save(e.target.checked) }), "Запомнить на этом компьютере"), /* @__PURE__ */ React.createElement("button", { className: "enter", type: "submit", disabled: busy }, busy ? "Проверяем вход…" : "Войти"), /* @__PURE__ */ React.createElement("div", { className: "login-links" }, /* @__PURE__ */ React.createElement("button", { type: "button", disabled: busy, onClick: () => post2("register") }, "Регистрация на сайте"), /* @__PURE__ */ React.createElement("button", { type: "button", disabled: busy, onClick: () => post2("recover") }, "Забыли пароль"))), notice);
 }
 
-// Example/launcher/src/ui/app.jsx
+// src/ui/app.jsx
 import {
   React as React2,
   ReactDOM,
@@ -197,7 +197,7 @@ function Settings({
 function makeFailure(error, phase) {
   const clean = String(error).replace(/[A-Za-z]:[\\/]+Users[\\/]+[^\\/\r\n]+/gi, "%USERPROFILE%").replace(/(https?:\/\/[^\s?]+)\?[^\s]+/gi, "$1").replace(/\b(?:bearer|password|token|cookie|authorization|session|pin)\b[:=\s]+[^\r\n]*/gi, "[скрыто]").replace(/\b[a-f0-9]{16,}\b/gi, "[скрыто]").slice(0, 1400);
   const time = (/* @__PURE__ */ new Date()).toISOString();
-  return { phase, clean, time, report: ["ExampleLaucnher · Windows x64", time, phase, clean].join("\n") };
+  return { phase, clean, time, report: [navigator.platform.startsWith("Mac") ? "ExampleLaucnher · macOS" : "ExampleLaucnher · Windows x64", time, phase, clean].join("\n") };
 }
 function FailureNotice({ failure, close }) {
   const [copy, setCopy] = useState2("Скопировать ошибку");

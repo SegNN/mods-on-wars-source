@@ -629,6 +629,7 @@ dependencies = [
  "anyhow",
  "ed25519-dalek",
  "hex",
+ "security-framework",
  "serde",
  "serde_json",
  "sha2",

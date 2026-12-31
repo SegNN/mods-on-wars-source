@@ -224,7 +224,7 @@ function makeFailure(error, phase) {
     .replace(/\b(?:bearer|password|token|cookie|authorization|session|pin)\b[:=\s]+[^\r\n]*/gi,"[скрыто]")
     .replace(/\b[a-f0-9]{16,}\b/gi,"[скрыто]").slice(0,1400);
   const time=new Date().toISOString();
-  return {phase,clean,time,report:["ExampleLaucnher · Windows x64",time,phase,clean].join("\n")};
+  return {phase,clean,time,report:[navigator.platform.startsWith("Mac")?"ExampleLaucnher · macOS":"ExampleLaucnher · Windows x64",time,phase,clean].join("\n")};
 }
 function FailureNotice({failure,close}) {
   const [copy,setCopy]=useState("Скопировать ошибку");

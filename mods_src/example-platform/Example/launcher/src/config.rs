@@ -72,6 +72,9 @@ impl Default for Settings {
     }
 }
 pub fn home() -> Result<PathBuf> {
+    #[cfg(target_os="macos")]
+    let root=PathBuf::from(env::var_os("HOME").context("Нет HOME")?).join("Library/Application Support/Example");
+    #[cfg(windows)]
     let root = PathBuf::from(env::var_os("APPDATA").context("Нет APPDATA")?).join("Example");
     fs::create_dir_all(&root)?;
     Ok(root)
@@ -101,6 +104,7 @@ pub fn heap(s: &Settings) -> u32 {
     if !s.auto {
         return s.ram.clamp(2048, 65536);
     }
+    #[cfg(windows)] {
     let mut memory = windows_sys::Win32::System::SystemInformation::MEMORYSTATUSEX::default();
     memory.dwLength = std::mem::size_of_val(&memory) as u32;
     // SAFETY: the initialized structure is writable and its size matches dwLength.
@@ -108,6 +112,13 @@ pub fn heap(s: &Settings) -> u32 {
         != 0
     {
         return ((memory.ullAvailPhys / (2 * 1024 * 1024 * 512)) as u32 * 512).clamp(4096, 12288);
+    }
+    }
+    #[cfg(target_os="macos")]
+    if let Ok(out)=std::process::Command::new("/usr/sbin/sysctl").args(["-n","hw.memsize"]).output(){
+        if let Ok(total)=String::from_utf8_lossy(&out.stdout).trim().parse::<u64>(){
+            return ((total >> 30) as u32 * 512).clamp(3072,12288);
+        }
     }
     4096
 }

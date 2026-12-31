@@ -1,5 +1,6 @@
 use crate::models::Event;
 use tao::{event_loop::EventLoopProxy, window::Window};
+#[cfg(windows)]
 use wry::WebViewBuilderExtWindows;
 use wry::{WebContext, WebView, WebViewBuilder, http::Response};
 include!(concat!(env!("OUT_DIR"), "/assets.rs"));
@@ -8,10 +9,10 @@ pub fn create(
     proxy: EventLoopProxy<Event>,
     ctx: &mut WebContext,
 ) -> wry::Result<WebView> {
-    WebViewBuilder::new_with_web_context(ctx)
-        .with_devtools(false)
-        .with_browser_accelerator_keys(false)
-        .with_default_context_menus(false)
+    let builder=WebViewBuilder::new_with_web_context(ctx).with_devtools(false);
+    #[cfg(windows)]
+    let builder=builder.with_browser_accelerator_keys(false).with_default_context_menus(false);
+    builder
         .with_custom_protocol("local".into(), |_, req| {
             let path = req.uri().path();
             let (mime, bytes) = asset(if path == "/" { "/index.html" } else { path });

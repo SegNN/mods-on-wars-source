@@ -51,13 +51,15 @@ def main():
     ident=uuid.UUID(bytes=hashlib.md5(('OfflinePlayer:'+name).encode()).digest(),version=3)
     opts=dict(username=name,uuid=str(ident),token='',executablePath=str(java),gameDirectory=str(game),launcherName='Example',launcherVersion='1.0',jvmArguments=['-Xmx'+str(int(sys.argv[3]))+'M','-Dfile.encoding=UTF-8'])
     args=command.get_minecraft_command(installed,str(base),opts)
+    if sys.platform=="darwin" and "-XstartOnFirstThread" not in args:
+        args.insert(1,"-XstartOnFirstThread")
     # Example profiles have no Xbox or Microsoft session.
     for flag in ("--clientId","--xuid","--userType"):
         if flag in args:
             i=args.index(flag)
             del args[i:i+2]
     (root/'java.json').write_text(json.dumps(args[0]),encoding='ascii')
-    with (root/'launch.args').open('w',encoding='mbcs') as f:
+    with (root/'launch.args').open('w',encoding='mbcs' if sys.platform=='win32' else 'utf-8') as f:
         for a in args[1:]:
             print(json.dumps(a,ensure_ascii=False),file=f)
 

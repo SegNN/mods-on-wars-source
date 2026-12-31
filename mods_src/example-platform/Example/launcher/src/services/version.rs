@@ -41,7 +41,7 @@ pub fn reject(w: &Worker) -> anyhow::Error {
 }
 pub fn check(w: &Worker) -> Result<()> {
     ensure!(!blocked(), "Лаунчер устарел");
-    let url = format!("{}/api/launcher-version", catalog::BASE.trim());
+    let url = format!("{}/api/launcher-version?platform={}&arch={}", catalog::BASE.trim(), std::env::consts::OS, std::env::consts::ARCH);
     match direct::request(|| api(8).get(&url).call()?.body_mut().read_json::<Version>()) {
         Ok(info) if info.sha256 != id() => return Err(reject(w)),
         Ok(_) => {

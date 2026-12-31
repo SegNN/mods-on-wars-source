@@ -18,6 +18,13 @@ function launcherVersion(){
   }
   return packageHash;
 }
+function macVersion(arch) {
+  if (!["aarch64","x86_64"].includes(arch)) return null;
+  try {
+    const hash=fs.readFileSync(join(data,"macos-"+arch+".sha256"),"utf8").trim();
+    return /^[0-9a-f]{64}$/.test(hash) ? hash : null;
+  } catch { return null; }
+}
 const file = join(data, "project.json"),
   publicDir = join(root, "backend", "public");
 const read = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
@@ -180,10 +187,15 @@ function service(admin) {
         if (!admin && path.startsWith("/api/game/")) return await fp.game(req,res,path,send);
         if (path === "/api/status" && req.method==="GET") return send(res,200,gameStatus(read(file)));
         if (!admin && path === "/api/launcher-version" && req.method==="GET")
-          return send(res,200,{sha256:launcherVersion()});
+          {
+            const query=new URL(req.url,"http://localhost").searchParams;
+            const hash=query.get("platform")==="macos" ? macVersion(query.get("arch")) : launcherVersion();
+            return hash ? send(res,200,{sha256:hash}) : send(res,404,{error:"Сборка macOS ещё не опубликована"});
+          }
         if (!admin && (path==="/api/account/launcher-login" || path==="/api/device" ||
             path==="/api/build" || path.startsWith("/api/files/"))) {
-          if(req.headers["x-example-launcher"]!==launcherVersion())
+          const build=req.headers["x-example-launcher"];
+          if(!build || (build!==launcherVersion() && build!==macVersion("aarch64") && build!==macVersion("x86_64")))
             return send(res,426,{error:"Лаунчер устарел. Скачайте новую версию с сайта Example."});
         }
         if (!admin && path === "/api/device" && req.method==="GET") {

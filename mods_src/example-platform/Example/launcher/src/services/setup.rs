@@ -4,6 +4,13 @@ use std::{fs, path::PathBuf, sync::Mutex};
 static LOCK: Mutex<()> = Mutex::new(());
 const SHA: &str = include_str!("../../setup.sha256");
 
+#[cfg(target_os="macos")]
+pub fn ensure_setup()->Result<PathBuf>{
+    let path=std::env::current_exe()?.with_file_name("GameSetup");
+    ensure!(path.is_file(),"В приложении отсутствует GameSetup");
+    Ok(path)
+}
+#[cfg(windows)]
 pub fn ensure_setup() -> Result<PathBuf> {
     let _guard = LOCK.lock().unwrap();
     let expected = SHA.trim();

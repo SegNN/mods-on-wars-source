@@ -1,0 +1,36 @@
+name: Build macOS launcher
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/macos-launcher.yml'
+      - 'mods_src/example-platform/Example/launcher/**'
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: mods_src/example-platform/Example/launcher
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: rustup update stable && rustup default stable
+      - run: bash macos/build.sh
+        working-directory: mods_src/example-platform/Example/launcher
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ExampleLaucnher-${{ matrix.os }}
+          path: |
+            mods_src/example-platform/Example/launcher/target/mac-*/*.zip
+            mods_src/example-platform/Example/launcher/target/mac-*/*.sha256
+          if-no-files-found: error

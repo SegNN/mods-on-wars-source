@@ -4,12 +4,20 @@ use anyhow::{Context, Result, ensure};
 use serde_json::json;
 use std::{
     fs::OpenOptions,
-    os::windows::process::CommandExt,
+
     process::Command,
     sync::atomic::{AtomicBool, Ordering},
     thread,
     time::Duration,
 };
+#[cfg(windows)]
+use std::os::windows::process::CommandExt;
+fn command(path: impl AsRef<std::ffi::OsStr>)->Command{
+    let mut cmd=Command::new(path);
+    #[cfg(windows)]
+    cmd.creation_flags(0x08000000);
+    cmd
+}
 fn expand(arg: &str, s: &Settings) -> String {
     arg.replace("{username}", &s.username)
         .replace("{language}", &s.language)
@@ -53,14 +61,13 @@ fn launch(
         emit(
             json!({"phase":"Установка Java и Forge","status":"Подготовка Java 17, Forge и модов. Первый запуск может занять несколько минут."}),
         );
-        let mut setup = Command::new(helper)
+        let mut setup = command(helper)
             .current_dir(root)
             .arg(root)
             .arg(&s.username)
             .arg(config::heap(&s).to_string())
             .stdout(log.try_clone()?)
             .stderr(log.try_clone()?)
-            .creation_flags(0x08000000)
             .spawn()
             .context("Не удалось запустить GameSetup")?;
         loop {
@@ -81,10 +88,10 @@ fn launch(
         let java: String = serde_json::from_slice(&std::fs::read(root.join("java.json"))?)?;
         let exe = std::path::PathBuf::from(java).canonicalize()?;
         ensure!(
-            exe.starts_with(root.join("runtime").canonicalize()?) && exe.ends_with("java.exe"),
+            exe.starts_with(root.join("runtime").canonicalize()?) && exe.ends_with(if cfg!(windows) {"java.exe"} else {"java"}),
             "Неверный путь к Java"
         );
-        let mut cmd = Command::new(exe);
+        let mut cmd = command(exe);
         cmd.current_dir(root.join("game")).arg("@../launch.args");
         if s.fullscreen {
             cmd.arg("--fullscreen");
@@ -119,7 +126,7 @@ fn launch(
     let mut cmd = if ext == "jar" {
         let bundled = root.join("client").join(&s.java);
         let mut java = if bundled.is_file() {
-            Command::new(bundled)
+            command(bundled)
         } else {
             Command::new(&s.java)
         };
@@ -165,8 +172,9 @@ fn supervise(
 ) -> Result<()> {
     let offset = log.metadata()?.len();
     let started = std::time::Instant::now();
+    #[cfg(windows)]
+    cmd.creation_flags(0x08000000);
     let mut child = cmd
-        .creation_flags(0x08000000)
         .stdout(log.try_clone()?)
         .stderr(log)
         .spawn()

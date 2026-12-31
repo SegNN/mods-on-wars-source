@@ -1,4 +1,4 @@
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+#![cfg_attr(all(windows,not(debug_assertions)), windows_subsystem = "windows")]
 mod config;
 mod models;
 mod services;
@@ -19,8 +19,10 @@ use tao::{
     event::{Event as TaoEvent, WindowEvent},
     event_loop::{ControlFlow, EventLoopBuilder},
     window::{WindowBuilder,Icon},
-    platform::windows::{IconExtWindows,WindowBuilderExtWindows},
+
 };
+#[cfg(windows)]
+use tao::platform::windows::{IconExtWindows,WindowBuilderExtWindows};
 fn log(message: &str) {
     if let Ok(root) = config::home() {
         static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
@@ -35,7 +37,7 @@ fn log(message: &str) {
             .open(root.join("launcher.log"))
         {
             let mut message = message.to_string();
-            for var in ["USERPROFILE", "APPDATA", "LOCALAPPDATA"] {
+            for var in ["USERPROFILE", "APPDATA", "LOCALAPPDATA", "HOME"] {
                 if let Ok(path) = std::env::var(var) {
                     if !path.is_empty() {
                         message = message.replace(&path, &format!("%{var}%"));
@@ -75,7 +77,7 @@ fn main() {
     }
 }
 fn run() -> Result<()> {
-    log("ExampleLaucnher · Windows x64 · 1.1.0");
+    log(&format!("ExampleLaucnher · {} {} · 1.1.0",std::env::consts::OS,std::env::consts::ARCH));
     services::version::initialize()?;
     let smoke = std::env::args_os().any(|a| a == "--smoke-test");
     let lock = OpenOptions::new()
@@ -85,10 +87,12 @@ fn run() -> Result<()> {
         .open(config::home()?.join("instance.lock"))?;
     lock.try_lock()?;
     let el = EventLoopBuilder::<Event>::with_user_event().build();
+    #[cfg(windows)]
     let icon=Icon::from_resource(1,Some(tao::dpi::PhysicalSize::new(32,32))).ok();
-    let window = WindowBuilder::new()
-        .with_taskbar_icon(icon.clone())
-        .with_window_icon(icon)
+    let builder = WindowBuilder::new();
+    #[cfg(windows)]
+    let builder = builder.with_taskbar_icon(icon.clone()).with_window_icon(icon);
+    let window = builder
         .with_visible(!smoke)
         .with_title("ExampleLaucnher")
         .with_inner_size(LogicalSize::new(1120., 700.))

@@ -4,13 +4,25 @@ mod backup;
 mod catalog;
 mod delivery;
 mod delta;
+#[cfg(windows)]
 mod direct;
+#[cfg(target_os="macos")]
+mod direct {
+    pub static ENABLED: std::sync::atomic::AtomicBool=std::sync::atomic::AtomicBool::new(false);
+    pub fn request<T>(f:impl FnOnce()->Result<T,ureq::Error>)->Result<T,ureq::Error>{ f() }
+    pub fn prefer_direct()->bool{false}
+    pub fn fallback(){}
+}
+#[cfg(windows)]
+const OPEN:&str="explorer.exe";
+#[cfg(target_os="macos")]
+const OPEN:&str="/usr/bin/open";
 mod runner;
 mod setup;
 mod verify;
 pub mod version;
 pub fn open_site() -> std::io::Result<std::process::Child> {
-    std::process::Command::new("explorer.exe")
+    std::process::Command::new(OPEN)
         .arg(format!("{}/", catalog::BASE.trim()))
         .spawn()
 }
@@ -78,19 +90,19 @@ impl Worker {
                     Action::Recover => "/login?recover=1",
                     _ => "/account",
                 };
-                std::process::Command::new("explorer.exe")
+                std::process::Command::new(OPEN)
                     .arg(format!("{}{route}", catalog::BASE.trim()))
                     .spawn()?;
             }
             Action::GameFolder => {
                 let root = config::home()?.join("game");
                 std::fs::create_dir_all(&root)?;
-                std::process::Command::new("explorer.exe")
+                std::process::Command::new(OPEN)
                     .arg(root)
                     .spawn()?;
             }
             Action::Folder => {
-                std::process::Command::new("explorer.exe")
+                std::process::Command::new(OPEN)
                     .arg(config::home()?)
                     .spawn()?;
             }
@@ -196,12 +208,16 @@ fn make_agent(seconds: u64, https: bool) -> ureq::Agent {
                 .build(),
         )
         .build();
+    #[cfg(target_os="macos")]
+    { config.new_agent() }
+    #[cfg(windows)] {
     use ureq::unversioned::transport::{Connector, NativeTlsConnector, TcpConnector};
     let connector =
         ().chain(direct::Direct)
             .chain(TcpConnector::default())
             .chain(NativeTlsConnector::default());
     ureq::Agent::with_parts(config, connector, direct::Resolver)
+    }
 }
 
 fn parse_news(response: &Value) -> Result<&Vec<Value>> {

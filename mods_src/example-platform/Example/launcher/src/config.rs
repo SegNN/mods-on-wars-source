@@ -72,6 +72,10 @@ impl Default for Settings {
     }
 }
 pub fn home() -> Result<PathBuf> {
+    #[cfg(target_os="linux")]
+    let root=env::var_os("XDG_DATA_HOME").filter(|p|!p.is_empty())
+        .map(PathBuf::from).filter(|p|p.is_absolute())
+        .unwrap_or(PathBuf::from(env::var_os("HOME").context("Нет HOME")?).join(".local/share")).join("Example");
     #[cfg(target_os="macos")]
     let root=PathBuf::from(env::var_os("HOME").context("Нет HOME")?).join("Library/Application Support/Example");
     #[cfg(windows)]
@@ -118,6 +122,13 @@ pub fn heap(s: &Settings) -> u32 {
     if let Ok(out)=std::process::Command::new("/usr/sbin/sysctl").args(["-n","hw.memsize"]).output(){
         if let Ok(total)=String::from_utf8_lossy(&out.stdout).trim().parse::<u64>(){
             return ((total >> 30) as u32 * 512).clamp(3072,12288);
+        }
+    }
+    #[cfg(target_os="linux")]
+    if let Ok(info)=fs::read_to_string("/proc/meminfo"){
+        if let Some(kb)=info.lines().find(|line|line.starts_with("MemAvailable:"))
+            .and_then(|line|line.split_whitespace().nth(1)).and_then(|s|s.parse::<u64>().ok()){
+            return ((kb/2048/512) as u32*512).clamp(3072,12288);
         }
     }
     4096

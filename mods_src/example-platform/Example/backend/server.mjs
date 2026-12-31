@@ -25,6 +25,13 @@ function macVersion(arch) {
     return /^[0-9a-f]{64}$/.test(hash) ? hash : null;
   } catch { return null; }
 }
+function linuxVersion(arch) {
+  if(arch!=="x86_64")return null;
+  try {
+    const hash=fs.readFileSync(join(data,"linux-x86_64.sha256"),"utf8").trim();
+    return /^[0-9a-f]{64}$/.test(hash) ? hash : null;
+  }catch{return null;}
+}
 const file = join(data, "project.json"),
   publicDir = join(root, "backend", "public");
 const read = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
@@ -65,6 +72,7 @@ const mime = {
   ".exe": "application/octet-stream",
   ".zip": "application/zip",
   ".dmg": "application/x-apple-diskimage",
+  ".gz": "application/gzip",
 };
 function validate(s) {
   if (!s || typeof s !== "object") throw Error("Нет данных");
@@ -190,13 +198,13 @@ function service(admin) {
         if (!admin && path === "/api/launcher-version" && req.method==="GET")
           {
             const query=new URL(req.url,"http://localhost").searchParams;
-            const hash=query.get("platform")==="macos" ? macVersion(query.get("arch")) : launcherVersion();
-            return hash ? send(res,200,{sha256:hash}) : send(res,404,{error:"Сборка macOS ещё не опубликована"});
+            const hash=query.get("platform")==="linux" ? linuxVersion(query.get("arch")) : query.get("platform")==="macos" ? macVersion(query.get("arch")) : launcherVersion();
+            return hash ? send(res,200,{sha256:hash}) : send(res,404,{error:"Сборка для этой платформы ещё не опубликована"});
           }
         if (!admin && (path==="/api/account/launcher-login" || path==="/api/device" ||
             path==="/api/build" || path.startsWith("/api/files/"))) {
           const build=req.headers["x-example-launcher"];
-          if(!build || (build!==launcherVersion() && build!==macVersion("aarch64") && build!==macVersion("x86_64")))
+          if(!build || (build!==launcherVersion() && build!==macVersion("aarch64") && build!==macVersion("x86_64") && build!==linuxVersion("x86_64")))
             return send(res,426,{error:"Лаунчер устарел. Скачайте новую версию с сайта Example."});
         }
         if (!admin && path === "/api/device" && req.method==="GET") {
@@ -302,6 +310,14 @@ function service(admin) {
         if (!admin) {
           if (pages.includes(path))
             return asset(res, join(publicDir, "index.html"));
+          if(path==="/api/linux-builds"){
+            return send(res,200,linuxVersion("x86_64") && fs.existsSync(join(root,"ExampleLaucnher-linux-x86_64.tar.gz")) ? ["x86_64"] : []);
+          }
+          if((path==="/ExampleLaucnher-linux-x86_64.tar.gz" || path==="/ExampleLaucnher-x86_64.AppImage") && linuxVersion("x86_64")){
+            res.setHeader("Content-Disposition",'attachment; filename="'+path.slice(1)+'"');
+            res.setHeader("Content-Type",path.endsWith(".AppImage") ? "application/octet-stream" : "application/gzip");
+            return asset(res,join(root,path.slice(1)));
+          }
           if (path === "/api/mac-builds") {
             return send(res,200,["aarch64","x86_64"].filter(arch=>macVersion(arch) && fs.existsSync(join(root,"ExampleLaucnher-"+arch+".zip"))));
           }

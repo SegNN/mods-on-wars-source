@@ -4,7 +4,7 @@ use std::{fs, path::PathBuf, sync::Mutex};
 static LOCK: Mutex<()> = Mutex::new(());
 const SHA: &str = include_str!("../../setup.sha256");
 
-#[cfg(target_os="macos")]
+#[cfg(any(target_os="macos",target_os="linux"))]
 pub fn ensure_setup()->Result<PathBuf>{
     let path=std::env::current_exe()?.with_file_name("GameSetup");
     ensure!(path.is_file(),"В приложении отсутствует GameSetup");

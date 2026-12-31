@@ -93,7 +93,7 @@ fn run() -> Result<()> {
     #[cfg(windows)]
     let builder = builder.with_taskbar_icon(icon.clone()).with_window_icon(icon);
     let window = builder
-        .with_visible(!smoke || cfg!(target_os="macos"))
+        .with_visible(!smoke || cfg!(unix))
         .with_title("ExampleLaucnher")
         .with_inner_size(LogicalSize::new(1120., 700.))
         .with_min_inner_size(LogicalSize::new(940., 620.))

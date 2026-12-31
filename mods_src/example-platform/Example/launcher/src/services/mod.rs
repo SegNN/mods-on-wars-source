@@ -6,7 +6,7 @@ mod delivery;
 mod delta;
 #[cfg(windows)]
 mod direct;
-#[cfg(target_os="macos")]
+#[cfg(any(target_os="macos",target_os="linux"))]
 mod direct {
     pub static ENABLED: std::sync::atomic::AtomicBool=std::sync::atomic::AtomicBool::new(false);
     pub fn request<T>(f:impl FnOnce()->Result<T,ureq::Error>)->Result<T,ureq::Error>{ f() }
@@ -17,6 +17,8 @@ mod direct {
 const OPEN:&str="explorer.exe";
 #[cfg(target_os="macos")]
 const OPEN:&str="/usr/bin/open";
+#[cfg(target_os="linux")]
+const OPEN:&str="xdg-open";
 mod runner;
 mod setup;
 mod verify;
@@ -213,7 +215,7 @@ fn make_agent(seconds: u64, https: bool) -> ureq::Agent {
                 .build(),
         )
         .build();
-    #[cfg(target_os="macos")]
+    #[cfg(any(target_os="macos",target_os="linux"))]
     { config.new_agent() }
     #[cfg(windows)] {
     use ureq::unversioned::transport::{Connector, NativeTlsConnector, TcpConnector};

@@ -11,5 +11,8 @@
     "emotes/rampage1.png": "b3e0548a03be5ff0ee71d7fa676c3be74d1b42b6b2e256acf2912372fc40a54e",
     "mods/example-rampage.jar": "b546b438a16eec71709d383442510f3752cf7b3a60df9ffde945f272ea1050d3"
   },
-  "bodycamSha256": "555540773d8a308e0ccb676a1af6170d6427e1db679224562fefe0f7bf9d1333"
+  "bodycamSha256": "555540773d8a308e0ccb676a1af6170d6427e1db679224562fefe0f7bf9d1333",
+  "linuxLauncherSha256": "d5e49221efa82bf17b4367d9ca01511a16b84c1f60b9df5fc0b9a24e4a1baa40",
+  "linuxAppImageSha256": "82376db0afd1fefb2a0e0cb4385b196ac3c2ced80d8d99c6c6d495c492707da1",
+  "linuxArchiveSha256": "8dbfaabfe8bcd7873c10c441b7c748bcf9ca03bf28933518135f9ac20fbc0ce5"
 }

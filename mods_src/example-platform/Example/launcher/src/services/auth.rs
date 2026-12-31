@@ -31,6 +31,35 @@ fn protect(bytes:&[u8],encrypt:bool)->Result<Vec<u8>> {
         cipher.decrypt(Nonce::from_slice(&bytes[..12]),&bytes[12..]).map_err(|_|anyhow::anyhow!("Войдите заново"))
     }
 }
+#[cfg(target_os="linux")]
+fn protect(bytes:&[u8],encrypt:bool)->Result<Vec<u8>> {
+    use aes_gcm::{Aes256Gcm,KeyInit,Nonce,aead::{Aead,OsRng,AeadCore}};
+    use std::{process::{Command,Stdio},io::Write};
+    let lookup=Command::new("secret-tool").args(["lookup","service","io.example.launcher","account","login-encryption"])
+        .output().context("Для сохранения входа установите libsecret-tools и включите хранилище паролей рабочего стола")?;
+    let text=String::from_utf8_lossy(&lookup.stdout);
+    let key=if lookup.status.success() && text.trim().len()==64 {
+        hex::decode(text.trim()).context("Неверный ключ сохранённого входа")?
+    }else if encrypt {
+        let key=Aes256Gcm::generate_key(&mut OsRng).to_vec();
+        let mut child=Command::new("secret-tool").args(["store","--label=ExampleLaucnher","service","io.example.launcher","account","login-encryption"])
+            .stdin(Stdio::piped()).stdout(Stdio::null()).stderr(Stdio::null()).spawn()?;
+        child.stdin.take().context("Не удалось открыть хранилище паролей")?.write_all(hex::encode(&key).as_bytes())?;
+        ensure!(child.wait()?.success(),"Разблокируйте хранилище паролей или войдите без запоминания");
+        key
+    }else{bail!("Не найден сохранённый вход. Войдите заново");};
+    let cipher=Aes256Gcm::new_from_slice(&key).map_err(|_|anyhow::anyhow!("Неверный ключ входа"))?;
+    if encrypt {
+        let nonce=Aes256Gcm::generate_nonce(&mut OsRng);
+        let mut out=nonce.to_vec();
+        out.extend(cipher.encrypt(&nonce,bytes).map_err(|_|anyhow::anyhow!("Не удалось сохранить вход"))?);
+        Ok(out)
+    }else{
+        ensure!(bytes.len()>=28,"Повреждён файл входа");
+        cipher.decrypt(Nonce::from_slice(&bytes[..12]),&bytes[12..]).map_err(|_|anyhow::anyhow!("Войдите заново"))
+    }
+}
+
 #[cfg(windows)]
 fn protect(bytes: &[u8], encrypt: bool) -> Result<Vec<u8>> {
     ensure!(

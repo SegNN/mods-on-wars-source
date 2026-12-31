@@ -1,0 +1,32 @@
+name: Build Linux launcher
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/linux-launcher.yml'
+      - 'mods_src/example-platform/Example/launcher/**'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: mods_src/example-platform/Example/launcher
+          persist-credentials: false
+      - name: Build isolated Linux package
+        working-directory: mods_src/example-platform/Example/launcher
+        run: |
+          docker build -t example-linux-build -f linux/Dockerfile .
+          docker run --rm --cpus=3 --memory=6g -v "$PWD:/work" example-linux-build bash linux/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ExampleLaucnher-linux-x86_64
+          path: |
+            mods_src/example-platform/Example/launcher/target/linux-x86_64/*.AppImage
+            mods_src/example-platform/Example/launcher/target/linux-x86_64/*.tar.gz
+            mods_src/example-platform/Example/launcher/target/linux-x86_64/*.sha256
+          if-no-files-found: error

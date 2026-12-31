@@ -14,7 +14,7 @@ pub fn create(
     let builder=builder.with_initialization_script("window.exampleCanvasOnly=true;");
     #[cfg(windows)]
     let builder=builder.with_browser_accelerator_keys(false).with_default_context_menus(false);
-    builder
+    let builder=builder
         .with_custom_protocol("local".into(), |_, req| {
             let path = req.uri().path();
             let (mime, bytes) = asset(if path.is_empty() || path == "/" { "/index.html" } else { path });
@@ -30,6 +30,13 @@ pub fn create(
         .with_navigation_handler(|url| {
             url.starts_with("http://local.localhost/") || url.starts_with("local://localhost/")
         })
-        .with_url("local://localhost/index.html")
-        .build(window)
+        .with_url("local://localhost/index.html");
+    #[cfg(target_os="linux")]
+    {
+        use tao::platform::unix::WindowExtUnix;
+        use wry::WebViewBuilderExtUnix;
+        builder.build_gtk(window.default_vbox().expect("GTK container"))
+    }
+    #[cfg(not(target_os="linux"))]
+    { builder.build(window) }
 }

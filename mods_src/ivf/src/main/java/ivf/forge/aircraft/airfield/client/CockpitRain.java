@@ -515,6 +515,10 @@ public final class CockpitRain {
       }
 
       static RenderType get(ResourceLocation texture, boolean pack) {
+         // Iris recognises the built-in entity translucent RenderType and routes
+         // it to the correct framebuffer with the pack's blending rules.
+         if (pack) return RenderType.entityTranslucent(texture);
+
          return (pack ? PACK : PLAIN)
             .computeIfAbsent(
                texture,

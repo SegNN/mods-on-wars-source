@@ -38,7 +38,9 @@ final class IrisModelDraw {
    private static final Matrix4f VIEW = new Matrix4f();
    private static final Matrix3f NORMAL = new Matrix3f();
    private static final Quaternionf ROTATION = new Quaternionf();
-   private static final boolean VBO = !"false".equals(System.getProperty("ivf.packVbo"));
+   // Direct VBO submission bypasses Iris entity attributes and leaves shader
+   // uniforms depending on the previous draw. Use the supported buffer path.
+   private static final boolean VBO = Boolean.getBoolean("ivf.packVbo");
    private static final Map<ObjModel.Mesh, VertexBuffer> STATIC = new IdentityHashMap<>();
    private static final Matrix4f MODEL_VIEW = new Matrix4f();
    private static final Matrix4f INVERSE = new Matrix4f();

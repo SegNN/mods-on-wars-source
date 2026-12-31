@@ -288,15 +288,11 @@ public final class CockpitRain {
                         }
 
                         if (spec.tinted()) {
-                           for (CockpitGlazing.Cell c : pane.cells) {
-                              if (c.paint() == 2) {
-                                 out.quad(m, c, 0.72F, 0.85F, 0.89F, own ? 0.14F : 0.24F, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
-                              } else if (c.paint() == 1) {
-                                 out.quad(m, c, 0.88F, 0.96F, 1.0F, own ? 0.1F : 0.3F, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
-                              } else {
-                                 out.quad(m, c, 0.58F, 0.74F, 0.8F, 0.13F, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
-                              }
-
+                           // The frame is already in the aircraft mesh. Do not copy
+                           // opaque atlas texels into a second, patchy glass layer.
+                           for (CockpitGlazing.Cell c : pane.runs) {
+                              out.quad(m, c, 0.72F, 0.84F, 0.90F, own ? 0.025F : 0.08F,
+                                 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
                               glassQuads++;
                            }
                         }

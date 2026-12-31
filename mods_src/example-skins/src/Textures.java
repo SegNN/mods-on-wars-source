@@ -25,7 +25,7 @@ public class Textures {
 
     public static boolean onServer(){
         var mc=Minecraft.m_91087_();
-        if(!mc.m_18695_()) return false;
+        if(mc.m_91403_()==null) return false;
         var server=mc.m_91089_();
         if(server==null || !"31.77.120.180:25567".equals(server.f_105363_)) return false;
         if(connection.get()!=mc.m_91403_()){
@@ -110,7 +110,7 @@ public class Textures {
                 });
             }finally{c.disconnect();}
         }catch(java.io.IOException ex){
-            System.getLogger("ExampleSkins").log(System.Logger.Level.DEBUG,ex.toString());
+            System.getLogger("ExampleSkins").log(System.Logger.Level.WARNING,"Skin download failed for "+name+": "+ex.toString());
         }finally{mc.execute(()->next=System.currentTimeMillis()+10000);}
     }
 }

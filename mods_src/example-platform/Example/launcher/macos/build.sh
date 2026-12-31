@@ -14,7 +14,7 @@ py="$out/venv/bin/python"
 "$py" -m PyInstaller --clean --noconfirm --onefile --name GameSetup --collect-data minecraft_launcher_lib --copy-metadata minecraft-launcher-lib --workpath "$out/work" --specpath "$out" --distpath "$app/Contents/MacOS" tools/prepare_game.py
 export CARGO_TARGET_DIR="$PWD/target"
 # WKWebView treats custom schemes as opaque origins for module imports.
-npx --yes esbuild@0.25.12 src/ui/app.jsx --bundle --format=iife --charset=utf8 --outfile=src/ui/app.js
+npx --yes esbuild@0.25.12 src/ui/app.jsx --bundle --target=safari15 --format=iife --charset=utf8 --outfile=src/ui/app.js
 sed -i '' 's/type="module" src="\/app.js"/defer src="\/app.js"/' src/ui/index.html
 cargo build --locked --release
 cp target/release/example-launcher "$app/Contents/MacOS/ExampleLaucnher"

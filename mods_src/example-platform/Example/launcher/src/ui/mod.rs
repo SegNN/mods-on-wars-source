@@ -10,6 +10,8 @@ pub fn create(
     ctx: &mut WebContext,
 ) -> wry::Result<WebView> {
     let builder=WebViewBuilder::new_with_web_context(ctx).with_devtools(false);
+    #[cfg(all(target_os="macos",target_arch="x86_64"))]
+    let builder=builder.with_initialization_script("window.exampleCanvasOnly=true;");
     #[cfg(windows)]
     let builder=builder.with_browser_accelerator_keys(false).with_default_context_menus(false);
     builder

@@ -121,10 +121,17 @@ fn run() -> Result<()> {
             } => *flow = ControlFlow::Exit,
             TaoEvent::UserEvent(Event::Output(data)) => send(data),
             TaoEvent::UserEvent(Event::Done) => {
+                #[cfg(target_os="macos")]
+                {
+                    log("WebKit request finished");
+                    let _=view.evaluate_script("setTimeout(()=>{if(document.querySelector('.signin button[type=submit],.h-play,.update-warning button'))window.ipc.postMessage('ui-visible')},500)");
+                }
                 busy = false;
                 send(json!({"busy":false}));
                 if smoke {let _=view.evaluate_script("setTimeout(()=>{if(document.querySelector('.update-warning button') || document.querySelector('.l-logo img')?.naturalWidth && document.querySelector('.signin button[type=submit], .h-play')?.textContent && getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()==='#ff6b00') window.ipc.postMessage(JSON.stringify({op:'close'}))},800)");}
             }
+            #[cfg(target_os="macos")]
+            TaoEvent::UserEvent(Event::Input(raw)) if raw=="ui-visible"=>log("WebKit interface ready"),
             TaoEvent::UserEvent(Event::Input(raw)) => match serde_json::from_str::<Action>(&raw) {
                 Ok(Action::Close) if smoke=>{log("WebView2 IPC OK"); *flow=ControlFlow::Exit},
                 Ok(Action::Close) => *flow = ControlFlow::Exit,

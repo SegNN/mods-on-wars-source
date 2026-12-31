@@ -33,7 +33,8 @@ jobs:
           app=$(echo target/mac-*/ExampleLaucnher.app)
           "$app/Contents/MacOS/ExampleLaucnher" &
           pid=$!
-          sleep 14
+          sleep 25
+          tail -10 "$HOME/Library/Application Support/Example/launcher.log"
           kill -0 "$pid"
           screencapture -x desktop.png
           sips -Z 960 desktop.png

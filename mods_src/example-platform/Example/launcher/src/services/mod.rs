@@ -81,6 +81,11 @@ impl Worker {
             Action::Init | Action::Login { .. } | Action::Verify | Action::Run(_)
         ) {
             direct::ENABLED.store(true, std::sync::atomic::Ordering::Relaxed);
+            #[cfg(target_os="macos")]
+            if matches!(action,Action::Init) {
+                let s=config::load()?;
+                self.send(json!({"config":s.player_view(),"heap":config::heap(&s)}));
+            }
             version::check(self)?;
         }
         match action {

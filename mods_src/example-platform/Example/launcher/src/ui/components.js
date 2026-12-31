@@ -13986,7 +13986,7 @@ function Zg({
     E.useEffect(() => {
       const k = B.current,
         W = k.parentElement,
-        D = k.getContext("webgl2", {
+        D = window.exampleCanvasOnly ? null : k.getContext("webgl2", {
           alpha: true,
           antialias: false,
           depth: false,

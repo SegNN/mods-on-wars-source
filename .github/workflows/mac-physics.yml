@@ -1,0 +1,43 @@
+name: Verify macOS IVF native physics
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mac-physics.yml'
+      - 'mods_src/ivf/macos/**'
+      - 'mods_src/ivf/src/main/java/ivf/physics/backend/JoltRuntime.java'
+permissions:
+  contents: read
+jobs:
+  physics:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: mods_src/ivf
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - working-directory: mods_src/ivf
+        run: |
+          set -euo pipefail
+          arch=$(uname -m)
+          case "$arch" in arm64) folder=aarch64;; x86_64) folder=x86-64;; esac
+          lib="macos/$folder/libivfjolt.dylib"
+          codesign --force --sign - "$lib"
+          codesign --verify --strict "$lib"
+          out="macos/test"
+          mkdir -p "$out/osx/$folder/ivf/shaded/stephengold"
+          cp "$lib" "$out/osx/$folder/ivf/shaded/stephengold/libivfjolt.dylib"
+          javac -cp macos/jni-test.jar -d "$out" src/main/java/ivf/physics/backend/JoltRuntime.java src/main/java/ivf/physics/backend/NativeDiagnostics.java macos/MacPhysicsCheck.java
+          java -cp "$out:macos/jni-test.jar" MacPhysicsCheck
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-native-${{ matrix.os }}
+          path: mods_src/ivf/macos/*/libivfjolt.dylib

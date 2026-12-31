@@ -1,0 +1,16 @@
+[
+  {
+    "artifact": "MacOSX64",
+    "version": "6.1.1",
+    "classifier": "ReleaseDp",
+    "mavenSHA256": "868e8fac5843f6666b7353affdb5e09d9c2feed806f2ec8661bac4a8f85ef363",
+    "relocatedSHA256": "5065e4a7d9af4efe213440dea08f92760f2a108c7426cee0dc7d9d8ae0324e16"
+  },
+  {
+    "artifact": "MacOSX_ARM64",
+    "version": "6.1.1",
+    "classifier": "ReleaseDp",
+    "mavenSHA256": "974e391bee6b3615933325b8e2517957356f22695859b1899aff02e10dc2a542",
+    "relocatedSHA256": "8438780cd9f308b204cba0a60747e8fcb94ad06f86fa58de0ac77fec83373560"
+  }
+]

@@ -22,7 +22,9 @@ public final class JoltRuntime {
       if (!initialized) {
          String os = System.getProperty("os.name").toLowerCase(Locale.ROOT);
          String arch = System.getProperty("os.arch");
-         if (!arch.equals("amd64") && !arch.equals("x86_64")) {
+         boolean mac=os.startsWith("mac")||os.startsWith("darwin");
+         boolean arm=arch.equals("aarch64")||arch.equals("arm64");
+         if (!arch.equals("amd64") && !arch.equals("x86_64") && !(mac && arm)) {
             throw new UnsupportedOperationException("Backend currently supports x86-64 only: " + arch);
          } else {
             String file;
@@ -32,6 +34,10 @@ public final class JoltRuntime {
                file = "ivfjolt.dll";
                resource = "/windows/x86-64/ivf/shaded/stephengold/" + file;
                candidate = "/ivf-native/windows64/ccd/ivfjolt.dll";
+            } else if(mac) {
+               file="libivfjolt.dylib";
+               resource="/osx/"+(arm?"aarch64":"x86-64")+"/ivf/shaded/stephengold/"+file;
+               candidate=resource;
             } else {
                if (!os.startsWith("linux")) {
                   throw new UnsupportedOperationException("Backend currently supports Windows/Linux: " + os);

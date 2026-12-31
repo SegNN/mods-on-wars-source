@@ -15,7 +15,7 @@ pub fn create(
     builder
         .with_custom_protocol("local".into(), |_, req| {
             let path = req.uri().path();
-            let (mime, bytes) = asset(if path == "/" { "/index.html" } else { path });
+            let (mime, bytes) = asset(if path.is_empty() || path == "/" { "/index.html" } else { path });
             let mut response = Response::new(std::borrow::Cow::Borrowed(bytes));
             response
                 .headers_mut()
@@ -28,6 +28,6 @@ pub fn create(
         .with_navigation_handler(|url| {
             url.starts_with("http://local.localhost/") || url.starts_with("local://localhost/")
         })
-        .with_url("local://localhost")
+        .with_url("local://localhost/index.html")
         .build(window)
 }

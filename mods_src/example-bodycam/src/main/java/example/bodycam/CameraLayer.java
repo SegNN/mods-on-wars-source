@@ -25,7 +25,7 @@ public final class CameraLayer extends RenderLayer<AbstractClientPlayer,PlayerMo
             getParentModel().body.translateAndRotate(pose);
             pose.translate(.025,.20,-.205);
             pose.mulPose(Axis.ZP.rotationDegrees(180));
-            pose.scale(.24f,.24f,.24f);
+            pose.scale(.09f,.09f,.09f);
             Minecraft.getInstance().getItemRenderer().renderStatic(new ItemStack(BodyCam.G0.get()),
                 ItemDisplayContext.FIXED,light,OverlayTexture.NO_OVERLAY,pose,buffers,p.level(),p.getId());
         }finally{pose.popPose();}

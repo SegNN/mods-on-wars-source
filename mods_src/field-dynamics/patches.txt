@@ -55,3 +55,5 @@ ivf/src/main/java/ivf/humvee/HumveeRig.java
 shadedwar/src/main/java/com/fullfud/fullfud/client/render/ShahedDroneRenderer.java
 shadedwar/src/main/java/com/fullfud/fullfud/client/render/Shahed238DroneRenderer.java
 shadedwar/src/main/java/com/fullfud/fullfud/client/render/DistantModelRendering.java
+
+shadedwar/src/main/java/com/fullfud/fullfud/core/DroneExplosionEffects.java

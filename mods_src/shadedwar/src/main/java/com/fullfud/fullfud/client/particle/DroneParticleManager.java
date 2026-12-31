@@ -193,6 +193,8 @@ public final class DroneParticleManager {
                   Vec3 normal = normalizedImpactNormal(nx,ny,nz);
                   double visual = 5*Math.pow(profile.visualScale()/1.1F,3);
                   fieldEffect(origin,visual,normal,matType,false,false,0,true,true,packet);
+                  if(expType==DroneExplosionPacket.TYPE_SHAHED || expType==DroneExplosionPacket.TYPE_FLAMINGO)
+                     crashAftermath(origin,expType==DroneExplosionPacket.TYPE_FLAMINGO,matType==4);
                }
             }
          }
@@ -407,15 +409,15 @@ public final class DroneParticleManager {
          for(int i=smoke;i<burst.size();i++){
             var p=burst.get(i);p.fieldMaterial=2;
             p.maxAge=ru.front.field.physics.BlastModel.smokeLife(ru.front.field.FieldDynamics.SMOKE_SECONDS.get(),RANDOM.nextDouble());
-            p.fadeInTicks=9+RANDOM.nextInt(12);p.alphaGamma=1.25F;
+            p.fadeInTicks=9+RANDOM.nextInt(12);p.alphaGamma=.72F;
             float soot=.126F+RANDOM.nextFloat()*.125F;
             p.r=soot*1.07F;p.g=soot*.98F;p.b=soot*.95F;
             p.toRed=soot+.24F;p.toGreen=soot+.245F;p.toBlue=soot+.255F;
             p.alpha=Math.min(.93F,Math.max(.59F,p.alpha*1.21F));p.toAlpha=0;
             p.litFactor=.215F;p.scaleGamma=.64F;p.toScale=Math.max(p.toScale,2.1F*s);
-            p.windFactor*=.73F;p.rotVel*=.58F;p.buoyancy=Math.min(.062F,p.buoyancy*1.4F+.018F);
+            p.windFactor=Math.max(.7F,p.windFactor);p.rotVel*=.58F;p.buoyancy=Math.min(.062F,p.buoyancy*1.4F+.018F);
             p.settleTicks=13+RANDOM.nextInt(12);
-            p.plumeCeilingY=at.y+Math.max(8,(fuel?16:12)*s)+RANDOM.nextDouble()*4;
+            p.plumeCeilingY=Double.NaN; // A rising plume must disperse instead of collecting at a fixed ceiling.
          }
       }
       if(!air){
@@ -470,9 +472,31 @@ public final class DroneParticleManager {
       return chosen.size();
    }
 
+
+   private static void crashAftermath(Vec3 at,boolean heavy,boolean water){
+      Minecraft mc=Minecraft.getInstance();
+      if(mc.level==null || mc.getCameraEntity()==null)return;
+      double distance=mc.gameRenderer.getMainCamera().getPosition().distanceTo(at);
+      if(distance>192)return;
+      int available=Math.max(0,ru.front.field.FieldDynamics.PARTICLES.get()-fieldCount());
+      int count=Math.min(available,qualityCount(heavy?24:14,particleDensity()));
+      List<ExplosionParticle> debris=new ArrayList<>(count);
+      for(int i=0;i<count;i++){
+         double angle=RANDOM.nextDouble()*Math.PI*2,speed=.12+RANDOM.nextDouble()*(heavy?.62:.4);
+         float size=.18F+RANDOM.nextFloat()*(heavy?.64F:.38F),tone=.14F+RANDOM.nextFloat()*.16F;
+         var p=new ExplosionParticle(at.x,at.y+.18,at.z,Math.cos(angle)*speed,.12+RANDOM.nextDouble()*.38,Math.sin(angle)*speed,
+            size,size,.98F,0F,tone*.9F,tone,tone*1.04F,RANDOM.nextFloat()*6.28F,(RANDOM.nextFloat()-.5F)*.4F,
+            0,500+RANDOM.nextInt(180),.024F,.988F,false,false,ParticleOrientation.BILLBOARD,BlendMode.ALPHA,
+            TEX_DEBRIS[RANDOM.nextInt(TEX_DEBRIS.length)],null,1,0F,1F,0F);
+         p.fieldMaterial=8;p.fieldBounces=3;p.blastParticle=true;p.alphaGamma=5;p.litFactor=.8F;
+         debris.add(p);
+      }
+      enqueueParticles(debris);
+   }
+
    /** Проверка отрезка, а не только конечного блока. Не загружаем чанки ради эффектов. */
    private static void rebound(Level level,ExplosionParticle p){
-      if(p.fieldBounces<=0||p.age>42||!level.hasChunkAt(BlockPos.containing(p.x,p.y,p.z)))return;
+      if(p.fieldBounces<=0||(p.fieldMaterial!=8&&p.age>42)||!level.hasChunkAt(BlockPos.containing(p.x,p.y,p.z)))return;
       Entity camera=Minecraft.getInstance().getCameraEntity();
       if(camera==null)return;
       Vec3 a=new Vec3(p.prevX,p.prevY,p.prevZ), b=new Vec3(p.x,p.y,p.z);
@@ -487,7 +511,11 @@ public final class DroneParticleManager {
       Vec3 at=hit.getLocation().add(n.scale(.022));p.x=at.x;p.y=at.y;p.z=at.z;
       p.vx=next.x;p.vy=next.y;p.vz=next.z;p.rotVel*=-.67F;
       if(--p.fieldBounces==0||next.lengthSqr()<.005){
-         p.fieldBounces=0;p.gravity=0;p.vx=p.vy=p.vz=0;p.emitsSmoke=false;p.maxAge=Math.min(p.maxAge,p.age+5);
+         p.fieldBounces=0;p.gravity=0;p.vx=p.vy=p.vz=0;p.emitsSmoke=false;
+         if(p.fieldMaterial==8){
+            p.orientation=ParticleOrientation.GROUND_ALIGNED;p.normX=(float)n.x;p.normY=(float)n.y;p.normZ=(float)n.z;
+            p.rotVel=0;p.y+=.015;
+         }else p.maxAge=Math.min(p.maxAge,p.age+5);
       }
    }
 

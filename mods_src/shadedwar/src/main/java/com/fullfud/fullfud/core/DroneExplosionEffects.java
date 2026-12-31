@@ -268,10 +268,11 @@ public final class DroneExplosionEffects {
       }
 
       spawnShrapnel(level, source, damageOwner, presentation.origin(), profile, impactDirection);
-      breakTerrain(level, source, presentation.origin(), profile.power());
+      breakTerrain(level, source, presentation.origin(), profile.power(),
+         profile.explosionType()==DroneExplosionPacket.TYPE_SHAHED || profile.explosionType()==DroneExplosionPacket.TYPE_FLAMINGO);
    }
 
-   private static void breakTerrain(ServerLevel level, Entity source, Vec3 origin, float power) {
+   private static void breakTerrain(ServerLevel level, Entity source, Vec3 origin, float power, boolean ignite) {
       if (!(power <= 0.0F) && !ExplosionControl.isExplosionBlockDamageDisabled(level)) {
          Explosion explosion = new Explosion(
             level,
@@ -282,7 +283,7 @@ public final class DroneExplosionEffects {
             origin.y,
             origin.z,
             power,
-            false,
+            ignite,
             level.getGameRules().getBoolean(GameRules.RULE_TNT_EXPLOSION_DROP_DECAY) ? BlockInteraction.DESTROY_WITH_DECAY : BlockInteraction.DESTROY
          );
          DroneExplosionLimiter.markTerrainOnly(explosion);

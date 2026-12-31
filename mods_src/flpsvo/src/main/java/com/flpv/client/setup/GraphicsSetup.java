@@ -19,6 +19,7 @@ import net.minecraftforge.fml.loading.FMLPaths;
 public final class GraphicsSetup {
    public static final GraphicsSetup.Toggle[] TOGGLES = new GraphicsSetup.Toggle[]{
       new GraphicsSetup.Toggle("SHADOW", "Тени от солнца", "Самое дорогое: сцена рисуется ещё раз из солнца. Слабым ПК лучше без них."),
+      new GraphicsSetup.Toggle("ENTITY_SHADOWS", "Тени транспорта и игроков", "Силуэты на земле и технике. Нужны тени от солнца."),
       new GraphicsSetup.Toggle("VL", "Объёмный свет", "Свет столбами в тумане и в дыму. Нужны тени."),
       new GraphicsSetup.Toggle("CREPUSCULAR_RAYS", "Лучи солнца", "Лучи через листву, окна и руины. Почти не стоит кадров."),
       new GraphicsSetup.Toggle("SHADER_AO", "Затенение углов", "Щели и углы темнее, мир выглядит объёмнее."),
@@ -42,6 +43,7 @@ public final class GraphicsSetup {
       boolean var2 = var0 == GraphicsSetup.Preset.LOW;
       boolean var3 = var0 == GraphicsSetup.Preset.HIGH;
       var1.on.put("SHADOW", !var2 && var0 != GraphicsSetup.Preset.POTATO);
+      var1.on.put("ENTITY_SHADOWS", var1.on.get("SHADOW"));
       var1.on.put("VL", var3);
       var1.on.put("CREPUSCULAR_RAYS", true);
       var1.on.put("SHADER_AO", !var2);
@@ -97,6 +99,7 @@ public final class GraphicsSetup {
       LinkedHashMap var1 = new LinkedHashMap();
       boolean var2 = var0.on.getOrDefault("SHADOW", true);
       var1.put("SHADOW", String.valueOf(var2));
+      var1.put("ENTITY_SHADOWS", String.valueOf(var2 && var0.on.getOrDefault("ENTITY_SHADOWS", true)));
       var1.put("VL", String.valueOf(var2 && var0.on.getOrDefault("VL", false)));
       var1.put("CREPUSCULAR_RAYS", String.valueOf(var0.on.getOrDefault("CREPUSCULAR_RAYS", true)));
       var1.put("SHADER_AO", var0.on.getOrDefault("SHADER_AO", true) ? "SHADER_AO_GTAO" : "SHADER_AO_NONE");
@@ -137,6 +140,30 @@ public final class GraphicsSetup {
          }
       } catch (Throwable var8) {
          FLPV.LOGGER.warn("[FLPV] graphics.properties not written: {}", var8.toString());
+      }
+   }
+
+   // Upgrade only the old bundled setting once. Preserve all unrelated shader options.
+   public static boolean migrateEntityShadows(Path options) {
+      try {
+         if (!Files.isRegularFile(options)) return false;
+         Properties saved = new Properties();
+         if (Files.isRegularFile(file())) {
+            try (BufferedReader in = Files.newBufferedReader(file(), StandardCharsets.UTF_8)) { saved.load(in); }
+         }
+         if (saved.containsKey("ENTITY_SHADOWS")) return false;
+         Properties photon = new Properties();
+         try (BufferedReader in = Files.newBufferedReader(options, StandardCharsets.UTF_8)) { photon.load(in); }
+         boolean enabled = Boolean.parseBoolean(saved.getProperty("SHADOW", photon.getProperty("SHADOW","true")));
+         boolean change = enabled && "false".equalsIgnoreCase(photon.getProperty("ENTITY_SHADOWS"));
+         if (change) mergeInto(options, Map.of("ENTITY_SHADOWS", "true"));
+         if (!saved.isEmpty()) {
+            Files.writeString(file(), "\nENTITY_SHADOWS="+enabled+"\n", StandardCharsets.UTF_8, java.nio.file.StandardOpenOption.APPEND);
+         }
+         return change;
+      } catch (Exception problem) {
+         FLPV.LOGGER.warn("FP-Photon shadow option unchanged",problem);
+         return false;
       }
    }
 

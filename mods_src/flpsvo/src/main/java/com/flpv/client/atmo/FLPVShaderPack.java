@@ -117,6 +117,8 @@ public final class FLPVShaderPack {
             FLPVShaders.setBundleVersion(11);
          }
 
+         // The pack is loaded before the first world has an active shadow pipeline.
+         if (GraphicsSetup.migrateEntityShadows(var2) && on()) reread();
          System.setProperty("flpv.photon.version", Integer.toString(11));
          return Files.isRegularFile(var1);
       } catch (Throwable var12) {

@@ -33,11 +33,14 @@ public final class ForgePhysicsModelRenderer<T extends Entity> extends EntityRen
    private static final Set<Object> LOGGED = Collections.newSetFromMap(new IdentityHashMap<>());
    private final BiFunction<T, Float, ForgePhysicsModelRenderer.View> provider;
    private final ResourceLocation texture;
+   private boolean reportedShadow;
 
    public ForgePhysicsModelRenderer(Context context, ResourceLocation texture, BiFunction<T, Float, ForgePhysicsModelRenderer.View> provider) {
       super(context);
       this.texture = Objects.requireNonNull(texture);
       this.provider = Objects.requireNonNull(provider);
+      this.shadowRadius = 1.25F;
+      this.shadowStrength = 0.48F;
    }
 
    public ResourceLocation getTextureLocation(T entity) {
@@ -80,6 +83,16 @@ public final class ForgePhysicsModelRenderer<T extends Entity> extends EntityRen
             IrisModelDraw.draw(draws, stack, anchor, buffers, light);
          }
 
+         if (IrisCompat.shadowPass()) {
+            if (Boolean.getBoolean("ivf.weather.trace") && !reportedShadow) {
+               reportedShadow = true;
+               LoggerFactory.getLogger("ivf").info("IVF vehicle shadow pass {} batches for {}", draws.size(), entity.getClass().getSimpleName());
+            }
+            return;
+         }
+         if (!Ah1zThermal.maskPass()) {
+            ivf.forge.aircraft.airfield.client.VehicleWeather.collect(entity, view.frame(), draws, partialTick, camera);
+         }
          boolean whole = GunScope.clearance(entity) == SightClearance.WHOLE;
          if (!IrisCompat.shadowPass()) {
             if (whole) {

@@ -155,7 +155,60 @@ public final class CanopySmoke {
       SCRIPT.add(mc -> capture(name, mc));
    }
 
+   private static void surfaceTest() {
+      SCRIPT.add(mc -> {
+         UUID id=mc.player.getUUID();
+         server(s -> {
+            ServerLevel level=s.overworld();
+            int y=level.getHeight(Types.MOTION_BLOCKING_NO_LEAVES,0,8);
+            var f16=F16Entity.spawn(level,0,y,8,0);
+            var truck=ivf.forge.vehicle.HumveeEntity.spawn(level,5,y+0.25,15,0);
+            if(f16==null || truck==null || !f16.mount(s.getPlayerList().getPlayer(id)))
+                throw new IllegalStateException("test vehicles");
+            truck.setLightMode(ivf.humvee.light.LightMode.LOW);
+            aircraft=truck.getUUID();
+         });
+         wait=ticks+130;
+      });
+      look("f16-rain",35,0,0,()->{});
+      look("f16-outside",30,34,25,()->Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
+      SCRIPT.add(mc->{
+         UUID id=mc.player.getUUID();
+         server(s->{
+            var p=s.getPlayerList().getPlayer(id);
+            p.stopRiding();
+            var truck=(ivf.forge.vehicle.HumveeEntity)s.overworld().getEntity(aircraft);
+            if(!truck.mount(p,0))throw new IllegalStateException("driver");
+         });
+         wait=ticks+60;
+      });
+      look("driver-rain",35,0,0,()->Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON));
+      look("truck-rain",40,-45,22,()->Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
+      look("truck-snow",335,-45,22,()->{});
+      look("driver-snow",30,0,0,()->Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON));
+      SCRIPT.add(mc->{
+         UUID id=mc.player.getUUID();
+         server(s->{
+            var p=s.getPlayerList().getPlayer(id);
+            if(p==null)throw new IllegalStateException("no test player");
+            p.stopRiding();
+            int y=s.overworld().getHeight(Types.MOTION_BLOCKING_NO_LEAVES,0,8);
+            p.teleportTo(s.overworld(),-8.0,y+6.0,-3.0,-35F,24F);
+            p.getAbilities().flying=true;
+            p.onUpdateAbilities();
+            s.overworld().setDayTime(4700L);
+         });
+         wait=ticks+30;
+      });
+      look("shadows",42,-35,24,()->{});
+      SCRIPT.add(mc->{
+         if(WeatherPass.vertices<=0)throw new IllegalStateException("no surface pass");
+         finish("PASS: vehicle weather draw submitted",mc);
+      });
+   }
+
    private static void build() {
+      if(Boolean.getBoolean("ivf.weather.smoke")) { surfaceTest();return; }
       String only = System.getProperty("ivf.canopyOnly", "");
 
       for (Entry<String, CanopySmoke.Spawn> type : TYPES.entrySet()) {

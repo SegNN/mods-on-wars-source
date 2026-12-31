@@ -180,6 +180,8 @@ public final class CockpitRain {
    }
 
    public static void stage(RenderLevelStageEvent event) {
+      if (IrisCompat.shadowPass()) return;
+      VehicleWeather.stage(event);
       if (!broken) {
          boolean early = IrisCompat.shaderPackInUse() || Minecraft.useShaderTransparency();
          if (event.getStage() == (early ? Stage.AFTER_ENTITIES : Stage.AFTER_WEATHER)) {
@@ -236,7 +238,8 @@ public final class CockpitRain {
 
    private static void draw(RenderLevelStageEvent event, Minecraft mc, AircraftEntity e, boolean own) {
       CockpitGlazing.Spec spec = CockpitGlazing.spec(e);
-      boolean weather = own && (wetness > 0.0 || snowfall > 0.0 || settled > 0.0);
+      boolean detailed = VehicleWeather.replacement(e);
+      boolean weather = !detailed && own && (wetness > 0.0 || snowfall > 0.0 || settled > 0.0);
       if (spec != null && (spec.tinted() || weather)) {
          CockpitGlazing glass = CockpitGlazing.of(e);
          if (glass != null) {
@@ -280,7 +283,7 @@ public final class CockpitRain {
                      Matrix4f m = pane.object == null ? fixed : poses.get(pane.object);
                      if (m != null) {
                         out.normal(pane.normal);
-                        if (own && wetness > 0.7 && !Boolean.FALSE.equals(shut.get(pane.object))) {
+                        if (!detailed && own && wetness > 0.7 && !Boolean.FALSE.equals(shut.get(pane.object))) {
                            for (CockpitGlazing.Cell c : pane.runs) {
                               out.quad(m, c, 0.42F, 0.52F, 0.72F, (float)Math.min(0.16, 0.15 * wetness), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
                               glassQuads++;
@@ -302,7 +305,7 @@ public final class CockpitRain {
                   BUFFERS.endBatch();
                }
 
-               if (own) {
+               if (!detailed && own) {
                   if (settled > 0.0) {
                      CockpitRain.Out out = new CockpitRain.Out(BUFFERS.getBuffer(CockpitRain.Types.get(WHITE, pack)), light, pack, normal);
 

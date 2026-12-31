@@ -49,6 +49,7 @@ public final class AirfieldClient {
       AirfieldSites.Known.SITES.clear();
       AirfieldSites.Known.revision++;
       CockpitRain.clear();
+      VehicleWeather.clear();
    }
 
    @EventBusSubscriber(

@@ -1,5 +1,5 @@
 {
-  "packSha256": "cf207813266392df4cf5cbcc4fc8cba2aea911e1053664f1608af874e5c4e472",
+  "packSha256": "eaccfa6a0c5378c7dab88cdb3bee0ed5c0f375be25f03d43aa04d35a8e030ae1",
   "launcherSha256": "4d1e221b22717df046a0af37961f22da3b4bda488d824754eafd27efaf1a004a",
   "skinsSha256": "3fbc24ba3c7cbed6fb707554d54426e31237e454789efcc28e2b64aae889f995",
   "backendSource": "deployed /opt/example/app/backend",
@@ -7,8 +7,8 @@
   "ivfSha256": "49884069ddcd68e84e7e41000d6c93ace2bd8e7a6b751268baba2ef90d589eb4",
   "flpsvoSha256": "5f886e69f4d464e2ff5e2332f1778641a1d52932ce09c90f20669af91c9d9313",
   "rampage1": {
-    "emotes/rampage1.json": "a91ed36c6720f53a7375cfccca70b9c900ae4518461726024dc5b6a4fe66e2c2",
-    "emotes/rampage1.png": "97ded35c2ac22b90f6bc17ba107f888eb140a67d7522e1aee220fd1155aeabcc",
+    "emotes/rampage1.json": "2895a27fefbc292ed8523957ae7a8c01a4e600c19e3433269d161b906b6a0afd",
+    "emotes/rampage1.png": "b3e0548a03be5ff0ee71d7fa676c3be74d1b42b6b2e256acf2912372fc40a54e",
     "mods/example-rampage.jar": "b546b438a16eec71709d383442510f3752cf7b3a60df9ffde945f272ea1050d3"
   }
 }

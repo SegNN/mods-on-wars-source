@@ -49,9 +49,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class FLPVDronePusk {
    static final int RAY = 3000;
    static final double START_DIST = 3500.0;
-   static final double REAL_RADIUS = 192.0;
-   static final double ORBIT_RADIUS = 90.0;
-   static final double HOLD_RADIUS = 150.0;
    static final int HOLD_SECONDS = 120;
    static final int MAX_LAUNCHES = 8;
    private static final String P = "§6[Пуск] §f";
@@ -109,17 +106,13 @@ public final class FLPVDronePusk {
                double var13 = var2.getZ() - var9.z;
                double var15 = var11 * var11 + var13 * var13 < 1.0 ? Math.atan2(-var5.z, -var5.x) : Math.atan2(var13, var11);
                double var17 = var15 + Math.toRadians(ThreadLocalRandom.current().nextDouble(-30.0, 30.0));
-               var10.alt = Math.min(var9.y + var1.altitude, var3.getMaxBuildHeight() - 8.0);
-               var10.x = var9.x + Math.cos(var17) * 3500.0;
-               var10.z = var9.z + Math.sin(var17) * 3500.0;
-               var10.y = var10.alt;
-               var10.orbitSign = ThreadLocalRandom.current().nextBoolean() ? 1 : -1;
-               double var19 = var1.orbitMax > 0 ? var1.orbit(90.0) : 250.0;
-               var10.entryX = var9.x + Math.cos(var17) * var19;
-               var10.entryZ = var9.z + Math.sin(var17) * var19;
-               var10.orbitLeft = var1.orbitMax > 0 ? Math.toRadians(ThreadLocalRandom.current().nextInt(var1.orbitMin, var1.orbitMax + 1)) : 0.0;
-               var10.heading = Math.atan2(var9.z - var10.z, var9.x - var10.x);
-               var10.speed = var1.speed * 0.85;
+               var10.height = Math.max(0.0, Math.min(var1.altitude, var3.getMaxBuildHeight() - 8.0 - var9.y));
+               var10.animation = new PuskAnimation(START_DIST, var1.speed, var10.height);
+               var10.dx = Math.cos(var17);
+               var10.dz = Math.sin(var17);
+               var10.x = var9.x + var10.dx * START_DIST;
+               var10.z = var9.z + var10.dz * START_DIST;
+               var10.y = var9.y + var10.height;
                synchronized (LAUNCHES) {
                   LAUNCHES.add(var10);
                }
@@ -133,7 +126,6 @@ public final class FLPVDronePusk {
                         + var1.label
                         + " запущен, долетит через "
                         + var27
-                        + (var10.orbitLeft > 0.0 ? " (с облётом цели)" : "")
                         + ". Цель "
                         + fmt(var9)
                         + ", до цели от вас "
@@ -164,26 +156,8 @@ public final class FLPVDronePusk {
       }
    }
 
-   static int secondsLeft(FLPVDronePusk.Launch var0) {
-      if (var0.phase == FLPVDronePusk.Phase.HOLD) {
-         return -1;
-      } else {
-         double var1 = var0.kind.dive - var0.diveTicks;
-         if (var0.phase == FLPVDronePusk.Phase.DIVE) {
-            double var3 = var0.held ? 1.0 : Math.min(1.0, var0.diveTicks / (var0.kind.dive * 0.5));
-            var1 = Mth.lerp(var3, var1, var0.kind.bend * var0.position().distanceTo(var0.target) / var0.speed);
-         } else {
-            double var8 = var0.kind.orbit(90.0);
-            double var5 = Math.max(0.0, var0.orbitLeft) * var8;
-            if (var0.phase == FLPVDronePusk.Phase.CRUISE) {
-               var5 += Math.max(0.0, Math.hypot(var0.target.x - var0.x, var0.target.z - var0.z) - (var0.kind.orbitMax > 0 ? var8 : 250.0));
-            }
-
-            var1 += var5 / var0.kind.speed;
-         }
-
-         return Math.max(1, (int)Math.ceil(var1 / 20.0));
-      }
+   static int secondsLeft(Launch launch) {
+      return launch.holdTicks > 0 ? -1 : Math.max(1, (launch.animation.ticks - launch.frame + 19) / 20);
    }
 
    static double loadedReach(ServerLevel var0, Vec3 var1, Vec3 var2) {
@@ -256,170 +230,91 @@ public final class FLPVDronePusk {
       }
    }
 
-   private static void step(MinecraftServer var0, FLPVDronePusk.Launch var1) {
-      if (!var1.done) {
-         if (var1.real != null && var1.real.isRemoved()) {
-            var1.real = null;
-            finish(var0, var1, var1.kind.label + " уничтожен до цели (сбит или врезался) у " + fmt(new Vec3(var1.x, var1.y, var1.z)), false);
-         } else {
-            Vec3 var2 = var1.target;
-            FLPVDronePusk.Kind var3 = var1.kind;
-            double var4 = var2.x - var1.x;
-            double var6 = var2.z - var1.z;
-            double var8 = Math.sqrt(var4 * var4 + var6 * var6);
-            double var10;
-            double var12;
-            switch (var1.phase) {
-               case CRUISE:
-                  var10 = var1.entryX;
-                  var12 = var1.entryZ;
-                  double var46 = var3.orbitMax > 0 ? var3.orbit(90.0) : 250.0;
-                  if (var8 <= var46 + var1.speed) {
-                     if (var1.orbitLeft > 0.0) {
-                        var1.phase = FLPVDronePusk.Phase.ORBIT;
-                        var1.orbitRadius = var3.orbit(90.0);
-                        var1.orbitAngle = Math.atan2(var1.z - var2.z, var1.x - var2.x);
-                     } else {
-                        var1.phase = FLPVDronePusk.Phase.DIVE;
-                     }
-                  }
-                  break;
-               case ORBIT:
-               case HOLD:
-                  double var14 = Math.atan2(var1.z - var2.z, var1.x - var2.x);
-                  double var16 = Math.toRadians(28.0) * var1.orbitSign;
-                  var10 = var2.x + Math.cos(var14 + var16) * var1.orbitRadius;
-                  var12 = var2.z + Math.sin(var14 + var16) * var1.orbitRadius;
-                  double var18 = wrap(var14 - var1.orbitAngle);
-                  var1.orbitAngle = var14;
-                  if (var1.phase == FLPVDronePusk.Phase.ORBIT) {
-                     var1.orbitLeft = var1.orbitLeft - Math.abs(var18);
-                     if (var1.orbitLeft <= 0.0) {
-                        var1.phase = FLPVDronePusk.Phase.DIVE;
-                     }
-                  } else if (var1.real == null && ++var1.holdTicks % 20 == 0 && var1.holdTicks >= 2400) {
-                     finish(var0, var1, "отменён: у цели " + fmt(var2) + " 120 с нет загруженных чанков (рядом нет игроков)", false);
-                     return;
-                  }
+   private static void step(MinecraftServer server, Launch launch) {
+      if (launch.done) return;
+      if (launch.real != null && launch.real.isRemoved()) {
+         launch.real = null;
+         finish(server, launch, launch.kind.label + " уничтожен до цели (сбит или врезался) у " + fmt(launch.position()), false);
+         return;
+      }
 
-                  if (var1.phase == FLPVDronePusk.Phase.HOLD && ticking(var1.level, var1.x, var1.y, var1.z)) {
-                     var1.phase = FLPVDronePusk.Phase.DIVE;
-                  }
-                  break;
-               default:
-                  var10 = var2.x;
-                  var12 = var2.z;
+      Vec3 target = launch.target;
+      ServerLevel level = launch.level;
+      PuskAnimation animation = launch.animation;
+      int next = launch.frame + 1;
+      boolean last = next == animation.ticks;
+      if (last && !ticking(level, target.x, target.y, target.z)) {
+         // Don't turn back or spawn an entity to keep an unloaded chunk active.
+         if (launch.holdTicks++ == 0) {
+            if (launch.real != null) {
+               discard(launch.real);
+               launch.real = null;
             }
+            FLPVDroneSight.gone(launch);
+            ServerPlayer player = server.getPlayerList().getPlayer(launch.operator);
+            if (player != null) player.sendSystemMessage(Component.literal(P + launch.kind.label + ": ожидание загрузки чанка до 120 с"));
+         }
+         if (launch.holdTicks >= HOLD_SECONDS * 20) {
+            finish(server, launch, "отменён: у цели " + fmt(target) + " 120 с нет загруженных чанков", false);
+         }
+         return;
+      }
 
-            boolean var47 = var1.phase == FLPVDronePusk.Phase.DIVE;
-            if (var47) {
-               var1.diveTicks++;
-            }
-
-            double var15 = var1.position().distanceTo(var2);
-            double var17 = Math.atan2(var12 - var1.z, var10 - var1.x);
-            double var19 = var1.speed / var3.turnRadius * (var47 && var15 < 80.0 ? 2.5 : 1.0);
-            var1.turn = Mth.clamp(wrap(var17 - var1.heading), -var19, var19);
-            var1.heading = wrap(var1.heading + var1.turn);
-            double var21 = var3.speed * (var47 ? 1.2 : 1.0);
-            var1.speed = var1.speed + Mth.clamp(var21 - var1.speed, -0.04, 0.04);
-            double var23;
-            if (var47) {
-               var23 = Math.atan2(var2.y - var1.y, Math.max(var8, 0.5));
-            } else {
-               double var25 = var1.x + Math.cos(var1.heading) * var1.speed * 25.0;
-               double var27 = var1.z + Math.sin(var1.heading) * var1.speed * 25.0;
-               if (solid(var1.level, var25, var1.alt, var27) || solid(var1.level, var25, var1.alt - 6.0, var27)) {
-                  var1.alt = Math.min(var1.alt + 1.0, var1.level.getMaxBuildHeight() - 8.0);
-               }
-
-               var23 = Mth.clamp((var1.alt - var1.y) * 0.02, -0.25, 0.25);
-            }
-
-            double var48 = var47 ? (var15 < 60.0 ? 0.09 : 0.045) : 0.02;
-            var1.gamma = var1.gamma + Mth.clamp(var23 - var1.gamma, -var48, var48);
-            if (var47 && var15 < 50.0) {
-               var1.heading = wrap(var1.heading + wrap(var17 - var1.heading) * 0.35);
-               var1.gamma = var1.gamma + (var23 - var1.gamma) * 0.35;
-            }
-
-            double var49 = var1.speed * Math.cos(var1.gamma);
-            double var29 = var1.speed * Math.sin(var1.gamma);
-            double var31 = var1.x + Math.cos(var1.heading) * var49;
-            double var33 = var1.y + var29;
-            double var35 = var1.z + Math.sin(var1.heading) * var49;
-            Vec3 var37 = new Vec3(var31 - var1.x, var33 - var1.y, var35 - var1.z);
-            if (!var47 || !(var15 <= var1.speed + 0.5) && (!(var15 < 10.0) || !(var15 > var1.lastDist))) {
-               if (var47) {
-                  var1.lastDist = var15;
-               }
-
-               double var50 = var31 - var1.x;
-               double var51 = var33 - var1.y;
-               double var42 = var35 - var1.z;
-               double var44 = Math.hypot(var31 - var2.x, var35 - var2.z);
-               if (var1.real == null) {
-                  if (alive(var1.level, var31, var33, var35)) {
-                     var1.x = var31;
-                     var1.y = var33;
-                     var1.z = var35;
-                     spawnReal(var0, var1, var50, var51, var42);
-                     return;
-                  }
-
-                  if (var1.phase == FLPVDronePusk.Phase.DIVE && var44 <= var1.speed * 2.0 && var44 <= 192.0 && !ticking(var1.level, var31, var33, var35)) {
-                     hold(var1);
-                     return;
-                  }
-               } else if (!alive(var1.level, var31, var33, var35)) {
-                  discard(var1.real);
-                  var1.real = null;
-                  var1.pictures = 0;
-               }
-
-               var1.x = var31;
-               var1.y = var33;
-               var1.z = var35;
-               if (var1.real != null) {
-                  fly(var1, var50, var51, var42);
-               } else {
-                  attitude(var1, var50, var51, var42);
-               }
-
-               FLPVDroneSight.show(var1, var50, var51, var42);
-            } else if (var1.real == null && !ticking(var1.level, var2.x, var2.y, var2.z)) {
-               hold(var1);
-            } else {
-               Vec3 var38 = var37.lengthSqr() > 1.0E-6 ? var37.normalize() : new Vec3(0.0, -1.0, 0.0);
-               Vec3 var39 = var2.subtract(var38.scale(0.75));
-               var1.x = var39.x;
-               var1.y = var39.y;
-               var1.z = var39.z;
-               if (var1.real == null) {
-                  spawnReal(var0, var1, var37.x, var37.y, var37.z);
-               }
-
-               if (var1.real != null) {
-                  var1.real.setPos(var39.x, var39.y, var39.z);
-                  Entity var40 = var1.real;
-                  boolean var41 = detonate(var40, var38.scale(var1.speed), var39);
-                  if (!FLPVDroneBlast.blasted(var40)) {
-                     FLPV.LOGGER
-                        .warn(
-                           "FrontPole: /shadedwar pusk: the hook of Shaded War did not fire for {} (detonate called: {}); FLPV makes the blast of the blocks itself",
-                           var40.getClass().getSimpleName(),
-                           var41
-                        );
-                     FLPVDroneBlast.onDroneBlast(var1.level, var40, var39);
-                  }
-
-                  finish(var0, var1, var3.label + " поразил цель " + fmt(var2) + ". " + FLPVDroneBlast.report(var1.level), false);
-               } else {
-                  finish(var0, var1, "отменён: не удалось создать " + var3.entity + " у цели", true);
-               }
-            }
+      if (animation.cruising(next)) {
+         double ahead = animation.remaining(next + 25);
+         double x = target.x + launch.dx * ahead;
+         double z = target.z + launch.dz * ahead;
+         double y = target.y + launch.height + launch.extra;
+         if (solid(level, x, y, z) || solid(level, x, y - 6, z)) {
+            launch.extra += Math.max(0.0, Math.min(0.25, level.getMaxBuildHeight() - 8.0 - y));
          }
       }
+
+      launch.frame = next;
+      double remaining = animation.remaining(next);
+      double height = animation.height(next, launch.height, launch.extra);
+      Vec3 frame = target.add(launch.dx * remaining, height, launch.dz * remaining);
+      Vec3 motion = frame.subtract(launch.position());
+      if (last) {
+         Vec3 contact = target.subtract(motion.normalize().scale(0.75));
+         launch.x = contact.x;
+         launch.y = contact.y;
+         launch.z = contact.z;
+         if (launch.real == null) spawnReal(server, launch, motion.x, motion.y, motion.z);
+         if (launch.real == null) {
+            finish(server, launch, "отменён: не удалось создать " + launch.kind.entity + " у цели", true);
+            return;
+         }
+
+         Entity entity = launch.real;
+         entity.setPos(contact.x, contact.y, contact.z);
+         boolean called = detonate(entity, motion.normalize().scale(launch.kind.speed), contact);
+         if (!FLPVDroneBlast.blasted(entity)) {
+            FLPV.LOGGER.warn("FrontPole: /shadedwar pusk: using fallback blast for {} (detonate called: {})",
+               entity.getClass().getSimpleName(), called);
+            FLPVDroneBlast.onDroneBlast(level, entity, contact);
+         }
+         finish(server, launch, launch.kind.label + " поразил цель " + fmt(target) + ". " + FLPVDroneBlast.report(level), false);
+         return;
+      }
+
+      launch.x = frame.x;
+      launch.y = frame.y;
+      launch.z = frame.z;
+      boolean loaded = alive(level, frame.x, frame.y, frame.z);
+      if (launch.real != null && !loaded) {
+         discard(launch.real);
+         launch.real = null;
+         launch.pictures = 0;
+      }
+      if (launch.real == null && loaded) {
+         spawnReal(server, launch, motion.x, motion.y, motion.z);
+      } else if (launch.real != null) {
+         fly(launch, motion.x, motion.y, motion.z);
+      } else {
+         attitude(launch, motion.x, motion.y, motion.z);
+      }
+      FLPVDroneSight.show(launch, motion.x, motion.y, motion.z);
    }
 
    private static void discard(Entity var0) {
@@ -432,33 +327,6 @@ public final class FLPVDronePusk {
       }
 
       var0.discard();
-   }
-
-   private static double wrap(double var0) {
-      while (var0 > Math.PI) {
-         var0 -= Math.PI * 2;
-      }
-
-      while (var0 < -Math.PI) {
-         var0 += Math.PI * 2;
-      }
-
-      return var0;
-   }
-
-   private static void hold(FLPVDronePusk.Launch var0) {
-      var0.phase = FLPVDronePusk.Phase.HOLD;
-      var0.orbitRadius = var0.kind.orbit(150.0);
-      var0.orbitAngle = Math.atan2(var0.z - var0.target.z, var0.x - var0.target.x);
-      var0.alt = Math.max(var0.alt, var0.target.y + var0.kind.altitude);
-      if (!var0.held) {
-         var0.held = true;
-         var0.holdTicks = 0;
-         ServerPlayer var1 = var0.level.getServer().getPlayerList().getPlayer(var0.operator);
-         if (var1 != null) {
-            var1.sendSystemMessage(Component.literal("§6[Пуск] §f" + var0.kind.label + ": у цели нет загруженных чанков, кружит до 120 с"));
-         }
-      }
    }
 
    private static boolean ticking(ServerLevel var0, double var1, double var3, double var5) {
@@ -514,6 +382,7 @@ public final class FLPVDronePusk {
       Entity var9 = var8 == null ? null : var8.create(var1.level);
       if (var9 != null) {
          var9.setUUID(var1.id);
+         var9.addTag("flpv_pusk");
          FLPVDeathCause.called(var9, var1.kind.id);
          attitude(var1, var2, var4, var6);
          var9.moveTo(var1.x, var1.y, var1.z, var1.kind.missile ? var1.yaw - 180.0F : var1.yaw, var1.pitch);
@@ -547,9 +416,7 @@ public final class FLPVDronePusk {
       }
 
       var0.pitch = (float)(-Math.toDegrees(Math.atan2(var3, Math.max(var7, 1.0E-4))));
-      double var9 = Math.max(1.0E-4, var0.speed / var0.kind.turnRadius);
-      float var11 = (float)Mth.clamp(-var0.turn / var9 * 35.0, -35.0, 35.0);
-      var0.roll = var0.roll + (var11 - var0.roll) * 0.15F;
+      var0.roll = 0.0F;
    }
 
    private static void fly(FLPVDronePusk.Launch var0, double var1, double var3, double var5) {
@@ -719,39 +586,22 @@ public final class FLPVDronePusk {
    }
 
    static enum Kind {
-      SHAHED("shahed", "Шахед-136", "fullfud:shahed_136", 2.6, 70.0, 180, 360, false, 70.0, 51, 1.1),
-      SHAHED238("shahed238", "Шахед-238", "fullfud:shahed_238", 5.5, 80.0, 90, 180, false, 170.0, 104, 1.65),
-      GERAN("geran", "Герань-5", "fullfud:geran5", 5.0, 80.0, 90, 180, true, 160.0, 104, 1.55),
-      FLAMINGO("flamingo", "Фламинго", "fullfud:fp5flamingo", 6.5, 90.0, 0, 0, true, 260.0, 38, 1.0);
+      SHAHED("shahed", "Шахед-136", "fullfud:shahed_136", 2.6, 70.0, false),
+      SHAHED238("shahed238", "Шахед-238", "fullfud:shahed_238", 5.5, 80.0, false),
+      GERAN("geran", "Герань-5", "fullfud:geran5", 5.0, 80.0, true),
+      FLAMINGO("flamingo", "Фламинго", "fullfud:fp5flamingo", 6.5, 90.0, true);
 
-      final String id;
-      final String label;
-      final String entity;
-      final double speed;
-      final double altitude;
-      final double turnRadius;
-      final double bend;
-      final int orbitMin;
-      final int orbitMax;
-      final int dive;
+      final String id, label, entity;
+      final double speed, altitude;
       final boolean missile;
 
-      private Kind(String var3, String var4, String var5, double var6, double var8, int var10, int var11, boolean var12, double var13, int var15, double var16) {
-         this.id = var3;
-         this.label = var4;
-         this.entity = var5;
-         this.speed = var6;
-         this.altitude = var8;
-         this.orbitMin = var10;
-         this.orbitMax = var11;
-         this.missile = var12;
-         this.turnRadius = var13;
-         this.dive = var15;
-         this.bend = var16;
-      }
-
-      double orbit(double var1) {
-         return Math.max(var1, this.turnRadius * 1.3);
+      Kind(String id, String label, String entity, double speed, double altitude, boolean missile) {
+         this.id = id;
+         this.label = label;
+         this.entity = entity;
+         this.speed = speed;
+         this.altitude = altitude;
+         this.missile = missile;
       }
    }
 
@@ -766,28 +616,14 @@ public final class FLPVDronePusk {
       double x;
       double y;
       double z;
-      double alt;
-      FLPVDronePusk.Phase phase = FLPVDronePusk.Phase.CRUISE;
-      double entryX;
-      double entryZ;
-      double orbitAngle;
-      double orbitLeft;
-      double orbitRadius;
-      int orbitSign;
-      int holdTicks;
-      int diveTicks;
-      int pictures;
-      boolean held;
+      PuskAnimation animation;
+      double dx, dz, height, extra;
+      int frame, holdTicks, pictures;
       Entity real;
       boolean done;
       float yaw;
       float pitch;
       float roll;
-      double heading;
-      double speed;
-      double gamma;
-      double turn;
-      double lastDist = Double.MAX_VALUE;
 
       Launch(FLPVDronePusk.Kind var1, ServerLevel var2, ServerPlayer var3, Vec3 var4) {
          this.kind = var1;
@@ -826,12 +662,5 @@ public final class FLPVDronePusk {
       Vec3 position() {
          return new Vec3(this.x, this.y, this.z);
       }
-   }
-
-   private static enum Phase {
-      CRUISE,
-      ORBIT,
-      HOLD,
-      DIVE;
    }
 }

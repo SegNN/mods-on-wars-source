@@ -220,7 +220,7 @@ public class Fp5FlamingoEntity extends Entity implements GeoEntity {
    private double lastServerY;
    private double lastServerZ;
    private boolean hasLastServerPosition;
-   public static final float LAUNCH_STEEP_CLIMB_PITCH = -46.0F;
+   public static final float LAUNCH_STEEP_CLIMB_PITCH = RailLaunch.CLIMB_PITCH;
 
    public boolean shouldRenderAtSqrDistance(double distance) {
       return distance < 1.6777216E7;
@@ -789,11 +789,11 @@ public class Fp5FlamingoEntity extends Entity implements GeoEntity {
             this.lateralSlip = 0.0;
             this.launchTicks = 0;
             this.railLaunch = new RailLaunch(
-               this.launchLockedYaw + 180.0F, this.getLaunchRailPitch(), this.getRailRunLength(), this.getBoosterThrust(), this.getBoosterSpeedTarget(true), 70
+               this.launchLockedYaw + 180.0F, this.getLaunchRailPitch(), this.getRailRunLength(), this.getBoosterThrust(), Math.min(this.getBoosterSpeedTarget(true), this.getCruiseSpeedTarget()), 70
             );
             double currentGroundY = this.sampleSurfaceY(this.getX(), this.getZ());
             this.flightPhase = 1;
-            this.cruiseAltitude = currentGroundY + 100.0;
+            this.cruiseAltitude = currentGroundY + Math.min(100.0, Math.hypot(dx, dz) * 0.06);
             Vec3 launchDirection = this.getCourseDirection();
             this.climbWaypointX = this.getX() + launchDirection.x * 24.0;
             this.climbWaypointZ = this.getZ() + launchDirection.z * 24.0;
@@ -1278,11 +1278,8 @@ public class Fp5FlamingoEntity extends Entity implements GeoEntity {
          Vec3 delta = phaseTarget.subtract(currentPos);
          float targetYaw = Mth.wrapDegrees((float)(-(Mth.atan2(delta.x, delta.z) * 180.0F / (float)Math.PI)) + 180.0F);
 
-         float desiredPitch = switch (this.flightPhase) {
-            case 1 -> this.computeAltitudeHoldPitch(this.cruiseAltitude - currentPos.y, 18.0, 30.0F);
-            case 3 -> this.computeTerminalPitch(currentPos, impactTarget);
-            default -> this.computeAltitudeHoldPitch(this.cruiseAltitude - currentPos.y, 40.0, 12.0F);
-         };
+         float desiredPitch = FlightPose.pitch(this.cruiseAltitude - currentPos.y,
+            currentPos.y - impactTarget.y, delta.horizontalDistance(), this.flightPhase == 3);
          float currentYaw = this.getYRot();
          // Passing a nearby point must not trigger an endless return circle.
          if(this.flightPhase==3 && delta.horizontalDistanceSqr()<14400.0
@@ -1290,13 +1287,9 @@ public class Fp5FlamingoEntity extends Entity implements GeoEntity {
             targetYaw=currentYaw;
          }
          float currentCoursePitch = this.getCoursePitch();
-         float turnAuthority = this.flightPhase == 3 ? 1.0F : this.getTurnAuthority();
+         float turnAuthority = this.getTurnAuthority();
 
-         float pitchRateLimit = switch (this.flightPhase) {
-            case 1 -> 0.85F;
-            case 3 -> 0.45F;
-            default -> 0.28F;
-         };
+         float pitchRateLimit = 0.34F;
 
          float bankLimit = switch (this.flightPhase) {
             case 1 -> 15.0F;
@@ -1319,14 +1312,7 @@ public class Fp5FlamingoEntity extends Entity implements GeoEntity {
          this.yawRate=(float)approachValue(this.yawRate,wantedYawRate,0.035F);
          this.yawRate=Mth.clamp(this.yawRate,-Math.abs(yawError),Math.abs(yawError));
          float nextYaw = currentYaw + this.yawRate;
-         float pitchError = desiredPitch - currentCoursePitch;
-         float desiredPitchRate = Mth.clamp(pitchError * 0.08F, -pitchRateLimit, pitchRateLimit);
-         float pitchRateResponse = this.flightPhase == 3 ? 0.056250002F : 0.045F;
-         this.pitchRate = (float)approachValue(this.pitchRate, desiredPitchRate, pitchRateResponse);
-         if (Math.abs(pitchError) < 0.25F) {
-            this.pitchRate = (float)approachValue(this.pitchRate, 0.0, pitchRateResponse * 0.5F);
-         }
-
+         this.pitchRate = FlightPose.rate(this.pitchRate, desiredPitch - currentCoursePitch, pitchRateLimit);
          float nextPitch = Mth.clamp(currentCoursePitch + this.pitchRate, -85.0F, 85.0F);
          this.bodyRoll = nextRoll;
          this.setCourseOrientation(nextYaw, nextPitch);
@@ -1348,15 +1334,17 @@ public class Fp5FlamingoEntity extends Entity implements GeoEntity {
          this.lateralSlip = approachValue(this.lateralSlip, desiredLateralSlip, slipStep);
          Vec3 desiredMotion = forward.add(right.scale(this.lateralSlip)).normalize();
          Vec3 previousMotion = this.getDeltaMovement().lengthSqr() > 1.0E-6 ? this.getDeltaMovement().normalize() : desiredMotion;
-         double steerBlend = this.flightPhase == 3 ? 0.09 : Mth.lerp(turnAuthority, 0.03, 0.045);
-         return previousMotion.lerp(desiredMotion, steerBlend).normalize().scale(this.flightSpeed);
+         // Smooth horizontal turning without delaying the vertical animation a second time.
+         Vec3 blended = previousMotion.lerp(desiredMotion, 0.10);
+         Vec3 flat = new Vec3(blended.x, 0.0, blended.z).normalize();
+         return flat.scale(forward.horizontalDistance()).add(0.0, forward.y, 0.0).scale(this.flightSpeed);
       }
    }
 
    private Vec3 stepRailLaunch() {
       if (this.railLaunch == null) {
          this.railLaunch = RailLaunch.resume(
-            this.launchLockedYaw + 180.0F, this.getCoursePitch(), this.getDeltaMovement(), this.getBoosterThrust(), this.getBoosterSpeedTarget(true), 70
+            this.launchLockedYaw + 180.0F, this.getCoursePitch(), this.getDeltaMovement(), this.getBoosterThrust(), Math.min(this.getBoosterSpeedTarget(true), this.getCruiseSpeedTarget()), 70
          );
       }
 
@@ -1379,37 +1367,16 @@ public class Fp5FlamingoEntity extends Entity implements GeoEntity {
    }
 
    private void advanceFlightPhase(Vec3 impactTarget) {
-      if (this.hasTarget) {
-         if (this.launchTicks > 70) {
-            if (this.flightPhase == 1) {
-               Vec3 climbTarget = new Vec3(this.climbWaypointX, this.cruiseAltitude, this.climbWaypointZ);
-               if (this.position().distanceTo(climbTarget) <= 3.0 || this.getY() >= this.cruiseAltitude - 1.0) {
-                  this.cruiseAltitude = Math.max(this.cruiseAltitude, this.getY());
-                  this.flightPhase = 2;
-               }
-            } else if (this.flightPhase == 2) {
-               Vec3 forward = this.getCourseDirection();
-               double peakSurfaceY = this.sampleAheadSurfaceY(this.position(), forward);
-               double targetAltitude = peakSurfaceY + 100.0;
-               if (targetAltitude > this.cruiseAltitude) {
-                  this.cruiseAltitude = approachValue(this.cruiseAltitude, targetAltitude, 0.45);
-               } else {
-                  this.cruiseAltitude = approachValue(this.cruiseAltitude, targetAltitude, 0.2);
-               }
-
-               if (this.isLaunchTurnLocked()) {
-                  return;
-               }
-
-               double dx = impactTarget.x - this.getX();
-               double dz = impactTarget.z - this.getZ();
-               double horizontalDistance = Math.sqrt(dx * dx + dz * dz);
-               if (horizontalDistance <= 350.0) {
-                  this.flightPhase = 3;
-               }
-            }
-         }
+      if (!this.hasTarget || this.launchTicks < 70 || this.flightPhase == 3) return;
+      double remaining = impactTarget.subtract(this.position()).horizontalDistance();
+      if (remaining <= FlightPose.FADE_BLOCKS) {
+         this.flightPhase = 3;
+         return;
       }
+      this.flightPhase = 2;
+      double ground = this.sampleAheadSurfaceY(this.position(), this.getCourseDirection());
+      double rise = Math.min(100.0, Math.hypot(impactTarget.x - this.launchOriginX, impactTarget.z - this.launchOriginZ) * 0.06);
+      this.cruiseAltitude = approachValue(this.cruiseAltitude, ground + rise, 0.20);
    }
 
    private double sampleAheadSurfaceY(Vec3 currentPos, Vec3 forwardDir) {
@@ -1419,18 +1386,6 @@ public class Fp5FlamingoEntity extends Entity implements GeoEntity {
       double h3 = this.sampleSurfaceY(currentPos.x + forwardDir.x * 130.0, currentPos.z + forwardDir.z * 130.0);
       double h4 = this.sampleSurfaceY(currentPos.x + forwardDir.x * 200.0, currentPos.z + forwardDir.z * 200.0);
       return Math.max(h0, Math.max(Math.max(h1, h2), Math.max(h3, h4)));
-   }
-
-   private float computeAltitudeHoldPitch(double altitudeError, double responseDistance, float maxPitch) {
-      float desiredPitch = (float)(-(Mth.atan2(altitudeError, Math.max(responseDistance, 1.0)) * 180.0F / (float)Math.PI));
-      return Mth.clamp(desiredPitch, -maxPitch, maxPitch);
-   }
-
-   private float computeTerminalPitch(Vec3 currentPos, Vec3 impactTarget) {
-      Vec3 delta = impactTarget.subtract(currentPos);
-      double horizontalDistance = Math.sqrt(delta.x * delta.x + delta.z * delta.z);
-      float impactPitch = (float)(-(Mth.atan2(delta.y, Math.max(horizontalDistance, 1.0E-6)) * 180.0F / (float)Math.PI));
-      return Mth.clamp(impactPitch, 0.0F, 35.0F);
    }
 
    private double sampleSurfaceY(double x, double z) {
@@ -1458,33 +1413,11 @@ public class Fp5FlamingoEntity extends Entity implements GeoEntity {
    }
 
    public double resolveSpeedTarget() {
-      if (this.launchTicks <= 15) {
-         return this.getBoosterSpeedTarget(true);
-      } else if (this.launchTicks <= 70) {
-         return this.getBoosterSpeedTarget(false);
-      } else {
-         double phaseTarget = switch (this.flightPhase) {
-            case 3 -> this.resolveTerminalSpeedTarget();
-            default -> this.getCruiseSpeedTarget();
-         };
-         if (this.launchTicks <= 115) {
-            double s = (this.launchTicks - 70) / 45.0;
-            double h = s * s * (3.0 - 2.0 * s);
-            return Mth.lerp(h, this.getBoosterSpeedTarget(false), phaseTarget);
-         } else {
-            return phaseTarget;
-         }
-      }
+      return this.getCruiseSpeedTarget();
    }
 
    private double computeSpeedStep(double speedTarget) {
-      if (this.launchTicks <= 15) {
-         return 0.38;
-      } else if (this.launchTicks <= 70) {
-         return 0.08;
-      } else {
-         return this.launchTicks <= 115 ? 0.08 : Mth.clamp(Math.abs(speedTarget - this.flightSpeed) * 0.09, 0.02, 0.09);
-      }
+      return Mth.clamp(Math.abs(speedTarget - this.flightSpeed) * 0.09, 0.01, 0.04);
    }
 
    public double getCruiseSpeedTarget() {

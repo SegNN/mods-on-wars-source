@@ -69,3 +69,10 @@ ivf/src/main/java/ivf/forge/aircraft/ah1z/client/Ah1zThermal.java
 shadedwar/src/main/java/com/fullfud/fullfud/common/entity/Fp5FlamingoEntity.java
 
 shadedwar/src/main/java/com/fullfud/fullfud/common/entity/ShahedMission.java
+flpsvo/src/main/java/com/flpv/compat/FLPVDronePusk.java
+flpsvo/src/main/java/com/flpv/compat/PuskAnimation.java
+flpsvo/src/main/java/com/flpv/compat/FLPVDroneSight.java
+shadedwar/src/main/java/com/fullfud/fullfud/common/entity/FlightPose.java
+shadedwar/src/main/java/com/fullfud/fullfud/core/command/ShadedWarCommands.java
+shadedwar/src/main/java/com/fullfud/fullfud/common/entity/RailLaunch.java
+shadedwar/src/main/java/com/fullfud/fullfud/common/entity/ShahedBroadcast.java

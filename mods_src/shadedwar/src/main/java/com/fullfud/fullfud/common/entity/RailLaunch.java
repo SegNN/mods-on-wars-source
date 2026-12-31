@@ -5,13 +5,8 @@ import net.minecraft.world.phys.Vec3;
 
 public final class RailLaunch {
    public static final double GRAVITY = 0.024525;
-   public static final float CLIMB_PITCH = -46.0F;
-   public static final int LEVEL_OFF_START_TICK = 50;
-   public static final float MAX_ANGLE_OF_ATTACK = 16.0F;
-   public static final float MAX_PITCH_RATE = 3.0F;
-   public static final float PITCH_ACCELERATION = 0.9F;
-   public static final double LIFT_COEFFICIENT = 0.05;
-   public static final double MAX_LIFT = 0.14715;
+   public static final float CLIMB_PITCH = -12.5F;
+   public static final int LEVEL_OFF_START_TICK = 14;
    private final float yaw;
    private final float railPitch;
    private final double railLength;
@@ -20,7 +15,7 @@ public final class RailLaunch {
    private final int endTick;
    private Vec3 velocity;
    private float bodyPitch;
-   private float pitchRate;
+
    private double railTravel;
 
    public RailLaunch(float yaw, float railPitch, double railLength, double thrust, double topSpeed, int endTick) {
@@ -63,45 +58,20 @@ public final class RailLaunch {
          this.bodyPitch = this.railPitch;
          return this.velocity;
       } else {
-         float pathPitch = pitchOf(this.velocity, this.bodyPitch);
-         float wanted = Mth.clamp(this.commandedPitch(tick), pathPitch - 16.0F, pathPitch + 16.0F);
-         float desiredRate = Mth.clamp((wanted - this.bodyPitch) * 0.35F, -3.0F, 3.0F);
-         this.pitchRate = approach(this.pitchRate, desiredRate, 0.9F);
-         this.bodyPitch = this.bodyPitch + this.pitchRate;
-         Vec3 nose = this.direction(this.bodyPitch);
-         Vec3 acceleration = nose.scale(this.thrust).add(0.0, -0.024525, 0.0);
-         if (speed > 1.0E-6) {
-            Vec3 path = this.velocity.scale(1.0 / speed);
-            acceleration = acceleration.subtract(path.scale(drag));
-            Vec3 across = nose.subtract(path.scale(nose.dot(path)));
-            double sinAttack = across.length();
-            if (sinAttack > 1.0E-6) {
-               double lift = Math.min(0.14715, 0.05 * speed * speed * sinAttack);
-               acceleration = acceleration.add(across.scale(lift / sinAttack));
-            }
-         }
-
-         this.velocity = this.velocity.add(acceleration);
+         // Keep the model aligned with each frame of the launch animation.
+         this.bodyPitch = approach(this.bodyPitch, this.commandedPitch(tick), 0.32F);
+         this.velocity = this.direction(this.bodyPitch).scale(Math.max(0.0, speed + this.thrust - drag));
          return this.velocity;
       }
    }
 
    public float commandedPitch(int tick) {
-      if (tick <= 50) {
-         return -46.0F;
-      } else {
-         float p = Mth.clamp((float)(tick - 50) / (this.endTick - 50), 0.0F, 1.0F);
-         return Mth.lerp(p * p * (3.0F - 2.0F * p), -46.0F, 0.0F);
-      }
+      float t = Mth.clamp((tick - LEVEL_OFF_START_TICK) / (float)Math.max(1, this.endTick - LEVEL_OFF_START_TICK), 0.0F, 1.0F);
+      return Mth.lerp(t * t * (3.0F - 2.0F * t), CLIMB_PITCH, -3.0F);
    }
 
    private Vec3 direction(float pitch) {
       return Vec3.directionFromRotation(pitch, this.yaw);
-   }
-
-   private static float pitchOf(Vec3 velocity, float fallback) {
-      double speed = velocity.length();
-      return speed < 1.0E-6 ? fallback : (float)(-Math.toDegrees(Math.asin(Mth.clamp(velocity.y / speed, -1.0, 1.0))));
    }
 
    private static float approach(float value, float target, float step) {

@@ -174,6 +174,8 @@ final class ShahedBroadcast {
    }
 
    static void broadcastGhostState(ShahedDroneEntity drone) {
+      // FLPVDroneSight sends the final pose at the end of the server tick.
+      if (drone.isTestHover() && drone.getTags().contains("flpv_pusk")) return;
       if (drone.level() instanceof ServerLevel serverLevel) {
          double var11 = 1.0E8;
          boolean isJet = drone instanceof Shahed238DroneEntity;

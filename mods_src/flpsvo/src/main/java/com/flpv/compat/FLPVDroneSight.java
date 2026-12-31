@@ -146,7 +146,7 @@ final class FLPVDroneSight {
                   var4x.append(" §8| ");
                }
 
-               var4x.append("§6").append(var6.kind.label).append(var7 < 0 ? "§7: кружит, у цели нет игроков" : "§f: удар через §e" + clock(var7));
+               var4x.append("§6").append(var6.kind.label).append(var7 < 0 ? "§7: ожидание загрузки чанка" : "§f: удар через §e" + clock(var7));
                if (var7 >= 0 && var2x.size() == 1) {
                   var4x.append(" §7(").append((int)var6.position().distanceTo(var6.target)).append(" бл.)");
                }

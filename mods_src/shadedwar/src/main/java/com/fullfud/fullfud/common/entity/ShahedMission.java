@@ -10,10 +10,6 @@ import net.minecraft.world.level.levelgen.Heightmap.Types;
 import net.minecraft.world.phys.Vec3;
 
 final class ShahedMission {
-   private static final double DIVE_ANGLE = Math.toRadians(40.0);
-   private static final double PUSH_OVER_SECONDS = 1.5;
-   private static final double PN_GAIN = 3.0;
-   private static final double MAX_DIVE_DEGREES = 75.0;
    private static final double CRUISE_BANK = 40.0;
    private static final double DIVE_BANK = 45.0;
    private static final double MAX_CLIMB_DEGREES = 7.0;
@@ -35,7 +31,6 @@ final class ShahedMission {
    Vec3 navError = Vec3.ZERO;
    double driftHeading;
    float gnssJamming;
-   double lastSightDown = Double.NaN;
    double lastBearing = Double.NaN;
    double filteredPitchRate;
    double filteredRollRate;
@@ -64,7 +59,6 @@ final class ShahedMission {
 
          this.waypoints.remove(0);
          this.lastBearing = Double.NaN;
-         this.lastSightDown = Double.NaN;
       }
    }
 
@@ -100,29 +94,18 @@ final class ShahedMission {
       // instead of commanding a reversal after passing the target.
       boolean close=mission.diving && distance<Math.max(20.0,groundSpeed*1.5);
       if(close && !Double.isNaN(mission.lastBearing))bearing=mission.lastBearing;
-      double sightDownRate = Double.isNaN(mission.lastSightDown) ? 0.0 : (sightDown - mission.lastSightDown) / 0.05;
-      double bearingRate = Double.isNaN(mission.lastBearing) ? 0.0 : Mth.wrapDegrees(bearing - mission.lastBearing) / 0.05;
-      sightDownRate=Mth.clamp(sightDownRate,-12.0,12.0);
-      bearingRate=Mth.clamp(bearingRate,-12.0,12.0);
-      mission.lastSightDown = sightDown;
+      double bearingRate = Double.isNaN(mission.lastBearing) ? 0.0 : Mth.wrapDegrees(bearing - mission.lastBearing) / dt;
+      bearingRate = Mth.clamp(bearingRate, -12.0, 12.0);
       mission.lastBearing = bearing;
-      double pushOver = below / Math.tan(DIVE_ANGLE) + groundSpeed * 1.5;
-      if (!mission.diving && mission.waypoints.isEmpty() && below > 0.0 && distance <= pushOver) {
-         mission.diving = true;
-      }
 
-      double pitchRate;
-      if (mission.diving) {
-         drone.setThrust(1.0F);
-         double pathDownRate = 3.0 * sightDownRate + (sightDown - Math.min(75.0, -path)) * 1.5;
-         pitchRate = Mth.clamp(pathDownRate, -24.0, 24.0);
-      } else {
-         double height = Math.max(mission.cruiseY, terrainAhead(drone) + 25.0);
-         double climbLeft = height - drone.getY();
-         drone.setThrust(!(climbLeft > 4.0) && !(margin < 1.0) ? 0.85F : 1.0F);
-         double wantedPath = Mth.clamp(climbLeft * 0.6, -7.0, 7.0 * margin);
-         pitchRate = Mth.clamp(-(wantedPath - path) * 2.5, -45.0, 45.0);
-      }
+      double span = Math.max(600.0, (mission.cruiseY - mission.target.y) * 8.0);
+      if (mission.waypoints.isEmpty() && distance <= span) mission.diving = true;
+      double blend = mission.diving ? FlightPose.blend(distance, span) : 0.0;
+      double height = blend >= 1.0 ? mission.cruiseY : Math.max(mission.cruiseY, terrainAhead(drone) + TERRAIN_CLEARANCE);
+      double climb = Mth.clamp((height - drone.getY()) * 0.6, -MAX_CLIMB_DEGREES, MAX_CLIMB_DEGREES * margin);
+      double wantedPath = Mth.lerp(blend, climb, Mth.clamp(-sightDown, -18.0, MAX_CLIMB_DEGREES * margin));
+      double pitchRate = Mth.clamp((path - wantedPath) * 2.5, -12.0, 12.0);
+      drone.setThrust(margin < 1.0 || wantedPath > 2.0 ? 1.0F : CRUISE_THROTTLE);
 
       double track = groundSpeed > 0.5 ? Math.toDegrees(Math.atan2(-v.x, v.z)) : drone.bodyYaw;
       double error = Mth.wrapDegrees(bearing - track);

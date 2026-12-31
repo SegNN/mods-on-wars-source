@@ -203,7 +203,8 @@ public final class ShadedWarCommands {
       Vec3 spawnPos = new Vec3(spawnX, surfaceY, spawnZ);
       double toPlayerX = playerPos.x - spawnX;
       double toPlayerZ = playerPos.z - spawnZ;
-      float yaw = (float)Math.toDegrees(Math.atan2(-toPlayerX, toPlayerZ));
+      // The launcher model faces opposite its Minecraft yaw.
+      float yaw = Mth.wrapDegrees((float)Math.toDegrees(Math.atan2(-toPlayerX, toPlayerZ)) + 180.0F);
       Fp5LauncherEntity launcher = new Fp5LauncherEntity((EntityType<? extends Fp5LauncherEntity>)FullfudRegistries.FP5_LAUNCHER_ENTITY.get(), level);
       launcher.setPos(spawnPos.x, spawnPos.y, spawnPos.z);
       launcher.setYRot(yaw);

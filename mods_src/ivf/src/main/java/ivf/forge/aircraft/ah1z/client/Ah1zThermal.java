@@ -482,7 +482,7 @@ public final class Ah1zThermal {
       Minecraft mc = Minecraft.getInstance();
       net.minecraft.world.phys.Vec3 camera = mc.gameRenderer.getMainCamera().getPosition();
       shader.safeGetUniform("CameraOrigin").set((float)camera.x, (float)camera.y, (float)camera.z);
-      shader.safeGetUniform("TerrainOrigin").set(ThermalTerrain.x(), ThermalTerrain.z());
+      shader.safeGetUniform("TerrainOrigin").set((float)ThermalTerrain.x(), (float)ThermalTerrain.z());
       shader.safeGetUniform("Solar").set((float)Math.max(0.0, Math.sin(mc.level.getDayTime() % 24000L * 2.617993877991494E-4)));
       shader.safeGetUniform("Level").set(Ah1zTssClient.thermalLevel());
       shader.safeGetUniform("Span").set(Ah1zTssClient.thermalSpan());

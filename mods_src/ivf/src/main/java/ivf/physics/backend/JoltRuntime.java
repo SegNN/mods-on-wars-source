@@ -65,7 +65,7 @@ public final class JoltRuntime {
                } else if (JoltRuntime.class.getResource(candidate) != null) {
                   try {
                      loadResource(candidate, file);
-                     collisionCandidate = true;
+                     collisionCandidate = !mac;
                      loadedSource = candidate;
                   } catch (UnsatisfiedLinkError var9) {
                      System.getLogger(JoltRuntime.class.getName())

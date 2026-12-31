@@ -63,3 +63,5 @@ flpsvo/src/main/java/com/flpv/look/LookData.java
 flpsvo/src/main/java/com/flpv/client/look/LookEditorScreen.java
 
 ivf/src/main/java/ivf/physics/backend/JoltRuntime.java
+
+ivf/src/main/java/ivf/forge/aircraft/ah1z/client/Ah1zThermal.java

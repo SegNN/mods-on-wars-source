@@ -18,6 +18,7 @@ public class Textures {
     private long next;
     private Skin skin;
     private String tag;
+    private int missingResponses;
     public interface Selection { String exampleSelectedGender(); }
     private static final Map<String,Skin> uniforms=new HashMap<>();
     private static final Map<UUID,Boolean> passports=new LinkedHashMap<>();
@@ -88,12 +89,21 @@ public class Textures {
             if(tag!=null)c.setRequestProperty("If-None-Match",tag);
             try{
                 int code=c.getResponseCode();
-                if(code==404)mc.execute(()->{
-                    if(cache.get(name)!=this)return;
-                    if(skin!=null)mc.m_91097_().m_118513_(skin.location());
-                    skin=null;tag=null;
-                });
-                if(code!=200)return;
+                if(code==404){
+                    mc.execute(()->{
+                        if(cache.get(name)!=this)return;
+                        if(++missingResponses<3)return;
+                        if(skin!=null)mc.m_91097_().m_118513_(skin.location());
+                        skin=null;tag=null;
+                    });
+                    return;
+                }
+                if(code==304){
+                    mc.execute(()->missingResponses=0);
+                    return;
+                }
+                if(code!=200)throw new java.io.IOException("Skin HTTP "+code);
+                mc.execute(()->missingResponses=0);
                 byte[] raw;
                 try(var in=c.getInputStream()){raw=in.readNBytes(16385);}
                 if(raw.length!=16384)return;

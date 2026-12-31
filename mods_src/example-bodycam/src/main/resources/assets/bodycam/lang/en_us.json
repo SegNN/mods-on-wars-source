@@ -1,0 +1,8 @@
+{
+  "item.bodycam.g0": "G-0 Body Camera",
+  "curios.identifier.bodycam": "Body camera",
+  "key.categories.bodycam": "G-0 Body Camera",
+  "key.bodycam.toggle": "Camera • Start / stop recording",
+  "key.bodycam.stop": "Camera • Stop recording",
+  "key.bodycam.folder": "Camera • Open recordings"
+}

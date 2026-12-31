@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="All rights reserved. Bundled JCodec under BSD license."
+[[mods]]
+modId="bodycam"
+version="1.0.0"
+displayName="Example | Body Cam G-0"
+description='''Нагрудный видеорегистратор с локальной записью игровых событий.'''
+[[dependencies.bodycam]]
+modId="curios"
+mandatory=true
+versionRange="[5.0,6)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.bodycam]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"

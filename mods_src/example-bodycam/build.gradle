@@ -1,0 +1,37 @@
+import java.security.MessageDigest
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.36'
+}
+group = 'example.bodycam'
+version = '1.0.0'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
+}
+def codec = file("libs/jcodec-0.2.5.jar")
+def checksum = '890329dad124e8b739c1d6602a59a53c8a474daddff265c2561e21c498496c81'
+if (!codec.exists()) {
+    codec.parentFile.mkdirs()
+    new URL('https://repo.maven.apache.org/maven2/org/jcodec/jcodec/0.2.5/jcodec-0.2.5.jar').withInputStream { stream ->
+        codec.withOutputStream { out -> out << stream }
+    }
+}
+if(MessageDigest.getInstance("SHA-256").digest(codec.bytes).encodeHex().toString()!=checksum)
+    throw new GradleException('Unexpected JCodec jar')
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.28'
+    compileOnly fileTree('../field-dynamics/compilemods'){include '*curios*.jar'}
+    implementation files(codec)
+}
+tasks.withType(JavaCompile).configureEach {
+    options.encoding='UTF-8'
+    options.compilerArgs.add('-proc:none')
+}
+jar {
+    preserveFileTimestamps=false
+    reproducibleFileOrder=true
+    from(zipTree(codec)){include 'org/jcodec/**'}
+    finalizedBy 'reobfJar'
+}

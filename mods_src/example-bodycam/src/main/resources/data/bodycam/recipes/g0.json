@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["INI","GLG","IRI"],"key":{"I":{"item":"minecraft:iron_ingot"},"N":{"item":"minecraft:iron_nugget"},"G":{"item":"minecraft:glass_pane"},"L":{"item":"minecraft:spyglass"},"R":{"item":"minecraft:redstone"}},"result":{"item":"bodycam:g0"}}

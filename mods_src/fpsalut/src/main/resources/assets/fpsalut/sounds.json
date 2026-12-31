@@ -1,0 +1,130 @@
+{
+ "petard": {
+  "category": "ambient",
+  "sounds": [
+   {
+    "name": "fpsalut:petard1",
+    "stream": false
+   },
+   {
+    "name": "fpsalut:petard2",
+    "stream": false
+   },
+   {
+    "name": "fpsalut:petard3",
+    "stream": false
+   }
+  ]
+ },
+ "grom": {
+  "category": "ambient",
+  "sounds": [
+   {
+    "name": "fpsalut:grom1",
+    "stream": false
+   },
+   {
+    "name": "fpsalut:grom2",
+    "stream": false
+   }
+  ]
+ },
+ "burst": {
+  "category": "ambient",
+  "sounds": [
+   {
+    "name": "fpsalut:burst1",
+    "stream": false
+   },
+   {
+    "name": "fpsalut:burst2",
+    "stream": false
+   },
+   {
+    "name": "fpsalut:burst3",
+    "stream": false
+   }
+  ]
+ },
+ "tsar": {
+  "category": "ambient",
+  "sounds": [
+   {
+    "name": "fpsalut:tsar",
+    "stream": false
+   }
+  ]
+ },
+ "lift": {
+  "category": "ambient",
+  "sounds": [
+   {
+    "name": "fpsalut:lift",
+    "stream": false
+   }
+  ]
+ },
+ "lift_big": {
+  "category": "ambient",
+  "sounds": [
+   {
+    "name": "fpsalut:lift_big",
+    "stream": false
+   }
+  ]
+ },
+ "burst_big": {
+  "category": "ambient",
+  "sounds": [
+   {
+    "name": "fpsalut:burst_big",
+    "stream": false
+   }
+  ]
+ },
+ "crackle": {
+  "category": "ambient",
+  "sounds": [
+   {
+    "name": "fpsalut:crackle",
+    "stream": false
+   }
+  ]
+ },
+ "whistle": {
+  "category": "ambient",
+  "sounds": [
+   {
+    "name": "fpsalut:whistle",
+    "stream": false
+   }
+  ]
+ },
+ "fountain": {
+  "category": "ambient",
+  "sounds": [
+   {
+    "name": "fpsalut:fountain",
+    "stream": false
+   }
+  ]
+ },
+ "fuse": {
+  "category": "ambient",
+  "sounds": [
+   {
+    "name": "fpsalut:fuse",
+    "stream": false
+   }
+  ]
+ },
+ "star": {
+  "category": "ambient",
+  "sounds": [
+   {
+    "name": "fpsalut:star",
+    "stream": false
+   }
+  ]
+ }
+}

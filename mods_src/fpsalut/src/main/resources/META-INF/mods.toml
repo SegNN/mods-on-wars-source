@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="FrontPole"
+[[mods]]
+modId="fpsalut"
+version="1.0.0"
+displayName="FrontPole: фейерверки"
+description="Салюты и петарды"
+[[dependencies.fpsalut]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.fpsalut]]
+modId="flpv"
+mandatory=false
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"

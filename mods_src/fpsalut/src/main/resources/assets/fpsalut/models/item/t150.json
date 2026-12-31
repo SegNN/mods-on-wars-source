@@ -1,0 +1,101 @@
+{
+ "loader": "forge:obj",
+ "model": "fpsalut:models/item/t150.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "m": "fpsalut:item/t150",
+  "particle": "fpsalut:item/t150"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    24,
+    25,
+    0
+   ],
+   "translation": [
+    -0.0,
+    -1.66,
+    0
+   ],
+   "scale": [
+    0.64,
+    0.64,
+    0.64
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    -3.24,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    7.2,
+    0
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    70,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    -2.96,
+    1
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    200,
+    0
+   ],
+   "translation": [
+    0,
+    0.81,
+    0
+   ],
+   "scale": [
+    0.270886252029802,
+    0.270886252029802,
+    0.270886252029802
+   ]
+  }
+ },
+ "gui_light": "side"
+}

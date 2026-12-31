@@ -1,0 +1,101 @@
+{
+ "loader": "forge:obj",
+ "model": "fpsalut:models/item/fount.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "m": "fpsalut:item/fount",
+  "particle": "fpsalut:item/fount"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    24,
+    25,
+    0
+   ],
+   "translation": [
+    0.0,
+    6.22,
+    0
+   ],
+   "scale": [
+    1.676,
+    1.676,
+    1.676
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    7.27,
+    0
+   ],
+   "scale": [
+    2.3,
+    2.3,
+    2.3
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    7.2,
+    0
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    70,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    4.09,
+    1
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    200,
+    0
+   ],
+   "translation": [
+    0,
+    4.53,
+    0
+   ],
+   "scale": [
+    0.7363802353998706,
+    0.7363802353998706,
+    0.7363802353998706
+   ]
+  }
+ },
+ "gui_light": "side"
+}

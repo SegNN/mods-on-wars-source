@@ -1,0 +1,101 @@
+{
+ "loader": "forge:obj",
+ "model": "fpsalut:models/item/t30.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "m": "fpsalut:item/t30",
+  "particle": "fpsalut:item/t30"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    24,
+    25,
+    0
+   ],
+   "translation": [
+    0.0,
+    6.44,
+    0
+   ],
+   "scale": [
+    1.718,
+    1.718,
+    1.718
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    7.7,
+    0
+   ],
+   "scale": [
+    2.3,
+    2.3,
+    2.3
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    7.2,
+    0
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    70,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    4.28,
+    1
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    200,
+    0
+   ],
+   "translation": [
+    0,
+    4.81,
+    0
+   ],
+   "scale": [
+    0.7706422288052,
+    0.7706422288052,
+    0.7706422288052
+   ]
+  }
+ },
+ "gui_light": "side"
+}

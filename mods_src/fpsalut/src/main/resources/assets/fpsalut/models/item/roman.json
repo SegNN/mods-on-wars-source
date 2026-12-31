@@ -1,0 +1,101 @@
+{
+ "loader": "forge:obj",
+ "model": "fpsalut:models/item/roman.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "shade_quads": true,
+ "ambientocclusion": false,
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "m": "fpsalut:item/roman",
+  "particle": "fpsalut:item/roman"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    24,
+    25,
+    -35
+   ],
+   "translation": [
+    -1.12,
+    -1.47,
+    0
+   ],
+   "scale": [
+    1.253,
+    1.253,
+    1.253
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    -1.47,
+    0
+   ],
+   "scale": [
+    0.95,
+    0.95,
+    0.95
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    7.2,
+    0
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    70,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    -0.51,
+    1
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    200,
+    0
+   ],
+   "translation": [
+    0,
+    1.42,
+    0
+   ],
+   "scale": [
+    0.3471494294136859,
+    0.3471494294136859,
+    0.3471494294136859
+   ]
+  }
+ },
+ "gui_light": "side"
+}

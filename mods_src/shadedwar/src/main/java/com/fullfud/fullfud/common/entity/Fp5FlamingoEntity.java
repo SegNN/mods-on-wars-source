@@ -1256,7 +1256,7 @@ public class Fp5FlamingoEntity extends Entity implements GeoEntity {
          return this.position();
       } else {
          return switch (this.flightPhase) {
-            case 1 -> new Vec3(this.climbWaypointX, this.cruiseAltitude, this.climbWaypointZ);
+            case 1 -> this.position().add(Vec3.directionFromRotation(0.0F, this.launchLockedYaw + 180.0F).scale(120.0)).multiply(1.0,0.0,1.0).add(0.0,this.cruiseAltitude,0.0);
             case 2 -> new Vec3(this.targetPos.getX() + 0.5, this.cruiseAltitude, this.targetPos.getZ() + 0.5);
             case 3 -> impactTarget;
             default -> this.position();
@@ -1284,6 +1284,11 @@ public class Fp5FlamingoEntity extends Entity implements GeoEntity {
             default -> this.computeAltitudeHoldPitch(this.cruiseAltitude - currentPos.y, 40.0, 12.0F);
          };
          float currentYaw = this.getYRot();
+         // Passing a nearby point must not trigger an endless return circle.
+         if(this.flightPhase==3 && delta.horizontalDistanceSqr()<14400.0
+             && delta.x*this.getCourseDirection().x+delta.z*this.getCourseDirection().z<0.0){
+            targetYaw=currentYaw;
+         }
          float currentCoursePitch = this.getCoursePitch();
          float turnAuthority = this.flightPhase == 3 ? 1.0F : this.getTurnAuthority();
 
@@ -1305,33 +1310,14 @@ public class Fp5FlamingoEntity extends Entity implements GeoEntity {
 
          float maxYawRate = switch (this.flightPhase) {
             case 1 -> 0.45F;
-            case 3 -> 0.48F;
-            default -> 0.38F;
+            case 3 -> 1.2F;
+            default -> 1.0F;
          };
 
-         float yawAccelGain = switch (this.flightPhase) {
-            case 1 -> 0.038F;
-            case 3 -> 0.04F;
-            default -> 0.03F;
-         };
-
-         float yawDamping = switch (this.flightPhase) {
-            case 1 -> 0.018F;
-            case 3 -> 0.02F;
-            default -> 0.015F;
-         };
-         float yawAcceleration = (float)(
-            Math.sin(Math.toRadians(nextRoll)) * yawAccelGain * Mth.clamp(this.flightSpeed / this.getCruiseSpeedTarget(), 0.45, 1.2) * turnAuthority
-         );
-         this.yawRate += yawAcceleration;
-         this.yawRate = this.yawRate - this.yawRate * yawDamping;
-         if (Math.abs(yawError) < 0.5F) {
-            this.yawRate = (float)approachValue(this.yawRate, 0.0, yawDamping);
-         } else if (Math.signum(this.yawRate) != 0.0F && Math.signum(this.yawRate) != Math.signum(yawError)) {
-            this.yawRate = (float)approachValue(this.yawRate, 0.0, 0.06F);
-         }
-
-         this.yawRate = Mth.clamp(this.yawRate, -maxYawRate, maxYawRate);
+         // Track a bounded angular speed instead of integrating bank forever.
+         float wantedYawRate=Mth.clamp(yawError*0.06F,-maxYawRate,maxYawRate)*turnAuthority;
+         this.yawRate=(float)approachValue(this.yawRate,wantedYawRate,0.035F);
+         this.yawRate=Mth.clamp(this.yawRate,-Math.abs(yawError),Math.abs(yawError));
          float nextYaw = currentYaw + this.yawRate;
          float pitchError = desiredPitch - currentCoursePitch;
          float desiredPitchRate = Mth.clamp(pitchError * 0.08F, -pitchRateLimit, pitchRateLimit);

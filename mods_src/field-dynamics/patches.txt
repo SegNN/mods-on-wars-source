@@ -65,3 +65,7 @@ flpsvo/src/main/java/com/flpv/client/look/LookEditorScreen.java
 ivf/src/main/java/ivf/physics/backend/JoltRuntime.java
 
 ivf/src/main/java/ivf/forge/aircraft/ah1z/client/Ah1zThermal.java
+
+shadedwar/src/main/java/com/fullfud/fullfud/common/entity/Fp5FlamingoEntity.java
+
+shadedwar/src/main/java/com/fullfud/fullfud/common/entity/ShahedMission.java

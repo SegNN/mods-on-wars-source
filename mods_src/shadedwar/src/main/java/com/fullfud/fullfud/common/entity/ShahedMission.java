@@ -37,6 +37,8 @@ final class ShahedMission {
    float gnssJamming;
    double lastSightDown = Double.NaN;
    double lastBearing = Double.NaN;
+   double filteredPitchRate;
+   double filteredRollRate;
 
    ShahedMission(Vec3 target, double cruiseY, double driftHeading) {
       this.target = target;
@@ -94,8 +96,14 @@ final class ShahedMission {
       double sightDown = Math.toDegrees(Math.atan2(below, Math.max(0.01, distance)));
       double bearing = Math.toDegrees(Math.atan2(-toTarget.x, toTarget.z));
       double dt = 0.05;
+      // Near the target the bearing is singular. Keep the final heading
+      // instead of commanding a reversal after passing the target.
+      boolean close=mission.diving && distance<Math.max(20.0,groundSpeed*1.5);
+      if(close && !Double.isNaN(mission.lastBearing))bearing=mission.lastBearing;
       double sightDownRate = Double.isNaN(mission.lastSightDown) ? 0.0 : (sightDown - mission.lastSightDown) / 0.05;
       double bearingRate = Double.isNaN(mission.lastBearing) ? 0.0 : Mth.wrapDegrees(bearing - mission.lastBearing) / 0.05;
+      sightDownRate=Mth.clamp(sightDownRate,-12.0,12.0);
+      bearingRate=Mth.clamp(bearingRate,-12.0,12.0);
       mission.lastSightDown = sightDown;
       mission.lastBearing = bearing;
       double pushOver = below / Math.tan(DIVE_ANGLE) + groundSpeed * 1.5;
@@ -107,7 +115,7 @@ final class ShahedMission {
       if (mission.diving) {
          drone.setThrust(1.0F);
          double pathDownRate = 3.0 * sightDownRate + (sightDown - Math.min(75.0, -path)) * 1.5;
-         pitchRate = Mth.clamp(pathDownRate, -60.0, 60.0);
+         pitchRate = Mth.clamp(pathDownRate, -24.0, 24.0);
       } else {
          double height = Math.max(mission.cruiseY, terrainAhead(drone) + 25.0);
          double climbLeft = height - drone.getY();
@@ -124,7 +132,9 @@ final class ShahedMission {
       double maxBank = (mission.diving ? 45.0 : 40.0) * (0.6 + 0.4 * margin);
       double bank = Mth.clamp(wantedBank, -maxBank, maxBank);
       double rollRate = Mth.clamp((bank - drone.bodyRoll) * 2.5, -60.0, 60.0);
-      return new double[]{pitchRate, rollRate};
+      mission.filteredPitchRate += Mth.clamp(pitchRate-mission.filteredPitchRate,-1.2,1.2);
+      mission.filteredRollRate += Mth.clamp(rollRate-mission.filteredRollRate,-1.8,1.8);
+      return new double[]{mission.filteredPitchRate, mission.filteredRollRate};
    }
 
    private static double terrainAhead(ShahedDroneEntity drone) {

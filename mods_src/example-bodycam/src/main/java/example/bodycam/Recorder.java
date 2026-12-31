@@ -48,6 +48,7 @@ final class Recorder {
         for(int i=0;i<4;i++)free.add(new byte[WIDTH*HEIGHT*4]);
         worker=new Thread(this::run,"G-0 local MP4 encoder");
         worker.setDaemon(true);
+        worker.setPriority(Thread.MIN_PRIORITY);
         shutdown=new Thread(()->{stop();try{await();}catch(InterruptedException ex){Thread.currentThread().interrupt();}},"G-0 finish recording");
         Runtime.getRuntime().addShutdownHook(shutdown);
         worker.start();
@@ -64,7 +65,7 @@ final class Recorder {
         long now=System.nanoTime();
         if(done || end>=0 || now<next)return null;
         byte[] frame=free.poll();
-        if(frame!=null)next=now+1000000000L/30;
+        if(frame!=null)next=now+1000000000L/12;
         return frame;
     }
     void submit(byte[] pixels){ready.add(new Frame(elapsed(),pixels));}
@@ -122,7 +123,7 @@ final class Recorder {
                 mux=MP4Muxer.createMP4MuxerToChannel(out);
                 video=mux.addVideoTrack(Codec.H264,VideoCodecMeta.createSimpleVideoCodecMeta(new Size(WIDTH,HEIGHT),ColorSpace.YUV420J));
                 encoder.setKeyInterval(45);
-                encoder.setMotionSearchRange(4);
+                encoder.setMotionSearchRange(0);
             }catch(IOException|RuntimeException ex){out.close();throw ex;}
         }
         void encode(Frame f,long duration)throws IOException {

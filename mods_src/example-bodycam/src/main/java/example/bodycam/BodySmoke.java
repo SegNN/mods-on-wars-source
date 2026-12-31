@@ -16,7 +16,15 @@ import java.nio.file.*;
 
 @Mod.EventBusSubscriber(modid="bodycam",value=Dist.CLIENT)
 public class BodySmoke{
- static int phase,ticks,at;static boolean ended;
+ static int phase,ticks,at,renderFrames;static boolean ended;static long measuredAt;
+ @SubscribeEvent public static void perf(TickEvent.RenderTickEvent e){
+  if(Boolean.getBoolean("bodycam.smoke") && e.phase==TickEvent.Phase.END)renderFrames++;
+ }
+ static void measure(String name){
+  long now=System.nanoTime();
+  if(measuredAt!=0)System.out.println("G0 PERFORMANCE "+name+" "+(renderFrames*1000000000.0/(now-measuredAt))+" rendered frames/s");
+  measuredAt=now;renderFrames=0;
+ }
  @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e)throws Exception{
   if(!Boolean.getBoolean("bodycam.smoke") || e.phase!=TickEvent.Phase.END || ended)return;
   var mc=Minecraft.getInstance();ticks++;
@@ -35,13 +43,14 @@ public class BodySmoke{
     var p=mc.getSingleplayerServer().getPlayerList().getPlayer(id);
     BodyCam.slot(p).insertItem(0,new ItemStack(BodyCam.G0.get()),false);
     p.getInventory().add(new ItemStack(BodyCam.G0.get()));
-   });phase=2;at=ticks;
+   });phase=10;at=ticks;
+  }else if(phase==10 && ticks-at>300){phase=2;at=ticks;measure("warmup");
   }else if(phase==2 && ticks-at>60 && BodyCam.equipped(mc.player)){
    mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
-   CameraClient.start();phase=3;at=ticks;
+   measure("without recording");CameraClient.start();phase=3;at=ticks;
   }else if(phase==3 && ticks-at>120){
    if((CameraClient.shown==null?mc.options.getCameraType():CameraClient.shown)!=CameraType.THIRD_PERSON_FRONT)throw new IllegalStateException("Recording changed player view");
-   CameraClient.stop();phase=4;at=ticks;
+   measure("recording");CameraClient.stop();phase=4;at=ticks;
   }else if(phase==4 && CameraClient.recorder==null){
    mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
    var id=mc.player.getUUID();

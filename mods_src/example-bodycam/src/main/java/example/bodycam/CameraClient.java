@@ -13,7 +13,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
 import org.lwjgl.opengl.GL33C;
-import org.lwjgl.system.MemoryUtil;
 
 @Mod.EventBusSubscriber(modid="bodycam",value=Dist.CLIENT)
 public final class CameraClient {
@@ -25,7 +24,6 @@ public final class CameraClient {
     static CameraType previous;
     static boolean cameraPass;
     static TextureTarget target,worldTarget;
-    static ByteBuffer pixels;
     static Path folder(){return MC.gameDirectory.toPath().resolve("bodycam");}
     static void message(String text){if(MC.player!=null)MC.player.displayClientMessage(Component.literal(text),false);}
     static void start(){
@@ -37,7 +35,7 @@ public final class CameraClient {
         }catch(Exception e){message("G-0 — "+e.getMessage());}
     }
     static void stop(){
-        if(recorder!=null)recorder.stop();
+        if(recorder!=null && (transfers==null || java.util.Arrays.stream(transfers).noneMatch(t->t.busy)))recorder.stop();
         previous=null;
     }
     @SubscribeEvent public static void tick(TickEvent.ClientTickEvent e){
@@ -65,42 +63,84 @@ public final class CameraClient {
     static byte[] pending;
     static CameraType shown;
     static boolean hasDisplay;
+    static int displayedFrames;
+    static final class Readback {
+        final int pbo=GL33C.glGenBuffers();
+        long fence;
+        boolean busy;
+        byte[] frame;
+    }
+    static Readback[] transfers;
+    static void collect(Recorder r){
+        if(transfers==null)return;
+        for(var transfer:transfers){
+            if(!transfer.busy)continue;
+            int status=GL33C.glClientWaitSync(transfer.fence,0,0);
+            if(status!=GL33C.GL_ALREADY_SIGNALED && status!=GL33C.GL_CONDITION_SATISFIED)continue;
+            GL33C.glBindBuffer(GL33C.GL_PIXEL_PACK_BUFFER,transfer.pbo);
+            var data=GL33C.glMapBufferRange(GL33C.GL_PIXEL_PACK_BUFFER,0,Recorder.WIDTH*Recorder.HEIGHT*4,GL33C.GL_MAP_READ_BIT);
+            if(data!=null){
+                int stride=Recorder.WIDTH*4;
+                for(int y=0;y<Recorder.HEIGHT;y++)data.get((Recorder.HEIGHT-1-y)*stride,transfer.frame,y*stride,stride);
+                GL33C.glUnmapBuffer(GL33C.GL_PIXEL_PACK_BUFFER);
+                r.submit(transfer.frame);
+            }
+            GL33C.glDeleteSync(transfer.fence);
+            transfer.busy=false;transfer.frame=null;
+        }
+    }
     @SubscribeEvent public static void render(TickEvent.RenderTickEvent event){
         Recorder r=recorder;
         if(event.phase==TickEvent.Phase.START){
             if(r==null || previous==null || MC.level==null || MC.screen!=null)return;
-            if(hasDisplay && worldTarget!=null && worldTarget.width==MC.getMainRenderTarget().width && worldTarget.height==MC.getMainRenderTarget().height && (pending=r.acquire())!=null){
+            boolean space=transfers==null || java.util.Arrays.stream(transfers).anyMatch(t->!t.busy);
+            if(space && displayedFrames>=4 && hasDisplay && worldTarget!=null && worldTarget.width==MC.getMainRenderTarget().width && worldTarget.height==MC.getMainRenderTarget().height && (pending=r.acquire())!=null){
                 shown=MC.options.getCameraType();
-                cameraPass=true;MC.options.setCameraType(CameraType.FIRST_PERSON);
+                displayedFrames=0;cameraPass=true;MC.options.setCameraType(CameraType.FIRST_PERSON);
             }
             return;
         }
-        if(MC.level==null)return;
+        if(MC.level==null || r==null && !cameraPass)return;
         var source=MC.getMainRenderTarget();
         int read=GL33C.glGetInteger(GL33C.GL_READ_FRAMEBUFFER_BINDING);
         int draw=GL33C.glGetInteger(GL33C.GL_DRAW_FRAMEBUFFER_BINDING);
         int pack=GL33C.glGetInteger(GL33C.GL_PIXEL_PACK_BUFFER_BINDING);
         int row=GL33C.glGetInteger(GL33C.GL_PACK_ROW_LENGTH);
         try{
+            if(r!=null){
+                collect(r);
+                if(previous==null && (transfers==null || java.util.Arrays.stream(transfers).noneMatch(t->t.busy)))r.stop();
+            }
             if(cameraPass && pending!=null && r!=null){
                 if(target==null){
                     target=new TextureTarget(Recorder.WIDTH,Recorder.HEIGHT,false,Minecraft.ON_OSX);
-                    pixels=MemoryUtil.memAlloc(Recorder.WIDTH*Recorder.HEIGHT*4);
+
                 }
                 GL33C.glBindFramebuffer(GL33C.GL_READ_FRAMEBUFFER,source.frameBufferId);
                 GL33C.glBindFramebuffer(GL33C.GL_DRAW_FRAMEBUFFER,target.frameBufferId);
                 GL33C.glBlitFramebuffer(0,0,source.width,source.height,0,0,Recorder.WIDTH,Recorder.HEIGHT,GL33C.GL_COLOR_BUFFER_BIT,GL33C.GL_LINEAR);
                 GL33C.glBindFramebuffer(GL33C.GL_READ_FRAMEBUFFER,target.frameBufferId);
-                GL33C.glBindBuffer(GL33C.GL_PIXEL_PACK_BUFFER,0);GL33C.glPixelStorei(GL33C.GL_PACK_ROW_LENGTH,0);
-                pixels.clear();GL33C.glReadPixels(0,0,Recorder.WIDTH,Recorder.HEIGHT,GL33C.GL_RGBA,GL33C.GL_UNSIGNED_BYTE,pixels);
-                int stride=Recorder.WIDTH*4;
-                for(int y=0;y<Recorder.HEIGHT;y++)pixels.get((Recorder.HEIGHT-1-y)*stride,pending,y*stride,stride);
-                r.submit(pending);
+                if(transfers==null){
+                    transfers=new Readback[3];
+                    for(int i=0;i<transfers.length;i++){
+                        transfers[i]=new Readback();
+                        GL33C.glBindBuffer(GL33C.GL_PIXEL_PACK_BUFFER,transfers[i].pbo);
+                        GL33C.glBufferData(GL33C.GL_PIXEL_PACK_BUFFER,(long)Recorder.WIDTH*Recorder.HEIGHT*4,GL33C.GL_STREAM_READ);
+                    }
+                }
+                Readback transfer=java.util.Arrays.stream(transfers).filter(t->!t.busy).findFirst().orElseThrow();
+                GL33C.glBindBuffer(GL33C.GL_PIXEL_PACK_BUFFER,transfer.pbo);
+                GL33C.glPixelStorei(GL33C.GL_PACK_ROW_LENGTH,0);
+                GL33C.glReadPixels(0,0,Recorder.WIDTH,Recorder.HEIGHT,GL33C.GL_RGBA,GL33C.GL_UNSIGNED_BYTE,0L);
+                transfer.fence=GL33C.glFenceSync(GL33C.GL_SYNC_GPU_COMMANDS_COMPLETE,0);
+                transfer.frame=pending;transfer.busy=true;
+                GL33C.glFlush();
                 GL33C.glBindFramebuffer(GL33C.GL_READ_FRAMEBUFFER,worldTarget.frameBufferId);
                 GL33C.glBindFramebuffer(GL33C.GL_DRAW_FRAMEBUFFER,source.frameBufferId);
                 GL33C.glBlitFramebuffer(0,0,source.width,source.height,0,0,source.width,source.height,GL33C.GL_COLOR_BUFFER_BIT,GL33C.GL_NEAREST);
                 source.blitToScreen(MC.getWindow().getWidth(),MC.getWindow().getHeight());
             }else if(r!=null && previous!=null){
+                displayedFrames++;
                 if(worldTarget==null || worldTarget.width!=source.width || worldTarget.height!=source.height){
                     if(worldTarget!=null)worldTarget.destroyBuffers();
                     worldTarget=new TextureTarget(source.width,source.height,false,Minecraft.ON_OSX);

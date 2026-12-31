@@ -301,6 +301,14 @@ function service(admin) {
         if (!admin) {
           if (pages.includes(path))
             return asset(res, join(publicDir, "index.html"));
+          if (path === "/api/mac-builds") {
+            return send(res,200,["aarch64","x86_64"].filter(arch=>macVersion(arch) && fs.existsSync(join(root,"ExampleLaucnher-"+arch+".zip"))));
+          }
+          const macDownload=/^\/ExampleLaucnher-(aarch64|x86_64)\.zip$/.exec(path);
+          if(macDownload && macVersion(macDownload[1])) {
+            res.setHeader("Content-Disposition",'attachment; filename="'+path.slice(1)+'"');
+            return asset(res,join(root,path.slice(1)));
+          }
           if (path === "/Example.zip") {
             res.writeHead(302,{Location:"/ExampleLaucnher.exe"});
             return res.end();

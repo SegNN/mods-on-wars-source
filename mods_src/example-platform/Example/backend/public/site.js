@@ -216,6 +216,16 @@ function homePage(root, s) {
       ? "Военный сервер Minecraft с собственной техникой и дронами. Каждый вайп — новая карта."
       : s.description;
   hero.append(wordmark(s.name), el("p", subtitle), actions, note);
+  fetch("/api/mac-builds").then(r=>r.json()).then(arches=>{
+    if(!Array.isArray(arches)||!arches.length)return;
+    const mac=el("small","macOS 12+ · ");
+    for(const [arch,label] of [["aarch64","Apple Silicon"],["x86_64","Intel"]]){
+      if(!arches.includes(arch))continue;
+      if(mac.children.length)mac.append("  ·  ");
+      mac.append(link(label,"/ExampleLaucnher-"+arch+".zip","s-link"));
+    }
+    hero.append(mac);
+  }).catch(()=>{});
   root.append(hero);
   drawField(hero);
   const main = el("main");

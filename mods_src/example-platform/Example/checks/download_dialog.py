@@ -18,6 +18,9 @@ with sync_playwright() as pw:
    assert d.locator('a.download-os').get_attribute('href')=='/ExampleLaucnher.exe'
    d.locator('button.download-os').click()
    d.locator('a[href="/ExampleLaucnher-x86_64.zip"]').wait_for()
+   for arch in ['aarch64','x86_64']:
+    for ext in ['zip','dmg']:
+     assert d.locator(f'a[href="/ExampleLaucnher-{arch}.{ext}"]').is_visible()
    assert d.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
    d.screenshot(path=Path(__file__).with_name('download-'+str(w)+'.png'))
    p.keyboard.press('Escape')

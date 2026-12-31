@@ -854,3 +854,9 @@ dialog.pane.download-picker{box-sizing:border-box;width:min(460px,calc(100vw - 2
 .download-models a{background:#ff750e;color:#1b1005;text-decoration:none;text-align:center;padding:12px;border-radius:14px;font-weight:650}
 .download-models a:hover{background:#ff923f}
 @media(max-width:440px){dialog.pane.download-picker{padding:22px}.download-picker .download-os{padding:13px;gap:10px}.download-os strong{font-size:15px}}
+
+.download-picker .mac-choice{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:5px}
+.download-picker .mac-choice strong{grid-column:1/-1;color:#f6eee5;font-size:15px}
+.download-picker .mac-choice a{padding:10px 12px;border-radius:12px}
+.download-picker .mac-choice a:last-child{background:#ffffff12;color:#fff4ea}
+.download-picker .mac-choice a:last-child:hover{background:#ffffff24}

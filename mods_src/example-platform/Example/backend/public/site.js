@@ -691,7 +691,7 @@ function downloadDialog(){
     return a;
   };
   const win=row("Windows","Windows 10 и 11 · x64 · EXE","/ExampleLaucnher.exe","M2 4l9-1v8H2zm10-1.2L22 1.5V11H12zM2 12h9v8l-9-1zm10 0h10v10l-10-1.6z");
-  const mac=row("macOS","Выберите процессор Mac · ZIP",null,"M17 12c0-2 1.1-3.5 3-4.5-1.2-1.6-2.8-2.3-4.4-2.3-1.5 0-2.6.9-3.7.9-1.1 0-2.4-.9-3.6-.9C5.1 5.2 3 8 3 11.6c0 3.3 1.6 6.7 3.4 9 1 1.2 1.8 1.7 2.9 1.4 2.2-.8 3.1-1 5.2-.1 1.4.5 2.4-.1 3.3-1.3 1.3-1.5 2.2-3.2 2.7-4.8-2.2-.8-3.5-2.1-3.5-3.8zM12 5c0-2.5 1.9-4.6 4.4-5 0 2.5-1.8 4.8-4.4 5z");
+  const mac=row("macOS","Выберите процессор Mac · DMG или ZIP",null,"M17 12c0-2 1.1-3.5 3-4.5-1.2-1.6-2.8-2.3-4.4-2.3-1.5 0-2.6.9-3.7.9-1.1 0-2.4-.9-3.6-.9C5.1 5.2 3 8 3 11.6c0 3.3 1.6 6.7 3.4 9 1 1.2 1.8 1.7 2.9 1.4 2.2-.8 3.1-1 5.2-.1 1.4.5 2.4-.1 3.3-1.3 1.3-1.5 2.2-3.2 2.7-4.8-2.2-.8-3.5-2.1-3.5-3.8zM12 5c0-2.5 1.9-4.6 4.4-5 0 2.5-1.8 4.8-4.4 5z");
   const variants=el("div",null,"download-models");
   variants.hidden=true;
   variants.id="mac-models";
@@ -710,11 +710,19 @@ function downloadDialog(){
       variants.replaceChildren();
       for(const [arch,name] of [["aarch64","Apple Silicon (M1 и новее)"],["x86_64","Intel"]]){
         const enabled=available.includes(arch);
-        const item=el(enabled?"a":"span",name+(enabled?" ↓":" · пока недоступно"));
-        if(enabled)item.href="/ExampleLaucnher-"+arch+".zip";
+        const item=el("div",null,"mac-choice");
+        item.append(el("strong",name));
+        if(enabled){
+          for(const ext of ["dmg","zip"]){
+            const a=el("a",ext.toUpperCase()+" ↓");
+            a.href="/ExampleLaucnher-"+arch+"."+ext;
+            a.setAttribute("aria-label","Скачать "+ext.toUpperCase()+" для "+name);
+            item.append(a);
+          }
+        }else item.append(el("small","Пока недоступно"));
         variants.append(item);
       }
-      variants.append(el("small","Посмотрите тип процессора в меню Apple → «Об этом Mac»."));
+      variants.append(el("small","Процессор указан в меню Apple → «Об этом Mac». Для установки откройте DMG и перетащите лаунчер в «Программы»."));
     }catch{variants.textContent="Не удалось загрузить список. Откройте раздел ещё раз."}
   };
   d.append(el("p","Выберите операционную систему"),win,mac,variants);

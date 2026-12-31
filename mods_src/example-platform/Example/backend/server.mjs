@@ -64,6 +64,7 @@ const mime = {
   ".woff2": "font/woff2",
   ".exe": "application/octet-stream",
   ".zip": "application/zip",
+  ".dmg": "application/x-apple-diskimage",
 };
 function validate(s) {
   if (!s || typeof s !== "object") throw Error("Нет данных");
@@ -304,7 +305,7 @@ function service(admin) {
           if (path === "/api/mac-builds") {
             return send(res,200,["aarch64","x86_64"].filter(arch=>macVersion(arch) && fs.existsSync(join(root,"ExampleLaucnher-"+arch+".zip"))));
           }
-          const macDownload=/^\/ExampleLaucnher-(aarch64|x86_64)\.zip$/.exec(path);
+          const macDownload=/^\/ExampleLaucnher-(aarch64|x86_64)\.(zip|dmg)$/.exec(path);
           if(macDownload && macVersion(macDownload[1])) {
             res.setHeader("Content-Disposition",'attachment; filename="'+path.slice(1)+'"');
             return asset(res,join(root,path.slice(1)));

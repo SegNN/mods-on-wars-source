@@ -72,7 +72,10 @@ tasks.withType(Jar).configureEach {
     reproducibleFileOrder = true
     exclude '**/*.bak-*'
 }
-processResources { exclude '**/*.bak-*' }
+processResources {
+    exclude '**/*.bak-*'
+    from('../ivf/src/main/resources/osx') { into 'osx' }
+}
 jar {
     def fixtures=project.hasProperty('bench')
     if(fixtures) from('smoke') { include 'seatprobe.mixins.json' }

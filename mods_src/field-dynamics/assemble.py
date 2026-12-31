@@ -3,7 +3,7 @@ import argparse,hashlib,zipfile,sys,datetime as dt,shutil,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 PARTS={
- 'ivf-0.1.0.jar':(('ivf/','assets/ivf/','data/ivf/'),'cdd6d02a3f03c0cb26d2fdc7eeed45cead43e1e11b643e6aa3d9e444edfd56f9'),
+ 'ivf-0.1.0.jar':(('ivf/','assets/ivf/','data/ivf/','osx/'),'cdd6d02a3f03c0cb26d2fdc7eeed45cead43e1e11b643e6aa3d9e444edfd56f9'),
  'flpsvo-1.0.2.jar':(('com/flpv/','com/fpsvo/client/menu/','assets/flpv/','data/flpv/'),'34567ae955222371eae2a57b1bd3af65f3029c08b46e84fc646883996be22443'),
  'shadedwar-3.0.0-FP.737+forge-1.20.1.jar':(('com/fullfud/','assets/fullfud/','data/fullfud/'),'18040efebd29b7807e4df6fd1460f6e5ea256ed9fd40d11d98eec05b1da062e6')}
 MOD='field-dynamics-1.0.0.jar'

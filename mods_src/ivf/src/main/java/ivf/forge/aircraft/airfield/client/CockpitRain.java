@@ -515,9 +515,8 @@ public final class CockpitRain {
       }
 
       static RenderType get(ResourceLocation texture, boolean pack) {
-         // Iris recognises the built-in entity translucent RenderType and routes
-         // it to the correct framebuffer with the pack's blending rules.
-         if (pack) return RenderType.entityTranslucent(texture);
+         // The glazing consists of adjacent coplanar cells. It must not write
+         // depth, otherwise cells and the canopy fight over the depth buffer.
 
          return (pack ? PACK : PLAIN)
             .computeIfAbsent(

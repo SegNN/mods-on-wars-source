@@ -151,7 +151,15 @@ public final class F16Model {
                               : (name.equals("seat") ? frame -> entity.ejection() >= 2 ? AWAY : IN_PLACE : null);
                            if (OUTSIDE_ONLY.contains(mesh.material())) {
                               RenderAssembly.Animation baseAnim = animation;
-                              animation = frame -> outsideOnly(entity, baseAnim == null ? IN_PLACE : baseAnim.sample(frame));
+                              boolean glass = "glass".equals(mesh.material());
+                              animation = frame -> {
+                                 RenderAssembly.LocalPose pose = baseAnim == null ? IN_PLACE : baseAnim.sample(frame);
+                                 // CockpitRain supplies the tinted glass under shader packs.
+                                 // Keep the frame geometry, but do not paint a second glass skin.
+                                 if (glass && ivf.forge.client.IrisCompat.shaderPackInUse())
+                                    return new RenderAssembly.LocalPose(pose.offset(), pose.rotation(), false);
+                                 return outsideOnly(entity, pose);
+                              };
                            }
 
                            bindings.add(

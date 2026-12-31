@@ -38,9 +38,7 @@ final class IrisModelDraw {
    private static final Matrix4f VIEW = new Matrix4f();
    private static final Matrix3f NORMAL = new Matrix3f();
    private static final Quaternionf ROTATION = new Quaternionf();
-   // Direct VBO submission bypasses Iris entity attributes and leaves shader
-   // uniforms depending on the previous draw. Use the supported buffer path.
-   private static final boolean VBO = Boolean.getBoolean("ivf.packVbo");
+   private static final boolean VBO = !"false".equals(System.getProperty("ivf.packVbo"));
    private static final Map<ObjModel.Mesh, VertexBuffer> STATIC = new IdentityHashMap<>();
    private static final Matrix4f MODEL_VIEW = new Matrix4f();
    private static final Matrix4f INVERSE = new Matrix4f();
@@ -141,6 +139,7 @@ final class IrisModelDraw {
          }
 
          GL20.glDisableVertexAttribArray(4);
+         EntityAttributes.disable();
       } catch (Error | RuntimeException var7) {
          buffer.close();
          throw var7;
@@ -272,6 +271,10 @@ final class IrisModelDraw {
          Uniform inverse = null;
          Uniform normals = null;
          int asked = 0;
+         int[] previousLight = new int[4];
+         int[] previousEntity = new int[4];
+         GL30.glGetVertexAttribIiv(4, GL20.GL_CURRENT_VERTEX_ATTRIB, previousLight);
+         EntityAttributes.capture(previousEntity);
 
          try {
             int index = 0;
@@ -331,8 +334,7 @@ final class IrisModelDraw {
                         ForgeModelDraw.beginBatch(program, projection, material, packedLight, false);
                         inverse = program.getUniform("ModelViewMatInverse");
                         normals = program.getUniform("NormalMat");
-                        int light = material.emissive() ? 15728880 : packedLight;
-                        GL30.glVertexAttribI2i(4, light & 65535, light >>> 16 & 65535);
+
                      }
 
                      if (shader == null) {
@@ -366,6 +368,11 @@ final class IrisModelDraw {
                         }
 
                         buffer.bind();
+                        // Generic attribute values are global GL state, not VAO state.
+                        // Refresh them after buffer generation and binding, on every draw.
+                        int light = material.emissive() ? 15728880 : packedLight;
+                        GL30.glVertexAttribI2i(4, light & 65535, light >>> 16 & 65535);
+                        EntityAttributes.apply();
                         buffer.draw();
                         staticDraws++;
                         index = end;
@@ -381,6 +388,8 @@ final class IrisModelDraw {
             return false;
          } finally {
             VertexBuffer.unbind();
+            GL30.glVertexAttribI4i(4, previousLight[0], previousLight[1], previousLight[2], previousLight[3]);
+            EntityAttributes.restore(previousEntity);
             if (shader != null) {
                shader.clear();
             }
@@ -447,6 +456,52 @@ final class IrisModelDraw {
                }
             }
          }
+      }
+   }
+
+   /** Per-instance Iris values must never be frozen into shared static geometry. */
+   private static final class EntityAttributes {
+      private static final Object state;
+      private static final java.lang.reflect.Method entity, block, item;
+      private static final int index;
+      static {
+         Object s = null;
+         java.lang.reflect.Method e = null, b = null, i = null;
+         int at = -1;
+         try {
+            Class<?> type = Class.forName("net.irisshaders.iris.uniforms.CapturedRenderingState");
+            s = type.getField("INSTANCE").get(null);
+            e = type.getMethod("getCurrentRenderedEntity");
+            b = type.getMethod("getCurrentRenderedBlockEntity");
+            i = type.getMethod("getCurrentRenderedItem");
+            Object format = Class.forName("net.irisshaders.iris.vertices.IrisVertexFormats")
+               .getField("ENTITY").get(null);
+            // The element UV index is not its GL attribute slot. Use the same
+            // ordered layout that VertexBuffer.upload uses for the VAO.
+            at = ((VertexFormat)format).getElementAttributeNames().indexOf("iris_Entity");
+            if (at < 0) throw new IllegalStateException("Iris entity attribute missing");
+         } catch (ReflectiveOperationException | LinkageError failure) {
+            LoggerFactory.getLogger(IrisModelDraw.class).warn("IVF: Iris per-instance vertex attributes unavailable", failure);
+         }
+         state = s; entity = e; block = b; item = i; index = at;
+      }
+      static void disable() {
+         if (index < 0 || state == null) throw new IllegalStateException("Iris entity vertex layout unavailable");
+         GL20.glDisableVertexAttribArray(index);
+      }
+      static void capture(int[] previous) {
+         if (index >= 0) GL30.glGetVertexAttribIiv(index, GL20.GL_CURRENT_VERTEX_ATTRIB, previous);
+      }
+      static void apply() {
+         try {
+            GL30.glVertexAttribI3i(index, (int)entity.invoke(state) & 65535,
+               (int)block.invoke(state) & 65535, (int)item.invoke(state) & 65535);
+         } catch (ReflectiveOperationException failure) {
+            throw new IllegalStateException("Cannot update Iris entity attributes", failure);
+         }
+      }
+      static void restore(int[] previous) {
+         if (index >= 0) GL30.glVertexAttribI4i(index, previous[0], previous[1], previous[2], previous[3]);
       }
    }
 

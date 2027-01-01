@@ -28,6 +28,7 @@ import ivf.forge.aircraft.frame.AircraftNetwork;
 import ivf.forge.aircraft.frame.Surface;
 import ivf.forge.aircraft.helictl.HelicopterControlServer;
 import ivf.forge.aircraft.helictl.Helicopters;
+import ivf.forge.aircraft.helictl.RotorBreak;
 import ivf.forge.aircraft.helictl.RotorStrike;
 import ivf.forge.aircraft.rotorwash.RotorWash;
 import ivf.forge.vehicle.VehicleNetwork;
@@ -96,6 +97,7 @@ public final class Ah1zAssembly implements VehicleWorld.Airborne {
    private AircraftGroundStrike strike;
    private final RotorStrike mainStrike = new RotorStrike(0.9, Ah1zGeometry.ROTOR_RADIUS);
    private final RotorStrike tailStrike = new RotorStrike(0.30, Ah1zGeometry.TAIL_ROTOR_RADIUS);
+   private final RotorBreak rotorBreak = new RotorBreak(4, Ah1zDrive.ROTOR_RPM, Ah1zDrive.TAIL_RATIO, 1);
    private double turning;
    private final VehicleWorld.Drivable drivable;
    private HelicopterControlState ownControls;
@@ -439,6 +441,8 @@ public final class Ah1zAssembly implements VehicleWorld.Airborne {
 
    private void checkRotors(PhysicsWorld world, BodyState root) {
       Ah1zDrive d = this.drive();
+      ServerLevel level = (ServerLevel)this.entity.level();
+      this.rotorBreak.tick(level);
       double speed = Math.max(this.turning, d.rotor());
       if (speed < 0.01 || this.entity.wrecked() || !this.airframe.rotorIntact()) {
          this.mainStrike.reset();
@@ -453,6 +457,8 @@ public final class Ah1zAssembly implements VehicleWorld.Airborne {
       boolean tail = this.airframe.tailRotorIntact() && this.tailStrike.tail(this.entity, world.state(boom),
          Ah1zGeometry.TAIL_ROTOR_HUB, Ah1zGeometry.TAIL_ROTOR_PLANE_X);
       if (!main && !tail) return;
+      if (main) this.rotorBreak.strike(level, this.mainStrike.point(), speed, false);
+      if (tail) this.rotorBreak.strike(level, this.tailStrike.point(), speed, true);
 
       Ah1zDamage damage = this.entity.damage();
       if (tail) {
@@ -493,7 +499,13 @@ public final class Ah1zAssembly implements VehicleWorld.Airborne {
       boolean intact = this.airframe.rotorIntact() && !this.entity.wrecked();
       if (!intact && (this.turning > 0.25 || (this.turning >= 0.01 && this.entity.damage().failed(Ah1zDamageModel.System.ROTOR)))) {
          ArrayList<AircraftBreakup.Loose> loose = new ArrayList<>();
-         this.blades(loose, this.turning);
+         if (this.mainStrike.point() != null) {
+            this.rotorBreak.fragments(loose, this.mainStrike, root, this.fuselage, Su25Debris.Kind.AH1Z_BLADE,
+               6.45, this.turning, this.entity.level().random);
+         } else {
+            this.rotorBreak.breakAtHub((ServerLevel)this.entity.level(), root.worldPoint(Ah1zGeometry.ROTOR_HUB), this.turning);
+            this.blades(loose, this.turning);
+         }
          this.entity.breakup().shed(world, loose);
       }
 

@@ -27,10 +27,25 @@ public final class RotorStrikeTest {
       assert tail.intersects(vertical,new AABB(-.1,1,0,.1,2,1)) : "tail";
       assert !tail.intersects(vertical,new AABB(.25,1,0,1,2,1)) : "tail lateral clearance";
       Pose low = new Pose(new Vec3(0,-2,0),Vec3.Y,0);
-      boolean hit = false;
-      for (Pose p : mi.sweep(level,low)) hit |= mi.intersects(p,floor);
-      assert hit && !mi.intersects(low,floor) : "crossed ground in one tick";
+      boolean crossed = false;
+      for (Pose p : mi.sweep(level,low)) crossed |= mi.intersects(p,floor);
+      assert crossed && !mi.intersects(low,floor) : "crossed ground in one tick";
       assert mi.sweep(level,new Pose(new Vec3(0,-40,0),Vec3.Y,0)).length == 1 : "teleport";
+      Vec3 hit = mi.locate(level, wall);
+      assert hit.x() >= 12 && hit.x() < 12.1 && Math.abs(hit.y()-5) < .09 : "localized blade contact";
+      RotorBreak fast = new RotorBreak(5, 192, 5, -1);
+      RotorBreak slow = new RotorBreak(5, 192, 5, -1);
+      RotorBreak tailBreak = new RotorBreak(5, 192, 5, -1);
+      fast.sequence(100, hit, 1, false, false, false, .5f);
+      slow.sequence(100, hit, .38, false, true, false, .5f);
+      tailBreak.sequence(100, hit, 1, true, false, false, .5f);
+      assert fast.cues().size() == 6 && slow.cues().size() == 4 : "bounded strike burst";
+      assert fast.cues().get(2).time() < slow.cues().get(2).time() : "rotor RPM changes timing";
+      assert fast.cues().get(0).volume() > slow.cues().get(0).volume() : "slower rotor quieter";
+      assert fast.cues().get(0).pitch() < tailBreak.cues().get(0).pitch() : "higher tail pitch";
+      assert fast.cues().stream().allMatch(c -> c.point().equals(hit) && c.time() >= 100 && c.time() <= 108);
+      assert slow.cues().stream().noneMatch(c -> c.voice() == ivf.humvee.ImpactFx.Voice.SCRAPE);
+      assert fast.cues().stream().anyMatch(c -> c.voice() == ivf.humvee.ImpactFx.Voice.SCRAPE);
       System.out.println("ROTOR CHECK OK");
    }
 }

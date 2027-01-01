@@ -29,6 +29,7 @@ import ivf.forge.aircraft.frame.AircraftNetwork;
 import ivf.forge.aircraft.frame.Surface;
 import ivf.forge.aircraft.helictl.HelicopterControlServer;
 import ivf.forge.aircraft.helictl.Helicopters;
+import ivf.forge.aircraft.helictl.RotorBreak;
 import ivf.forge.aircraft.helictl.RotorStrike;
 import ivf.forge.aircraft.rotorwash.RotorWash;
 import ivf.forge.vehicle.VehicleNetwork;
@@ -94,6 +95,7 @@ public final class Mi8Assembly implements VehicleWorld.Airborne {
    private AircraftGroundStrike strike;
    private final RotorStrike mainStrike = new RotorStrike(1.2, Mi8Geometry.ROTOR_RADIUS);
    private final RotorStrike tailStrike = new RotorStrike(0.30, Mi8Geometry.TAIL_ROTOR_RADIUS);
+   private final RotorBreak rotorBreak = new RotorBreak(5, Mi8Drive.ROTOR_RPM, Mi8Drive.TAIL_RATIO, -1);
    private double turning;
    private final VehicleWorld.Drivable drivable;
    private HelicopterControlState ownControls;
@@ -419,6 +421,8 @@ public final class Mi8Assembly implements VehicleWorld.Airborne {
 
    private void checkRotors(PhysicsWorld world, BodyState root) {
       Mi8Drive d = this.drive();
+      ServerLevel level = (ServerLevel)this.entity.level();
+      this.rotorBreak.tick(level);
       double speed = Math.max(this.turning, d.rotor());
       if (speed < 0.01 || this.entity.wrecked() || !this.airframe.rotorIntact()) {
          this.mainStrike.reset();
@@ -433,6 +437,8 @@ public final class Mi8Assembly implements VehicleWorld.Airborne {
       boolean tail = this.airframe.tailRotorIntact() && this.tailStrike.tail(this.entity, world.state(boom),
          Mi8Geometry.TAIL_ROTOR_HUB, Mi8Geometry.TAIL_ROTOR_PLANE_X);
       if (!main && !tail) return;
+      if (main) this.rotorBreak.strike(level, this.mainStrike.point(), speed, false);
+      if (tail) this.rotorBreak.strike(level, this.tailStrike.point(), speed, true);
 
       Mi8Damage damage = this.entity.damage();
       if (tail) {
@@ -473,7 +479,13 @@ public final class Mi8Assembly implements VehicleWorld.Airborne {
       boolean intact = this.airframe.rotorIntact() && !this.entity.wrecked();
       if (!intact && (this.turning > 0.25 || (this.turning >= 0.01 && this.entity.damage().failed(Mi8DamageModel.System.ROTOR)))) {
          ArrayList<AircraftBreakup.Loose> loose = new ArrayList<>();
-         this.blades(loose, this.turning);
+         if (this.mainStrike.point() != null) {
+            this.rotorBreak.fragments(loose, this.mainStrike, root, this.fuselage, Su25Debris.Kind.MI8_BLADE,
+               9.25, this.turning, this.entity.level().random);
+         } else {
+            this.rotorBreak.breakAtHub((ServerLevel)this.entity.level(), root.worldPoint(Mi8Geometry.ROTOR_HUB), this.turning);
+            this.blades(loose, this.turning);
+         }
          this.entity.breakup().shed(world, loose);
       }
 

@@ -11,6 +11,16 @@ public final class RotorStrike {
    private static final double SKIN = 0.085;
    private final double root, radius;
    private Pose last;
+   private Vec3 point;
+   private Pose impact;
+
+   public Vec3 point() {
+      return point;
+   }
+
+   Pose impact() {
+      return impact;
+   }
    private double cone;
 
    public RotorStrike(double root, double radius) {
@@ -30,6 +40,8 @@ public final class RotorStrike {
 
    public void reset() {
       last = null;
+      point = null;
+      impact = null;
    }
 
    public boolean main(Entity heli, BodyState body, Vec3 hub, double height, double pitch, double roll, double slope) {
@@ -50,12 +62,52 @@ public final class RotorStrike {
       AABB bounds = path[0].bounds(radius);
       for (int i = 1; i < path.length; i++) bounds = bounds.minmax(path[i].bounds(radius));
       // One broad-phase query per rotor. Water, air and non-solid decorations have no collision boxes.
-      for (VoxelShape shape : heli.level().getBlockCollisions(heli, bounds)) {
+      AABB obstacle = null;
+      int first = path.length;
+      search: for (VoxelShape shape : heli.level().getBlockCollisions(heli, bounds)) {
          for (AABB box : shape.toAabbs()) {
-            for (Pose pose : path) if (intersects(pose, box)) return true;
+            for (int i = 0; i < first; i++) {
+               if (intersects(path[i], box)) {
+                  first = i;
+                  obstacle = box;
+                  if (i == 0) break search;
+                  break;
+               }
+            }
          }
       }
-      return false;
+      if (obstacle == null) return false;
+      impact = path[first];
+      point = locate(impact, obstacle);
+      return true;
+   }
+
+   // Refine only the winning collision shape. Keep the point inside its block for material lookup.
+   Vec3 locate(Pose pose, AABB box) {
+      for (int i = 0; i < 5; i++) {
+         double x = (box.minX + box.maxX)*.5, y = (box.minY + box.maxY)*.5, z = (box.minZ + box.maxZ)*.5;
+         AABB best = box;
+         double score = Double.POSITIVE_INFINITY;
+         for (int j = 0; j < 8; j++) {
+            AABB part = new AABB((j&1)==0 ? box.minX : x, (j&2)==0 ? box.minY : y, (j&4)==0 ? box.minZ : z,
+               (j&1)==0 ? x : box.maxX, (j&2)==0 ? y : box.maxY, (j&4)==0 ? z : box.maxZ);
+            if (!intersects(pose, part)) continue;
+            Vec3 d = middle(part).subtract(pose.center);
+            double h = d.dot(pose.axis);
+            double r = Math.sqrt(Math.max(0, d.lengthSquared() - h*h));
+            double distance = Math.abs(h - pose.slope*r) + .05*r;
+            if (distance < score) {
+               score = distance;
+               best = part;
+            }
+         }
+         box = best;
+      }
+      return middle(box);
+   }
+
+   private static Vec3 middle(AABB b) {
+      return new Vec3((b.minX + b.maxX)*.5, (b.minY + b.maxY)*.5, (b.minZ + b.maxZ)*.5);
    }
 
    Pose[] sweep(Pose from, Pose now) {

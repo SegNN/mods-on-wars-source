@@ -95,3 +95,6 @@ flpsvo/src/main/java/com/flpv/client/atmo/FLPVShaderPack.java
 flpsvo/src/main/java/com/flpv/client/gui/reforger/ReforgerInventoryMenu.java
 
 flpsvo/src/main/java/com/flpv/client/gui/reforger/ReforgerInventoryScreen.java
+ivf/src/main/java/ivf/forge/aircraft/mi8/Mi8Assembly.java
+ivf/src/main/java/ivf/forge/aircraft/ah1z/Ah1zAssembly.java
+ivf/src/main/java/ivf/forge/aircraft/helictl/RotorStrike.java

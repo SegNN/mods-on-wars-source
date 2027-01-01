@@ -18,7 +18,7 @@ import net.minecraftforge.network.NetworkHooks;
 import static ru.front.field.CometMotion.*;
 
 /** Short-lived server-owned effect. Never loads terrain or resumes a flight after saving. */
-public final class CometFlight extends Entity {
+public final class CometFlight extends Entity implements net.minecraftforge.entity.IEntityAdditionalSpawnData {
     private static final EntityDataAccessor<Boolean> HEAVY=SynchedEntityData.defineId(CometFlight.class,EntityDataSerializers.BOOLEAN);
     private static final SoundEvent RISE=SoundEvent.createFixedRangeEvent(FieldDynamics.key("comet.rise"),90);
     private Vec3 origin=Vec3.ZERO,forward=Vec3.ZERO,goal;
@@ -39,15 +39,35 @@ public final class CometFlight extends Entity {
         f.origin=rig.pedestal().subtract(f.forward.scale(.82));
         f.moveTo(f.origin.x,f.origin.y,f.origin.z,rig.rear(),-90);
         if(!w.addFreshEntity(f))return false;
-        Vec3 at=f.origin.add(0,visualOffset(0),0);
-        w.playSound(null,at.x,at.y,at.z,RISE,SoundSource.BLOCKS,1.55f,f.heavy()?.83f:1.04f);
-        w.sendParticles(ParticleTypes.SMOKE,at.x,at.y-.6,at.z,12,1.5,.4,1.5,.048);
-        w.sendParticles(ParticleTypes.FLAME,at.x,at.y-.4,at.z,36,.75,.22,.75,.14);
         return true;
     }
-    // Raise only the decals and particles to the top of the case. Preserve the existing game curve.
-    public static double visualOffset(double t){
-        return (height(1)+11.413-1.58)*(1-ease(t/36));
+    public static final int EXIT=14;
+    private static final double RIM=height(1)+11.421-1.58;
+    private Vec3 mouth;
+    private int joinedAt;
+    public int age(){return joinedAt+tickCount;}
+    // Observers joining mid-animation use the original rim and phase.
+    @Override public void writeSpawnData(net.minecraft.network.FriendlyByteBuf buf){
+        buf.writeVarInt(tickCount);
+        buf.writeDouble(origin.x);buf.writeDouble(origin.y+RIM);buf.writeDouble(origin.z);
+    }
+    @Override public void readSpawnData(net.minecraft.network.FriendlyByteBuf buf){
+        joinedAt=buf.readVarInt();
+        mouth=new Vec3(buf.readDouble(),buf.readDouble(),buf.readDouble());
+    }
+    public Vec3 mouth(){return mouth;}
+    public Vec3 visual(Vec3 actual,double age){
+        if(mouth==null||age>=36)return actual;
+        double length=heavy()?5.6:5;
+        double u=Math.max(0,age/EXIT);
+        double rise=(length+.35)*(u*u-1);
+        if(u>1)rise=(length+.35)*2*(u-1);
+        return mouth.add(0,rise,0).lerp(actual,ease((age-EXIT)/22));
+    }
+    private void vent(ServerLevel level){
+        var at=origin.add(0,RIM,0);
+        if(tickCount==EXIT+1)level.playSound(null,at.x,at.y,at.z,RISE,SoundSource.BLOCKS,1.55f,heavy()?.83f:1.04f);
+        level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,at.x,at.y+.14,at.z,2,.25,.06,.25,.026);
     }
     private Vec3 frame(int tick){
         double t=Math.min(1,(double)tick/duration(heavy()));
@@ -55,6 +75,7 @@ public final class CometFlight extends Entity {
     }
     private void update(ServerLevel w){
         if(tickCount>duration(heavy())||origin==Vec3.ZERO){discard();return;}
+        if(tickCount>EXIT&&tickCount<=EXIT+15)vent(w);
         Vec3 next=frame(tickCount);
         Vec3 delta=next.subtract(position());
         setXRot((float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance())));
@@ -79,14 +100,16 @@ public final class CometFlight extends Entity {
         if(level() instanceof ServerLevel s){update(s);return;}
         Vec3 old=position();
         System.arraycopy(wake,0,wake,1,wake.length-1);
-        wake[0]=old.add(0,visualOffset(tickCount-1),0);
+        int age=age();
+        wake[0]=age>EXIT?visual(old,age-1):null;
         if(steps>0){
             setPos(old.lerp(goal,1d/steps));
             setXRot(Mth.rotLerp(1f/steps,getXRot(),pitch));steps--;
         }
+        if(age<=EXIT)return;
         Vec3 back=Vec3.directionFromRotation(getXRot(),getYRot()).reverse();
         for(int i=0;i<4;i++){
-            Vec3 p=old.lerp(position(),i*.25).add(0,visualOffset(tickCount-1+i*.25),0).add(back.scale(.32+random.nextDouble()*.82));
+            Vec3 p=visual(old.lerp(position(),i*.25),age-1+i*.25).add(back.scale(.32+random.nextDouble()*.82));
             double x=random.nextGaussian()*.065,z=random.nextGaussian()*.065;
             level().addParticle(ParticleTypes.FLAME,p.x+x,p.y,p.z+z,back.x*.23+x,back.y*.23,back.z*.23+z);
 

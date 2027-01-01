@@ -19,6 +19,10 @@ public final class CometChassis implements VehicleWorld.Auxiliary {
     final CometRig entity;
     final VehicleWorld owner;
     public final WheeledVehicle car;
+    public final double mass;
+    private int freeUntil=-1;
+    public boolean towing(){return entity.driver()==null && entity.tickCount<=freeUntil && entity.cycle()==0;}
+    public void towNeutral(){freeUntil=entity.tickCount+7;}
     public final ivf.humvee.HumveePowertrain engine=new ivf.humvee.HumveePowertrain(ivf.humvee.HumveePowertrain.M939);
     final ForgeAssemblyBinding binding;
     final List<BodyHandle> bodies;
@@ -69,6 +73,7 @@ public final class CometChassis implements VehicleWorld.Auxiliary {
                 world.addHinge(hinge);doors.add(hinge);all.add(door);
             }
             bodies=List.copyOf(all);
+            mass=bodies.stream().mapToDouble(b->world.definition(b).mass().mass()).sum();
         }finally{world.tagHooks(tag);}
         // The compound chassis must not collide with its own wheels and steering knuckles.
         // IVF's native wheeled assemblies configure the same internal contact exclusion.
@@ -96,7 +101,9 @@ public final class CometChassis implements VehicleWorld.Auxiliary {
         float power=entity.drivePower();
         float turn=entity.driveTurn();
         double speed=root().linearVelocity().dot(root().rotation().rotate(Vec3.Z));
-        boolean hold=entity.parking() || entity.cycle()!=0 || p==null || !entity.engine()&&Math.abs(speed)<1.5;
+        boolean towing=towing();
+        boolean hold=!towing && (entity.parking() || entity.cycle()!=0 || p==null || !entity.engine()&&Math.abs(speed)<1.5);
+        if(p==null){power=0;turn=0;}
         entity.physicsTurn(turn);
         car.steer(turn*Math.toRadians(21));
         if(entity.engine()&&!engine.running())engine.start();
@@ -111,7 +118,7 @@ public final class CometChassis implements VehicleWorld.Auxiliary {
                 .dot(state.rotation().rotate(Vec3.X))/car.wheels().size();
         }
         var output=engine.step(owner.physics().config().fixedStep(),power,omega,speed,hold);
-        car.drive(hold?0:output.torquePerWheel()*engine.profile().wheels()/car.wheels().size());
+        car.drive(hold||towing?0:output.torquePerWheel()*engine.profile().wheels()/car.wheels().size());
         car.setDriverBraking(hold||entity.driveBrake()>0);
         car.brakeByLoad(400+(hold?24000:0),entity.driveBrake()*350000);
         entity.physicsEngine(output.rpm(),output.gear());
@@ -123,6 +130,8 @@ public final class CometChassis implements VehicleWorld.Auxiliary {
         }
     }
     public void afterTick(List<WorldSnapshot> history){
+        var burn=engine.takeBurn();
+        entity.burnFuel(burn);
         var s=root();
         entity.setDeltaMovement(s.linearVelocity().x()/20,s.linearVelocity().y()/20,s.linearVelocity().z()/20);
         entity.physicsSpeed(s.linearVelocity().length());

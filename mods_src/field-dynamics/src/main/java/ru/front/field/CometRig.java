@@ -52,6 +52,30 @@ public final class CometRig extends Entity {
     public ivf.physics.math.Quat physicsRotation(){
         return savedRotation!=null?savedRotation:ivf.physics.math.Quat.axisAngle(ivf.physics.math.Vec3.Y,Math.toRadians(-getYRot()));
     }
+    private ivf.physics.vehicle.FuelTank tank;
+    public ivf.physics.vehicle.FuelTank fuelTank(){
+        if(tank==null){
+            var spec=ivf.humvee.VehicleFuel.M939;
+            tank=new ivf.physics.vehicle.FuelTank(spec,spec.capacity()*ivf.forge.IvfServerConfig.get(ivf.forge.IvfServerConfig.FUEL_START_FRACTION));
+        }
+        return tank;
+    }
+    public void syncFuel(){
+        entityData.set(FUEL,(int)Math.round(fuelTank().litres()*100));
+    }
+    public double litres(){return entityData.get(FUEL)/100d;}
+    public void burnFuel(ivf.humvee.HumveePowertrain.Burn burn){
+        if(level().isClientSide)return;
+        var tank=fuelTank();
+        if(!tank.burn(tank.spec().litres(burn.joules(),burn.radians()))&&engine()){
+            entityData.set(CONTROLS,entityData.get(CONTROLS)&~37);
+            chassis.engine.stop();
+            playSound(ivf.forge.vehicle.VehicleRegistry.STOP.get(),.8f,1);
+            if(driver()!=null)driver().displayClientMessage(Component.translatable("message.ivf.fuel_empty"),true);
+        }
+        if(tickCount%20==0||tank.dry())syncFuel();
+    }
+    private static final EntityDataAccessor<Integer> FUEL=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.INT);
     public boolean engine(){return (entityData.get(CONTROLS)&1)!=0;}
     public boolean reverse(){return (entityData.get(CONTROLS)&64)!=0;}
     public boolean lowRange(){return (entityData.get(CONTROLS)&128)!=0;}
@@ -83,6 +107,8 @@ public final class CometRig extends Entity {
     private Vec3 goal=Vec3.ZERO;
     private float heading;
     public float roll,oldRoll,oldCycle;
+    private float shownCycle;
+    public float animatedCycle(float partial){return Mth.lerp(partial,oldCycle,shownCycle);}
 
     public CometRig(EntityType<? extends CometRig> type,Level world){
         super(type,world);setMaxUpStep(1.05f);
@@ -108,7 +134,7 @@ public final class CometRig extends Entity {
         }
     }
     @Override protected void defineSynchedData(){
-        entityData.define(PASSENGER,java.util.Optional.empty());entityData.define(DRIVER,java.util.Optional.empty());entityData.define(RPM,0f);entityData.define(GEAR,1);entityData.define(CONTROLS,2);entityData.define(CYCLE,0);entityData.define(LOAD,1);entityData.define(REAR,0f);entityData.define(TURN,0f);
+        entityData.define(FUEL,0);entityData.define(PASSENGER,java.util.Optional.empty());entityData.define(DRIVER,java.util.Optional.empty());entityData.define(RPM,0f);entityData.define(GEAR,1);entityData.define(CONTROLS,2);entityData.define(CYCLE,0);entityData.define(LOAD,1);entityData.define(REAR,0f);entityData.define(TURN,0f);
     }
     public int cycle(){return entityData.get(CYCLE);}
     public int load(){return entityData.get(LOAD);}
@@ -151,8 +177,31 @@ public final class CometRig extends Entity {
         }
         return super.getDismountLocationForPassenger(passenger);
     }
+    // The rear fitting is outside the vanilla interaction radius of the entity origin.
+    public void touchHook(ServerPlayer p){
+        if(p.isSpectator()||!p.isAlive()||p.getVehicle()!=null||chassis==null)return;
+        boolean rope=ivf.forge.vehicle.VehicleRegistry.isTowRope(p.getMainHandItem());
+        if(!rope&&!(p.isShiftKeyDown()&&p.getMainHandItem().isEmpty()))return;
+        double[] bounds=ivf.forge.vehicle.TowRopes.box(this);
+        if(bounds==null)return;
+        Vec3 eye=p.getEyePosition();
+        for(int side:new int[]{-1,1}){
+            var hook=ivf.forge.vehicle.TowRopes.hook(bounds,side);
+            Vec3 at=ivf.forge.ForgeGeometry.minecraft(chassis.root().worldPoint(hook));
+            if(eye.distanceToSqr(at)>25 || p.getLookAngle().dot(at.subtract(eye))<0)continue;
+            if(level().clip(new net.minecraft.world.level.ClipContext(eye,at,net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                    net.minecraft.world.level.ClipContext.Fluid.NONE,p)).getType()!=net.minecraft.world.phys.HitResult.Type.MISS)return;
+            ivf.forge.vehicle.TowRopes.use(p,this,rope);
+            return;
+        }
+    }
     @Override public InteractionResult interact(Player p,InteractionHand hand){
         if(p.isSpectator())return InteractionResult.FAIL;
+        if(p.getItemInHand(hand).getItem() instanceof ivf.forge.vehicle.Jerrycan)return InteractionResult.PASS;
+        if(ivf.forge.vehicle.VehicleRegistry.isWrench(p.getItemInHand(hand))){
+            if(!level().isClientSide)notice(p,"Дизель · "+ivf.forge.vehicle.FuelService.litres(fuelTank().litres())+" / 295 л");
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
         if(p.isSecondaryUseActive()&&p.isCreative()&&p.getItemInHand(hand).is(Items.BARRIER)&&!isVehicle()&&cycle()==0){
             if(!level().isClientSide)discard();
             return InteractionResult.sidedSuccess(level().isClientSide);
@@ -180,7 +229,7 @@ public final class CometRig extends Entity {
             entityData.set(seat==0?DRIVER:PASSENGER,java.util.Optional.of(p.getUUID()));
             entityData.set(CONTROLS,entityData.get(CONTROLS)|(8<<seat));
             if(!p.startRiding(this)){notice(p,"Не удалось занять место в кабине.");seats.remove(p.getUUID());if(seat>=0)entityData.set(seat==0?DRIVER:PASSENGER,java.util.Optional.empty());return InteractionResult.FAIL;}
-            if(seat==0&&!engine()){
+            if(seat==0&&!engine()&&!fuelTank().dry()){
                 entityData.set(CONTROLS,entityData.get(CONTROLS)|1);
                 playSound(ivf.forge.vehicle.VehicleRegistry.START.get(),.8f,1);
             }
@@ -228,7 +277,12 @@ public final class CometRig extends Entity {
     public void command(ServerPlayer p,int action){
         if(!p.isAlive()||p.isSpectator())return;
         if(action>=32&&action<48){
-            if(driver()==p){input=action-32;inputAt=level().getGameTime();}
+            if(driver()==p){
+                int next=action-32;
+                if(chassis!=null && (next!=input || next!=0 && chassis.owner.physics().sleeping(chassis.car.chassis())))
+                    chassis.owner.physics().activate(chassis.bodies);
+                input=next;inputAt=level().getGameTime();
+            }
             return;
         }
         if(action>=10 && action<=18){
@@ -274,7 +328,10 @@ public final class CometRig extends Entity {
             entityData.set(CONTROLS,(entityData.get(CONTROLS)&~36)|(next.on()?4:0)|(next==ivf.humvee.light.LightMode.HIGH?32:0));
             return;
         }
-        if(action>=10&&action<=12){
+        if(action==10&&!engine()&&fuelTank().dry()){
+            p.displayClientMessage(Component.translatable("message.ivf.fuel_empty"),true);return;
+        }
+        if(action==10||action==11){
             entityData.set(CONTROLS,entityData.get(CONTROLS)^(1<<(action-10)));
             if(action==10)playSound(engine()?ivf.forge.vehicle.VehicleRegistry.START.get():ivf.forge.vehicle.VehicleRegistry.STOP.get(),.8f,1);
             return;
@@ -341,12 +398,13 @@ public final class CometRig extends Entity {
                 roll+=(float)(next.subtract(position()).dot(dir(getYRot()))/WHEEL);
                 setPos(next);setYRot(Mth.rotLerp(1f/steps,getYRot(),heading));steps--;
             }
-            if(tickCount==1){oldCycle=cycle();}
-            else{
-                if(cycle()<0 && oldCycle>0)oldCycle=-Math.min(oldCycle,RAISE);
-                if(cycle()==0 && oldCycle>RAISE)oldCycle=0;
-                oldCycle+=Mth.clamp(cycle()-oldCycle,-2,2);
-            }
+            int target=cycle();
+            if(tickCount==1)shownCycle=target;
+            if(target<0&&shownCycle>0)shownCycle=-Math.min(RAISE,shownCycle);
+            if(target==0&&shownCycle>RAISE)target=RAISE+FLASH+RESET;
+            oldCycle=shownCycle;
+            shownCycle+=Mth.clamp(target-shownCycle,-1.25f,1.25f);
+            if(shownCycle==RAISE+FLASH+RESET&&cycle()==0)oldCycle=shownCycle=0;
         }
     }
     @Override public void lerpTo(double x,double y,double z,float a,float b,int n,boolean teleport){
@@ -357,9 +415,13 @@ public final class CometRig extends Entity {
             var q=chassis.root().rotation();
             n.putDouble("qx",q.x());n.putDouble("qy",q.y());n.putDouble("qz",q.z());n.putDouble("qw",q.w());
         }
+        n.putDouble("ivfFuel",fuelTank().litres());
         n.putInt("controls",entityData.get(CONTROLS));n.putInt("payload",load());n.putFloat("rear",rear());
     }
     @Override protected void readAdditionalSaveData(CompoundTag n){
+        double saved=n.contains("ivfFuel")?n.getDouble("ivfFuel"):fuelTank().capacity();
+        fuelTank().set(Double.isFinite(saved)?saved:0);
+        syncFuel();
         if(n.contains("qw")){
             double x=n.getDouble("qx"),y=n.getDouble("qy"),z=n.getDouble("qz"),w=n.getDouble("qw");
             double norm=Math.sqrt(x*x+y*y+z*z+w*w);

@@ -79,7 +79,7 @@ public final class TowRopes {
 
    public static boolean towable(Entity e) {
       return (
-            e instanceof HumveeEntity h && !h.variant().bike() && !h.displayMode() && !h.exhibit()
+            e instanceof ru.front.field.CometRig || e instanceof HumveeEntity h && !h.variant().bike() && !h.displayMode() && !h.exhibit()
                || e instanceof Bmp2Entity b && !b.displayMode() && !b.exhibit()
          )
          && !e.isRemoved();
@@ -90,6 +90,7 @@ public final class TowRopes {
    }
 
    static BodyHandle hull(VehicleWorld world, Entity e) {
+      if(e instanceof ru.front.field.CometRig c)return c.chassis!=null && world.hasAuxiliary(c)?c.chassis.car.chassis():null;
       if (e instanceof HumveeEntity h) {
          return world.contains(h) ? h.rig().car().chassis() : null;
       } else if (e instanceof Bmp2Entity b) {
@@ -100,6 +101,7 @@ public final class TowRopes {
    }
 
    public static double mass(Entity e) {
+      if(e instanceof ru.front.field.CometRig c && c.chassis!=null)return c.chassis.mass;
       return e instanceof HumveeEntity h ? h.variant().curbMass() : (e instanceof Bmp2Entity b ? b.spec().mass() : 0.0);
    }
 
@@ -191,7 +193,7 @@ public final class TowRopes {
          return cached;
       } else {
          Entity e = level.getEntity(id);
-         return e == null || e.isRemoved() || !(e instanceof HumveeEntity) && !(e instanceof Bmp2Entity) ? null : e;
+         return e == null || e.isRemoved() || !(e instanceof HumveeEntity) && !(e instanceof Bmp2Entity) && !(e instanceof ru.front.field.CometRig) ? null : e;
       }
    }
 
@@ -287,6 +289,7 @@ public final class TowRopes {
    }
 
    private static void neutral(PhysicsWorld physics, Entity e) {
+      if(e instanceof ru.front.field.CometRig c && c.driver()==null && c.chassis!=null)c.chassis.towNeutral();
       if (e instanceof HumveeEntity h && h.getControllingPassenger() == null) {
          HumveeRig rig = h.rig();
          Vec3 c = physics.state(rig.car().chassis()).centerOfMass();
@@ -473,7 +476,7 @@ public final class TowRopes {
    }
 
    private static void click(PlayerInteractEvent e, Player p, Entity target, InteractionHand hand) {
-      if (hand == InteractionHand.MAIN_HAND && (target instanceof HumveeEntity || target instanceof Bmp2Entity)) {
+      if (hand == InteractionHand.MAIN_HAND && (target instanceof HumveeEntity || target instanceof Bmp2Entity || target instanceof ru.front.field.CometRig)) {
          ItemStack held = p.getMainHandItem();
          boolean rope = VehicleRegistry.isTowRope(held);
          boolean bare = p.isShiftKeyDown() && held.isEmpty();

@@ -11,12 +11,19 @@ public final class CometCabin {
     public static final Vec3 PIVOT=new Vec3(-.86,2.114,2.901);
     public static final Vec3 AXIS=new Vec3(0,Math.sin(Math.toRadians(23)),-Math.cos(Math.toRadians(23)));
     public static final HumveeDriverPose.Wheel WHEEL=new HumveeDriverPose.Wheel(PIVOT,AXIS,AXIS,.204,false,Double.NaN);
+    private static final HumveeDriverPose.Hands PASSIVE=new HumveeDriverPose.Motion(WHEEL).update(0,0);
     private static final Map<CometRig,Motion> MOTION=new WeakHashMap<>();
     private static final class Motion {final HumveeDriverPose.Motion hands=new HumveeDriverPose.Motion(WHEEL);long nanos;}
     public static Vec3 hip(int seat){return new Vec3(seat==0?-.86:.86,1.68,2.453);}
     public static long poses;
     public static HumveeDriverPose.Pose pose(CometRig rig,AbstractClientPlayer person,float partial){
         poses++;
+        int seat=rig.seat(person);
+        if(seat!=0){
+            // First person uses the grip endpoints as well as the seated bones.
+            return HumveeCabinPose.sample(WHEEL,hip(seat),0,false,person.getModelName().equals("slim"),
+                    PASSIVE,HumveeCabinPose.State.REST,seat);
+        }
         var m=MOTION.computeIfAbsent(rig,e->new Motion());long now=System.nanoTime();
         double dt=m.nanos==0?0:Math.min(.1,(now-m.nanos)*1e-9);m.nanos=now;
         var hands=m.hands.update(rig.steeringWheel(partial),dt);

@@ -43,6 +43,7 @@ public final class FuelService {
    }
 
    public static FuelTank tank(Entity vehicle) {
+      if(vehicle instanceof ru.front.field.CometRig c)return c.fuelTank();
       return vehicle instanceof HumveeEntity h ? h.fuelTank() : (vehicle instanceof Bmp2Entity b ? b.fuelTank() : null);
    }
 
@@ -68,6 +69,7 @@ public final class FuelService {
    }
 
    public static void changed(Entity vehicle) {
+      if(vehicle instanceof ru.front.field.CometRig c)c.syncFuel();
       if (vehicle instanceof HumveeEntity h) {
          h.syncFuel(true);
       } else if (vehicle instanceof Bmp2Entity b) {
@@ -105,6 +107,7 @@ public final class FuelService {
    }
 
    public static Component vehicleName(Entity vehicle) {
+      if(vehicle instanceof ru.front.field.CometRig)return vehicle.getName();
       return vehicle instanceof HumveeEntity h
          ? Component.translatable("entity.ivf." + h.variant().id())
          : (vehicle instanceof Bmp2Entity b ? Component.translatable("entity.ivf." + b.spec().entityId()) : Component.translatable("entity.ivf.bmp2"));

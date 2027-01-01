@@ -105,3 +105,8 @@ ivf/src/main/java/ivf/forge/client/BoardingClient.java
 ivf/src/main/java/ivf/forge/client/DriverPoseClient.java
 ivf/src/main/java/ivf/forge/client/HumveeClient.java
 ivf/src/main/java/ivf/forge/client/RiderSeats.java
+ivf/src/main/java/ivf/forge/vehicle/Jerrycan.java
+ivf/src/main/java/ivf/forge/vehicle/FuelService.java
+ivf/src/main/java/ivf/forge/vehicle/FuelPumps.java
+ivf/src/main/java/ivf/forge/client/VehiclePicking.java
+ivf/src/main/java/ivf/forge/client/rope/TowRopeRenderer.java

@@ -48,7 +48,18 @@ public final class CometConsole extends Screen {
     }
     @SubscribeEvent public static void click(InputEvent.InteractionKeyMappingTriggered event){
         var mc=Minecraft.getInstance();
-        if(!event.isUseItem()||mc.screen!=null||mc.player==null||!(mc.player.getVehicle() instanceof CometRig rig)||rig.chassis==null)return;
+        if(!event.isUseItem()||mc.screen!=null||mc.player==null)return;
+        if(mc.player.getVehicle()==null && event.getHand()==net.minecraft.world.InteractionHand.MAIN_HAND
+                && mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult hit && hit.getEntity() instanceof CometRig truck){
+            var held=mc.player.getMainHandItem();
+            if(ivf.forge.vehicle.VehicleRegistry.isTowRope(held)
+                    ||(held.isEmpty()&&mc.player.isShiftKeyDown()&&ivf.forge.vehicle.TowRopes.roped(truck))){
+                event.setCanceled(true);
+                FieldNetwork.select(truck.getId(),19);
+                return;
+            }
+        }
+        if(!(mc.player.getVehicle() instanceof CometRig rig)||rig.chassis==null)return;
         var state=rig.chassis.rendered(rig.chassis.car.chassis().id(),mc.getFrameTime());
         var inv=state.rotation().conjugate();
         var camera=mc.gameRenderer.getMainCamera();
@@ -120,19 +131,6 @@ public final class CometConsole extends Screen {
         if(n>0)return "Подъём · "+Math.min(100,n*100/CometMotion.RAISE)+"%";
         return r.load()==0?"Платформа свободна":r.load()==1?"Комета":"Аврора";
     }
-    @SubscribeEvent public static void hud(RenderGuiEvent.Post event){
-        var mc=Minecraft.getInstance();
-        if(mc.options.hideGui||mc.screen!=null||mc.player==null||!(mc.player.getVehicle() instanceof CometRig r))return;
-        String t="СЕВЕР   /   "+state(r)+"   ·   "+OPEN.getTranslatedKeyMessage().getString()+" — пульт";
-        var g=event.getGuiGraphics();
-        g.fill(7,7,22+mc.font.width(t),26,0xdb101c20);g.fill(7,7,9,26,0xffffa852);
-        g.drawString(mc.font,t,15,13,0xffd5eeee,false);
-        int kmh=r.chassis==null?0:(int)Math.round(r.chassis.root().linearVelocity().length()*3.6);
-        String drive=kmh+" км/ч   "+(r.parking()?"P":r.reverse()?"R":"D"+r.gear())+
-            (r.lowRange()?" LOW":"")+"   "+Math.round(r.rpm())+" об/мин";
-        g.fill(7,28,22+mc.font.width(drive),45,0xdb101c20);
-        g.drawString(mc.font,drive,15,33,0xffd5eeee,false);
-    }
     private static final class Switch extends Button {
         private final boolean main;
         Switch(int x,int y,int w,String label,boolean main,OnPress handler){
@@ -181,12 +179,8 @@ public final class CometConsole extends Screen {
         g.fill(l+12,t+26,l+232,t+27,0xff33433f);
         g.drawString(font,"СЕВЕР   /   ПЛАТФОРМА",l+12,t+13,0xffffb563,false);
         g.drawString(font,state(rig),l+12,t+33,0xffb7ebe1,false);
-        int color=rig.load()==2?0xff44ccc6:0xffffac55;
-        if(rig.load()!=0){
-            g.fill(l+168,t+35,l+211,t+39,0xffbdc8bc);g.fill(l+197,t+35,l+200,t+39,color);
-            g.fill(l+211,t+36,l+216,t+38,color);
-            g.fill(l+172,t+32,l+177,t+42,color);
-        }
+        String fuel="ДТ "+Math.round(rig.litres())+" л";
+        g.drawString(font,fuel,l+232-font.width(fuel),t+33,0xffb7ebe1,false);
         g.fill(l+12,t+48,l+232,t+50,0xff304045);
         g.fill(l+12,t+48,l+12+Math.min(220,Math.abs(rig.cycle())*220/CometMotion.RAISE),t+50,0xff80d2bc);
         g.drawCenteredString(font,"WASD — движение    Esc — закрыть",width/2,t+113,0xff809698);

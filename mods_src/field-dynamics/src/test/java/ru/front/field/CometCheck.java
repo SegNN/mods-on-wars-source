@@ -38,6 +38,10 @@ final class CometCheck {
 
     static void run(){
         mesh();
+        require(Double.isInfinite(tireHit(-2,.7,.7,4,0,0)),"empty corner intercepted");
+        require(Double.isInfinite(tireHit(.3,-2,0,0,4,0)),"outside tire width");
+        require(Math.abs(tireHit(-2,.1,.1,4,0,0)-1.735/4)<1e-6,"sidewall");
+        require(Math.abs(tireHit(0,-2,0,0,4,0)-(2-WHEEL)/4)<1e-6,"tread");
         for(boolean heavy:new boolean[]{false,true}){
             int frames=duration(heavy),crests=0;
             double prior=0;

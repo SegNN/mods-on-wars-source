@@ -14,6 +14,26 @@ public final class CometMotion {
             default -> throw new IllegalArgumentException("Invalid axle");
         };
     }
+    /** Entry fraction of a ray segment through the wheel, in wheel-local coordinates. */
+    public static double tireHit(double x,double y,double z,double dx,double dy,double dz){
+        double lo=0,hi=1,miss=Double.POSITIVE_INFINITY;
+        if(Math.abs(dx)<1e-10){
+            if(Math.abs(x)>.265)return miss;
+        }else{
+            double a=(-.265-x)/dx,b=(.265-x)/dx;
+            lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));
+        }
+        double a=dy*dy+dz*dz,b=y*dy+z*dz,c=y*y+z*z-WHEEL*WHEEL;
+        if(a<1e-16){
+            if(c>0)return miss;
+        }else{
+            double det=b*b-a*c;
+            if(det<0)return miss;
+            double d=Math.sqrt(det);
+            lo=Math.max(lo,(-b-d)/a);hi=Math.min(hi,(-b+d)/a);
+        }
+        return lo<=hi?lo:miss;
+    }
     public static double slide(double lift){return -11.35-1.31*ease(lift*2.7);}
     public static double height(double lift){return 3.09-1.755*ease((lift-.6)/.4);}
     public static double capAngle(double lift){return 123*ease((lift-.84)/.16);}

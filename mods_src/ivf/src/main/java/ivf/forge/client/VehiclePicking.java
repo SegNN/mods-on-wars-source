@@ -81,6 +81,7 @@ public final class VehiclePicking {
             AABB search = ray.inflate(8.0);
             List<HumveeEntity> candidates = mc.level.getEntitiesOfClass(HumveeEntity.class, search, v -> !v.isRemoved() && v.isPickable() && v.getBoundingBox().intersects(ray));
             List<Bmp2Entity> tracked = mc.level.getEntitiesOfClass(Bmp2Entity.class, search, v -> !v.isRemoved() && v.isPickable() && v.getBoundingBox().intersects(ray));
+            ru.front.field.client.CometRenderer.pick(mc,start,end,partial);
             if (!candidates.isEmpty() || !tracked.isEmpty()) {
                double limit = reach;
                if (mc.hitResult != null && mc.hitResult.getType() != Type.MISS) {

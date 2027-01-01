@@ -81,6 +81,55 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
     }
     public CometRenderer(EntityRendererProvider.Context c){super(c);parts=bake();shadowRadius=2.2f;}
     @Override public ResourceLocation getTextureLocation(CometRig r){return BODY;}
+    // Vanilla sees one enclosing box for the entire convoy. Intersect each
+    // posed part instead and let a nearer block or another entity win.
+    private static double hit(ivf.physics.body.BodyState body,Vec3 start,Vec3 end,
+            net.minecraft.world.phys.AABB box){
+        var inverse=body.rotation().conjugate();
+        var a=inverse.rotate(ivf.forge.ForgeGeometry.physics(start).subtract(body.position()));
+        var b=inverse.rotate(ivf.forge.ForgeGeometry.physics(end).subtract(body.position()));
+        var local=ivf.forge.ForgeGeometry.minecraft(a);
+        return box.clip(local,ivf.forge.ForgeGeometry.minecraft(b)).map(local::distanceTo).orElse(Double.POSITIVE_INFINITY);
+    }
+    private static final net.minecraft.world.phys.AABB[] SOLID={
+        new net.minecraft.world.phys.AABB(-1.54,1.08,2.08,1.54,2.93,3.8),
+        new net.minecraft.world.phys.AABB(-1.62,1.68,-11.15,1.62,2.72,2.08),
+        new net.minecraft.world.phys.AABB(-1.18,.92,-11.2,1.18,1.68,2.08),
+        new net.minecraft.world.phys.AABB(-1.65,1.06,3.8,1.65,1.49,4.14)
+    };
+    public static void pick(net.minecraft.client.Minecraft mc,Vec3 start,Vec3 end,float partial){
+        if(mc.hitResult instanceof net.minecraft.world.phys.EntityHitResult rough && rough.getEntity() instanceof CometRig){
+            mc.crosshairPickEntity=null;
+            mc.hitResult=mc.getCameraEntity().pick(mc.player.getBlockReach(),partial,false);
+        }
+        double best=start.distanceTo(end);
+        if(mc.hitResult!=null&&mc.hitResult.getType()!=net.minecraft.world.phys.HitResult.Type.MISS)
+            best=Math.min(best,mc.hitResult.getLocation().distanceTo(start));
+        for(var c:mc.level.getEntitiesOfClass(CometRig.class,new net.minecraft.world.phys.AABB(start,end).inflate(14))){
+            if(c.isRemoved()||c.chassis==null||mc.player.getVehicle()==c)continue;
+            var chassis=c.chassis;
+            var body=chassis.rendered(chassis.car.chassis().id(),partial);
+            double distance=Double.POSITIVE_INFINITY;
+            for(var box:SOLID)distance=Math.min(distance,hit(body,start,end,box));
+            if(c.cycle()==0)distance=Math.min(distance,hit(body,start,end,new net.minecraft.world.phys.AABB(-.87,2.72,-12.1,.87,3.97,.2)));
+            for(var door:chassis.doors)distance=Math.min(distance,hit(chassis.rendered(door.bodyB().id(),partial),start,end,
+                    new net.minecraft.world.phys.AABB(-.065,-.73,-.47,.065,.73,.47)));
+            for(var wheel:chassis.car.wheels()){
+                var tire=chassis.rendered(wheel.body().id(),partial);
+                var rotation=tire.rotation().conjugate();
+                var a=rotation.rotate(ivf.forge.ForgeGeometry.physics(start).subtract(tire.position()));
+                var b=rotation.rotate(ivf.forge.ForgeGeometry.physics(end).subtract(tire.position()));
+                double fraction=tireHit(a.x(),a.y(),a.z(),b.x()-a.x(),b.y()-a.y(),b.z()-a.z());
+                if(fraction<=1)distance=Math.min(distance,start.distanceTo(end)*fraction);
+            }
+            if(distance<best){
+                best=distance;
+                mc.hitResult=new net.minecraft.world.phys.EntityHitResult(c,start.add(end.subtract(start).normalize().scale(best)));
+                mc.crosshairPickEntity=c;
+            }
+        }
+    }
+
     private record Model(PoseStack pose,MultiBufferSource buffers,int light,double distanceSq,CometRig rig,float dt){
         ivf.physics.body.BodyState body(String id){
             return rig==null||rig.chassis==null?null:rig.chassis.rendered(id,dt);
@@ -106,6 +155,12 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
         }
 
         void draw(String part){
+            // Do not feed a second translucent surface into Oculus in the local cab.
+            if((part.equals("windows")||part.startsWith("doorGlass")) && rig!=null){
+                var mc=net.minecraft.client.Minecraft.getInstance();
+                if(mc.player!=null&&mc.player.getVehicle()==rig&&mc.options.getCameraType().isFirstPerson()
+                    && !ivf.forge.client.BoardingClient.climbs(mc.player))return;
+            }
             float[] data=parts.get(part);
             var out=buffers.getBuffer((part.equals("windows")||part.startsWith("doorGlass"))?Glass.PANE:RenderType.entityCutoutNoCull(BODY));
             var frame=pose.last();
@@ -143,7 +198,7 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
         }
         void halo(double pulse){
             for(int layer=0;layer<3;layer++){
-                double r=.46+layer*.155;
+                double r=(.46+layer*.155)*pulse;
                 for(int i=0;i<12;i++){
                     double a=i*Math.PI/6,b=(i+1)*Math.PI/6;
                     tint(ring(a,.22,0),ring(b,.22,0),ring(b,r,-.72),ring(a,r,-.72),0xffb25d,35-layer*12,true);
@@ -233,6 +288,12 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
         }
     }
     @Override public void render(CometRig e,float yaw,float dt,PoseStack ps,MultiBufferSource b,int light){
+        if(e.chassis!=null){
+            var anchor=e.getPosition(dt);
+            var cam=entityRenderDispatcher.camera.getPosition();
+            ivf.forge.client.rope.TowRopeRenderer.draw(e,dt,null,null,ps,
+                new ivf.physics.math.Vec3(anchor.x,anchor.y,anchor.z),new ivf.physics.math.Vec3(cam.x,cam.y,cam.z),b,light);
+        }
         Model m=new Model(ps,b,light,entityRenderDispatcher.distanceToSqr(e),e,dt);
         float wheel=Mth.lerp(dt,e.oldRoll,e.roll);
         double bounce=.022*Math.sin(wheel*3)*Math.min(1,Math.abs(e.roll-e.oldRoll)*2);
@@ -245,7 +306,7 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
             ps.mulPose(new org.joml.Quaternionf((float)q.x(),(float)q.y(),(float)q.z(),(float)q.w()));
         }else ps.mulPose(Axis.YP.rotationDegrees(-yaw));
         m.truck(wheel,e.turn()*21,bounce);
-        double n=Mth.lerp(dt,e.oldCycle,e.cycle());
+        double n=e.animatedCycle(dt);
         double lift=n<0?ease(-n/RAISE):n<RAISE+FLASH?ease(n/RAISE):ease(1-Math.max(0,n-RAISE-FLASH-19)/(RESET-19));
         m.platform(lift);
         ps.popPose();
@@ -254,19 +315,24 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
         Flying(EntityRendererProvider.Context c){super(c);}
         @Override public ResourceLocation getTextureLocation(CometFlight f){return BODY;}
         @Override public void render(CometFlight e,float yaw,float dt,PoseStack ps,MultiBufferSource b,int light){
-            double offset=CometFlight.visualOffset(e.tickCount-1+dt);
+            if(e.mouth()==null)return;
+            double time=e.age()-1+dt;
+            Vec3 from=e.visual(e.getPosition(dt),time);
+            Vec3 offset=from.subtract(e.getPosition(dt));
+            double effect=ease((time-CometFlight.EXIT)/4);
             ps.pushPose();
-            ps.translate(0,offset,0);
+            ps.translate(offset.x,offset.y,offset.z);
             ps.pushPose();ps.mulPose(Axis.YP.rotationDegrees(-yaw));
-            ps.mulPose(Axis.XP.rotationDegrees(Mth.rotLerp(dt,e.xRotO,e.getXRot())));
+            ps.mulPose(Axis.XP.rotationDegrees((float)Mth.lerp(ease((time-CometFlight.EXIT)/16),-90,Mth.rotLerp(dt,e.xRotO,e.getXRot()))));
             Model m=new Model(ps,b,light,0,null,dt);m.shell(e.heavy());
-            double pulse=1+.09*Math.sin((e.tickCount+dt)*3.11);
-            m.tube(-2.2*pulse,-.82,.012,.345,0xff7123,true);
-            m.tube(-.82,0,.345,.25,0xffdb73,true);
-            m.tube(-.53,0,.37,.28,0xfffce4,true);
+            if(effect<=0){ps.popPose();ps.popPose();return;}
+            double pulse=(1+.09*Math.sin((e.tickCount+dt)*3.11))*effect;
+            m.tube(-2.2*pulse,-.82*pulse,.012,.345*pulse,0xff7123,true);
+            m.tube(-.82*pulse,0,.345*pulse,.25*pulse,0xffdb73,true);
+            m.tube(-.53*pulse,0,.37*pulse,.28*pulse,0xfffce4,true);
             m.halo(pulse);
             ps.popPose();
-            Vec3 from=e.getPosition(dt).add(0,offset,0);
+
             Vec3 exhaust=Vec3.directionFromRotation(e.getXRot(),yaw).reverse();
             // The trail remains in world space while the projectile moves and the viewer turns.
             for(int i=e.wakeSize()-2;i>=0;i--){
@@ -279,18 +345,18 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
                 m.sprite(HAZE,p,size,0xefecdf,opacity,(e.tickCount-i)*1.71f);
                 m.sprite(HAZE,p.add(.24*Math.sin(i),.18,.19),size*.88,0xe6e5e2,opacity/2,(float)(i*2.32));
             }
-            if(e.tickCount<25){
-                double age=(e.tickCount+dt)/25;
-                Vec3 start=e.wake(Math.min(e.wakeSize()-1,Math.max(0,e.tickCount-1)));
+            if(time<CometFlight.EXIT+33){
+                double age=(time-CometFlight.EXIT)/33;
+                Vec3 start=e.mouth();
                 if(start!=null)for(int i=0;i<9;i++){
                     double a=i*Math.PI*2/9;
-                    Vec3 drift=new Vec3(Math.cos(a)*age*4.3,age*.86-.57,Math.sin(a)*age*4.3);
-                    m.sprite(HAZE,start.subtract(from).add(drift),1.25+age*2.7,0xf5ebd6,(int)(148*(1-age)),i*1.72f);
+                    Vec3 drift=new Vec3(Math.cos(a)*age*4.3,age*2.7+.13,Math.sin(a)*age*4.3);
+                    m.sprite(HAZE,start.subtract(from).add(drift),(.55+age*1.95)*effect,0xf5ebd6,(int)(128*effect*(1-age)),i*1.72f);
                 }
             }
-            m.sprite(GLOW,exhaust.scale(.83),2.42*pulse,0xff9632,177,0);
-            m.sprite(GLOW,exhaust.scale(.45),1.31*pulse,0xffe6a4,235,0);
-            m.sprite(GLOW,exhaust.scale(1.42),1.33*pulse,0xff7c23,135,0);
+            m.sprite(GLOW,exhaust.scale(.83),1.18*pulse,0xff9632,95,0);
+            m.sprite(GLOW,exhaust.scale(.45),.73*pulse,0xffe6a4,149,0);
+            m.sprite(GLOW,exhaust.scale(1.42),.71*pulse,0xff7c23,81,0);
             ps.popPose();
         }
     }

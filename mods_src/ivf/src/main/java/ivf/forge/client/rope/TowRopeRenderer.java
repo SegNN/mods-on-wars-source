@@ -86,7 +86,8 @@ public final class TowRopeRenderer {
       MultiBufferSource buffers,
       int light
    ) {
-      if (entity instanceof HitMarks.Carrier carrier) {
+      if (entity instanceof HitMarks.Carrier || entity instanceof ru.front.field.CometRig) {
+         HitMarks.Carrier carrier=entity instanceof HitMarks.Carrier v?v:null;
          marks(entity, carrier, partial, assembly, frame, stack, anchor, camera);
          Collection<TowNetwork.Sync> ropes = TowRopes.clientRopes();
          if (!ropes.isEmpty()) {
@@ -102,14 +103,14 @@ public final class TowRopeRenderer {
                      if (first || s.b() == id) {
                         Entity other = entity.level().getEntity(first ? s.b() : s.a());
                         if (other != null && !other.isRemoved()) {
-                           BodyState own = frame.snapshot().bodies().get(carrier.hitMarkBody(0));
+                           BodyState own = carrier==null?hull(entity,partial):frame.snapshot().bodies().get(carrier.hitMarkBody(0));
                            BodyState far = hull(other, partial);
                            if (own != null && far != null) {
                               Vec3 la = new Vec3(s.ax(), s.ay(), s.az());
                               Vec3 lb = new Vec3(s.bx(), s.by(), s.bz());
                               Vec3 qa = first ? own.worldPoint(la) : far.worldPoint(la);
                               Vec3 qb = first ? far.worldPoint(lb) : own.worldPoint(lb);
-                              Vec3 mine = own.worldPoint(spot(assembly, carrier.hitMarkBody(0), first ? la : lb));
+                              Vec3 mine = own.worldPoint(carrier==null?(first?la:lb):spot(assembly, carrier.hitMarkBody(0), first ? la : lb));
                               Vec3 his = far.worldPoint(spotOf(other, partial, first ? lb : la));
                               Vec3 pa = first ? mine : his;
                               Vec3 pb = first ? his : mine;
@@ -161,6 +162,7 @@ public final class TowRopeRenderer {
    }
 
    static Vec3 spot(RenderAssembly assembly, String body, Vec3 local) {
+      if(assembly==null)return local;
       int side = local.z() >= 0.0 ? 1 : -1;
       return SPOTS.computeIfAbsent(assembly, k -> new HashMap<>())
          .computeIfAbsent(new TowRopeRenderer.SpotKey(body, side, (int)Math.round(local.y() * 50.0)), k -> find(assembly, body, side, local));
@@ -217,10 +219,11 @@ public final class TowRopeRenderer {
          double dx = anchor.x() - camera.x();
          double dy = anchor.y() - camera.y();
          double dz = anchor.z() - camera.z();
-         if (!(dx * dx + dy * dy + dz * dz > 196.0)) {
+         double reach = entity instanceof ru.front.field.CometRig ? 18.0 : 14.0;
+         if (dx * dx + dy * dy + dz * dz <= reach * reach) {
             try {
-               String body = carrier.hitMarkBody(0);
-               BodyState hull = frame.snapshot().bodies().get(body);
+               String body = carrier==null?null:carrier.hitMarkBody(0);
+               BodyState hull = carrier==null?hull(entity,partial):frame.snapshot().bodies().get(body);
                double[] box = TowRopes.box(entity);
                if (hull == null || box == null) {
                   return;
@@ -342,6 +345,7 @@ public final class TowRopeRenderer {
    }
 
    private static BodyState hull(Entity e, float partial) {
+      if(e instanceof ru.front.field.CometRig c && c.chassis!=null)return c.chassis.rendered(c.chassis.car.chassis().id(),partial);
       if (!(e instanceof HitMarks.Carrier carrier)) {
          return null;
       } else {

@@ -82,7 +82,7 @@ public final class FuelPumps {
                         for (Entity e : server.getEntities(
                            (Entity)null,
                            new AABB(centre, centre).inflate(16.0),
-                           ex -> ex instanceof HumveeEntity || ex instanceof Bmp2Entity || MtsCompat.vehicle(ex)
+                           ex -> ex instanceof ru.front.field.CometRig || ex instanceof HumveeEntity || ex instanceof Bmp2Entity || MtsCompat.vehicle(ex)
                         )) {
                            double d = e.position().distanceTo(centre);
                            if (d < best) {

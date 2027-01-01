@@ -13,7 +13,7 @@ import ru.front.field.client.FieldClient;
 import ru.front.field.physics.Trauma;
 
 public final class FieldNetwork {
-    private static final String VERSION="5";
+    private static final String VERSION="6";
     private static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(FieldDynamics.key("state"),
             ()->VERSION,VERSION::equals,VERSION::equals);
     private FieldNetwork(){}
@@ -81,8 +81,9 @@ public final class FieldNetwork {
                 var ctx=supplier.get();
                 ctx.enqueueWork(()->{
                     var p=ctx.getSender();
-                    if(p!=null && p.serverLevel().getEntity(m.entity) instanceof CometRig rig && (p.getVehicle()==rig||m.action==14||m.action==15))
-                        rig.command(p,m.action);
+                    if(p==null || !(p.serverLevel().getEntity(m.entity) instanceof CometRig rig))return;
+                    if(m.action==19)rig.touchHook(p);
+                    else if(p.getVehicle()==rig||m.action==14||m.action==15)rig.command(p,m.action);
                 });
                 ctx.setPacketHandled(true);
             },Optional.of(NetworkDirection.PLAY_TO_SERVER));

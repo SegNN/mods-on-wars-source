@@ -84,7 +84,7 @@ public final class Jerrycan extends Item {
          eye,
          end,
          player.getBoundingBox().expandTowards(player.getViewVector(1.0F).scale(reach)).inflate(1.0),
-         e -> (e instanceof HumveeEntity || e instanceof Bmp2Entity) && !e.isRemoved(),
+         e -> (e instanceof ru.front.field.CometRig || e instanceof HumveeEntity || e instanceof Bmp2Entity) && !e.isRemoved(),
          reach * reach
       );
       return hit == null ? null : hit.getEntity();

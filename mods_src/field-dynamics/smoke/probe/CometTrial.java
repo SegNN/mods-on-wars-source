@@ -83,9 +83,11 @@ public final class CometTrial {
             var all=w.getEntitiesOfClass(CometRig.class,new AABB(-10,-65,-10,10,-50,10));
             if(all.size()!=1){report("failed spawn");done=true;return;}
             rig=all.get(0);p.getAbilities().flying=true;p.onUpdateAbilities();
-            p.teleportTo(w,11,-55,5,129,17);
+            p.teleportTo(w,8,-56.5,5,133,17);
         }
-        if(tick==78)frame="truck";
+        if(tick==64)frame="truck";
+        if(tick==69)p.teleportTo(w,4.7,-58,-7,107,16);
+        if(tick==84)frame="shell";
         if(tick==96){p.getAbilities().flying=false;p.onUpdateAbilities();p.teleportTo(w,1,-60,0,0,22);report("ride "+rig.interact(p,InteractionHand.MAIN_HAND));}
         if(tick==109)frame="hide";
         if(tick==118)frame="cab";
@@ -130,7 +132,10 @@ public final class CometTrial {
             p.getAbilities().flying=true;p.onUpdateAbilities();
             p.teleportTo(w,9,-56,9,142,14);
         }
-        if(tick==680)frame="front";
+        if(tick==646)p.teleportTo(w,4.5,-58,15.4,147,14);
+        if(tick==664)frame="front";
+        if(tick==674)p.teleportTo(w,6,-58,10,102,13);
+        if(tick==696)frame="side";
         if(tick==705){
             net.minecraft.nbt.CompoundTag saved=new net.minecraft.nbt.CompoundTag();
             rig.saveWithoutId(saved);

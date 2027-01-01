@@ -15,7 +15,7 @@
   "item.fielddynamics.winch": "Эвакуационная лебёдка",
   "item.fielddynamics.winch.hint": "Для MTS и смешанной пары. ПКМ по повреждённой машине, затем по тягачу. Shift + ПКМ снимает трос.",
   "entity.fielddynamics.scrap_wheel": "Обломок ходовой",
-  "item.fielddynamics.comet_carrier": "Север · тягач с прицепом",
+  "item.fielddynamics.comet_carrier": "Север · шестиосное шасси",
   "item.fielddynamics.comet": "Комета · ракета",
   "item.fielddynamics.aurora": "Аврора · тяжёлая ракета",
   "key.fielddynamics.console": "Пульт «Север»",

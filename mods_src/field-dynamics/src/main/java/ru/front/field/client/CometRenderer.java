@@ -126,10 +126,11 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
 
         void wheel(double x,double z,float roll,float turn,double bounce){
             pose.pushPose();
-            pose.translate(x,.63+bounce,z);
+            pose.translate(x,WHEEL+bounce,z);
             pose.mulPose(Axis.YP.rotationDegrees(turn));
             pose.mulPose(Axis.XP.rotation(roll));
             if(x<0)pose.mulPose(Axis.YP.rotationDegrees(180));
+            pose.scale(1.13f,1.177f,1.177f);
             draw(distanceSq>900?"farwheel":"tire");
             if(distanceSq<324)draw("tread");
             pose.popPose();
@@ -137,8 +138,11 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
 
         void truck(float roll,float steer,double bounce){
             draw("tractor");
+            draw("hull");
             if(distanceSq<676)draw("trim");
             if(distanceSq<900){
+                pose.pushPose();
+                pose.translate(-.29,-.21,.28);
                 draw("cab");
                 pose.pushPose();
                 pose.translate(-.57,2.324,2.621);
@@ -146,49 +150,52 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
                 pose.mulPose(Axis.ZP.rotationDegrees(steer*3.5f));
                 draw("steer");
                 pose.popPose();
+                pose.popPose();
             }
             for(int side=-1;side<=1;side+=2)
-                for(int j=0;j<5;j++)wheel(side*1.36,3-j*1.55,roll,j<2?steer*(1-.4f*j):0,bounce*(j%2==0?1:-1));
+                for(int j=0;j<AXLES;j++)wheel(side*1.306,axle(j),roll,j<2?steer*(1-.4f*j):0,bounce*(j%2==0?1:-1));
             draw("windows");
         }
 
-        void platform(float roll,double lift,int load,double bounce){
-            draw("trailer");
+        void platform(double lift){
             for(int side=-1;side<=1;side+=2){
-                for(int j=0;j<3;j++)wheel(side*1.26,-1.935+j*1.49,roll,0,bounce*(j-1));
-                for(int end=-1;end<=1;end+=2){
+                for(int i=0;i<2;i++){
                     pose.pushPose();
-                    pose.translate(side*(1.21+.53*lift),1.1-.35*lift,end*2.985);
+                    pose.translate(side*1.329,1.305-.404*ease(lift*4),i==0?-3.348:-11.059);
                     draw("leg");
                     pose.popPose();
                 }
             }
             pose.pushPose();
-            pose.translate(0,1.58,-2.45);
+            pose.translate(0,height(lift),slide(lift));
             pose.mulPose(Axis.XP.rotationDegrees((float)(-90*lift)));
             draw("platform");
-            if(load!=0){pose.translate(0,.82,0);shell(load==2);}
+            draw("canister");
+            pose.translate(.954,0,11.413);
+            pose.mulPose(Axis.YP.rotationDegrees((float)capAngle(lift)));
+            pose.translate(-.954,0,0);
+            draw("cover");
             pose.popPose();
         }
     }
     @Override public void render(CometRig e,float yaw,float dt,PoseStack ps,MultiBufferSource b,int light){
         Model m=new Model(ps,b,light,entityRenderDispatcher.distanceToSqr(e));
         float wheel=Mth.lerp(dt,e.oldRoll,e.roll);
-        double bounce=.036*Math.sin(wheel*3)*Math.min(1,Math.abs(e.roll-e.oldRoll)*2);
+        double bounce=.022*Math.sin(wheel*3)*Math.min(1,Math.abs(e.roll-e.oldRoll)*2);
         ps.pushPose();ps.mulPose(Axis.YP.rotationDegrees(-yaw));
         m.truck(wheel,e.turn()*21,bounce);
-        ps.translate(0,0,-HITCH);
-        ps.mulPose(Axis.YP.rotationDegrees(yaw-Mth.rotLerp(dt,e.lastRear,e.rear())));
-        ps.translate(0,0,-LINK);
         double n=Mth.lerp(dt,e.oldCycle,e.cycle());
-        double lift=n<0?ease(-n/RAISE):n<RAISE+FLASH?ease(n/RAISE):ease(1-(n-RAISE-FLASH)/RESET);
-        m.platform(wheel,lift,e.load(),bounce);
+        double lift=n<0?ease(-n/RAISE):n<RAISE+FLASH?ease(n/RAISE):ease(1-Math.max(0,n-RAISE-FLASH-19)/(RESET-19));
+        m.platform(lift);
         ps.popPose();
     }
     private static final class Flying extends EntityRenderer<CometFlight>{
         Flying(EntityRendererProvider.Context c){super(c);}
         @Override public ResourceLocation getTextureLocation(CometFlight f){return BODY;}
         @Override public void render(CometFlight e,float yaw,float dt,PoseStack ps,MultiBufferSource b,int light){
+            double offset=CometFlight.visualOffset(e.tickCount-1+dt);
+            ps.pushPose();
+            ps.translate(0,offset,0);
             ps.pushPose();ps.mulPose(Axis.YP.rotationDegrees(-yaw));
             ps.mulPose(Axis.XP.rotationDegrees(Mth.rotLerp(dt,e.xRotO,e.getXRot())));
             Model m=new Model(ps,b,light,0);m.shell(e.heavy());
@@ -198,7 +205,7 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
             m.tube(-.53,0,.37,.28,0xfffce4,true);
             m.halo(pulse);
             ps.popPose();
-            Vec3 from=e.getPosition(dt);
+            Vec3 from=e.getPosition(dt).add(0,offset,0);
             Vec3 exhaust=Vec3.directionFromRotation(e.getXRot(),yaw).reverse();
             // The trail remains in world space while the projectile moves and the viewer turns.
             for(int i=e.wakeSize()-2;i>=0;i--){
@@ -223,6 +230,7 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
             m.sprite(GLOW,exhaust.scale(.83),2.42*pulse,0xff9632,177,0);
             m.sprite(GLOW,exhaust.scale(.45),1.31*pulse,0xffe6a4,235,0);
             m.sprite(GLOW,exhaust.scale(1.42),1.33*pulse,0xff7c23,135,0);
+            ps.popPose();
         }
     }
 }

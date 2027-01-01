@@ -22,7 +22,7 @@ import net.minecraft.world.phys.*;
 import net.minecraftforge.network.NetworkHooks;
 import static ru.front.field.CometMotion.*;
 
-/** One persistent rig. The articulated rear frame cannot orphan when crossing chunk borders. */
+/** Rigid six-axle body. Keep the legacy rotation data slot for existing clients. */
 public final class CometRig extends Entity {
     private static final EntityDataAccessor<Integer> CYCLE=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> LOAD=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.INT);
@@ -32,7 +32,7 @@ public final class CometRig extends Entity {
     private int cooldown,steps;
     private Vec3 goal=Vec3.ZERO;
     private float heading;
-    public float lastRear,roll,oldRoll,oldCycle;
+    public float roll,oldRoll,oldCycle;
 
     public CometRig(EntityType<? extends CometRig> type,Level world){
         super(type,world);setMaxUpStep(1.05f);
@@ -48,8 +48,8 @@ public final class CometRig extends Entity {
             float yaw=c.getRotation();
             r.moveTo(at.x,at.y,at.z,yaw,0);
             r.entityData.set(REAR,yaw);
-            if(!r.clear(at,yaw,yaw)||!c.getLevel().getEntities(r,r.getBoundingBox().inflate(1),e->e instanceof CometRig).isEmpty()){
-                c.getPlayer().displayClientMessage(Component.literal("Нужна свободная площадка под тягач и прицеп."),true);
+            if(!r.clear(at,yaw)||!c.getLevel().getEntities(r,r.getBoundingBox().inflate(1),e->e instanceof CometRig).isEmpty()){
+                c.getPlayer().displayClientMessage(Component.literal("Нужна свободная площадка под всю машину."),true);
                 return InteractionResult.FAIL;
             }
             if(!c.getLevel().addFreshEntity(r))return InteractionResult.FAIL;
@@ -62,20 +62,17 @@ public final class CometRig extends Entity {
     }
     public int cycle(){return entityData.get(CYCLE);}
     public int load(){return entityData.get(LOAD);}
-    public float rear(){return entityData.get(REAR);}
+    public float rear(){return getYRot();}
     public float turn(){return entityData.get(TURN);}
     public static Vec3 dir(float yaw){return Vec3.directionFromRotation(0,yaw);}
-    public static Vec3 trailer(Vec3 at,float yaw,float rear){
-        return at.subtract(dir(yaw).scale(HITCH)).subtract(dir(rear).scale(LINK));
-    }
-    public Vec3 pedestal(){return trailer(position(),getYRot(),rear()).subtract(dir(rear()).scale(2.45)).add(0,1.58,0);}
+    public Vec3 pedestal(){return position().add(dir(getYRot()).scale(slide(1)+.82)).add(0,1.58,0);}
     @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(15);}
     @Override public boolean isPickable(){return true;}
     @Override public boolean canCollideWith(Entity e){return e instanceof CometRig;}
     @Override protected boolean canAddPassenger(Entity e){return e instanceof Player && !isVehicle();}
-    @Override public double getPassengersRidingOffset(){return 1.49;}
+    @Override public double getPassengersRidingOffset(){return 1.28;}
     @Override protected void positionRider(Entity e,MoveFunction move){
-        Vec3 seat=position().add(dir(getYRot()).scale(2.173)).add(dir(getYRot()+90).scale(.57));
+        Vec3 seat=position().add(dir(getYRot()).scale(2.453)).add(dir(getYRot()+90).scale(.86));
         move.accept(e,seat.x,seat.y+getPassengersRidingOffset()+e.getMyRidingOffset(),seat.z);
     }
     @Override public InteractionResult interact(Player p,InteractionHand hand){
@@ -88,12 +85,12 @@ public final class CometRig extends Entity {
         if(!level().isClientSide && !p.startRiding(this))return InteractionResult.FAIL;
         return InteractionResult.sidedSuccess(level().isClientSide);
     }
-    private boolean clear(Vec3 at,float yaw,float rear){
-        for(int i=-3;i<=3;i+=2){
-            if(!space(at.add(dir(yaw).scale(i)),1.28,3.05))return false;
-            if(!space(trailer(at,yaw,rear).add(dir(rear).scale(i)),1.18,2.52))return false;
+    private boolean clear(Vec3 at,float yaw){
+        Vec3 front=dir(yaw);
+        for(int z=-11;z<=3;z+=2){
+            if(!space(at.add(front.scale(z)),1.57,z==3?3.18:4.15))return false;
         }
-        return true;
+        return space(at.add(front.scale(-11.67)),1.01,4.1);
     }
     private boolean space(Vec3 v,double half,double h){
         AABB box=new AABB(v.x-half,v.y+.12,v.z-half,v.x+half,v.y+h,v.z+half);
@@ -101,13 +98,20 @@ public final class CometRig extends Entity {
             && level().getWorldBorder().isWithinBounds(box) && !level().getBlockCollisions(this,box).iterator().hasNext();
     }
     private boolean open(){
-        return space(pedestal(),1.18,9)&&space(pedestal().add(dir(rear()).scale(2.8)),1.02,6.6);
+        // Keep the entire animated model clear of roofs and overhanging blocks.
+        Vec3 axis=dir(getYRot());
+        for(int i=0;i<=7;i++){
+            double z=i*2;
+            if(!space(position().add(axis.scale(slide(1)+z)),1.07,
+                    3.98+Math.sqrt(Math.max(0,14*14-z*z))))return false;
+        }
+        return true;
     }
     public String blocked(){
         if(VehicleSafeZones.safe(this))return "В этой зоне пуск запрещён.";
         if(!onGround()||isInWater())return "Поставьте тягач на суше.";
         if(Math.abs(speed)>=.012)return "Остановите тягач.";
-        if(!open())return "Над прицепом препятствие.";
+        if(!open())return "Над машиной препятствие.";
         return "";
     }
     private void notice(Player p,String s){p.displayClientMessage(Component.literal(s),true);}
@@ -163,11 +167,9 @@ public final class CometRig extends Entity {
         entityData.set(TURN,turn);
         float yaw=getYRot()-(float)(turn*speed*6);
         Vec3 at=position().add(dir(yaw).scale(speed));
-        Vec3 toHitch=at.subtract(dir(yaw).scale(HITCH)).subtract(trailer(position(),getYRot(),rear()));
-        float articulated=(float)follow(rear(),yaw,Math.toDegrees(Math.atan2(-toHitch.x,toHitch.z)));
         if(Math.abs(speed)>.0001){
-            if(clear(at,yaw,articulated)){
-                setYRot(yaw);entityData.set(REAR,articulated);setPos(at);
+            if(clear(at,yaw)){
+                setYRot(yaw);entityData.set(REAR,yaw);setPos(at);
             }else speed=0;
         }
         drop=Math.max(-1,drop-.08);
@@ -187,12 +189,11 @@ public final class CometRig extends Entity {
             oldRoll=roll;
             if(steps>0){
                 Vec3 next=position().lerp(goal,1.0/steps);
-                roll+=(float)(next.subtract(position()).dot(dir(getYRot()))/.631);
+                roll+=(float)(next.subtract(position()).dot(dir(getYRot()))/WHEEL);
                 setPos(next);setYRot(Mth.rotLerp(1f/steps,getYRot(),heading));steps--;
             }
-            if(tickCount==1){lastRear=rear();oldCycle=cycle();}
+            if(tickCount==1){oldCycle=cycle();}
             else{
-                lastRear=Mth.rotLerp(.6f,lastRear,rear());
                 if(cycle()<0 && oldCycle>0)oldCycle=-Math.min(oldCycle,RAISE);
                 if(cycle()==0 && oldCycle>RAISE)oldCycle=0;
                 oldCycle+=Mth.clamp(cycle()-oldCycle,-2,2);
@@ -207,7 +208,7 @@ public final class CometRig extends Entity {
     }
     @Override protected void readAdditionalSaveData(CompoundTag n){
         entityData.set(LOAD,Mth.clamp(n.getInt("payload"),0,2));
-        entityData.set(REAR,n.getFloat("rear"));
+        entityData.set(REAR,getYRot());
     }
     @Override public Packet<ClientGamePacketListener> getAddEntityPacket(){return NetworkHooks.getEntitySpawningPacket(this);}
 }

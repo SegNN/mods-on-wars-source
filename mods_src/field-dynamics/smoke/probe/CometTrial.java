@@ -74,7 +74,13 @@ public final class CometTrial {
             p.teleportTo(w,0,-60,-20,0,0);
         }
         if(tick==22)frame="hide";
-        if(tick==89)frame="show";
+        if(tick==117)p.teleportTo(w,5.65,-59.2,7.6,143,3);
+        if(tick==133)frame="front";
+        if(tick==139)p.teleportTo(w,-8,-56,-14,-42,15);
+        if(tick==155)frame="rear";
+        if(tick==161)p.teleportTo(w,-8,-54,5,-132,20);
+        if(tick==178)frame="shell";
+        if(tick==185)frame="show";
         if(tick==40){
             p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(FieldDynamics.CARRIER.get()));
             var hit=new BlockHitResult(new Vec3(.5,-60,.5),Direction.UP,new BlockPos(0,-61,0),false);
@@ -83,65 +89,68 @@ public final class CometTrial {
             var all=w.getEntitiesOfClass(CometRig.class,new AABB(-10,-65,-10,10,-50,10));
             if(all.size()!=1){report("failed spawn");done=true;return;}
             rig=all.get(0);p.getAbilities().flying=true;p.onUpdateAbilities();
-            p.teleportTo(w,8,-56.5,5,133,17);
+            p.teleportTo(w,7,-59.6,5.9,134,1);
         }
-        if(tick==64)frame="truck";
-        if(tick==69)p.teleportTo(w,4.7,-58,-7,107,16);
-        if(tick==84)frame="shell";
-        if(tick==96){p.getAbilities().flying=false;p.onUpdateAbilities();p.teleportTo(w,1,-60,0,0,22);report("ride "+rig.interact(p,InteractionHand.MAIN_HAND));}
-        if(tick==109)frame="hide";
-        if(tick==118)frame="cab";
-        if(tick==123)frame="show";
-        if(tick==128)frame="menu";
-        if(tick==140)frame="controls";
-        if(tick==152)frame="close";
-        if(tick==165)frame="go";
-        if(tick==185)frame="halt";
-        if(tick==219){
+        if(tick==61)frame="truck";
+        if(tick==69)p.teleportTo(w,9.7,-59.55,-3.69f,90,0);
+        if(tick==86)frame="side";
+        if(tick==94)p.teleportTo(w,7,-56,-16,34,14);
+        if(tick==110)frame="back";
+        if(tick==196){p.getAbilities().flying=false;p.onUpdateAbilities();p.teleportTo(w,1,-60,0,0,22);report("ride "+rig.interact(p,InteractionHand.MAIN_HAND));}
+        if(tick==209)frame="hide";
+        if(tick==218)frame="cab";
+        if(tick==223)frame="show";
+        if(tick==228)frame="menu";
+        if(tick==240)frame="controls";
+        if(tick==252)frame="close";
+        if(tick==265)frame="go";
+        if(tick==285)frame="halt";
+        if(tick==319){
             report("after drive "+rig.position()+" mounted="+(p.getVehicle()==rig)+" ground="+rig.onGround());
             var block=BlockPos.containing(rig.pedestal().add(0,4,0));
             w.setBlockAndUpdate(block,Blocks.STONE.defaultBlockState());rig.command(p,3);
             report("obstructed="+rig.cycle()+" reason="+rig.blocked());w.setBlockAndUpdate(block,Blocks.AIR.defaultBlockState());
         }
-        if(tick==232){
+        if(tick==332){
             report("blocked "+rig.blocked()+" driver="+(rig.getFirstPassenger()==p)+" spectator="+p.isSpectator()+" alive="+p.isAlive());
             rig.command(p,3);report("accepted "+rig.cycle());
         }
-        if(tick==234)report("still "+rig.cycle()+" "+rig.blocked());
-        if(tick==246){report("before cancel="+rig.cycle());rig.command(p,0);}
-        if(tick==269){report("cancel="+rig.cycle()+" load="+rig.load());frame="start";}
-        if(tick>=275&&tick%10==0){
+        if(tick==334)report("still "+rig.cycle()+" "+rig.blocked());
+        if(tick==346){report("before cancel="+rig.cycle());rig.command(p,0);}
+        if(tick==369){report("cancel="+rig.cycle()+" load="+rig.load());frame="start";}
+        if(tick>=375&&tick%10==0){
             var f=w.getEntitiesOfClass(CometFlight.class,rig.getBoundingBox().inflate(130));
             report(tick+" state="+rig.cycle()+" load="+rig.load()+" flights="+f.size()+(f.isEmpty()?"":" at="+f.get(0).position()));
         }
-        if(tick==310)frame="lift";
-        if(tick==355)frame="flash";
-        if(tick==465){
+        if(tick==410)frame="lift";
+        if(tick==455)frame="flash";
+        if(tick==565){
             report("reload at "+rig.position()+" "+rig.blocked());
             rig.command(p,2);
         }
-        if(tick==480)rig.command(p,3);
-        if(tick==544)frame="hide";
-        if(tick==558){
-            p.stopRiding();p.teleportTo(w,13,-60,6,123,-11);frame="first";
+        if(tick==580)rig.command(p,3);
+        if(tick==644)frame="hide";
+        if(tick==658){
+            p.stopRiding();p.teleportTo(w,20,-60,5,107,-21);frame="first";
         }
-        if(tick==566)frame="early";
-        if(tick==570)frame="rise";
-        if(tick==578)frame="plume";
-        if(tick==640){
+        if(tick==663)frame="vertical";
+        if(tick==668)frame="early";
+        if(tick==673)frame="rise";
+        if(tick==678)frame="plume";
+        if(tick==740){
             p.getAbilities().flying=true;p.onUpdateAbilities();
             p.teleportTo(w,9,-56,9,142,14);
         }
-        if(tick==646)p.teleportTo(w,4.5,-58,15.4,147,14);
-        if(tick==664)frame="front";
-        if(tick==674)p.teleportTo(w,6,-58,10,102,13);
-        if(tick==696)frame="side";
-        if(tick==705){
+        if(tick==746)p.teleportTo(w,4.5,-58,15.4,147,14);
+        if(tick==764)frame="return";
+        if(tick==774)p.teleportTo(w,6,-58,10,102,13);
+        if(tick==796)frame="detail";
+        if(tick==805){
             net.minecraft.nbt.CompoundTag saved=new net.minecraft.nbt.CompoundTag();
             rig.saveWithoutId(saved);
             CometRig other=FieldDynamics.RIG.get().create(w);
             other.load(saved);report("persist load="+other.load()+" cycle="+other.cycle()+" yaw="+other.rear());
         }
-        if(tick==710){report("end");done=true;}
+        if(tick==810){report("end");done=true;}
     }
 }

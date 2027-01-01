@@ -15,7 +15,7 @@
   "item.fielddynamics.winch": "Recovery winch",
   "item.fielddynamics.winch.hint": "For MTS and mixed fleets. Select the damaged vehicle, then the tow vehicle. Sneak and use to release.",
   "entity.fielddynamics.scrap_wheel": "Wreckage",
-  "item.fielddynamics.comet_carrier": "Sever · carrier and trailer",
+  "item.fielddynamics.comet_carrier": "Sever · six-axle carrier",
   "item.fielddynamics.comet": "Comet · rocket",
   "item.fielddynamics.aurora": "Aurora · heavy rocket",
   "key.fielddynamics.console": "Sever console",

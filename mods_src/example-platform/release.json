@@ -1,6 +1,6 @@
 {
-  "packSha256": "d0b7f8308df4d4079e7b34531ffc33e415054311227ddc379253f2c939169374",
-  "fieldDynamicsSha256": "b842e33a04ea0f3ffe20e09e5c89c364d2701634b3e5158f835a4a7472e520b2",
+  "packSha256": "325afd662e91118c5f36151ace5ea7c6d1a7323445ca68f61c6025f588eb2bf9",
+  "fieldDynamicsSha256": "239cbb0cb2c5832e2adb25e19670a45b07125f32bbea27cf3b8055b3b6e7906c",
   "launcherSha256": "4d1e221b22717df046a0af37961f22da3b4bda488d824754eafd27efaf1a004a",
   "skinsSha256": "3fbc24ba3c7cbed6fb707554d54426e31237e454789efcc28e2b64aae889f995",
   "backendSource": "deployed /opt/example/app/backend",

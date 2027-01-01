@@ -39,11 +39,15 @@ public final class CometFlight extends Entity {
         f.origin=rig.pedestal().subtract(f.forward.scale(.82));
         f.moveTo(f.origin.x,f.origin.y,f.origin.z,rig.rear(),-90);
         if(!w.addFreshEntity(f))return false;
-        Vec3 at=f.origin;
+        Vec3 at=f.origin.add(0,visualOffset(0),0);
         w.playSound(null,at.x,at.y,at.z,RISE,SoundSource.BLOCKS,1.55f,f.heavy()?.83f:1.04f);
         w.sendParticles(ParticleTypes.SMOKE,at.x,at.y-.6,at.z,12,1.5,.4,1.5,.048);
         w.sendParticles(ParticleTypes.FLAME,at.x,at.y-.4,at.z,36,.75,.22,.75,.14);
         return true;
+    }
+    // Raise only the decals and particles to the top of the case. Preserve the existing game curve.
+    public static double visualOffset(double t){
+        return (height(1)+11.413-1.58)*(1-ease(t/36));
     }
     private Vec3 frame(int tick){
         double t=Math.min(1,(double)tick/duration(heavy()));
@@ -75,14 +79,14 @@ public final class CometFlight extends Entity {
         if(level() instanceof ServerLevel s){update(s);return;}
         Vec3 old=position();
         System.arraycopy(wake,0,wake,1,wake.length-1);
-        wake[0]=old;
+        wake[0]=old.add(0,visualOffset(tickCount-1),0);
         if(steps>0){
             setPos(old.lerp(goal,1d/steps));
             setXRot(Mth.rotLerp(1f/steps,getXRot(),pitch));steps--;
         }
         Vec3 back=Vec3.directionFromRotation(getXRot(),getYRot()).reverse();
         for(int i=0;i<4;i++){
-            Vec3 p=old.lerp(position(),i*.25).add(back.scale(.32+random.nextDouble()*.82));
+            Vec3 p=old.lerp(position(),i*.25).add(0,visualOffset(tickCount-1+i*.25),0).add(back.scale(.32+random.nextDouble()*.82));
             double x=random.nextGaussian()*.065,z=random.nextGaussian()*.065;
             level().addParticle(ParticleTypes.FLAME,p.x+x,p.y,p.z+z,back.x*.23+x,back.y*.23,back.z*.23+z);
 

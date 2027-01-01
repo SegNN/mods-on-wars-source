@@ -457,8 +457,8 @@ public final class Ah1zAssembly implements VehicleWorld.Airborne {
       boolean tail = this.airframe.tailRotorIntact() && this.tailStrike.tail(this.entity, world.state(boom),
          Ah1zGeometry.TAIL_ROTOR_HUB, Ah1zGeometry.TAIL_ROTOR_PLANE_X);
       if (!main && !tail) return;
-      if (main) this.rotorBreak.strike(level, this.mainStrike.point(), speed, false);
-      if (tail) this.rotorBreak.strike(level, this.tailStrike.point(), speed, true);
+      if (main) this.rotorBreak.strike(level, this.entity, this.mainStrike.point(), speed, false);
+      if (tail) this.rotorBreak.strike(level, this.entity, this.tailStrike.point(), speed, true);
 
       Ah1zDamage damage = this.entity.damage();
       if (tail) {
@@ -503,7 +503,7 @@ public final class Ah1zAssembly implements VehicleWorld.Airborne {
             this.rotorBreak.fragments(loose, this.mainStrike, root, this.fuselage, Su25Debris.Kind.AH1Z_BLADE,
                6.45, this.turning, this.entity.level().random);
          } else {
-            this.rotorBreak.breakAtHub((ServerLevel)this.entity.level(), root.worldPoint(Ah1zGeometry.ROTOR_HUB), this.turning);
+            this.rotorBreak.breakAtHub((ServerLevel)this.entity.level(), this.entity, root.worldPoint(Ah1zGeometry.ROTOR_HUB), this.turning);
             this.blades(loose, this.turning);
          }
          this.entity.breakup().shed(world, loose);

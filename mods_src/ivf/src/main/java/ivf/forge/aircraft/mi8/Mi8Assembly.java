@@ -437,8 +437,8 @@ public final class Mi8Assembly implements VehicleWorld.Airborne {
       boolean tail = this.airframe.tailRotorIntact() && this.tailStrike.tail(this.entity, world.state(boom),
          Mi8Geometry.TAIL_ROTOR_HUB, Mi8Geometry.TAIL_ROTOR_PLANE_X);
       if (!main && !tail) return;
-      if (main) this.rotorBreak.strike(level, this.mainStrike.point(), speed, false);
-      if (tail) this.rotorBreak.strike(level, this.tailStrike.point(), speed, true);
+      if (main) this.rotorBreak.strike(level, this.entity, this.mainStrike.point(), speed, false);
+      if (tail) this.rotorBreak.strike(level, this.entity, this.tailStrike.point(), speed, true);
 
       Mi8Damage damage = this.entity.damage();
       if (tail) {
@@ -483,7 +483,7 @@ public final class Mi8Assembly implements VehicleWorld.Airborne {
             this.rotorBreak.fragments(loose, this.mainStrike, root, this.fuselage, Su25Debris.Kind.MI8_BLADE,
                9.25, this.turning, this.entity.level().random);
          } else {
-            this.rotorBreak.breakAtHub((ServerLevel)this.entity.level(), root.worldPoint(Mi8Geometry.ROTOR_HUB), this.turning);
+            this.rotorBreak.breakAtHub((ServerLevel)this.entity.level(), this.entity, root.worldPoint(Mi8Geometry.ROTOR_HUB), this.turning);
             this.blades(loose, this.turning);
          }
          this.entity.breakup().shed(world, loose);

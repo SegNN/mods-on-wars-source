@@ -11,6 +11,12 @@ import ivf.physics.math.Vec3;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -19,8 +25,11 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Per-aircraft one-shots. Uses existing mono IVF sounds, so ordinary clients can hear every layer. */
+/** Dedicated rotor fractures plus timed material and debris sounds per aircraft. */
 public final class RotorBreak {
+   // Direct vanilla sound holders do not add a Forge registry entry or require a channel change.
+   private static final String MAIN = "rotor.break_main";
+   private static final String TAIL = "rotor.break_tail";
    private final int blades, direction;
    private final double nominal, ratio;
    private final List<Cue> pending = new ArrayList<>(8);
@@ -44,18 +53,50 @@ public final class RotorBreak {
             if (now - cue.time <= 2) {
                Vec3 p = cue.point;
                level.playSound(null, p.x(), p.y(), p.z(), VehicleRegistry.IMPACT_SOUNDS.get(cue.voice).get(),
-                  SoundSource.BLOCKS, cue.volume, cue.pitch);
+                  SoundSource.BLOCKS, cue.volume * .42f, cue.pitch);
             }
          }
       }
    }
 
-   public void breakAtHub(ServerLevel level, Vec3 p, double speed) {
+   // A local structural crack reaches the crew even when glass or a wall masks the strike.
+   // Outdoors place the emitter just outside the collision, with ordinary spatial attenuation.
+   private void fracture(ServerLevel level, Entity helicopter, Vec3 p, double speed, boolean tail) {
+      double f = Math.max(.02, Math.min(1, speed));
+      float range = (float)((tail ? 50 : 78) * (.55 + .45 * f));
+      var event = Holder.direct(SoundEvent.createFixedRangeEvent(new ResourceLocation("ivf", tail ? TAIL : MAIN), range));
+      float pitch = (float)(.77 + .22 * f + .06 * (level.random.nextDouble() - .5));
+      long seed = level.random.nextLong();
+      for (ServerPlayer listener : level.players()) {
+         Vec3 ear = new Vec3(listener.getX(), listener.getEyeY(), listener.getZ());
+         Vec3 delta = ear.subtract(p);
+         boolean crew = listener.getVehicle() == helicopter;
+         double distance = delta.length();
+         if (!crew && distance > range) continue;
+         Vec3 source = ear;
+         if (!crew && distance > 1) {
+            Vec3 toward = delta.multiply(1 / distance);
+            source = p.add(toward.multiply(.25));
+            for (double offset = .5; offset <= Math.min(distance, 1.75); offset += .25) {
+               if (level.getBlockState(BlockPos.containing(source.x(), source.y(), source.z())).isAir()) break;
+               source = p.add(toward.multiply(offset));
+            }
+         }
+         float volume = (float)((.57 + .43 * Math.sqrt(f)) * (tail ? .94 : 1.0));
+         if (!crew) volume *= (float)(1.32 * Math.min(1, (range - distance) / 18));
+         listener.connection.send(new ClientboundSoundPacket(event, SoundSource.BLOCKS,
+            source.x(), source.y(), source.z(), volume, pitch, seed));
+      }
+   }
+
+   public void breakAtHub(ServerLevel level, Entity heli, Vec3 p, double speed) {
+      fracture(level, heli, p, speed, false);
       sequence(level.getGameTime(), p, speed, false, false, false, level.random.nextFloat());
       tick(level);
    }
 
-   public void strike(ServerLevel level, Vec3 p, double speed, boolean tail) {
+   public void strike(ServerLevel level, Entity heli, Vec3 p, double speed, boolean tail) {
+      fracture(level, heli, p, speed, tail);
       BlockPos pos = BlockPos.containing(p.x(), p.y(), p.z());
       BlockState state = level.getBlockState(pos);
       SoundType sound = state.getSoundType();

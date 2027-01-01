@@ -74,6 +74,10 @@ tasks.withType(Jar).configureEach {
 }
 processResources {
     exclude '**/*.bak-*'
+    from('../ivf/src/main/java/assets/ivf') {
+        include 'sounds.json', 'sounds/rotor/*.ogg'
+        into 'assets/ivf'
+    }
     from('../ivf/src/main/resources/osx') { into 'osx' }
 }
 jar {

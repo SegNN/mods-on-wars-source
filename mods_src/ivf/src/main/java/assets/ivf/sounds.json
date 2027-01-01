@@ -3711,5 +3711,7 @@
         "preload": true
       }
     ]
-  }
+  },
+  "rotor.break_main": {"sounds":[{"name":"ivf:rotor/main","preload":true,"attenuation_distance":56}]},
+  "rotor.break_tail": {"sounds":[{"name":"ivf:rotor/tail","preload":true,"attenuation_distance":56}]}
 }

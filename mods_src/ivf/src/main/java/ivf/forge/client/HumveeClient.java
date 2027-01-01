@@ -944,7 +944,7 @@ public final class HumveeClient {
          priority = EventPriority.LOWEST
       )
       public static void passenger(Pre<?, ?> e) {
-         HumveeEntity.renderingRider = e.getEntity().getVehicle() instanceof HumveeEntity ? e.getEntity() : null;
+         HumveeEntity.renderingRider = e.getEntity().getVehicle() instanceof HumveeEntity || e.getEntity().getVehicle() instanceof ru.front.field.CometRig ? e.getEntity() : null;
          HumveeEntity.renderingStanding = !(
                e.getEntity().getVehicle() instanceof HumveeEntity v
                   && (
@@ -954,7 +954,10 @@ public final class HumveeClient {
             )
             ? null
             : e.getEntity();
-         if (e.getEntity().getVehicle() instanceof HumveeEntity h && h.seat(e.getEntity()) >= 0 && h.poseBuffer.ready()) {
+         if(e.getEntity().getVehicle() instanceof ru.front.field.CometRig c && c.chassis!=null && c.seat(e.getEntity())>=0){
+            HumveeEntity.renderingStanding=BoardingClient.climbs(e.getEntity())?e.getEntity():null;
+            ru.front.field.client.CometCabin.pre(c,e.getEntity(),e.getPoseStack(),e.getPartialTick());
+         } else if (e.getEntity().getVehicle() instanceof HumveeEntity h && h.seat(e.getEntity()) >= 0 && h.poseBuffer.ready()) {
             BodyState root = VehicleWorld.get(h.level()).rendered(h, e.getPartialTick()).snapshot().bodies().get(h.rig().car().chassis().id());
             Vec3 forward = root.rotation().rotate(Vec3.Z);
             Quat yaw = Quat.axisAngle(Vec3.Y, Math.atan2(forward.x(), forward.z()));
@@ -995,7 +998,9 @@ public final class HumveeClient {
       public static void passengerPost(Post<?, ?> e) {
          HumveeEntity.renderingRider = null;
          HumveeEntity.renderingStanding = null;
-         if (e.getEntity().getVehicle() instanceof HumveeEntity h && h.seat(e.getEntity()) >= 0 && h.poseBuffer.ready()) {
+         if(e.getEntity().getVehicle() instanceof ru.front.field.CometRig c && c.chassis!=null && c.seat(e.getEntity())>=0){
+            e.getPoseStack().popPose();
+         } else if (e.getEntity().getVehicle() instanceof HumveeEntity h && h.seat(e.getEntity()) >= 0 && h.poseBuffer.ready()) {
             e.getPoseStack().popPose();
          }
       }

@@ -97,6 +97,9 @@ public final class BoardingClient {
    }
 
    private static BodyState root(Entity vehicle, double partial) {
+      if(vehicle instanceof ru.front.field.CometRig c){
+         return c.chassis==null?null:c.chassis.rendered(c.chassis.car.chassis().id(),partial);
+      }
       if (vehicle instanceof HumveeEntity h) {
          return h.poseBuffer.ready() ? VehicleWorld.get(h.level()).rendered(h, partial).snapshot().bodies().get(h.rig().car().chassis().id()) : null;
       } else {
@@ -105,7 +108,7 @@ public final class BoardingClient {
    }
 
    private static int seat(Entity vehicle, Entity person) {
-      return vehicle instanceof HumveeEntity h ? h.seat(person) : (vehicle instanceof Bmp2Entity b ? b.seat(person) : -1);
+      return vehicle instanceof ru.front.field.CometRig c?c.seat(person):vehicle instanceof HumveeEntity h ? h.seat(person) : (vehicle instanceof Bmp2Entity b ? b.seat(person) : -1);
    }
 
    private static double yawOf(Quat rotation) {
@@ -142,7 +145,7 @@ public final class BoardingClient {
             track.climb = null;
          } else {
             track.last = null;
-            if (!(vehicle instanceof HumveeEntity) && !(vehicle instanceof Bmp2Entity)) {
+            if (!(vehicle instanceof HumveeEntity) && !(vehicle instanceof Bmp2Entity) && !(vehicle instanceof ru.front.field.CometRig)) {
                track.vehicle = vehicle;
                track.seat = -1;
                track.foot = null;
@@ -195,9 +198,23 @@ public final class BoardingClient {
 
                      if (player == mc.player) {
                         eyeFrom(track.climb, partial);
+                        if(vehicle instanceof ru.front.field.CometRig c){
+                           track.cabYaw=(float)Math.toDegrees(yawOf(root(c,partial).rotation()));
+                           player.setYRot(track.cabYaw);
+                           player.yRotO=player.getYRot();
+                           player.setXRot(10);
+                           player.xRotO=10;
+                        }
                      }
                   }
 
+                  if(player==mc.player && vehicle instanceof ru.front.field.CometRig truck){
+                     float heading=(float)Math.toDegrees(yawOf(root(truck,partial).rotation()));
+                     float turn=net.minecraft.util.Mth.wrapDegrees(heading-track.cabYaw);
+                     player.setYRot(player.getYRot()+turn);
+                     player.yRotO+=turn;
+                     track.cabYaw=heading;
+                  }
                   BoardingClient.Climb c = track.climb;
                   if (c != null) {
                      c.t += dt;
@@ -241,6 +258,10 @@ public final class BoardingClient {
             to = BoardingWays.seat(h.variant(), seat, h.weaponSnapshot().yaw(), own);
             way = BoardingWays.way(h.variant(), seat, to, start);
             b = BoardingWays.bounds(h.variant());
+         } else if(vehicle instanceof ru.front.field.CometRig c){
+            to=ru.front.field.client.CometCabin.seat(seat);
+            way=ru.front.field.client.CometCabin.way(seat);
+            b=new double[]{-1.85,1.85,0,4.2,-12.7,4.2};
          } else {
             Bmp2Entity e = (Bmp2Entity)vehicle;
             BodyState turret = e.assembly().binding().renderFrame(partial).snapshot().bodies().get(e.rig().turret().id());
@@ -361,6 +382,13 @@ public final class BoardingClient {
       Minecraft mc = Minecraft.getInstance();
       if (mc.player != null && mc.getCameraEntity() == mc.player) {
          Camera camera = event.getCamera();
+         if(!camera.isDetached() && mc.player.getVehicle() instanceof ru.front.field.CometRig rig
+               && rig.chassis!=null && rig.seat(mc.player)>=0){
+            BodyState body=root(rig,event.getPartialTick());
+            Vec3 hip=ru.front.field.client.CometCabin.hip(rig.seat(mc.player));
+            Vec3 inside=body.worldPoint(hip.add(new Vec3(0,.82,.055)));
+            ((CameraPositionAccess)camera).ivfPosition(inside.x(),inside.y(),inside.z());
+         }
          net.minecraft.world.phys.Vec3 at = camera.getPosition();
          Quaternionf r = camera.rotation();
          Vec3 seatEye = new Vec3(at.x, at.y, at.z);
@@ -486,6 +514,7 @@ public final class BoardingClient {
       Vec3 foot;
       Vec3 last;
       double yaw;
+      float cabYaw;
       long onFoot;
       long jumped;
       Entity vehicle;

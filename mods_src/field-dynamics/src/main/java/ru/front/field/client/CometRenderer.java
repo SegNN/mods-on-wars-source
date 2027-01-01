@@ -30,6 +30,22 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
     private static final ResourceLocation OBJ=FieldDynamics.key("models/entity/sever.obj");
     private static Map<String,float[]> parts=Map.of();
 
+    // IVF projects headlights against scene depth after rendering the vehicle.
+    // Leave the road depth intact behind the transparent panes.
+    private static final class Glass extends RenderType {
+        private Glass(){
+            super("sever_glass",com.mojang.blaze3d.vertex.DefaultVertexFormat.NEW_ENTITY,
+                com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS,256,false,true,()->{},()->{});
+        }
+        static final RenderType PANE=create("sever_pane",com.mojang.blaze3d.vertex.DefaultVertexFormat.NEW_ENTITY,
+            com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS,256,false,true,
+            CompositeState.builder().setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_SHADER)
+                .setTextureState(new TextureStateShard(BODY,false,false))
+                .setTransparencyState(TRANSLUCENT_TRANSPARENCY).setLightmapState(LIGHTMAP)
+                .setOverlayState(OVERLAY).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE)
+                .createCompositeState(false));
+    }
+
     // Parse once on resource reload. Pair adjacent triangles sharing an edge and its UVs.
     private static Map<String,float[]> bake(){
         var result=new HashMap<String,float[]>();
@@ -65,10 +81,33 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
     }
     public CometRenderer(EntityRendererProvider.Context c){super(c);parts=bake();shadowRadius=2.2f;}
     @Override public ResourceLocation getTextureLocation(CometRig r){return BODY;}
-    private record Model(PoseStack pose,MultiBufferSource buffers,int light,double distanceSq){
+    private record Model(PoseStack pose,MultiBufferSource buffers,int light,double distanceSq,CometRig rig,float dt){
+        ivf.physics.body.BodyState body(String id){
+            return rig==null||rig.chassis==null?null:rig.chassis.rendered(id,dt);
+        }
+        void at(ivf.physics.body.BodyState state){
+            var root=body(rig.chassis.car.chassis().id());
+            var inv=root.rotation().conjugate();
+            var pos=inv.rotate(state.position().subtract(root.position()));
+            var q=inv.multiply(state.rotation());
+            pose.translate(pos.x(),pos.y(),pos.z());
+            pose.mulPose(new org.joml.Quaternionf((float)q.x(),(float)q.y(),(float)q.z(),(float)q.w()));
+        }
+        void doors(){
+            for(int i=0;i<2;i++){
+                var h=rig.chassis.doors.get(i).bodyB();
+                pose.pushPose();at(body(h.id()));
+                int side=i==0?-1:1;
+                pose.translate(-side*1.58,-1.94,-2.83);
+                draw(i==0?"doorLeft":"doorRight");
+                draw(i==0?"doorGlassLeft":"doorGlassRight");
+                pose.popPose();
+            }
+        }
+
         void draw(String part){
             float[] data=parts.get(part);
-            var out=buffers.getBuffer(part.equals("windows")?RenderType.entityTranslucent(BODY):RenderType.entityCutoutNoCull(BODY));
+            var out=buffers.getBuffer((part.equals("windows")||part.startsWith("doorGlass"))?Glass.PANE:RenderType.entityCutoutNoCull(BODY));
             var frame=pose.last();
             for(int i=0;i<data.length;i+=8){
                 out.vertex(frame.pose(),data[i],data[i+1],data[i+2]).color(255,255,255,255)
@@ -126,9 +165,15 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
 
         void wheel(double x,double z,float roll,float turn,double bounce){
             pose.pushPose();
+            if(rig!=null&&rig.chassis!=null){
+                int side=x<0?-1:1;
+                var wheel=rig.chassis.car.wheels().stream().filter(w->w.definition().id().equals("wheel"+side+"_"+java.util.stream.IntStream.range(0,AXLES).filter(i->Math.abs(axle(i)-z)<.001).findFirst().orElse(0))).findFirst().orElseThrow();
+                at(body(wheel.body().id()));
+            }else{
             pose.translate(x,WHEEL+bounce,z);
             pose.mulPose(Axis.YP.rotationDegrees(turn));
             pose.mulPose(Axis.XP.rotation(roll));
+            }
             if(x<0)pose.mulPose(Axis.YP.rotationDegrees(180));
             pose.scale(1.13f,1.177f,1.177f);
             draw(distanceSq>900?"farwheel":"tire");
@@ -147,14 +192,23 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
                 pose.pushPose();
                 pose.translate(-.57,2.324,2.621);
                 pose.mulPose(Axis.XP.rotationDegrees(23));
-                pose.mulPose(Axis.ZP.rotationDegrees(steer*3.5f));
+                pose.mulPose(Axis.ZP.rotation((float)-rig.steeringWheel(dt)));
                 draw("steer");
                 pose.popPose();
                 pose.popPose();
             }
             for(int side=-1;side<=1;side+=2)
                 for(int j=0;j<AXLES;j++)wheel(side*1.306,axle(j),roll,j<2?steer*(1-.4f*j):0,bounce*(j%2==0?1:-1));
+            if(rig!=null&&rig.lights()){
+                for(int side:new int[]{-1,1}){
+                    sprite(GLOW,new Vec3(side*1.267,1.269,4.145),.22,0xffefb4,105,0);
+                    sprite(GLOW,new Vec3(side*.11,1.414,4.084),.16,0xfff6cf,95,0);
+                    tint(new Vec3(side*1.267-.073,1.196,4.14),new Vec3(side*1.267+.073,1.196,4.14),
+                         new Vec3(side*1.267+.073,1.342,4.14),new Vec3(side*1.267-.073,1.342,4.14),0xfff2c4,255,true);
+                }
+            }
             draw("windows");
+            if(rig!=null&&rig.chassis!=null)doors();
         }
 
         void platform(double lift){
@@ -179,10 +233,17 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
         }
     }
     @Override public void render(CometRig e,float yaw,float dt,PoseStack ps,MultiBufferSource b,int light){
-        Model m=new Model(ps,b,light,entityRenderDispatcher.distanceToSqr(e));
+        Model m=new Model(ps,b,light,entityRenderDispatcher.distanceToSqr(e),e,dt);
         float wheel=Mth.lerp(dt,e.oldRoll,e.roll);
         double bounce=.022*Math.sin(wheel*3)*Math.min(1,Math.abs(e.roll-e.oldRoll)*2);
-        ps.pushPose();ps.mulPose(Axis.YP.rotationDegrees(-yaw));
+        ps.pushPose();
+        if(e.chassis!=null){
+            var state=m.body(e.chassis.car.chassis().id());
+            var q=state.rotation();
+            var base=e.getPosition(dt);
+            ps.translate(state.position().x()-base.x,state.position().y()-base.y,state.position().z()-base.z);
+            ps.mulPose(new org.joml.Quaternionf((float)q.x(),(float)q.y(),(float)q.z(),(float)q.w()));
+        }else ps.mulPose(Axis.YP.rotationDegrees(-yaw));
         m.truck(wheel,e.turn()*21,bounce);
         double n=Mth.lerp(dt,e.oldCycle,e.cycle());
         double lift=n<0?ease(-n/RAISE):n<RAISE+FLASH?ease(n/RAISE):ease(1-Math.max(0,n-RAISE-FLASH-19)/(RESET-19));
@@ -198,7 +259,7 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
             ps.translate(0,offset,0);
             ps.pushPose();ps.mulPose(Axis.YP.rotationDegrees(-yaw));
             ps.mulPose(Axis.XP.rotationDegrees(Mth.rotLerp(dt,e.xRotO,e.getXRot())));
-            Model m=new Model(ps,b,light,0);m.shell(e.heavy());
+            Model m=new Model(ps,b,light,0,null,dt);m.shell(e.heavy());
             double pulse=1+.09*Math.sin((e.tickCount+dt)*3.11);
             m.tube(-2.2*pulse,-.82,.012,.345,0xff7123,true);
             m.tube(-.82,0,.345,.25,0xffdb73,true);

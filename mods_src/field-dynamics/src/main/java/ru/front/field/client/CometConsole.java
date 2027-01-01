@@ -20,19 +20,69 @@ public final class CometConsole extends Screen {
     public static final class Keys {
         @SubscribeEvent public static void register(RegisterKeyMappingsEvent event){event.register(OPEN);}
     }
+    @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
+    public static void keyConflicts(TickEvent.ClientTickEvent event){
+        var mc=Minecraft.getInstance();
+        if(event.phase!=TickEvent.Phase.START||mc.screen!=null||mc.player==null||!(mc.player.getVehicle() instanceof CometRig))return;
+        for(var mapping:mc.options.keyMappings)
+            if(mapping.getName().equals("key.ivf.lights")&&mapping.getKey().equals(mc.options.keyAdvancements.getKey()))
+                while(mc.options.keyAdvancements.consumeClick()){}
+    }
+    @SubscribeEvent public static void vehicleKey(InputEvent.Key event){
+        var mc=Minecraft.getInstance();
+        if(event.getAction()!=GLFW.GLFW_PRESS||mc.screen!=null||mc.player==null||!(mc.player.getVehicle() instanceof CometRig rig))return;
+        for(var mapping:mc.options.keyMappings){
+            int action=switch(mapping.getName()){
+                case "key.ivf.engine" -> 10;
+                case "key.ivf.park" -> 11;
+                case "key.ivf.lights" -> 12;
+                case "key.ivf.doors" -> 16;
+                case "key.ivf.reverse" -> 17;
+                case "key.ivf.range" -> 18;
+                default -> -1;
+            };
+            if(action>=0&&mapping.matches(event.getKey(),event.getScanCode())){
+                FieldNetwork.select(rig.getId(),action);return;
+            }
+        }
+    }
+    @SubscribeEvent public static void click(InputEvent.InteractionKeyMappingTriggered event){
+        var mc=Minecraft.getInstance();
+        if(!event.isUseItem()||mc.screen!=null||mc.player==null||!(mc.player.getVehicle() instanceof CometRig rig)||rig.chassis==null)return;
+        var state=rig.chassis.rendered(rig.chassis.car.chassis().id(),mc.getFrameTime());
+        var inv=state.rotation().conjugate();
+        var camera=mc.gameRenderer.getMainCamera();
+        if(camera.isDetached()||ivf.forge.client.BoardingClient.climbs(mc.player))return;
+        var eye=camera.getPosition();
+        var look=camera.getLookVector();
+        var from=inv.rotate(new ivf.physics.math.Vec3(eye.x,eye.y,eye.z).subtract(state.position()));
+        var direction=inv.rotate(new ivf.physics.math.Vec3(look.x(),look.y(),look.z()));
+        if(Math.abs(direction.z())<.001)return;
+        double t=(3.018-from.z())/direction.z();
+        if(t<0||t>3)return;
+        var hit=from.add(direction.multiply(t));
+        int action=-1;
+        if(hit.y()>2.18&&hit.y()<2.40){
+            if(hit.x()>-.18&&hit.x()<.21)action=10;
+            else if(hit.x()>.27&&hit.x()<.51)action=12;
+            else if(hit.x()>.51&&hit.x()<.75)action=11;
+            else if(hit.x()>.75&&hit.x()<1.04)action=13;
+        }
+        if(action>=0){FieldNetwork.select(rig.getId(),action);event.setCanceled(true);event.setSwingHand(false);}
+    }
     private static final java.util.Map<CometRig,Motor> MOTORS=new java.util.IdentityHashMap<>();
     private static final class Motor extends net.minecraft.client.resources.sounds.AbstractTickableSoundInstance {
         final CometRig source;
         Motor(CometRig source){
-            super(net.minecraft.sounds.SoundEvent.createVariableRangeEvent(FieldDynamics.key("comet.motor")),
+            super(ivf.forge.vehicle.VehicleRegistry.IDLE.get(),
                 net.minecraft.sounds.SoundSource.BLOCKS,net.minecraft.util.RandomSource.create());
             this.source=source;
             looping=true;delay=0;volume=.32f;pitch=.84f;tick();
         }
         @Override public void tick(){
-            if(!source.isAlive()||!source.isVehicle()||source.level()!=Minecraft.getInstance().level){stop();return;}
+            if(!source.isAlive()||!source.engine()||source.level()!=Minecraft.getInstance().level){stop();return;}
             x=source.getX();y=source.getY()+2;z=source.getZ();
-            float speed=Math.min(1,Math.abs(source.roll-source.oldRoll)*1.8f);
+            float speed=Math.min(1,source.rpm()/(float)ivf.humvee.HumveePowertrain.M939.limitRpm());
             pitch+=.13f*(.81f+speed*.45f-pitch);
             volume+=.18f*(.31f+speed*.25f-volume);
         }
@@ -43,15 +93,21 @@ public final class CometConsole extends Screen {
     @SubscribeEvent public static void key(TickEvent.ClientTickEvent e){
         if(e.phase!=TickEvent.Phase.END)return;
         var mc=Minecraft.getInstance();
+        if(mc.player!=null&&mc.player.getVehicle() instanceof CometRig rig&&mc.player.tickCount%2==0){
+            int input=mc.screen==null?
+                (mc.options.keyUp.isDown()?1:0)|(mc.options.keyDown.isDown()?2:0)|
+                (mc.options.keyLeft.isDown()?4:0)|(mc.options.keyRight.isDown()?8:0):0;
+            FieldNetwork.select(rig.getId(),32+input);
+        }
         var manager=mc.getSoundManager();
         MOTORS.entrySet().removeIf(entry->{
             var v=entry.getKey();
-            if(v.isAlive()&&v.level()==mc.level&&v.isVehicle()&&manager.isActive(entry.getValue()))return false;
+            if(v.isAlive()&&v.level()==mc.level&&v.engine()&&manager.isActive(entry.getValue()))return false;
             manager.stop(entry.getValue());return true;
         });
         if(mc.level!=null&&mc.player!=null&&mc.player.tickCount%10==0)
             for(var entity:mc.level.getEntitiesOfClass(CometRig.class,mc.player.getBoundingBox().inflate(40)))
-                if(entity.isVehicle()&&!MOTORS.containsKey(entity)){
+                if(entity.engine()&&!MOTORS.containsKey(entity)){
                     Motor motor=new Motor(entity);manager.play(motor);MOTORS.put(entity,motor);
                 }
         while(OPEN.consumeClick())if(mc.screen==null&&mc.player!=null&&mc.player.getVehicle() instanceof CometRig r)
@@ -71,6 +127,11 @@ public final class CometConsole extends Screen {
         var g=event.getGuiGraphics();
         g.fill(7,7,22+mc.font.width(t),26,0xdb101c20);g.fill(7,7,9,26,0xffffa852);
         g.drawString(mc.font,t,15,13,0xffd5eeee,false);
+        int kmh=r.chassis==null?0:(int)Math.round(r.chassis.root().linearVelocity().length()*3.6);
+        String drive=kmh+" км/ч   "+(r.parking()?"P":r.reverse()?"R":"D"+r.gear())+
+            (r.lowRange()?" LOW":"")+"   "+Math.round(r.rpm())+" об/мин";
+        g.fill(7,28,22+mc.font.width(drive),45,0xdb101c20);
+        g.drawString(mc.font,drive,15,33,0xffd5eeee,false);
     }
     private static final class Switch extends Button {
         private final boolean main;
@@ -92,13 +153,14 @@ public final class CometConsole extends Screen {
     }
     private Button control(String label,int dx,int dy,int w,int id){
         return addRenderableWidget(new Switch(width/2+dx,height/2+dy,w,label,id<0,bt->{
-            FieldNetwork.select(rig.getId(),id<0?(rig.cycle()>0?0:3):id);onClose();
+            FieldNetwork.select(rig.getId(),id<0?(rig.cycle()>0?0:3):id);if(id<10)onClose();
         }));
     }
     @Override protected void init(){
         a=control("Комета",-110,-5,107,1);b=control("Аврора",3,-5,107,2);
         swap=control("Снять ракету",-110,-5,220,4);
-        start=control("Пуск",-110,22,220,-1);tick();
+        start=control("Пуск",-110,22,220,-1);
+        tick();
     }
     @Override public boolean isPauseScreen(){return false;}
     @Override public void tick(){

@@ -99,3 +99,9 @@ ivf/src/main/java/ivf/forge/aircraft/mi8/Mi8Assembly.java
 ivf/src/main/java/ivf/forge/aircraft/ah1z/Ah1zAssembly.java
 ivf/src/main/java/ivf/forge/aircraft/helictl/RotorStrike.java
 ivf/src/main/java/ivf/forge/aircraft/helictl/RotorBreak.java
+
+ivf/src/main/java/ivf/forge/client/light/LightScene.java
+ivf/src/main/java/ivf/forge/client/BoardingClient.java
+ivf/src/main/java/ivf/forge/client/DriverPoseClient.java
+ivf/src/main/java/ivf/forge/client/HumveeClient.java
+ivf/src/main/java/ivf/forge/client/RiderSeats.java

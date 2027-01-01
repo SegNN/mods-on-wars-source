@@ -271,7 +271,7 @@ public final class DriverPoseClient {
             !BoardingClient.climbs(player)
                   && !(player.getVehicle() instanceof HumveeEntity h && posed(h, player) && h.poseBuffer.ready())
                   && !(player.getVehicle() instanceof Su25Entity jet && Su25PilotPose.posed(jet, player))
-                  && !ah1zCrew(player)
+                  && !severCrew(player) && !ah1zCrew(player)
                   && !f16Pilot(player)
                ? INACTIVE
                : new DriverPoseClient.Context(player, partial, pose)
@@ -501,7 +501,7 @@ public final class DriverPoseClient {
    }
 
    static boolean posedHere(Entity rider) {
-      return sceneOf(rider, 1.0F) != null
+      return severCrew(rider) || sceneOf(rider, 1.0F) != null
          || BoardingClient.climbs(rider)
          || rider.getVehicle() instanceof HumveeEntity h && posed(h, rider) && h.poseBuffer.ready();
    }
@@ -754,11 +754,14 @@ public final class DriverPoseClient {
             BoardingClient.climbs(mc.player)
                || mc.player.getVehicle() instanceof HumveeEntity h && posed(h, mc.player) && h.poseBuffer.ready()
                || mc.player.getVehicle() instanceof Su25Entity jet && Su25PilotPose.posed(jet, mc.player)
-               || ah1zCrew(mc.player)
+               || severCrew(mc.player) || ah1zCrew(mc.player)
                || f16Pilot(mc.player)
          );
    }
 
+   private static boolean severCrew(Entity person){
+      return person.getVehicle() instanceof ru.front.field.CometRig rig && rig.chassis!=null && rig.seat(person)>=0;
+   }
    private static boolean f16Pilot(Entity player) {
       return player.getVehicle() instanceof F16Entity jet && F16PilotPose.posed(jet, player);
    }
@@ -781,7 +784,7 @@ public final class DriverPoseClient {
          && (
             BoardingClient.climbs(mc.player)
                || mc.player.getVehicle() instanceof Su25Entity
-               || ah1zCrew(mc.player)
+               || severCrew(mc.player) || ah1zCrew(mc.player)
                || f16Pilot(mc.player)
                || mc.player.getVehicle() instanceof HumveeEntity h && (h.seat(mc.player) == 0 || h.variant().bike() || emptyHands(mc.player))
          );
@@ -1075,6 +1078,25 @@ public final class DriverPoseClient {
                   : null;
                this.pose = BoardingClient.pose(player, end != null && end.active ? end.pose : null);
             }
+         } else if(player.getVehicle() instanceof ru.front.field.CometRig rig && rig.chassis!=null){
+            BodyState root=rig.chassis.rendered(rig.chassis.car.chassis().id(),partial);
+            this.active=rig.seat(player)>=0;
+            this.driver=rig.seat(player)==0;
+            this.first=this.active && DriverPoseClient.selfPass>0 && player==Minecraft.getInstance().player;
+            this.facing=0;
+            Vec3 forward=root.rotation().rotate(Vec3.Z);
+            this.yaw=(float)-Math.toDegrees(Math.atan2(forward.x(),forward.z()));
+            this.animatedHands=true;
+            var seated=ru.front.field.client.CometCabin.pose(rig,player,partial);
+            if(this.first){
+               Quaternionf camera=Minecraft.getInstance().gameRenderer.getMainCamera().rotation();
+               Quat view=Su25PilotPose.view(root.rotation(),new Quat(camera.x(),camera.y(),camera.z(),camera.w()));
+               var worldEye=Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+               Vec3 eye=root.rotation().conjugate().rotate(new Vec3(worldEye.x,worldEye.y,worldEye.z).subtract(root.position()));
+               this.pose=HumveeCabinPose.firstPerson(seated,ru.front.field.client.CometCabin.hip(rig.seat(player)),eye,view);
+            }else this.pose=seated;
+            this.leftWorld=DriverPoseClient.VERIFY?root.worldPoint(this.pose.leftGrip().point()):null;
+            this.rightWorld=DriverPoseClient.VERIFY?root.worldPoint(this.pose.rightGrip().point()):null;
          } else if (player.getVehicle() instanceof Ah1zEntity heli) {
             BodyState root = heli.assembly().binding().renderFrame(partial).snapshot().bodies().get(heli.assembly().fuselage().id());
             int station = heli.crewStation(player);

@@ -206,6 +206,11 @@ for i in range(-32,1024,32):
     d.line((i,0,i+20,64,i,128),fill='#191b1a',width=12)
     d.line((i+5,0,i+25,64,i+5,128),fill='#5a5a55',width=3)
 finish()
+for i,(title,col) in enumerate([('IGN','#a95f40'),('LAMP','#ac9551'),('PARK','#659384'),('HORN','#727b70')]):
+    start('control_'+title,512+128*(i%3),512+128*(i//3),128,128,[36,39,33])
+    d.rounded_rectangle((7,7,120,120),9,fill=col,outline='#c2bda5',width=3)
+    text(64,65,title,29,'#171c19')
+    finish()
 texture=tex/'sever_body.png'
 image.save(texture)
 texture.with_suffix('.png.mcmeta').write_text('{"texture":{"blur":false,"clamp":true}}\n')
@@ -282,7 +287,14 @@ def loft(profile,mat,open_cab=False):
     for y,x,b,f,k,j in profile:
         rings.append([V((u,y,z)) for u,z in [(-x+j,b),(x-j,b),(x,b+j),(x,f-k),(x-k,f),(-x+k,f),(-x,f-k),(-x,b+j)]])
     for a,b in zip(rings,rings[1:]):
-        for i in range(8):poly([a[i-1],b[i-1],b[i],a[i]],mat)
+        for i in range(8):
+            if open_cab and i in (3,7):
+                # Stop the side skin at the two jambs, leaving the doorway open.
+                for j,z in [(i-1,2.371 if i==3 else 3.297),(i,3.297 if i==3 else 2.371)]:
+                    edge=[a[j],b[j],V((b[j][0],b[j][1],z)),V((a[j][0],a[j][1],z))]
+                    poly(edge if j==i-1 else edge[::-1],mat)
+            else:
+                poly([a[i-1],b[i-1],b[i],a[i]],mat)
     if not open_cab:
         poly(rings[0],mat,normal=-Y);poly(rings[-1],mat,normal=Y)
 # Reference silhouette in block coordinates, +Z forward. All six axles share a single rigid frame.
@@ -369,10 +381,10 @@ for s in [-1,1]:
     rib(s*1.515,2.32,3.611,.063,.804,.064)
     rib(s*1.508,2.32,3.37,.085,.815,.112,'olive')
     rib(s*1.481,2.32,2.11,.07,.822,.111,'pine')
-    rib(s*1.508,2.32,2.284,.083,.814,.432,'olive')
-    rib(s*1.508,2.32,3.226,.083,.814,.214,'olive')
-    rib(s*1.508,2.559,2.827,.083,.198,.703,'olive')
-    rib(s*1.508,2.016,2.827,.083,.213,.703,'olive')
+    rib(s*1.508,2.32,2.220,.083,.814,.304,'olive')
+    rib(s*1.508,2.32,3.34,.083,.814,.086,'olive')
+    rib(s*1.508,2.689,2.827,.083,.048,.946,'olive')
+    rib(s*1.57,2.016,2.827,.045,.213,.923,'olive')
     rib(s*1.519,1.966,3.49,.062,.054,.299,'olive')
     section('windows')
     patch((1.376*s,2.705,3.771),(1.531*s,2.705,3.619),(1.531*s,1.961,3.619),(1.376*s,1.961,3.771),'glass',Z+s*X)
@@ -511,6 +523,10 @@ roundbar((0,2.023,2.392),(.031,2.235,2.351),.022,'steel')
 roundbar((.031,2.221,2.351),(.031,2.296,2.351),.043,'rubber')
 box(.29,2.839,3.149,.307,.124,.048,'black')
 face(.29,2.84,3.122,.275,.093,'mirror',-1)
+# Four dedicated controls on the dashboard.
+for x,title,col in [(.29,'IGN','red'),(.69,'LAMP','amber'),(.97,'PARK','cool'),(1.25,'HORN','black')]:
+    box(x,2.494,2.79,.179,.171,.09,'iron')
+    face(x,2.494,2.738,.145,.134,'control_'+title,-1)
 section('steer')
 def revolve(axis,profile,n,mat,origin=V([0,0,0]),smooth=True):
     u,v,d=basis(axis)
@@ -679,6 +695,18 @@ for name,r,length,body,accent in [('comet',.406,5.,'ivory','cool'),('aurora',.51
             poly(p,body,uv,ns)
     for t in (1.17,z-.319):
         revolve(Z,[(t-.017,r-.002),(t-.013,r+.004),(t+.013,r+.004),(t+.017,r-.002)],n,'steel')
+# Move door panels and glazing to articulated meshes without altering UVs.
+positions={i:p for p,i in P.items()}
+for name in ['tractor','windows','trim']:
+    keep=[]
+    for f in groups[name]:
+        xyz=np.asarray([positions[int(v.split('/')[0])] for v in f.split()[1:]])
+        center=xyz.mean(0)
+        if xyz[:,2].min()>=2.33 and xyz[:,2].max()<=3.35 and xyz[:,1].min()>=1.15 and xyz[:,1].max()<=2.716 and 1.53<abs(center[0])<1.69:
+            label=('doorGlass' if name=='windows' else 'door')+('Left' if center[0]<0 else 'Right')
+            groups[label].append(f)
+        else:keep.append(f)
+    groups[name]=keep
 with (model/'sever.obj').open('w',encoding='ascii',newline='\n') as f:
     for prefix,tab in (('v',P),('vt',T),('vn',N)):
         for values in tab:

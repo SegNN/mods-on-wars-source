@@ -17,14 +17,16 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import ru.front.field.*;
-import ru.front.field.client.CometConsole;
+import ru.front.field.client.*;
 
 @Mod.EventBusSubscriber(modid=FieldDynamics.ID,value=Dist.CLIENT)
 public final class CometTrial {
     static boolean opened;
-    static int menu,tick,warmup;
-    static volatile boolean joined,done;
-    static volatile String frame;
+    static int menu,tick,warmup,boardWait,controlWait;
+    static volatile boolean joined,done,nightSeen;
+    static int nightWait;
+    static long darkStart;
+    static final java.util.Queue<String> frames=new java.util.concurrent.ConcurrentLinkedQueue<>();
     static CometRig rig;
     static void report(String s){System.out.println("COMETQA "+s);}
     @SubscribeEvent public static void client(TickEvent.ClientTickEvent e){
@@ -45,14 +47,37 @@ public final class CometTrial {
             }
             joined=true;
             if(mc.screen!=null && mc.screen.getClass().getName().startsWith("com.flpv.") && tick>2)mc.setScreen(null);
-            if(frame!=null){
-                String name=frame;frame=null;
-                if(name.equals("hide"))mc.options.hideGui=true;
+            String name=frames.poll();
+            if(name!=null){
+                if(name.equals("cab")||name.startsWith("steering-")||name.equals("night"))
+                    report("camera="+mc.options.getCameraType()+" yaw="+mc.player.getYRot()+" climbing="+ivf.forge.client.BoardingClient.climbs(mc.player)+" eyes="+mc.gameRenderer.getMainCamera().getPosition());
+                if(name.equals("boarding"))report("IVF boarding="+ivf.forge.client.BoardingClient.climbs(mc.player)+" enabled="+ivf.forge.IvfClientConfig.BOARDING_ANIMATION.get());
+                if(name.equals("night"))nightSeen=true;
+                if(name.equals("night"))report("native lights="+CometLamps.submitted+" driver poses="+CometCabin.poses);
+                if(name.startsWith("steering-") && mc.player.getVehicle() instanceof CometRig vehicle){
+                    double angle=vehicle.steeringWheel(mc.getFrameTime());
+                    report(name+" angle="+Math.toDegrees(angle));
+                    if(Math.abs(angle)<Math.PI*2)throw new IllegalStateException("Cab wheel did not complete a turn");
+                }
+                if(name.equals("enter")){
+                    if(!(mc.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof CometRig))
+                        throw new IllegalStateException("Cab door out of reach "+mc.hitResult+" view="+mc.player.getLookAngle());
+                    report("door pick="+hit.getLocation()+" ride="+mc.gameMode.interact(mc.player,hit.getEntity(),InteractionHand.MAIN_HAND));
+                }
+                else if(name.equals("hide"))mc.options.hideGui=true;
                 else if(name.equals("show"))mc.options.hideGui=false;
                 else if(name.equals("menu")&&mc.player.getVehicle() instanceof CometRig r)mc.setScreen(new CometConsole(r));
-                else if(name.equals("close")){mc.setScreen(null);mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);}
+                else if(name.equals("close")){mc.setScreen(null);mc.options.setCameraType(CameraType.FIRST_PERSON);}
                 else if(name.equals("first"))mc.options.setCameraType(CameraType.FIRST_PERSON);
                 else if(name.equals("start")&&mc.player.getVehicle() instanceof CometRig r)FieldNetwork.select(r.getId(),3);
+                else if(name.equals("ignition")||name.equals("parking")){
+                    String bind=name.equals("ignition")?"key.ivf.engine":"key.ivf.park";
+                    var key=java.util.Arrays.stream(mc.options.keyMappings).filter(k->k.getName().equals(bind)).findFirst().orElseThrow().getKey();
+                    CometConsole.vehicleKey(new net.minecraftforge.client.event.InputEvent.Key(key.getValue(),0,1,0));
+                }
+                else if(name.equals("left")){mc.options.keyLeft.setDown(true);mc.options.keyRight.setDown(false);}
+                else if(name.equals("right")){mc.options.keyLeft.setDown(false);mc.options.keyRight.setDown(true);}
+                else if(name.equals("center")){mc.options.keyLeft.setDown(false);mc.options.keyRight.setDown(false);}
                 else if(name.equals("go"))mc.options.keyUp.setDown(true);
                 else if(name.equals("halt"))mc.options.keyUp.setDown(false);
                 else Screenshot.grab(mc.gameDirectory,name+".png",mc.getMainRenderTarget(),m->report("frame "+name));
@@ -68,19 +93,32 @@ public final class CometTrial {
         if(tick==0 && !com.flpv.server.FLPVAuthStorage.isAuthenticated(p.getUUID()))return;
         if(++warmup<180)return;
         if(tick==0||tick==25||tick==90)p.setGameMode(GameType.CREATIVE);
+        if(tick==196&&p.getVehicle()!=rig){
+            if(++boardWait>60)throw new IllegalStateException("Cabin boarding failed");
+            return;
+        }
+        // The client may render several server ticks in a single frame on software GL.
+        if((tick==207&&rig.engine())||(tick==216&&rig.parking())||(tick==224&&!rig.engine())
+              ||(tick==270&&rig.drivePower()==0)){
+            if(++controlWait>150)throw new IllegalStateException("Cab input not applied at "+tick);
+            return;
+        }
+        if(tick==510)darkStart=CometLamps.submitted;
+        if(tick==535&&CometLamps.submitted<darkStart+15&&++nightWait<500)return;
+        if(tick==542&&!nightSeen&&++nightWait<650)return;
         tick++;
         if(tick==1){
             w.setDayTime(1000);w.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false,server);
             p.teleportTo(w,0,-60,-20,0,0);
         }
-        if(tick==22)frame="hide";
+        if(tick==22)frames.add("hide");
         if(tick==117)p.teleportTo(w,5.65,-59.2,7.6,143,3);
-        if(tick==133)frame="front";
+        if(tick==133)frames.add("front");
         if(tick==139)p.teleportTo(w,-8,-56,-14,-42,15);
-        if(tick==155)frame="rear";
+        if(tick==155)frames.add("rear");
         if(tick==161)p.teleportTo(w,-8,-54,5,-132,20);
-        if(tick==178)frame="shell";
-        if(tick==185)frame="show";
+        if(tick==178)frames.add("shell");
+        if(tick==185)frames.add("show");
         if(tick==40){
             p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(FieldDynamics.CARRIER.get()));
             var hit=new BlockHitResult(new Vec3(.5,-60,.5),Direction.UP,new BlockPos(0,-61,0),false);
@@ -91,21 +129,69 @@ public final class CometTrial {
             rig=all.get(0);p.getAbilities().flying=true;p.onUpdateAbilities();
             p.teleportTo(w,7,-59.6,5.9,134,1);
         }
-        if(tick==61)frame="truck";
+        if(tick==61)frames.add("truck");
         if(tick==69)p.teleportTo(w,9.7,-59.55,-3.69f,90,0);
-        if(tick==86)frame="side";
+        if(tick==86)frames.add("side");
         if(tick==94)p.teleportTo(w,7,-56,-16,34,14);
-        if(tick==110)frame="back";
-        if(tick==196){p.getAbilities().flying=false;p.onUpdateAbilities();p.teleportTo(w,1,-60,0,0,22);report("ride "+rig.interact(p,InteractionHand.MAIN_HAND));}
-        if(tick==209)frame="hide";
-        if(tick==218)frame="cab";
-        if(tick==223)frame="show";
-        if(tick==228)frame="menu";
-        if(tick==240)frame="controls";
-        if(tick==252)frame="close";
-        if(tick==265)frame="go";
-        if(tick==285)frame="halt";
+        if(tick==110)frames.add("back");
+        if(tick==122){
+            p.getAbilities().flying=false;p.onUpdateAbilities();
+            p.teleportTo(w,3.8,-60,-5,90,0);
+        }
+        if(tick==126){
+            p.move(net.minecraft.world.entity.MoverType.SELF,new Vec3(-4,0,0));
+            report("collision x="+p.getX()+" body count="+rig.chassis.bodies().size());
+            if(p.getX()<1.55)throw new IllegalStateException("Vehicle side is not solid");
+            p.getAbilities().flying=true;p.onUpdateAbilities();
+            p.teleportTo(w,5.65,-59.2,7.6,143,3);
+        }
+        if(tick==149)p.teleportTo(w,-3.3,-60,2.8,-90,0);
+        if(tick==151){rig.command(p,14);report("left door="+rig.door(0));}
+        if(tick==162){p.teleportTo(w,3.3,-60,2.8,90,0);rig.command(p,15);report("right door="+rig.door(1));}
+        if(tick==166)p.teleportTo(w,6,-59.6,6.1,140,1);
+        if(tick==178){
+            for(var h:rig.chassis.doors){
+                double angle=rig.chassis.angle(h);
+                report("door hinge="+angle);
+                if(Math.abs(angle)<.8)throw new IllegalStateException("Door did not open");
+            }
+            frames.add("doors");
+        }
+        if(tick==185){p.teleportTo(w,-3.3,-60,2.8,-90,0);rig.command(p,14);}
+        if(tick==191)rig.command(p,15);
+        if(tick==202)frames.add("ignition");
+        if(tick==208)report("engine="+rig.engine());
+        if(tick==202)frames.add("parking");
+        if(tick==217)report("parking="+rig.parking());
+        if(tick==196)frames.add("enter");
+        if(tick==209)frames.add("hide");
+        if(tick==218)frames.add("boarding");
+        if(tick==220)frames.add("ignition");
+        if(tick==225)report("engine restarted="+rig.engine());
+        if(tick==223)frames.add("show");
+        if(tick==228)frames.add("menu");
+        if(tick==240)frames.add("controls");
+        if(tick==252)frames.add("close");
+        if(tick==256)frames.add("first");
+        if(tick==292)frames.add("step");
+        if(tick==358)frames.add("cab");
+        if(tick==265)frames.add("go");
+        if(tick==285)frames.add("halt");
+        if(tick==302){rig.command(p,12);report("lights="+rig.lights());}
+        if(tick==510){w.setDayTime(18000);rig.command(p,12);report("high beam="+rig.highBeam()+" lights="+rig.lights());}
+        if(tick==540)frames.add("night");
+        if(tick==555)report("native lamp frames="+CometLamps.submitted+" poses="+CometCabin.poses);
+
+        if(tick==310)rig.command(p,13);
+        if(tick==275)report("input power="+rig.drivePower()+" turn="+rig.driveTurn()+" velocity="+rig.chassis.root().linearVelocity());
+        if(tick==315)rig.command(p,11);
+        if(tick==325)frames.add("left");
+        if(tick==386)frames.add("steering-left");
+        if(tick==394)frames.add("right");
+        if(tick==455)frames.add("steering-right");
+        if(tick==463)frames.add("center");
         if(tick==319){
+            if(rig.position().subtract(new Vec3(.5,rig.getY(),.5)).horizontalDistance()<.1)throw new IllegalStateException("Drive did not move");
             report("after drive "+rig.position()+" mounted="+(p.getVehicle()==rig)+" ground="+rig.onGround());
             var block=BlockPos.containing(rig.pedestal().add(0,4,0));
             w.setBlockAndUpdate(block,Blocks.STONE.defaultBlockState());rig.command(p,3);
@@ -117,34 +203,34 @@ public final class CometTrial {
         }
         if(tick==334)report("still "+rig.cycle()+" "+rig.blocked());
         if(tick==346){report("before cancel="+rig.cycle());rig.command(p,0);}
-        if(tick==369){report("cancel="+rig.cycle()+" load="+rig.load());frame="start";}
+        if(tick==369){report("cancel="+rig.cycle()+" load="+rig.load());frames.add("start");}
         if(tick>=375&&tick%10==0){
             var f=w.getEntitiesOfClass(CometFlight.class,rig.getBoundingBox().inflate(130));
             report(tick+" state="+rig.cycle()+" load="+rig.load()+" flights="+f.size()+(f.isEmpty()?"":" at="+f.get(0).position()));
         }
-        if(tick==410)frame="lift";
-        if(tick==455)frame="flash";
+        if(tick==410)frames.add("lift");
+        if(tick==455)report("steering check="+rig.chassis.car.steeringAngle(rig.chassis.car.wheels().get(0)));
         if(tick==565){
             report("reload at "+rig.position()+" "+rig.blocked());
             rig.command(p,2);
         }
         if(tick==580)rig.command(p,3);
-        if(tick==644)frame="hide";
+        if(tick==644)frames.add("hide");
         if(tick==658){
-            p.stopRiding();p.teleportTo(w,20,-60,5,107,-21);frame="first";
+            p.stopRiding();p.teleportTo(w,20,-60,5,107,-21);frames.add("first");
         }
-        if(tick==663)frame="vertical";
-        if(tick==668)frame="early";
-        if(tick==673)frame="rise";
-        if(tick==678)frame="plume";
+        if(tick==663)frames.add("vertical");
+        if(tick==668)frames.add("early");
+        if(tick==673)frames.add("rise");
+        if(tick==678)frames.add("plume");
         if(tick==740){
             p.getAbilities().flying=true;p.onUpdateAbilities();
             p.teleportTo(w,9,-56,9,142,14);
         }
         if(tick==746)p.teleportTo(w,4.5,-58,15.4,147,14);
-        if(tick==764)frame="return";
+        if(tick==764)frames.add("return");
         if(tick==774)p.teleportTo(w,6,-58,10,102,13);
-        if(tick==796)frame="detail";
+        if(tick==796)frames.add("detail");
         if(tick==805){
             net.minecraft.nbt.CompoundTag saved=new net.minecraft.nbt.CompoundTag();
             rig.saveWithoutId(saved);

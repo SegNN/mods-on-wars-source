@@ -13,7 +13,7 @@ import ru.front.field.client.FieldClient;
 import ru.front.field.physics.Trauma;
 
 public final class FieldNetwork {
-    private static final String VERSION="4";
+    private static final String VERSION="5";
     private static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(FieldDynamics.key("state"),
             ()->VERSION,VERSION::equals,VERSION::equals);
     private FieldNetwork(){}
@@ -46,13 +46,42 @@ public final class FieldNetwork {
     }
     public record Console(int entity,int action){}
     public static void select(int vehicle,int action){NET.sendToServer(new Console(vehicle,action));}
+    static void rig(CometRig entity,CometChassis.Packet packet){
+        NET.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(()->entity),packet);
+    }
     public static void init(){
+        NET.registerMessage(4,CometChassis.Packet.class,(m,b)->{
+            b.writeVarInt(m.entity());b.writeUUID(m.uuid());b.writeLong(m.step());b.writeVarInt(m.poses().size());
+            for(var p:m.poses()){
+                b.writeDouble(p.at().x());b.writeDouble(p.at().y());b.writeDouble(p.at().z());
+                b.writeFloat((float)p.rotation().x());b.writeFloat((float)p.rotation().y());
+                b.writeFloat((float)p.rotation().z());b.writeFloat((float)p.rotation().w());
+            }
+            for(var v:java.util.List.of(m.velocity(),m.omega())){b.writeFloat((float)v.x());b.writeFloat((float)v.y());b.writeFloat((float)v.z());}
+        },b->{
+            int id=b.readVarInt();var uuid=b.readUUID();long step=b.readLong();int count=b.readVarInt();
+            if(count<1||count>48)throw new IllegalArgumentException("Invalid body count");
+            var list=new java.util.ArrayList<CometChassis.Pose>();
+            for(int i=0;i<count;i++)list.add(new CometChassis.Pose(
+                new ivf.physics.math.Vec3(b.readDouble(),b.readDouble(),b.readDouble()),
+                new ivf.physics.math.Quat(b.readFloat(),b.readFloat(),b.readFloat(),b.readFloat())));
+            return new CometChassis.Packet(id,uuid,step,java.util.List.copyOf(list),
+                new ivf.physics.math.Vec3(b.readFloat(),b.readFloat(),b.readFloat()),
+                new ivf.physics.math.Vec3(b.readFloat(),b.readFloat(),b.readFloat()));
+        },(m,supplier)->{
+            var ctx=supplier.get();
+            ctx.enqueueWork(()->DistExecutor.unsafeRunWhenOn(Dist.CLIENT,()->()->{
+                var mc=net.minecraft.client.Minecraft.getInstance();
+                if(mc.level!=null&&mc.level.getEntity(m.entity()) instanceof CometRig rig){rig.ensureChassis();rig.receive(m);}
+            }));
+            ctx.setPacketHandled(true);
+        },Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         NET.registerMessage(3,Console.class,(m,b)->{b.writeVarInt(m.entity);b.writeByte(m.action);},
             b->new Console(b.readVarInt(),b.readUnsignedByte()),(m,supplier)->{
                 var ctx=supplier.get();
                 ctx.enqueueWork(()->{
                     var p=ctx.getSender();
-                    if(p!=null && p.getVehicle() instanceof CometRig rig && rig.getId()==m.entity)
+                    if(p!=null && p.serverLevel().getEntity(m.entity) instanceof CometRig rig && (p.getVehicle()==rig||m.action==14||m.action==15))
                         rig.command(p,m.action);
                 });
                 ctx.setPacketHandled(true);

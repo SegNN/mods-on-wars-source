@@ -52,13 +52,13 @@ public final class LightScene {
    public static final int OCC_Y = 4;
    public static final int OCC_CELLS = 32;
    private static final float[] OCCLUSION;
-   private static final HumveeEntity[] CAND_VEHICLE;
+   private static final Entity[] CAND_VEHICLE;
    private static final int[] CAND_LAMP;
    private static final boolean[] CAND_HIGH;
    private static final double[] CAND_ORIGIN;
-   private static final Map<HumveeEntity, float[][]> OCC_CACHE;
-   private static final Map<HumveeEntity, long[]> OCC_TICK;
-   private static final Map<HumveeEntity, double[][]> OCC_POSE;
+   private static final Map<Entity, float[][]> OCC_CACHE;
+   private static final Map<Entity, long[]> OCC_TICK;
+   private static final Map<Entity, double[][]> OCC_POSE;
    static final int OCC_REFRESH_TICKS = 10;
    static float darkness;
    static float rain;
@@ -131,6 +131,7 @@ public final class LightScene {
                   HumveeEntity h = null;
                   while (true) {
                      if (!j.hasNext()) {
+                        ru.front.field.client.CometLamps.collect(event);
                         beamCount = LightBudget.select(SCORE, VISIBLE, candidateCount, 8, CHOSEN, TAKEN);
 
                         for (int jx = 0; jx < beamCount; jx++) {
@@ -183,7 +184,7 @@ public final class LightScene {
    }
 
    private static void occlude(ClientLevel level, int j, int i) {
-      HumveeEntity vehicle = CAND_VEHICLE[i];
+      Entity vehicle = CAND_VEHICLE[i];
       int lamp = CAND_LAMP[i];
       float[] out = OCCLUSION;
       int base = j * 32;
@@ -222,7 +223,7 @@ public final class LightScene {
       }
    }
 
-   private static boolean recast(HumveeEntity vehicle, int lamp, int i, long tick) {
+   private static boolean recast(Entity vehicle, int lamp, int i, long tick) {
       double[] last = OCC_POSE.computeIfAbsent(vehicle, v -> new double[4][12])[lamp];
       int k = i * 16;
       int o = i * 3;
@@ -311,28 +312,33 @@ public final class LightScene {
    }
 
    private static void beams(LightScene.Lit lit, double cx, double cy, double cz, RenderLevelStageEvent event) {
-      BeamSpec spec = lit.highBeam ? BeamSpec.HIGH : BeamSpec.LOW;
-      Quat q = lit.pose.rotation();
+      external(lit.vehicle,lit.pose,LampLayout.beamOrigins(lit.variant),lit.highBeam,lit.head,cx,cy,cz,event);
+   }
+
+   public static void external(Entity vehicle,BodyState pose,java.util.List<ivf.physics.math.Vec3> origins,
+       boolean highBeam,float head,double cx,double cy,double cz,RenderLevelStageEvent event) {
+      BeamSpec spec = highBeam ? BeamSpec.HIGH : BeamSpec.LOW;
+      Quat q = pose.rotation();
       ivf.physics.math.Vec3 axis = BeamMath.worldAxis(q, spec);
       ivf.physics.math.Vec3 up = BeamMath.worldUp(q, spec);
       float r = Lamp.Kind.HEAD.red;
       float g = Lamp.Kind.HEAD.green;
       float b = Lamp.Kind.HEAD.blue;
-      double intensity = spec.intensity() * lit.head;
+      double intensity = spec.intensity() * head;
       double radius = BeamMath.boundsRadius(spec);
       int lampIndex = 0;
 
-      for (ivf.physics.math.Vec3 local : LampLayout.beamOrigins(lit.variant)) {
+      for (ivf.physics.math.Vec3 local : origins) {
          if (candidateCount >= 96) {
             return;
          }
 
-         ivf.physics.math.Vec3 o = lit.pose.worldPoint(local);
+         ivf.physics.math.Vec3 o = pose.worldPoint(local);
          int i = candidateCount++;
          int k = i * 16;
-         CAND_VEHICLE[i] = lit.vehicle;
+         CAND_VEHICLE[i] = vehicle;
          CAND_LAMP[i] = lampIndex++;
-         CAND_HIGH[i] = lit.highBeam;
+         CAND_HIGH[i] = highBeam;
          CAND_ORIGIN[i * 3] = o.x();
          CAND_ORIGIN[i * 3 + 1] = o.y();
          CAND_ORIGIN[i * 3 + 2] = o.z();
@@ -382,7 +388,7 @@ public final class LightScene {
       TAKEN = new boolean[96];
       CHOSEN = new int[8];
       OCCLUSION = new float[256];
-      CAND_VEHICLE = new HumveeEntity[96];
+      CAND_VEHICLE = new Entity[96];
       CAND_LAMP = new int[96];
       CAND_HIGH = new boolean[96];
       CAND_ORIGIN = new double[288];

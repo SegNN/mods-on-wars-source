@@ -43,7 +43,9 @@ public final class RiderSeats {
             BoardingClient.frame(partial);
 
             for (Entity vehicle : level.entitiesForRendering()) {
-               if (vehicle instanceof HumveeEntity h) {
+               if(vehicle instanceof ru.front.field.CometRig c && c.chassis!=null){
+                  for(Entity rider:c.getPassengers())place(rider,ru.front.field.client.CometCabin.riderOrigin(c,rider,partial));
+               } else if (vehicle instanceof HumveeEntity h) {
                   for (Entity rider : h.getPassengers()) {
                      place(rider, HumveeClient.Events.riderOrigin(h, rider, partial));
                   }
@@ -90,7 +92,7 @@ public final class RiderSeats {
       Entity root = entity.getRootVehicle();
       if (root != entity
          && (
-            root instanceof HumveeEntity
+            root instanceof ru.front.field.CometRig || root instanceof HumveeEntity
                || root instanceof Bmp2Entity
                || root instanceof Su25Entity
                || root instanceof Ah1zEntity

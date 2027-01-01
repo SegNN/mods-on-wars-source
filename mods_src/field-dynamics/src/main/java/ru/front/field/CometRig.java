@@ -29,7 +29,57 @@ public final class CometRig extends Entity {
     private static final EntityDataAccessor<Float> REAR=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Float> TURN=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.FLOAT);
     private double speed,drop;
-    private int cooldown,steps;
+    private static final EntityDataAccessor<java.util.Optional<java.util.UUID>> DRIVER=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<java.util.Optional<java.util.UUID>> PASSENGER=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.OPTIONAL_UUID);
+    private static final EntityDataAccessor<Float> RPM=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Integer> GEAR=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> CONTROLS=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.INT);
+    public CometChassis chassis;
+    private int input;
+    private final java.util.Map<java.util.UUID,Integer> seats=new java.util.HashMap<>();
+    public int seat(Entity person){
+        if(!hasPassenger(person))return -1;
+        if(entityData.get(DRIVER).filter(id->id.equals(person.getUUID())).isPresent())return 0;
+        return entityData.get(PASSENGER).filter(id->id.equals(person.getUUID())).isPresent()?1:-1;
+    }
+    public Player driver(){return getPassengers().stream().filter(e->e instanceof Player && seat(e)==0).map(e->(Player)e).findFirst().orElse(null);}
+
+    private long inputAt=Long.MIN_VALUE;
+    public float drivePower(){return level().getGameTime()-inputAt<10?((input&1)!=0?1:0):0;}
+    public float driveBrake(){return level().getGameTime()-inputAt<10 && (input&2)!=0?1:0;}
+    public float driveTurn(){return level().getGameTime()-inputAt<10?((input&4)!=0?1:0)-((input&8)!=0?1:0):0;}
+    private ivf.physics.math.Quat savedRotation;
+    public ivf.physics.math.Quat physicsRotation(){
+        return savedRotation!=null?savedRotation:ivf.physics.math.Quat.axisAngle(ivf.physics.math.Vec3.Y,Math.toRadians(-getYRot()));
+    }
+    public boolean engine(){return (entityData.get(CONTROLS)&1)!=0;}
+    public boolean reverse(){return (entityData.get(CONTROLS)&64)!=0;}
+    public boolean lowRange(){return (entityData.get(CONTROLS)&128)!=0;}
+    public float rpm(){return entityData.get(RPM);}
+    public int gear(){return entityData.get(GEAR);}
+    public void physicsEngine(double rpm,int gear){entityData.set(RPM,(float)rpm);entityData.set(GEAR,gear);}
+    public boolean highBeam(){return (entityData.get(CONTROLS)&32)!=0;}
+    public boolean parking(){return (entityData.get(CONTROLS)&2)!=0;}
+    public boolean lights(){return (entityData.get(CONTROLS)&4)!=0;}
+    public boolean door(int side){return (entityData.get(CONTROLS)&(8<<side))!=0;}
+    public void physicsTurn(float turn){entityData.set(TURN,turn);}
+    public void physicsSpeed(double metersPerSecond){speed=metersPerSecond/20;}
+    public void receive(CometChassis.Packet packet){if(chassis!=null)chassis.receive(packet);}
+    public void ensureChassis(){
+        if(chassis==null)chassis=new CometChassis(this);
+    }
+    @Override public boolean canBeCollidedWith(){return false;}
+    @Override public void remove(RemovalReason reason){
+        if(chassis!=null){
+            chassis.owner.detachAuxiliary(this,false);chassis=null;
+        }
+        super.remove(reason);
+    }
+    public void control(Player p,int action){
+        if(p instanceof ServerPlayer server)command(server,action);
+    }
+    private final int[] nextSwitch=new int[9];
+    private int cooldown,steps,lightIdle;
     private Vec3 goal=Vec3.ZERO;
     private float heading;
     public float roll,oldRoll,oldCycle;
@@ -58,7 +108,7 @@ public final class CometRig extends Entity {
         }
     }
     @Override protected void defineSynchedData(){
-        entityData.define(CYCLE,0);entityData.define(LOAD,1);entityData.define(REAR,0f);entityData.define(TURN,0f);
+        entityData.define(PASSENGER,java.util.Optional.empty());entityData.define(DRIVER,java.util.Optional.empty());entityData.define(RPM,0f);entityData.define(GEAR,1);entityData.define(CONTROLS,2);entityData.define(CYCLE,0);entityData.define(LOAD,1);entityData.define(REAR,0f);entityData.define(TURN,0f);
     }
     public int cycle(){return entityData.get(CYCLE);}
     public int load(){return entityData.get(LOAD);}
@@ -68,22 +118,82 @@ public final class CometRig extends Entity {
     public Vec3 pedestal(){return position().add(dir(getYRot()).scale(slide(1)+.82)).add(0,1.58,0);}
     @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(15);}
     @Override public boolean isPickable(){return true;}
-    @Override public boolean canCollideWith(Entity e){return e instanceof CometRig;}
-    @Override protected boolean canAddPassenger(Entity e){return e instanceof Player && !isVehicle();}
+    @Override public boolean canCollideWith(Entity e){return false;}
+    @Override protected boolean canAddPassenger(Entity e){return e instanceof Player && getPassengers().size()<2;}
     @Override public double getPassengersRidingOffset(){return 1.28;}
+    public double steeringWheel(double partial){
+        if(chassis==null)return 0;
+        var front=chassis.car.wheels().stream().filter(w->Math.abs(w.definition().hub().z()-CometMotion.axle(0))<.001)
+            .map(w->new ivf.humvee.HumveeSteeringVisual.Knuckle(w.steering().knuckle().id(),w.definition().hub().x())).toList();
+        var spec=new ivf.humvee.HumveeSteeringVisual.Spec(ivf.physics.math.Vec3.ZERO,ivf.physics.math.Vec3.Z,
+            8.55,Math.toRadians(21),3.5);
+        return ivf.humvee.HumveeSteeringVisual.angle(spec,chassis.binding().rendered(partial),chassis.car.chassis().id(),front);
+    }
+    public void syncRiders(){for(var p:getPassengers())positionRider(p,Entity::setPos);}
     @Override protected void positionRider(Entity e,MoveFunction move){
-        Vec3 seat=position().add(dir(getYRot()).scale(2.453)).add(dir(getYRot()+90).scale(.86));
+        int seatIndex=seat(e);
+        if(chassis!=null){
+            var root=chassis.root();
+            var at=root.worldPoint(new ivf.physics.math.Vec3(seatIndex==1?.86:-.86,
+                    getPassengersRidingOffset()+e.getMyRidingOffset(),2.453));
+            move.accept(e,at.x(),at.y(),at.z());return;
+        }
+        Vec3 seat=position().add(dir(getYRot()).scale(2.453)).add(dir(getYRot()+90).scale(seatIndex==1?-.86:.86));
         move.accept(e,seat.x,seat.y+getPassengersRidingOffset()+e.getMyRidingOffset(),seat.z);
+    }
+    @Override public Vec3 getDismountLocationForPassenger(net.minecraft.world.entity.LivingEntity passenger){
+        int seat=seat(passenger);
+        var side=dir(getYRot()+(seat==1?-90:90));
+        for(int i=0;i<4;i++){
+            Vec3 out=position().add(0,.35,0).add(dir(getYRot()).scale(2.65)).add(side.scale(2.3+i*.4));
+            if(level().noCollision(passenger,passenger.getDimensions(passenger.getPose()).makeBoundingBox(out)))
+                return out;
+        }
+        return super.getDismountLocationForPassenger(passenger);
     }
     @Override public InteractionResult interact(Player p,InteractionHand hand){
         if(p.isSpectator())return InteractionResult.FAIL;
-        if(p.isSecondaryUseActive()&&p.isCreative()&&!isVehicle()&&cycle()==0){
+        if(p.isSecondaryUseActive()&&p.isCreative()&&p.getItemInHand(hand).is(Items.BARRIER)&&!isVehicle()&&cycle()==0){
             if(!level().isClientSide)discard();
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
-        if(isVehicle())return InteractionResult.PASS;
-        if(!level().isClientSide && !p.startRiding(this))return InteractionResult.FAIL;
+        if(p.isSecondaryUseActive()){
+            var delta=p.position().subtract(position());
+            var right=dir(getYRot()-90);
+            int side=delta.dot(right)<0?0:1;
+            if(!level().isClientSide)command((ServerPlayer)p,14+side);
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        if(getPassengers().size()>=2)return InteractionResult.PASS;
+        if(!level().isClientSide){
+            ensureChassis();
+            var root=chassis.root();
+            var point=root.rotation().conjugate().rotate(new ivf.physics.math.Vec3(p.getX(),p.getY(),p.getZ()).subtract(root.position()));
+            if(Boolean.getBoolean("comet.qa"))System.out.println("COMETQA board point="+point+" slots="+seats.size()+" speed="+speed+" other="+(p.getVehicle()!=null));
+            if(Math.abs(point.z()-2.82)>2.0||Math.abs(point.x())>4.5||Math.abs(point.y())>3){
+                notice(p,"Подойдите к двери кабины.");return InteractionResult.FAIL;
+            }
+            int seat=point.x()<0?0:1;
+            if(seats.containsValue(seat)){notice(p,"Это место занято.");return InteractionResult.FAIL;}
+            if(Math.abs(speed)>.08){notice(p,"Дождитесь остановки машины.");return InteractionResult.FAIL;}
+            seats.put(p.getUUID(),seat);
+            entityData.set(seat==0?DRIVER:PASSENGER,java.util.Optional.of(p.getUUID()));
+            entityData.set(CONTROLS,entityData.get(CONTROLS)|(8<<seat));
+            if(!p.startRiding(this)){notice(p,"Не удалось занять место в кабине.");seats.remove(p.getUUID());if(seat>=0)entityData.set(seat==0?DRIVER:PASSENGER,java.util.Optional.empty());return InteractionResult.FAIL;}
+            if(seat==0&&!engine()){
+                entityData.set(CONTROLS,entityData.get(CONTROLS)|1);
+                playSound(ivf.forge.vehicle.VehicleRegistry.START.get(),.8f,1);
+            }
+            ((ServerPlayer)p).connection.send(new net.minecraft.network.protocol.game.ClientboundSetPassengersPacket(this));
+        }
         return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+    @Override protected void removePassenger(Entity passenger){
+        int seat=seat(passenger);
+        super.removePassenger(passenger);
+        seats.remove(passenger.getUUID());
+        if(seat>=0)entityData.set(seat==0?DRIVER:PASSENGER,java.util.Optional.empty());
+        if(!level().isClientSide&&seat>=0&&seat<2)entityData.set(CONTROLS,entityData.get(CONTROLS)|(8<<seat));
     }
     private boolean clear(Vec3 at,float yaw){
         Vec3 front=dir(yaw);
@@ -102,7 +212,7 @@ public final class CometRig extends Entity {
         Vec3 axis=dir(getYRot());
         for(int i=0;i<=7;i++){
             double z=i*2;
-            if(!space(position().add(axis.scale(slide(1)+z)),1.07,
+            if(!space(position().add(0,.8,0).add(axis.scale(slide(1)+z)),1.07,
                     3.98+Math.sqrt(Math.max(0,14*14-z*z))))return false;
         }
         return true;
@@ -114,9 +224,62 @@ public final class CometRig extends Entity {
         if(!open())return "Над машиной препятствие.";
         return "";
     }
-    private void notice(Player p,String s){p.displayClientMessage(Component.literal(s),true);}
+    private void notice(Player p,String s){p.displayClientMessage(Component.literal(s),true);if(Boolean.getBoolean("comet.qa"))System.out.println("COMETQA notice "+s);}
     public void command(ServerPlayer p,int action){
-        if(getFirstPassenger()!=p||!p.isAlive()||p.isSpectator()||cooldown>0)return;
+        if(!p.isAlive()||p.isSpectator())return;
+        if(action>=32&&action<48){
+            if(driver()==p){input=action-32;inputAt=level().getGameTime();}
+            return;
+        }
+        if(action>=10 && action<=18){
+            if(action==14||action==15){
+                if(p.getVehicle()!=this&&p.distanceToSqr(this)>100)return;
+            }else if(action==16){
+                if(p.getVehicle()!=this)return;
+            }else if(driver()!=p)return;
+            int index=action-10;
+            if(tickCount<nextSwitch[index])return;
+            nextSwitch[index]=tickCount+(action==13?10:2);
+        }else if(action<0||action>4||cooldown>0)return;
+        if(action==16){
+            if(p.getVehicle()!=this)return;
+            if(seat(p)==1){
+                entityData.set(CONTROLS,entityData.get(CONTROLS)^16);
+                playSound(door(1)?ivf.forge.vehicle.VehicleRegistry.DOOR_OPEN.get():ivf.forge.vehicle.VehicleRegistry.DOOR_CLOSE.get(),.7f,1);
+                return;
+            }
+            boolean close=door(0)||door(1);
+            entityData.set(CONTROLS,close?entityData.get(CONTROLS)&~24:entityData.get(CONTROLS)|24);
+            playSound(close?ivf.forge.vehicle.VehicleRegistry.DOOR_CLOSE.get():ivf.forge.vehicle.VehicleRegistry.DOOR_OPEN.get(),.7f,1);
+            return;
+        }
+        if(action>=14&&action<=15){
+            if(p.getVehicle()!=this&&p.distanceToSqr(this)>100)return;
+            entityData.set(CONTROLS,entityData.get(CONTROLS)^(8<<(action-14)));
+            playSound(door(action-14)?ivf.forge.vehicle.VehicleRegistry.DOOR_OPEN.get():ivf.forge.vehicle.VehicleRegistry.DOOR_CLOSE.get(),.7f,1);
+            return;
+        }
+        if(driver()!=p)return;
+        if(action==17||action==18){
+            if(Math.abs(speed*20)>.5){notice(p,"Остановитесь для переключения трансмиссии.");return;}
+            entityData.set(CONTROLS,entityData.get(CONTROLS)^(action==17?64:128));
+            return;
+        }
+        if(action==12){
+            var from=highBeam()?ivf.humvee.light.LightMode.HIGH:lights()?ivf.humvee.light.LightMode.LOW:ivf.humvee.light.LightMode.OFF;
+            var next=from.next();
+            if(!ivf.humvee.light.LightRules.accepts(0,engine(),false,next)){
+                notice(p,"Для фар включите двигатель.");return;
+            }
+            entityData.set(CONTROLS,(entityData.get(CONTROLS)&~36)|(next.on()?4:0)|(next==ivf.humvee.light.LightMode.HIGH?32:0));
+            return;
+        }
+        if(action>=10&&action<=12){
+            entityData.set(CONTROLS,entityData.get(CONTROLS)^(1<<(action-10)));
+            if(action==10)playSound(engine()?ivf.forge.vehicle.VehicleRegistry.START.get():ivf.forge.vehicle.VehicleRegistry.STOP.get(),.8f,1);
+            return;
+        }
+        if(action==13){playSound(SoundEvents.NOTE_BLOCK_DIDGERIDOO.get(),2,.65f);return;}
         cooldown=5;
         if(action==0){
             if(cycle()>0&&cycle()<RAISE+FLASH)fold();
@@ -158,34 +321,20 @@ public final class CometRig extends Entity {
         }
         entityData.set(CYCLE,n>=RAISE+FLASH+RESET?0:n+1);
     }
-    private void drive(Player p){
-        float power=p==null||cycle()!=0?0:p.zza;
-        float turn=p==null||cycle()!=0?0:p.xxa;
-        double target=power*(power>0?.36:.17);
-        speed+=Mth.clamp(target-speed,-.018,.012);
-        if(power==0)speed*=.84;
-        entityData.set(TURN,turn);
-        float yaw=getYRot()-(float)(turn*speed*6);
-        Vec3 at=position().add(dir(yaw).scale(speed));
-        if(Math.abs(speed)>.0001){
-            if(clear(at,yaw)){
-                setYRot(yaw);entityData.set(REAR,yaw);setPos(at);
-            }else speed=0;
-        }
-        drop=Math.max(-1,drop-.08);
-        move(MoverType.SELF,new Vec3(0,drop,0));
-        if(onGround())drop=0;
-
-    }
     @Override public void tick(){
         super.tick();
         if(level() instanceof ServerLevel world){
             if(cooldown>0)cooldown--;
-            Player p=getFirstPassenger() instanceof Player rider?rider:null;
+            Player p=driver();
+            lightIdle=p==null?Math.min(2400,lightIdle+1):0;
+            var mode=highBeam()?ivf.humvee.light.LightMode.HIGH:lights()?ivf.humvee.light.LightMode.LOW:ivf.humvee.light.LightMode.OFF;
+            var light=ivf.humvee.light.LightRules.tick(mode,engine()?0:1,lightIdle,false);
+            if(light!=mode)entityData.set(CONTROLS,entityData.get(CONTROLS)&~36);
             if(p!=null&&p.isSpectator()){p.stopRiding();p=null;}
-            drive(p);
+            ensureChassis();
             if(cycle()!=0)advance(world,p);
         }else{
+            ensureChassis();
             oldRoll=roll;
             if(steps>0){
                 Vec3 next=position().lerp(goal,1.0/steps);
@@ -204,9 +353,19 @@ public final class CometRig extends Entity {
         goal=new Vec3(x,y,z);heading=a;steps=2;
     }
     @Override protected void addAdditionalSaveData(CompoundTag n){
-        n.putInt("payload",load());n.putFloat("rear",rear());
+        if(chassis!=null){
+            var q=chassis.root().rotation();
+            n.putDouble("qx",q.x());n.putDouble("qy",q.y());n.putDouble("qz",q.z());n.putDouble("qw",q.w());
+        }
+        n.putInt("controls",entityData.get(CONTROLS));n.putInt("payload",load());n.putFloat("rear",rear());
     }
     @Override protected void readAdditionalSaveData(CompoundTag n){
+        if(n.contains("qw")){
+            double x=n.getDouble("qx"),y=n.getDouble("qy"),z=n.getDouble("qz"),w=n.getDouble("qw");
+            double norm=Math.sqrt(x*x+y*y+z*z+w*w);
+            if(Double.isFinite(norm)&&norm>.01)savedRotation=new ivf.physics.math.Quat(x/norm,y/norm,z/norm,w/norm);
+        }
+        entityData.set(CONTROLS,n.contains("controls")?n.getInt("controls")&255:2);
         entityData.set(LOAD,Mth.clamp(n.getInt("payload"),0,2));
         entityData.set(REAR,getYRot());
     }

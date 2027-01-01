@@ -28,6 +28,15 @@ public final class FieldDynamics {
     public static final RegistryObject<net.minecraft.world.entity.EntityType<ScrapWheel>> SCRAP=ENTITIES.register("scrap_wheel",()->
         net.minecraft.world.entity.EntityType.Builder.<ScrapWheel>of(ScrapWheel::new,net.minecraft.world.entity.MobCategory.MISC)
             .sized(.72f,.86f).clientTrackingRange(9).updateInterval(2).build(ID+":scrap_wheel"));
+    public static final RegistryObject<net.minecraft.world.entity.EntityType<CometRig>> RIG=ENTITIES.register("comet_carrier",()->
+        net.minecraft.world.entity.EntityType.Builder.<CometRig>of(CometRig::new,net.minecraft.world.entity.MobCategory.MISC)
+            .sized(3.2f,3.2f).clientTrackingRange(12).updateInterval(1).build(ID+":comet_carrier"));
+    public static final RegistryObject<net.minecraft.world.entity.EntityType<CometFlight>> FLIGHT=ENTITIES.register("comet_arc",()->
+        net.minecraft.world.entity.EntityType.Builder.<CometFlight>of(CometFlight::new,net.minecraft.world.entity.MobCategory.MISC)
+            .sized(.9f,.9f).clientTrackingRange(12).updateInterval(1).noSave().build(ID+":comet_arc"));
+    public static final RegistryObject<Item> CARRIER=ITEMS.register("comet_carrier",CometRig.Kit::new);
+    public static final RegistryObject<Item> COMET=ITEMS.register("comet",()->new Item(new Item.Properties().stacksTo(4)));
+    public static final RegistryObject<Item> AURORA=ITEMS.register("aurora",()->new Item(new Item.Properties().stacksTo(4)));
     public static final RegistryObject<Item> BANDAGE=ITEMS.register("field_dressing",()->new MedicalSupply(Care.BANDAGE));
     public static final RegistryObject<Item> SPLINT=ITEMS.register("splint",()->new MedicalSupply(Care.SPLINT));
     public static final RegistryObject<Item> PAIN=ITEMS.register("pain_relief",()->new MedicalSupply(Care.PAINKILLER));
@@ -74,6 +83,10 @@ public final class FieldDynamics {
         LOG.info("Field Dynamics 1.0.0, IVF / FLPV / TaCZ");
     }
     private void tabs(BuildCreativeModeTabContentsEvent event) {
+        String tab=event.getTabKey().location().toString();
+        if(tab.equals("ivf:vehicles")||tab.equals("fullfud:fullfud_tab")||event.getTabKey()==CreativeModeTabs.COMBAT){
+            event.accept(CARRIER.get());event.accept(COMET.get());event.accept(AURORA.get());
+        }
         if(event.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES){event.accept(TOOLS.get());event.accept(CABLE.get());event.accept(WHEEL.get());event.accept(LINK.get());}
         if(event.getTabKey()==CreativeModeTabs.COMBAT){
             event.accept(BANDAGE.get());event.accept(SPLINT.get());event.accept(PAIN.get());

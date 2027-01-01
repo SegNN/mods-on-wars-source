@@ -14,5 +14,10 @@
   "fielddynamics.use": "Удерживай ПКМ. Себе %s с, напарнику %s с.",
   "item.fielddynamics.winch": "Эвакуационная лебёдка",
   "item.fielddynamics.winch.hint": "Для MTS и смешанной пары. ПКМ по повреждённой машине, затем по тягачу. Shift + ПКМ снимает трос.",
-  "entity.fielddynamics.scrap_wheel": "Обломок ходовой"
+  "entity.fielddynamics.scrap_wheel": "Обломок ходовой",
+  "item.fielddynamics.comet_carrier": "Север · тягач с прицепом",
+  "item.fielddynamics.comet": "Комета · ракета",
+  "item.fielddynamics.aurora": "Аврора · тяжёлая ракета",
+  "key.fielddynamics.console": "Пульт «Север»",
+  "entity.fielddynamics.comet_carrier": "Север"
 }

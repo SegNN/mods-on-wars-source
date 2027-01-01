@@ -17,6 +17,7 @@ public final class Verification {
     private static void ok(boolean b,String name){if(!b)throw new AssertionError(name);checks++;}
     private static boolean eq(double a,double b){return Math.abs(a-b)<1e-5;}
     public static void main(String[] args) throws Exception{
+        CometCheck.run();
         ivf.forge.client.SurfaceClimateTest.verify();
         ivf.forge.aircraft.helictl.RotorStrikeTest.verify();
         com.flpv.compat.PuskCheck.verify();

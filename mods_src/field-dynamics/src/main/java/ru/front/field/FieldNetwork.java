@@ -13,7 +13,7 @@ import ru.front.field.client.FieldClient;
 import ru.front.field.physics.Trauma;
 
 public final class FieldNetwork {
-    private static final String VERSION="3";
+    private static final String VERSION="4";
     private static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(FieldDynamics.key("state"),
             ()->VERSION,VERSION::equals,VERSION::equals);
     private FieldNetwork(){}
@@ -44,7 +44,19 @@ public final class FieldNetwork {
     static void cable(net.minecraft.world.entity.Entity tow,net.minecraft.world.entity.Entity lead){
         NET.send(PacketDistributor.TRACKING_ENTITY.with(()->tow),new Line(tow.getId(),lead==null?-1:lead.getId()));
     }
+    public record Console(int entity,int action){}
+    public static void select(int vehicle,int action){NET.sendToServer(new Console(vehicle,action));}
     public static void init(){
+        NET.registerMessage(3,Console.class,(m,b)->{b.writeVarInt(m.entity);b.writeByte(m.action);},
+            b->new Console(b.readVarInt(),b.readUnsignedByte()),(m,supplier)->{
+                var ctx=supplier.get();
+                ctx.enqueueWork(()->{
+                    var p=ctx.getSender();
+                    if(p!=null && p.getVehicle() instanceof CometRig rig && rig.getId()==m.entity)
+                        rig.command(p,m.action);
+                });
+                ctx.setPacketHandled(true);
+            },Optional.of(NetworkDirection.PLAY_TO_SERVER));
         NET.registerMessage(2,Glass.class,(m,b)->{
             b.writeDouble(m.x);b.writeDouble(m.y);b.writeDouble(m.z);b.writeFloat(m.radius);b.writeByte(m.count);
         },b->new Glass(b.readDouble(),b.readDouble(),b.readDouble(),b.readFloat(),b.readUnsignedByte()),

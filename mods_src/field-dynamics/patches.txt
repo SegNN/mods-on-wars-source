@@ -110,3 +110,4 @@ ivf/src/main/java/ivf/forge/vehicle/FuelService.java
 ivf/src/main/java/ivf/forge/vehicle/FuelPumps.java
 ivf/src/main/java/ivf/forge/client/VehiclePicking.java
 ivf/src/main/java/ivf/forge/client/rope/TowRopeRenderer.java
+ivf/src/main/java/ivf/forge/vehicle/WinterGround.java

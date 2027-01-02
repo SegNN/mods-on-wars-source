@@ -25,12 +25,19 @@ public final class CometTrial {
     static int menu,tick,warmup,boardWait,controlWait;
     static volatile boolean joined,done,nightSeen;
     static int nightWait,heldTurn;
+    static boolean heldThrottle;
     static long darkStart;
     static final java.util.Queue<String> frames=new java.util.concurrent.ConcurrentLinkedQueue<>();
     static CometRig rig,trailer;
     static double fuelBefore;
     static volatile boolean passengerSeen,hookSelected;
     static int hookWait;
+    static int aimClock=-1,aimWait;
+    static volatile java.util.UUID teamMarker;
+    static volatile boolean mapSeen,mapOpened,mapConfirmed;
+    static boolean mapOpenQueued;
+    static int driverRestoreAt=-1;
+    static int mapClock,mapPhase;
     static volatile boolean controlsReady,controlsDone;
     static int cabClock,cabStep,beforeSwitch;
     static final int[] CAB_SEQUENCE={0,0,1,1,2,2,3,3,3,4,4,5};
@@ -38,7 +45,8 @@ public final class CometTrial {
         case 0 -> c.engine()?1:0;case 1 -> c.reverse()?1:0;case 2 -> c.lowRange()?1:0;
         case 3 -> c.highBeam()?2:c.lights()?1:0;case 4 -> c.parking()?1:0;default -> 0;};}
     static void clickTrial(Minecraft mc){
-        if(!controlsReady||controlsDone||!(mc.player.getVehicle() instanceof CometRig c)||c.seat(mc.player)!=0)return;
+        if(!controlsReady||controlsDone||!(mc.player.getVehicle() instanceof CometRig c)||c.seat(mc.player)<0)return;
+        if(ivf.forge.client.BoardingClient.climbs(mc.player)){cabClock=0;return;}
         int phase=cabClock++%20;
         int n=CAB_SEQUENCE[cabStep%CAB_SEQUENCE.length];
         var control=CometCabin.Control.values()[n];
@@ -89,18 +97,72 @@ public final class CometTrial {
             if(!joined && mc.getSingleplayerServer().getWorldData().getLevelName().startsWith("CometTest")){
                 com.flpv.network.FLPVNetwork.CHANNEL.sendToServer(new com.flpv.network.FLPVAuthRequestPacket(java.util.UUID.randomUUID().toString()));
             }
+            if(!joined){
+                try{
+                    var store=Class.forName("com.flpv.client.kpk.MapStore");
+                    var image=store.getDeclaredField("testImage");image.setAccessible(true);
+                    image.set(null,mc.gameDirectory.toPath().resolve("config/flpv/client_map.png"));
+                    var area=store.getDeclaredField("testArea");area.setAccessible(true);area.set(null,new double[]{-2495,-1855,2495,1855});
+                    var release=store.getDeclaredMethod("release");release.setAccessible(true);release.invoke(null);
+                    report("flat QA world map bounds initialized around test vehicle");
+                }catch(ReflectiveOperationException ex){throw new RuntimeException(ex);}
+            }
             joined=true;
-            if(mc.screen!=null && mc.screen.getClass().getName().startsWith("com.flpv.") && tick>2)mc.setScreen(null);
+            if(mc.screen!=null && mc.screen.getClass().getName().startsWith("com.flpv.") && !(mc.screen instanceof com.flpv.client.kpk.TabletScreen) && tick>2)mc.setScreen(null);
             if(ivf.forge.vehicle.TowRopes.clientFirst()!=null)hookSelected=true;
             // Keep the inspection camera seated even if Shift is down when the test window gains focus.
             if(mc.player.getVehicle() instanceof CometRig)mc.options.keyShift.setDown(false);
+            if(mc.player.getVehicle() instanceof CometRig)mc.options.keyUp.setDown(heldThrottle);
             if(heldTurn!=0){
                 mc.options.keyLeft.setDown(heldTurn<0);
                 mc.options.keyRight.setDown(heldTurn>0);
             }
+            if(aimClock>=0&&--aimClock==0){
+                var mapping=java.util.Arrays.stream(mc.options.keyMappings).filter(k->k.getName().equals("key.fielddynamics.target")).findFirst().orElseThrow().getKey();
+                CometConsole.vehicleKey(new net.minecraftforge.client.event.InputEvent.Key(mapping.getValue(),0,1,0));aimClock=-1;
+                report("aim key sent");
+            }
+            if(teamMarker!=null&&!mapSeen&&com.flpv.client.FLPVClientData.markers().stream().anyMatch(m->m.id().equals(teamMarker))){
+                FieldNetwork.markerTarget(mc.player.getVehicle().getId(),teamMarker);mapSeen=true;report("shared marker received and selected");
+            }
             clickTrial(mc);
+            if(mapOpened&&!mapConfirmed){
+                mapClock++;
+                if(mapClock>=85){
+                    if(!(mc.screen instanceof CometConsole console))throw new IllegalStateException("Mounted map console missing");
+                    var map=console.tacticalMap();
+                    if(!map.ready()){if(mapClock<300)return;throw new IllegalStateException("Mounted KPK map not ready");}
+                    var confirm=console.children().stream().filter(w->w instanceof net.minecraft.client.gui.components.Button)
+                        .map(w->(net.minecraft.client.gui.components.Button)w).filter(w->w.getMessage().getString().equals("Подтвердить")).findFirst().orElseThrow();
+                    var truck=(CometRig)mc.player.getVehicle();
+                    if(mapPhase==0){
+                        console.chooseAt(map.screenX(truck.getX()+5),map.screenY(truck.getZ()+5));
+                        if(confirm.active)throw new IllegalStateException("Near target confirmation enabled");
+                        console.mouseClicked(map.screenX(110.5),map.screenY(40.5),0);
+                        if(!confirm.active)throw new IllegalStateException("Own map point not selectable");
+                        Screenshot.grab(mc.gameDirectory,"own-map-point.png",mc.getMainRenderTarget(),m->report("own map point frame"));
+                        confirm.onPress();mapPhase=1;
+                    }else if(mapPhase==1&&truck.target()!=null&&truck.target().getX()==110&&truck.target().getZ()==40){
+                        report("own map point accepted by server");
+                        var marker=com.flpv.client.FLPVClientData.markers().stream().filter(m->m.id().equals(teamMarker)).findFirst().orElseThrow();
+                        console.mouseClicked(map.screenX(marker.x()),map.screenY(marker.z()),0);
+                        if(!confirm.active)throw new IllegalStateException("Shared marker confirmation disabled");
+                        confirm.onPress();mapPhase=2;
+                    }else if(mapPhase==2&&truck.target()!=null&&truck.target().getX()==80&&truck.target().getZ()==120){
+                        Screenshot.grab(mc.gameDirectory,"kpk-map.png",mc.getMainRenderTarget(),m->report("KPK map frame"));
+                        mapConfirmed=true;report("KPK marker confirmation and 75-block exclusion OK");
+                    }
+                    if(mapClock>400)throw new IllegalStateException("Map target acknowledgement timed out");
+                }
+            }
             String name=frames.poll();
             if(name!=null){
+                if(name.equals("openmap")&&mc.player.getVehicle() instanceof CometRig c){CometMap.open(c);mapOpened=true;}
+                if(name.equals("aimtarget")){
+                    float pitch=(float)Math.toDegrees(Math.atan2(mc.player.getEyePosition().y+60,120));
+                    mc.player.setYRot(0);mc.player.yRotO=0;mc.player.setXRot(pitch);mc.player.xRotO=pitch;
+                    aimClock=7;
+                }
                 if(name.equals("cab")||name.startsWith("steering-")||name.equals("night"))
                     report("camera="+mc.options.getCameraType()+" yaw="+mc.player.getYRot()+" climbing="+ivf.forge.client.BoardingClient.climbs(mc.player)+" eyes="+mc.gameRenderer.getMainCamera().getPosition());
                 if(name.equals("boarding"))report("IVF boarding="+ivf.forge.client.BoardingClient.climbs(mc.player)+" enabled="+ivf.forge.IvfClientConfig.BOARDING_ANIMATION.get());
@@ -179,11 +241,15 @@ public final class CometTrial {
                     var key=java.util.Arrays.stream(mc.options.keyMappings).filter(k->k.getName().equals(bind)).findFirst().orElseThrow().getKey();
                     CometConsole.vehicleKey(new net.minecraftforge.client.event.InputEvent.Key(key.getValue(),0,1,0));
                 }
+                else if(name.equals("seat-cycle")){
+                    var binding=java.util.Arrays.stream(mc.options.keyMappings).filter(k->k.getName().equals("key.ivf.seat_change")).findFirst().orElseThrow().getKey();
+                    CometConsole.vehicleKey(new net.minecraftforge.client.event.InputEvent.Key(binding.getValue(),0,1,0));
+                }
                 else if(name.equals("left")){heldTurn=-1;mc.options.keyLeft.setDown(true);mc.options.keyRight.setDown(false);}
                 else if(name.equals("right")){heldTurn=1;mc.options.keyLeft.setDown(false);mc.options.keyRight.setDown(true);}
                 else if(name.equals("center")){heldTurn=0;mc.options.keyLeft.setDown(false);mc.options.keyRight.setDown(false);}
-                else if(name.equals("go"))mc.options.keyUp.setDown(true);
-                else if(name.equals("halt"))mc.options.keyUp.setDown(false);
+                else if(name.equals("go")){heldThrottle=true;mc.options.keyUp.setDown(true);}
+                else if(name.equals("halt")){heldThrottle=false;mc.options.keyUp.setDown(false);}
                 else Screenshot.grab(mc.gameDirectory,name+".png",mc.getMainRenderTarget(),m->report("frame "+name));
             }
         }
@@ -213,6 +279,7 @@ public final class CometTrial {
         if(tick==510)darkStart=CometLamps.submitted;
         if(tick==535&&CometLamps.submitted<darkStart+15&&++nightWait<500)return;
         if(tick==542&&!nightSeen&&++nightWait<650)return;
+        if(tick==263&&rig.target()==null){if(++aimWait>200)throw new IllegalStateException("Target selection not applied");return;}
         tick++;
         if(tick==1){
             w.setDayTime(1000);w.getGameRules().getRule(GameRules.RULE_DAYLIGHT).set(false,server);
@@ -271,7 +338,12 @@ public final class CometTrial {
             if(mined)for(int x=-1;x<=2;x++)if(w.isEmptyBlock(new BlockPos(x,-61,0)))w.setBlockAndUpdate(new BlockPos(x,-61,0),Blocks.GRASS_BLOCK.defaultBlockState());
         }
         if(tick==149)p.teleportTo(w,-3.3,-60,2.8,-90,0);
-        if(tick==151){rig.command(p,14);report("left door="+rig.door(0));}
+        if(tick==151){
+            if(rig.interact(p,InteractionHand.MAIN_HAND)!=InteractionResult.FAIL||p.getVehicle()!=null)throw new IllegalStateException("Closed door allowed boarding");
+            var at=rig.chassis.root().worldPoint(new ivf.physics.math.Vec3(-1.58,1.94,2.83));
+            rig.interactAt(p,ivf.forge.ForgeGeometry.minecraft(at).subtract(rig.position()),InteractionHand.MAIN_HAND);
+            if(!rig.door(0))throw new IllegalStateException("Door right click failed");report("closed door blocks entry; right click opens door");
+        }
         if(tick==162){p.teleportTo(w,3.3,-60,2.8,90,0);rig.command(p,15);report("right door="+rig.door(1));}
         if(tick==166)p.teleportTo(w,6,-59.6,6.1,140,1);
         if(tick==178){
@@ -282,7 +354,7 @@ public final class CometTrial {
             }
             frames.add("doors");
         }
-        if(tick==185){p.teleportTo(w,-3.3,-60,2.8,-90,0);rig.command(p,14);}
+        if(tick==185){p.teleportTo(w,-3.3,-60,2.8,-90,0);/* open door for boarding */}
         if(tick==191)rig.command(p,15);
         if(tick==202)frames.add("ignition");
         if(tick==208)report("engine="+rig.engine());
@@ -300,6 +372,22 @@ public final class CometTrial {
         if(tick==256)frames.add("first");
         if(tick==292)frames.add("step");
         if(tick==358)frames.add("cab");
+        if(tick==259)frames.add("aimtarget");
+        if(tick==264){
+            if(rig.target()==null)throw new IllegalStateException("No selected target");report("selected target="+rig.target());
+            com.flpv.server.FLPVTeams.setTeam(p,com.flpv.data.FLPVTeam.RED);
+            var enemy=com.flpv.server.FLPVMarkers.addMarker(com.flpv.data.MapMarkerType.OBJECTIVE_ATTACK,80,120,"QA Enemy","test",com.flpv.data.FLPVTeam.BLUE,null);
+            var tooClose=rig.target();rig.choosePoint(p,BlockPos.containing(rig.getX()+10,0,rig.getZ()+10));if(!tooClose.equals(rig.target()))throw new IllegalStateException("Server accepted a near point");
+            var before=rig.target();rig.chooseMarker(p,enemy.id());if(!before.equals(rig.target()))throw new IllegalStateException("Enemy marker accepted");
+            var friendly=com.flpv.server.FLPVMarkers.addMarker(com.flpv.data.MapMarkerType.OBJECTIVE_ATTACK,80,120,"QA Attack","Teammate",com.flpv.data.FLPVTeam.RED,null);
+            teamMarker=friendly.id();com.flpv.server.network.ServerNetworkHelper.sendMarkersAndLinesTo(p);
+            report("enemy marker rejected; friendly marker published");
+        }
+        if(Boolean.getBoolean("comet.mapqa")&&tick==275&&mapSeen){
+            if(rig.target()==null||rig.target().getX()!=80)throw new IllegalStateException("Shared target missing");
+            frames.add("halt");mapOpenQueued=true;frames.add("openmap");tick=1900;
+        }
+        if(tick==318){if(rig.target()==null||rig.target().getX()!=80||rig.target().getZ()!=120)throw new IllegalStateException("Shared target not selected");report("shared target verified");}
         if(tick==265)frames.add("go");
         if(tick==285)frames.add("halt");
         if(tick==302){rig.command(p,12);report("lights="+rig.lights());}
@@ -353,6 +441,8 @@ public final class CometTrial {
         if(tick==668)frames.add("early");
         if(tick==673)frames.add("rise");
         if(tick==678)frames.add("plume");
+        if(tick==710)frames.add("smoke");
+        if(tick==735)frames.add("cloud");
         if(tick==740){
             w.setDayTime(1000);
             p.getAbilities().flying=true;p.onUpdateAbilities();
@@ -399,18 +489,44 @@ public final class CometTrial {
             p.getAbilities().flying=false;p.onUpdateAbilities();
             p.teleportTo(w,rig.getX()+3.6,-60,rig.getZ()+2.85,90,0);
         }
+        if(tick==910&&!rig.door(1))rig.command(p,15);
         if(tick==912)frames.add("enter");
         if(tick==1050)frames.add("inspect");
         if(tick==1080)frames.add("passenger");
         if(tick==1085)frames.add("inspect-panel");
-        if(tick==1115)frames.add("panel");
-        if(tick==1140&&passengerSeen){
-            p.stopRiding();
-            p.teleportTo(w,rig.getX()-3.3,-60,rig.getZ()+2.8,-90,0);
-            rig.interact(p,InteractionHand.MAIN_HAND);
+
+        if(tick==1115){controlsReady=false;cabClock=0;frames.add("panel");}
+        if(tick==1120)frames.add("seat-cycle");
+        if(tick==1128){if(rig.seat(p)!=0)throw new IllegalStateException("Seat bind did not select driver");report("seat bind -> driver");}
+        if(tick==1130)frames.add("seat-cycle");
+        if(tick==1138){if(rig.seat(p)!=1)throw new IllegalStateException("Seat bind did not select passenger");report("seat bind -> passenger");}
+        if(tick==1140){
+            var footprint=ivf.forge.vehicle.WinterGround.footprint(rig);
+            if(footprint==null)throw new IllegalStateException("IVF winter footprint missing");
+            for(var wheel:rig.chassis.car.wheels()){
+                var hub=rig.chassis.root().worldPoint(wheel.definition().hub());
+                var at=BlockPos.containing(hub.x(),-60,hub.z());
+                w.setBlockAndUpdate(at,Blocks.SNOW.defaultBlockState().setValue(net.minecraft.world.level.block.SnowLayerBlock.LAYERS,8));
+            }
+            long now=w.getGameTime();now+=Math.floorMod(-now-rig.getId(),20);
+            var root=rig.chassis.root();
+            // Exercise the native moving-snow kernel with the actual chassis pose and wheel contacts.
+            var moving=new ivf.physics.body.BodyState(root.position(),root.rotation(),root.centerOfMass(),
+                new ivf.physics.math.Vec3(0,0,.6),root.angularVelocity(),true);
+            int changed=ivf.forge.vehicle.WinterGround.tick(rig,footprint,moving,null,rig.chassis.mass,now);
+            if(changed==0)throw new IllegalStateException("IVF winter did not press snow");
+            report("native IVF winter changed="+changed);
         }
-        if(tick==1270)controlsReady=true;
-        if(controlsDone){report("end");done=true;}
-        if(tick==1850)throw new IllegalStateException("Control trial incomplete");
+        if(tick==1210){cabClock=0;controlsReady=true;}
+        if(controlsDone&&driverRestoreAt<0){
+            if(rig.seat(p)==1)rig.command(p,21);
+            driverRestoreAt=tick+30;
+        }
+        if(controlsDone&&tick>=driverRestoreAt&&!mapOpened&&!mapOpenQueued){
+            if(rig.seat(p)!=0)throw new IllegalStateException("Driver not restored before map");
+            mapOpenQueued=true;frames.add("openmap");
+        }
+        if(mapConfirmed){report("end");done=true;}
+        if(tick==2350)throw new IllegalStateException("Map control trial incomplete");
     }
 }

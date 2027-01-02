@@ -19,5 +19,6 @@
   "item.fielddynamics.comet": "Орешник · ракета",
   "item.fielddynamics.aurora": "Орешник · ракета",
   "key.fielddynamics.console": "Пульт «Север»",
-  "entity.fielddynamics.comet_carrier": "Север"
+  "entity.fielddynamics.comet_carrier": "Север",
+  "key.fielddynamics.target": "Выбрать цель ракеты прицелом"
 }

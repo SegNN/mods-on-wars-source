@@ -15,10 +15,11 @@ import ru.front.field.*;
 
 @Mod.EventBusSubscriber(modid=FieldDynamics.ID,value=Dist.CLIENT)
 public final class CometConsole extends Screen {
+    private static final KeyMapping TARGET=new KeyMapping("key.fielddynamics.target",GLFW.GLFW_KEY_HOME,"key.categories.misc");
     private static final KeyMapping OPEN=new KeyMapping("key.fielddynamics.console",GLFW.GLFW_KEY_END,"key.categories.misc");
     @Mod.EventBusSubscriber(modid=FieldDynamics.ID,value=Dist.CLIENT,bus=Mod.EventBusSubscriber.Bus.MOD)
     public static final class Keys {
-        @SubscribeEvent public static void register(RegisterKeyMappingsEvent event){event.register(OPEN);}
+        @SubscribeEvent public static void register(RegisterKeyMappingsEvent event){event.register(OPEN);event.register(TARGET);}
     }
     @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
     public static void keyConflicts(TickEvent.ClientTickEvent event){
@@ -31,8 +32,10 @@ public final class CometConsole extends Screen {
     @SubscribeEvent public static void vehicleKey(InputEvent.Key event){
         var mc=Minecraft.getInstance();
         if(event.getAction()!=GLFW.GLFW_PRESS||mc.screen!=null||mc.player==null||!(mc.player.getVehicle() instanceof CometRig rig))return;
+        if(TARGET.matches(event.getKey(),event.getScanCode())){FieldNetwork.select(rig.getId(),20);return;}
         for(var mapping:mc.options.keyMappings){
             int action=switch(mapping.getName()){
+                case "key.ivf.seat_change" -> 21;
                 case "key.ivf.engine" -> 10;
                 case "key.ivf.park" -> 11;
                 case "key.ivf.lights" -> 12;
@@ -90,7 +93,7 @@ public final class CometConsole extends Screen {
     static CometCabin.Control target(){
         var mc=Minecraft.getInstance();
         if(mc.screen!=null||mc.player==null||!(mc.player.getVehicle() instanceof CometRig rig)
-            ||rig.chassis==null||rig.seat(mc.player)!=0)return null;
+            ||rig.chassis==null||rig.seat(mc.player)<0)return null;
         var camera=mc.gameRenderer.getMainCamera();
         if(camera.isDetached()||ivf.forge.client.BoardingClient.climbs(mc.player))return null;
         var state=rig.chassis.rendered(rig.chassis.car.chassis().id(),mc.getFrameTime());
@@ -115,7 +118,23 @@ public final class CometConsole extends Screen {
     public static void cabMouse(InputEvent.MouseButton.Pre event){
         if(event.getButton()!=GLFW.GLFW_MOUSE_BUTTON_RIGHT||event.getAction()!=GLFW.GLFW_PRESS)return;
         var control=target();
-        if(control==null)return;
+        if(control==null){
+            var mc=Minecraft.getInstance();
+            if(mc.screen!=null||mc.player==null||!(mc.player.getVehicle() instanceof CometRig rig)||rig.chassis==null)return;
+            var cam=mc.gameRenderer.getMainCamera();if(cam.isDetached())return;
+            var look=cam.getLookVector();var eye=cam.getPosition();
+            for(int i=0;i<2;i++){
+                var body=rig.chassis.rendered(rig.chassis.doors.get(i).bodyB().id(),mc.getFrameTime());
+                var inv=body.rotation().conjugate();
+                var from=ivf.forge.ForgeGeometry.minecraft(inv.rotate(ivf.forge.ForgeGeometry.physics(eye).subtract(body.position())));
+                var to=ivf.forge.ForgeGeometry.minecraft(inv.rotate(ivf.forge.ForgeGeometry.physics(eye.add(look.x()*3,look.y()*3,look.z()*3)).subtract(body.position())));
+                if(new net.minecraft.world.phys.AABB(-.09,-.77,-.51,.09,.77,.51).clip(from,to).isPresent()){
+                    long now=System.nanoTime();if(now>=nextCabClick){nextCabClick=now+180_000_000L;FieldNetwork.select(rig.getId(),14+i);}
+                    event.setCanceled(true);return;
+                }
+            }
+            return;
+        }
         event.setCanceled(true);
         activate((CometRig)Minecraft.getInstance().player.getVehicle(),control);
     }
@@ -155,9 +174,6 @@ public final class CometConsole extends Screen {
             volume+=.18f*(.31f+speed*.25f-volume);
         }
     }
-    private final CometRig rig;
-    private Button start,swap,a;
-    public CometConsole(CometRig rig){super(Component.translatable("key.fielddynamics.console"));this.rig=rig;}
     @SubscribeEvent public static void key(TickEvent.ClientTickEvent e){
         if(e.phase!=TickEvent.Phase.END)return;
         var mc=Minecraft.getInstance();
@@ -182,66 +198,123 @@ public final class CometConsole extends Screen {
         while(OPEN.consumeClick())if(mc.screen==null&&mc.player!=null&&mc.player.getVehicle() instanceof CometRig r)
             mc.setScreen(new CometConsole(r));
     }
-    private static String state(CometRig r){
-        int n=r.cycle();
-        if(n<0)return "Отмена · складывание";
-        if(n>=CometMotion.RAISE+CometMotion.FLASH)return "Возврат платформы";
-        if(n>0)return "Подъём · "+Math.min(100,n*100/CometMotion.RAISE)+"%";
-        return r.load()==0?"Платформа свободна":"Орешник";
+    private final CometRig rig;
+    private final CometMap tactical=new CometMap();
+    private static final net.minecraft.resources.ResourceLocation PANEL=FieldDynamics.key("textures/entity/sever-console.png");
+    private net.minecraft.core.BlockPos candidate;
+    private java.util.UUID marker;
+    private String label="Выберите точку",notice="";
+    private long noticed;
+    public static void note(int entity,String text){
+        if(Minecraft.getInstance().screen instanceof CometConsole c&&c.rig.getId()==entity){c.notice=text;c.noticed=System.nanoTime();}
     }
+    private Button start,load,confirm;
+    private int left,top,pw,ph,mapX,mapY,mapW,mapH;
+    public CometConsole(CometRig rig){
+        super(Component.translatable("key.fielddynamics.console"));this.rig=rig;
+        if(rig.target()!=null){candidate=rig.target();label="Выбранная точка";}
+    }
+    public CometMap tacticalMap(){return tactical;}
     private static final class Switch extends Button {
-        private final boolean main;
-        Switch(int x,int y,int w,String label,boolean main,OnPress handler){
-            super(x,y,w,21,Component.literal(label),handler,DEFAULT_NARRATION);
-            this.main=main;
-        }
+        final boolean main;
+        Switch(int x,int y,int w,String text,boolean main,OnPress handler){super(x,y,w,21,Component.literal(text),handler,DEFAULT_NARRATION);this.main=main;}
         @Override public void renderWidget(GuiGraphics g,int mx,int my,float dt){
-            int x=getX(),y=getY(),w=getWidth();
-            boolean hot=isHoveredOrFocused();
-            int edge=!active?0xff34413f:main?0xfff0a853:hot?0xff8ad5b9:0xff50635f;
-            int fill=!active?0xff1a2526:main?(hot?0xffffc567:0xffed9a46):hot?0xff33554e:0xff223533;
-            g.fill(x,y,x+w,y+21,edge);
-            g.fill(x+1,y+1,x+w-1,y+20,fill);
-            int color=!active?0xff748380:main?0xff201c15:0xffe6f4ed;
-            g.drawString(Minecraft.getInstance().font,getMessage(),x+9,y+7,color,false);
-            g.drawString(Minecraft.getInstance().font,main?">>":"+",x+w-18,y+7,color,false);
+            int x=getX(),y=getY(),w=getWidth();boolean hot=isHoveredOrFocused();
+            int edge=!active?0xff43463f:main?0xff9b8657:hot?0xffa4ac8b:0xff707763;
+            g.fill(x,y,x+w,y+21,0xff11130f);g.fill(x+1,y+1,x+w-1,y+20,edge);
+            g.fillGradient(x+2,y+2,x+w-2,y+19,!active?0xff2a2d28:hot?0xff525b49:0xff3a4034,0xff1a201b);
+            g.fill(x+3,y+3,x+w-3,y+4,0x337f8c72);
+            g.fill(x+5,y+9,x+8,y+12,!active?0xff4c5143:main?0xffe6a14c:0xffa1b47c);
+            var font=Minecraft.getInstance().font;float scale=Math.min(1,(w-18f)/Math.max(1,font.width(getMessage())));
+            g.pose().pushPose();g.pose().translate(x+w/2f+3,y+10,0);g.pose().scale(scale,scale,1);
+            g.drawString(font,getMessage(),-font.width(getMessage())/2,-4,!active?0xff808774:0xffede9d6,false);g.pose().popPose();
         }
-    }
-    private Button control(String label,int dx,int dy,int w,int id){
-        return addRenderableWidget(new Switch(width/2+dx,height/2+dy,w,label,id<0,bt->{
-            FieldNetwork.select(rig.getId(),id<0?(rig.cycle()>0?0:3):id);if(id<10)onClose();
-        }));
     }
     @Override protected void init(){
-        a=control("Установить «Орешник»",-110,-5,220,1);
-        swap=control("Снять ракету",-110,-5,220,4);
-        start=control("Пуск",-110,22,220,-1);
+        ph=Math.min(height-16,(width-16)*2/3);pw=ph*3/2;left=(width-pw)/2;top=(height-ph)/2;
+        mapX=left+(int)(pw*.03);mapY=top+(int)(ph*.14);mapW=(int)(pw*.68);mapH=(int)(ph*.705);
+        int x=left+(int)(pw*.766),w=(int)(pw*.21),y=top+(int)(ph*.14)+58;
+        load=addRenderableWidget(new Switch(x,y,w,"Установить",false,b->FieldNetwork.select(rig.getId(),rig.load()==0?1:4)));
+        confirm=addRenderableWidget(new Switch(x,y+24,w,"Подтвердить",false,b->{
+            if(candidate==null)return;
+            if(marker!=null)FieldNetwork.markerTarget(rig.getId(),marker);else FieldNetwork.mapPoint(rig.getId(),candidate);
+        }));
+        start=addRenderableWidget(new Switch(x,y+48,w,"ПУСК",true,b->FieldNetwork.select(rig.getId(),rig.cycle()>0?0:3)));
+        addRenderableWidget(new Switch(x,y+72,w,"К машине",false,b->tactical.center(rig)));
+        addRenderableWidget(new Switch(x,y+96,w,"Закрыть",false,b->onClose()));
         tick();
     }
+    private double distance(){return candidate==null?0:Math.hypot(candidate.getX()-rig.getX(),candidate.getZ()-rig.getZ());}
+    private boolean accepted(){return candidate!=null&&rig.target()!=null&&candidate.getX()==rig.target().getX()&&candidate.getZ()==rig.target().getZ();}
+    public void chooseAt(double mx,double my){
+        if(!tactical.inside(mx,my)||!tactical.ready()||rig.seat(minecraft.player)!=0||rig.cycle()!=0)return;
+        double x=tactical.worldX(mx),z=tactical.worldZ(my);if(!Double.isFinite(x)||!Double.isFinite(z))return;
+        var nearest=tactical.nearest(x,z);marker=nearest==null?null:nearest.id();
+        candidate=net.minecraft.core.BlockPos.containing(nearest==null?x:nearest.x(),0,nearest==null?z:nearest.z());
+        notice="";
+        label=nearest==null?"Своя точка":nearest.name().isBlank()?nearest.type().label():nearest.name();tick();
+    }
+    @Override public boolean mouseClicked(double x,double y,int button){
+        if(super.mouseClicked(x,y,button))return true;
+        if((button==0||button==2)&&tactical.inside(x,y)){chooseAt(x,y);return true;}
+        return tactical.press(x,y,button);
+    }
+    @Override public boolean mouseDragged(double x,double y,int button,double dx,double dy){return tactical.drag(x,y,button,dx,dy)||super.mouseDragged(x,y,button,dx,dy);}
+    @Override public boolean mouseReleased(double x,double y,int button){return tactical.release(button)||super.mouseReleased(x,y,button);}
+    @Override public boolean mouseScrolled(double x,double y,double amount){return tactical.scroll(x,y,amount)||super.mouseScrolled(x,y,amount);}
     @Override public boolean isPauseScreen(){return false;}
     @Override public void tick(){
         if(minecraft.player==null||minecraft.player.getVehicle()!=rig||!rig.isAlive()){onClose();return;}
-        int n=rig.cycle();boolean empty=rig.load()==0;
-        a.visible=empty;swap.visible=!empty;
-        a.active=swap.active=n==0;
-        start.active=!empty&&n>=0&&n<CometMotion.RAISE+CometMotion.FLASH;
-        start.setMessage(Component.literal(n>0&&start.active?"Отмена":"Пуск"));
+        boolean driver=rig.seat(minecraft.player)==0,idle=rig.cycle()==0;
+        load.active=driver&&idle;load.setMessage(Component.literal(rig.load()==0?"Установить":"Снять ракету"));
+        confirm.active=driver&&idle&&candidate!=null&&distance()>=75&&distance()<=256&&!accepted();
+        start.active=driver&&(rig.cycle()>0&&rig.cycle()<CometMotion.RAISE+CometMotion.FLASH||idle&&rig.load()!=0&&accepted()&&distance()>=75&&distance()<=256);
+        start.setMessage(Component.literal(rig.cycle()>0?"ОТМЕНА":"ПУСК"));
     }
-    @Override public void render(GuiGraphics g,int x,int y,float dt){
-        int l=width/2-122,t=height/2-64;
-        g.fill(0,0,width,height,0x77020509);
-        g.fill(l-4,t-4,l+248,t+132,0xaa060a0c);
-        g.fill(l-1,t-1,l+245,t+129,0xff58625a);g.fill(l,t,l+244,t+128,0xff111c20);
-        for(int i=0;i<6;i++)g.fill(l+13+i*5,t+6,l+16+i*5,t+8,0xfff8a852);
-        g.drawString(font,"SV  /  07",l+175,t+13,0xff7c9a95,false);
-        g.fill(l+12,t+26,l+232,t+27,0xff33433f);
-        g.drawString(font,"СЕВЕР   /   ПЛАТФОРМА",l+12,t+13,0xffffb563,false);
-        g.drawString(font,state(rig),l+12,t+33,0xffb7ebe1,false);
-        String fuel="ДТ "+Math.round(rig.litres())+" л";
-        g.drawString(font,fuel,l+232-font.width(fuel),t+33,0xffb7ebe1,false);
-        g.fill(l+12,t+48,l+232,t+50,0xff304045);
-        g.fill(l+12,t+48,l+12+Math.min(220,Math.abs(rig.cycle())*220/CometMotion.RAISE),t+50,0xff80d2bc);
-        g.drawCenteredString(font,"WASD — движение    Esc — закрыть",width/2,t+113,0xff809698);
-        super.render(g,x,y,dt);
+    private void ring(GuiGraphics g,double x,double y,double radius,int color){
+        for(int i=0;i<96;i++){
+            double a=2*Math.PI*i/96;
+            int px=(int)Math.round(x+Math.cos(a)*radius),py=(int)Math.round(y+Math.sin(a)*radius);
+            g.fill(px,py,px+1,py+1,color);
+        }
+    }
+    private void line(GuiGraphics g,double x,double y,double tx,double ty,int color){
+        int steps=Math.min(1500,(int)Math.ceil(Math.hypot(tx-x,ty-y)));
+        for(int i=0;i<=steps;i+=3){double t=steps==0?0:i/(double)steps;int px=(int)Math.round(x+(tx-x)*t),py=(int)Math.round(y+(ty-y)*t);g.fill(px,py,px+2,py+1,color);}
+    }
+    @Override public void render(GuiGraphics g,int mx,int my,float partial){
+        g.fill(0,0,width,height,0xcf080b09);
+        g.blit(PANEL,left,top,pw,ph,0,0,1536,1024,1536,1024);
+        tactical.render(g,mapX,mapY,mapW,mapH,mx,my);
+        g.pose().pushPose();g.pose().translate(0,0,200);
+        if(tactical.ready()){
+            g.enableScissor(mapX,mapY,mapX+mapW,mapY+mapH);
+            double x=tactical.screenX(rig.getX()),y=tactical.screenY(rig.getZ());
+            ring(g,x,y,75*tactical.scale(),0xaadc8e63);
+            g.fill((int)x-2,(int)y-2,(int)x+3,(int)y+3,0xffc7e4c1);
+            if(candidate!=null){
+                double tx=tactical.screenX(candidate.getX()+.5),ty=tactical.screenY(candidate.getZ()+.5);int tint=accepted()?0xffd5e79e:distance()<75||distance()>256?0xffee8e75:0xffffcd7b;
+                line(g,x,y,tx,ty,tint);ring(g,tx,ty,7,tint);g.fill((int)tx-10,(int)ty,(int)tx+11,(int)ty+1,tint);g.fill((int)tx,(int)ty-10,(int)tx+1,(int)ty+11,tint);
+            }
+            g.disableScissor();
+        }
+        int rx=left+(int)(pw*.772),ry=top+(int)(ph*.14)+5,rw=(int)(pw*.20);
+        g.drawString(font,"ОРЕШНИК",rx,ry,0xffe9ddbd,false);
+        g.drawString(font,font.plainSubstrByWidth(label,rw),rx,ry+12,0xffb5c29f,false);
+        if(candidate!=null){g.drawString(font,"X "+candidate.getX(),rx,ry+22,0xffd9dfc9,false);g.drawString(font,"Z "+candidate.getZ(),rx,ry+32,0xffd9dfc9,false);g.drawString(font,Math.round(distance())+" м · "+(accepted()?"ПРИНЯТО":"ВЫБРАНО"),rx,ry+43,accepted()?0xffb9d287:0xffe6bf82,false);}
+        else g.drawString(font,"Цель не задана",rx,ry+26,0xffb9b69f,false);
+        String header="СЕВЕР / БОРТОВАЯ СИСТЕМА";
+        g.pose().pushPose();g.pose().translate(left+pw*.5,top+ph*.055,0);float hs=Math.min(1,pw*.45f/font.width(header));g.pose().scale(hs,hs,1);g.drawString(font,header,-font.width(header)/2,-4,0xffdfdfca,false);g.pose().popPose();
+        String state=rig.cycle()!=0?"Подъём / возврат платформы":candidate!=null&&distance()<75?"Точка ближе 75 блоков — выберите дальше":candidate!=null&&distance()>256?"Точка дальше 256 блоков — выберите ближе":accepted()?"Координаты приняты сервером":"ЛКМ: цель · ПКМ: карта · колесо: масштаб";
+        String alert=System.nanoTime()-noticed<8_000_000_000L&&!notice.isEmpty()?notice:candidate!=null&&(distance()<75||distance()>256)?state:"";
+        if(!alert.isEmpty()){
+            var lines=font.split(Component.literal(alert),mapW-18);int ah=lines.size()*10+8;
+            g.fill(mapX+3,mapY+mapH-ah-3,mapX+mapW-3,mapY+mapH-3,0xe8111713);
+            for(int i=0;i<lines.size();i++)g.drawString(font,lines.get(i),mapX+8,mapY+mapH-ah+1+i*10,0xffe4d7b6,false);
+            state=accepted()?"Координаты приняты":"Диапазон цели: 75–256 м";
+        }
+        g.pose().pushPose();g.pose().translate(left+pw*.5,top+ph*.933,0);float bs=Math.min(1,pw*.46f/font.width(state));g.pose().scale(bs,bs,1);g.drawString(font,state,-font.width(state)/2,-4,0xffd1d6b7,false);g.pose().popPose();
+        super.render(g,mx,my,partial);
+        g.pose().popPose();
     }
 }

@@ -28,6 +28,8 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
     private static final ResourceLocation GLOW=FieldDynamics.key("textures/entity/sever_glow.png");
     private static final ResourceLocation BODY=FieldDynamics.key("textures/entity/sever_body.png");
     private static final ResourceLocation PANEL=FieldDynamics.key("textures/entity/sever_panel.png");
+    private static final ResourceLocation ROCKET=FieldDynamics.key("textures/entity/oreshnik_flight.png");
+    private static final ResourceLocation ROCKET_OBJ=FieldDynamics.key("models/entity/oreshnik.obj");
     private static final ResourceLocation OBJ=FieldDynamics.key("models/entity/sever.obj");
     private static Map<String,float[]> parts=Map.of();
 
@@ -37,10 +39,10 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
     private static final RenderType PANE=RenderType.entityTranslucentCull(BODY);
 
     // Parse once on resource reload. Pair adjacent triangles sharing an edge and its UVs.
-    private static Map<String,float[]> bake(){
+    private static Map<String,float[]> bakeResource(ResourceLocation resource){
         var result=new HashMap<String,float[]>();
-        try(var in=net.minecraft.client.Minecraft.getInstance().getResourceManager().openAsReader(OBJ)){
-            for(var mesh:new ObjParser().parse(in,OBJ.toString()).meshes()){
+        try(var in=net.minecraft.client.Minecraft.getInstance().getResourceManager().openAsReader(resource)){
+            for(var mesh:new ObjParser().parse(in,resource.toString()).meshes()){
                 var list=mesh.vertices();
                 float[] data=new float[list.size()/3*32];
                 int off=0;
@@ -64,6 +66,9 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
             }
         }catch(IOException ex){throw new UncheckedIOException(ex);}
         return Map.copyOf(result);
+    }
+    private static Map<String,float[]> bake(){
+        var result=new HashMap<>(bakeResource(OBJ));result.putAll(bakeResource(ROCKET_OBJ));return Map.copyOf(result);
     }
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers e){
         e.registerEntityRenderer(FieldDynamics.RIG.get(),CometRenderer::new);
@@ -147,7 +152,7 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
         void draw(String part){draw(part,light);}
         void draw(String part,int illumination){
             float[] data=parts.get(part);
-            var out=buffers.getBuffer((part.equals("windows")||part.startsWith("doorGlass"))?PANE:RenderType.entityCutoutNoCull(part.startsWith("dash")?PANEL:BODY));
+            var out=buffers.getBuffer((part.equals("windows")||part.startsWith("doorGlass"))?PANE:RenderType.entityCutoutNoCull(part.equals("oreshnik")?ROCKET:part.startsWith("dash")?PANEL:BODY));
             var frame=pose.last();
             for(int i=0;i<data.length;i+=8){
                 out.vertex(frame.pose(),data[i],data[i+1],data[i+2]).color(255,255,255,255)
@@ -201,7 +206,7 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
                 tint(ring(t,r,a),ring(t,s,b),ring(u,s,b),ring(u,r,a),color,255,glow);
             }
         }
-        void shell(boolean heavy){draw("comet");}
+        void shell(boolean heavy){draw("oreshnik");}
 
         void wheel(double x,double z,float roll,float turn,double bounce){
             pose.pushPose();
@@ -335,7 +340,7 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
         }else ps.mulPose(Axis.YP.rotationDegrees(-yaw));
         m.truck(wheel,e.turn()*21,bounce);
         double n=e.animatedCycle(dt);
-        double lift=n<0?ease(-n/RAISE):n<RAISE+FLASH?ease(n/RAISE):ease(1-Math.max(0,n-RAISE-FLASH-19)/(RESET-19));
+        double lift=n<0?ease(-n/RAISE):n<RAISE+FLASH?ease(n/RAISE):ease(1-Math.max(0,n-RAISE-FLASH-CLEARANCE)/(RESET-CLEARANCE));
         m.platform(lift);
         ps.popPose();
     }
@@ -353,38 +358,7 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
             ps.pushPose();ps.mulPose(Axis.YP.rotationDegrees(-yaw));
             ps.mulPose(Axis.XP.rotationDegrees((float)Mth.lerp(ease((time-CometFlight.EXIT)/16),-90,Mth.rotLerp(dt,e.xRotO,e.getXRot()))));
             Model m=new Model(ps,b,light,0,null,dt);m.shell(e.heavy());
-            if(effect<=0){ps.popPose();ps.popPose();return;}
-            double pulse=(1+.09*Math.sin((e.tickCount+dt)*3.11))*effect;
-            m.tube(-2.2*pulse,-.82*pulse,.012,.345*pulse,0xff7123,true);
-            m.tube(-.82*pulse,0,.345*pulse,.25*pulse,0xffdb73,true);
-            m.tube(-.53*pulse,0,.37*pulse,.28*pulse,0xfffce4,true);
-            m.halo(pulse);
             ps.popPose();
-
-            Vec3 exhaust=Vec3.directionFromRotation(e.getXRot(),yaw).reverse();
-            // The trail remains in world space while the projectile moves and the viewer turns.
-            for(int i=e.wakeSize()-2;i>=0;i--){
-                Vec3 current=e.wake(i),prior=e.wake(i+1);
-                if(current==null||prior==null)continue;
-                double age=(i+dt)/e.wakeSize();
-                Vec3 p=prior.lerp(current,dt).subtract(from).add(age*.71,age*.43,0);
-                double size=1.24+age*2.9;
-                int opacity=(int)(192*(1-age)*(1-age));
-                m.sprite(HAZE,p,size,0xefecdf,opacity,(e.tickCount-i)*1.71f);
-                m.sprite(HAZE,p.add(.24*Math.sin(i),.18,.19),size*.88,0xe6e5e2,opacity/2,(float)(i*2.32));
-            }
-            if(time<CometFlight.EXIT+33){
-                double age=(time-CometFlight.EXIT)/33;
-                Vec3 start=e.mouth();
-                if(start!=null)for(int i=0;i<9;i++){
-                    double a=i*Math.PI*2/9;
-                    Vec3 drift=new Vec3(Math.cos(a)*age*4.3,age*2.7+.13,Math.sin(a)*age*4.3);
-                    m.sprite(HAZE,start.subtract(from).add(drift),(.55+age*1.95)*effect,0xf5ebd6,(int)(128*effect*(1-age)),i*1.72f);
-                }
-            }
-            m.sprite(GLOW,exhaust.scale(.83),1.18*pulse,0xff9632,95,0);
-            m.sprite(GLOW,exhaust.scale(.45),.73*pulse,0xffe6a4,149,0);
-            m.sprite(GLOW,exhaust.scale(1.42),.71*pulse,0xff7c23,81,0);
             ps.popPose();
         }
     }

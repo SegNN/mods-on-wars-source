@@ -21,9 +21,10 @@ import static ru.front.field.CometMotion.*;
 public final class CometFlight extends Entity implements net.minecraftforge.entity.IEntityAdditionalSpawnData {
     private static final EntityDataAccessor<Boolean> HEAVY=SynchedEntityData.defineId(CometFlight.class,EntityDataSerializers.BOOLEAN);
     private static final SoundEvent RISE=SoundEvent.createFixedRangeEvent(FieldDynamics.key("comet.rise"),90);
-    private Vec3 origin=Vec3.ZERO,forward=Vec3.ZERO,goal;
+    private Vec3 origin=Vec3.ZERO,forward=Vec3.ZERO,goal,impactPoint;
     private float pitch;
     private int steps;
+    private boolean cloudStarted;
     private Player owner;
     private final Vec3[] wake=new Vec3[28];
     public Vec3 wake(int age){return wake[age];}
@@ -35,13 +36,17 @@ public final class CometFlight extends Entity implements net.minecraftforge.enti
         CometFlight f=FieldDynamics.FLIGHT.get().create(w);
         if(f==null)return false;
         f.entityData.set(HEAVY,false);
-        f.owner=player;f.forward=CometRig.dir(rig.rear());
-        f.origin=rig.pedestal().subtract(f.forward.scale(.82));
-        f.moveTo(f.origin.x,f.origin.y,f.origin.z,rig.rear(),-90);
+        if(rig.target()==null)return false;
+        f.owner=player;
+        f.origin=rig.pedestal().subtract(CometRig.dir(rig.rear()).scale(.82));
+        f.impactPoint=Vec3.atCenterOf(rig.target());
+        Vec3 heading=f.impactPoint.subtract(f.origin).multiply(1,0,1).normalize();f.forward=heading;
+        float yaw=(float)Math.toDegrees(Math.atan2(-heading.x,heading.z));
+        f.moveTo(f.origin.x,f.origin.y,f.origin.z,yaw,-90);
         if(!w.addFreshEntity(f))return false;
         return true;
     }
-    public static final int EXIT=14;
+    public static final int EXIT=28;
     private static final double RIM=height(1)+11.421-1.58;
     private Vec3 mouth;
     private int joinedAt;
@@ -56,22 +61,17 @@ public final class CometFlight extends Entity implements net.minecraftforge.enti
         mouth=new Vec3(buf.readDouble(),buf.readDouble(),buf.readDouble());
     }
     public Vec3 mouth(){return mouth;}
-    public Vec3 visual(Vec3 actual,double age){
-        if(mouth==null||age>=36)return actual;
-        double length=ROCKET_LENGTH;
-        double u=Math.max(0,age/EXIT);
-        double rise=(length+.35)*(u*u-1);
-        if(u>1)rise=(length+.35)*2*(u-1);
-        return mouth.add(0,rise,0).lerp(actual,ease((age-EXIT)/22));
-    }
+    public Vec3 launchBase(){return mouth==null?null:mouth.add(0,-RIM+.35,0);}
+    public Vec3 visual(Vec3 actual,double age){return actual;}
     private void vent(ServerLevel level){
         var at=origin.add(0,RIM,0);
         if(tickCount==EXIT+1)level.playSound(null,at.x,at.y,at.z,RISE,SoundSource.BLOCKS,1.55f,heavy()?.83f:1.04f);
-        level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,at.x,at.y+.14,at.z,2,.25,.06,.25,.026);
+
     }
     private Vec3 frame(int tick){
         double t=Math.min(1,(double)tick/duration(heavy()));
-        return origin.add(forward.scale(forward(t,heavy()))).add(0,up(t,heavy()),0);
+        double range=impactPoint.subtract(origin).horizontalDistance();
+        return origin.add(forward.scale(range*horizontal(t))).add(0,vertical(t,impactPoint.y-origin.y),0);
     }
     private void update(ServerLevel w){
         if(tickCount>duration(heavy())||origin==Vec3.ZERO){discard();return;}
@@ -107,19 +107,20 @@ public final class CometFlight extends Entity implements net.minecraftforge.enti
             setXRot(Mth.rotLerp(1f/steps,getXRot(),pitch));steps--;
         }
         if(age<=EXIT)return;
-        Vec3 back=Vec3.directionFromRotation(getXRot(),getYRot()).reverse();
-        for(int i=0;i<4;i++){
-            Vec3 p=visual(old.lerp(position(),i*.25),age-1+i*.25).add(back.scale(.32+random.nextDouble()*.82));
-            double x=random.nextGaussian()*.065,z=random.nextGaussian()*.065;
-            level().addParticle(ParticleTypes.FLAME,p.x+x,p.y,p.z+z,back.x*.23+x,back.y*.23,back.z*.23+z);
-
-            if(i==0 && tickCount%2==0)level().addParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE,p.x,p.y,p.z,x*.1,.01,z*.1);
+        if(!cloudStarted){
+            cloudStarted=true;
+            if(age<EXIT+25)ru.front.field.client.CometSmoke.launch(launchBase());
         }
+        ru.front.field.client.CometSmoke.trail(old,position(),Vec3.directionFromRotation(getXRot(),getYRot()),age-EXIT);
     }
     @Override public void lerpTo(double x,double y,double z,float a,float b,int n,boolean teleport){
         goal=new Vec3(x,y,z);pitch=b;setYRot(a);steps=2;
     }
-    @Override public AABB getBoundingBoxForCulling(){return getBoundingBox().inflate(40);}
+    @Override public boolean shouldRenderAtSqrDistance(double distance){return distance<512d*512;}
+    @Override public AABB getBoundingBoxForCulling(){
+        var box=getBoundingBox().inflate(40);
+        return mouth!=null&&age()<EXIT+110?box.minmax(new AABB(mouth,launchBase()).inflate(16)):box;
+    }
     @Override protected void addAdditionalSaveData(CompoundTag n){/* noSave entity */}
     @Override protected void readAdditionalSaveData(CompoundTag n){discard();}
     @Override public Packet<ClientGamePacketListener> getAddEntityPacket(){return NetworkHooks.getEntitySpawningPacket(this);}

@@ -34,6 +34,8 @@ public final class CometRig extends Entity {
     private static final EntityDataAccessor<Float> RPM=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> GEAR=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> CONTROLS=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<java.util.Optional<BlockPos>> TARGET=SynchedEntityData.defineId(CometRig.class,EntityDataSerializers.OPTIONAL_BLOCK_POS);
+    public BlockPos target(){return entityData.get(TARGET).orElse(null);}
     public CometChassis chassis;
     private int input;
     private final java.util.Map<java.util.UUID,Integer> seats=new java.util.HashMap<>();
@@ -134,7 +136,7 @@ public final class CometRig extends Entity {
         }
     }
     @Override protected void defineSynchedData(){
-        entityData.define(FUEL,0);entityData.define(PASSENGER,java.util.Optional.empty());entityData.define(DRIVER,java.util.Optional.empty());entityData.define(RPM,0f);entityData.define(GEAR,1);entityData.define(CONTROLS,2);entityData.define(CYCLE,0);entityData.define(LOAD,1);entityData.define(REAR,0f);entityData.define(TURN,0f);
+        entityData.define(TARGET,java.util.Optional.empty());entityData.define(FUEL,0);entityData.define(PASSENGER,java.util.Optional.empty());entityData.define(DRIVER,java.util.Optional.empty());entityData.define(RPM,0f);entityData.define(GEAR,1);entityData.define(CONTROLS,2);entityData.define(CYCLE,0);entityData.define(LOAD,1);entityData.define(REAR,0f);entityData.define(TURN,0f);
     }
     public int cycle(){return entityData.get(CYCLE);}
     public int load(){return entityData.get(LOAD)>0?1:0;}
@@ -147,7 +149,15 @@ public final class CometRig extends Entity {
     @Override public boolean canCollideWith(Entity e){return false;}
     @Override protected boolean canAddPassenger(Entity e){return e instanceof Player && getPassengers().size()<2;}
     @Override public double getPassengersRidingOffset(){return 1.28;}
+    private final CometSteering steeringVisual=new CometSteering();
+    private long steeringStamp;
     public double steeringWheel(double partial){
+        long now=System.nanoTime();
+        double dt=steeringStamp==0?0:(now-steeringStamp)*1e-9;
+        steeringStamp=now;
+        return steeringVisual.update(rawSteeringWheel(partial),dt);
+    }
+    private double rawSteeringWheel(double partial){
         if(chassis==null)return 0;
         var front=chassis.car.wheels().stream().filter(w->Math.abs(w.definition().hub().z()-CometMotion.axle(0))<.001)
             .map(w->new ivf.humvee.HumveeSteeringVisual.Knuckle(w.steering().knuckle().id(),w.definition().hub().x())).toList();
@@ -195,6 +205,14 @@ public final class CometRig extends Entity {
             return;
         }
     }
+    @Override public InteractionResult interactAt(Player p,Vec3 at,InteractionHand hand){
+        if(chassis==null||p.isSpectator()||hand!=InteractionHand.MAIN_HAND)return InteractionResult.PASS;
+        if(p.getItemInHand(hand).getItem() instanceof ivf.forge.vehicle.Jerrycan || ivf.forge.vehicle.VehicleRegistry.isWrench(p.getItemInHand(hand)) || ivf.forge.vehicle.VehicleRegistry.isTowRope(p.getItemInHand(hand)))return InteractionResult.PASS;
+        int side=chassis.doorAt(at.add(position()));
+        if(side<0)return InteractionResult.PASS;
+        if(!level().isClientSide)command((ServerPlayer)p,14+side);
+        return InteractionResult.sidedSuccess(level().isClientSide);
+    }
     @Override public InteractionResult interact(Player p,InteractionHand hand){
         if(p.isSpectator())return InteractionResult.FAIL;
         if(p.getItemInHand(hand).getItem() instanceof ivf.forge.vehicle.Jerrycan)return InteractionResult.PASS;
@@ -225,6 +243,7 @@ public final class CometRig extends Entity {
             int seat=point.x()<0?0:1;
             if(seats.containsValue(seat)){notice(p,"Это место занято.");return InteractionResult.FAIL;}
             if(Math.abs(speed)>.08){notice(p,"Дождитесь остановки машины.");return InteractionResult.FAIL;}
+            if(!door(seat)){notice(p,"Сначала откройте дверь правой кнопкой мыши.");return InteractionResult.FAIL;}
             seats.put(p.getUUID(),seat);
             entityData.set(seat==0?DRIVER:PASSENGER,java.util.Optional.of(p.getUUID()));
             entityData.set(CONTROLS,entityData.get(CONTROLS)|(8<<seat));
@@ -271,11 +290,77 @@ public final class CometRig extends Entity {
         if(!onGround()||isInWater())return "Поставьте тягач на суше.";
         if(Math.abs(speed)>=.012)return "Остановите тягач.";
         if(!open())return "Над машиной препятствие.";
+        if(target()==null)return "Выберите точку на карте или прицелом перед пуском.";
+        double range=Math.hypot(target().getX()-getX(),target().getZ()-getZ());
+        if(range<75||range>256)return "Цель должна быть от 75 до 256 блоков от машины.";
+        if(!level().hasChunkAt(target()))return "Область цели не загружена.";
+        if(getY()+130>=level().getMaxBuildHeight()||target().getY()+50>=level().getMaxBuildHeight())return "Недостаточно высоты для игровой траектории.";
         return "";
     }
-    private void notice(Player p,String s){p.displayClientMessage(Component.literal(s),true);if(Boolean.getBoolean("comet.qa"))System.out.println("COMETQA notice "+s);}
+    private boolean acceptTarget(ServerPlayer p,BlockPos at){
+        if(driver()!=p||cycle()!=0)return false;
+        if(!level().hasChunkAt(at)||!level().getWorldBorder().isWithinBounds(at)){notice(p,"Область цели не загружена.");return false;}
+        double range=Math.hypot(at.getX()-getX(),at.getZ()-getZ());
+        if(range<75||range>256){notice(p,"Выберите точку на расстоянии от 75 до 256 блоков.");return false;}
+        entityData.set(TARGET,java.util.Optional.of(at.immutable()));
+        notice(p,"Цель выбрана: "+at.getX()+" "+at.getY()+" "+at.getZ());return true;
+    }
+    public void choosePoint(ServerPlayer p,BlockPos column){
+        if(driver()!=p||cycle()!=0||!p.isAlive()||p.isSpectator())return;
+        if(!level().getWorldBorder().isWithinBounds(column)||!level().hasChunkAt(column)){
+            notice(p,"Область точки не загружена.");return;
+        }
+        int y=level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,column.getX(),column.getZ())-1;
+        acceptTarget(p,new BlockPos(column.getX(),y,column.getZ()));
+    }
+    public void chooseMarker(ServerPlayer p,java.util.UUID id){
+        if(driver()!=p||cycle()!=0||!p.isAlive())return;
+        var marker=com.flpv.server.FLPVMarkers.getMarker(id);
+        var team=com.flpv.server.FLPVTeams.teamOf(p);
+        boolean leader=com.flpv.server.FLPVTeamLeaderManager.isTeamLeader(p.getUUID())||p.hasPermissions(2);
+        if(marker==null||marker.isExpired(System.currentTimeMillis())||!team.isPlayable()
+            ||com.flpv.server.FLPVMarkers.isBanned(p.getGameProfile().getName())
+            ||!com.flpv.server.FLPVMarkers.isMarkerVisibleTo(marker,team,com.flpv.server.FLPVSquads.getSquadNumber(p.getUUID()),leader,p.getUUID())
+            ||!com.flpv.server.FLPVMarkers.visibleToFaction(id,p)||!com.flpv.server.FLPVMapPlan.scopeOk(id,p)){
+            notice(p,"Эта метка недоступна или уже удалена.");return;
+        }
+        if(!Double.isFinite(marker.x())||!Double.isFinite(marker.z()))return;
+        var column=BlockPos.containing(marker.x(),getY(),marker.z());
+        if(!level().hasChunkAt(column)){notice(p,"Область метки не загружена.");return;}
+        int y=level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,column.getX(),column.getZ())-1;
+        acceptTarget(p,new BlockPos(column.getX(),y,column.getZ()));
+    }
+    private void notice(Player p,String s){p.displayClientMessage(Component.literal(s),true);if(p instanceof ServerPlayer player)FieldNetwork.targetNote(player,getId(),s);if(Boolean.getBoolean("comet.qa"))System.out.println("COMETQA notice "+s);}
     public void command(ServerPlayer p,int action){
         if(!p.isAlive()||p.isSpectator())return;
+        if(action==21){
+            int from=seat(p);if(from<0||cycle()!=0)return;
+            int to=1-from;
+            if(seats.containsValue(to)){notice(p,"Это место занято.");return;}
+            seats.put(p.getUUID(),to);
+            entityData.set(from==0?DRIVER:PASSENGER,java.util.Optional.empty());
+            entityData.set(to==0?DRIVER:PASSENGER,java.util.Optional.of(p.getUUID()));
+            input=0;inputAt=Long.MIN_VALUE;
+            syncRiders();
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetPassengersPacket(this));
+            return;
+        }
+        if(action==20){
+            if(driver()!=p||cycle()!=0)return;
+            net.minecraft.world.phys.HitResult hit=null;
+            var eye=p.getEyePosition();var direction=p.getViewVector(1);var from=eye;
+            for(int distance=16;distance<=256;distance+=16){
+                var to=eye.add(direction.scale(distance));
+                if(!level().hasChunksAt(BlockPos.containing(from),BlockPos.containing(to))){notice(p,"Область за прицелом не загружена.");return;}
+                hit=level().clip(new net.minecraft.world.level.ClipContext(from,to,net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,p));
+                if(hit.getType()==net.minecraft.world.phys.HitResult.Type.BLOCK)break;
+                from=to;
+            }
+            if(!(hit instanceof net.minecraft.world.phys.BlockHitResult block)||hit.getType()!=net.minecraft.world.phys.HitResult.Type.BLOCK){notice(p,"Наведитесь на блок в пределах 256 блоков.");return;}
+            var at=block.getBlockPos();
+            if(!level().hasChunkAt(at)||!level().getWorldBorder().isWithinBounds(at)){notice(p,"Цель вне загруженной области.");return;}
+            acceptTarget(p,at);return;
+        }
         if(action>=32&&action<48){
             if(driver()==p){
                 int next=action-32;
@@ -290,7 +375,7 @@ public final class CometRig extends Entity {
                 if(p.getVehicle()!=this&&p.distanceToSqr(this)>100)return;
             }else if(action==16){
                 if(p.getVehicle()!=this)return;
-            }else if(driver()!=p)return;
+            }else if(p.getVehicle()!=this||seat(p)<0)return;
             int index=action-10;
             if(tickCount<nextSwitch[index])return;
             nextSwitch[index]=tickCount+(action==13?10:2);
@@ -313,7 +398,7 @@ public final class CometRig extends Entity {
             playSound(door(action-14)?ivf.forge.vehicle.VehicleRegistry.DOOR_OPEN.get():ivf.forge.vehicle.VehicleRegistry.DOOR_CLOSE.get(),.7f,1);
             return;
         }
-        if(driver()!=p)return;
+        if(driver()!=p && !(action>=10&&action<=18&&p.getVehicle()==this&&seat(p)>=0))return;
         if(action==17||action==18){
             if(Math.abs(speed*20)>.5){notice(p,"Остановитесь для переключения трансмиссии.");return;}
             entityData.set(CONTROLS,entityData.get(CONTROLS)^(action==17?64:128));
@@ -416,6 +501,7 @@ public final class CometRig extends Entity {
             n.putDouble("qx",q.x());n.putDouble("qy",q.y());n.putDouble("qz",q.z());n.putDouble("qw",q.w());
         }
         n.putDouble("ivfFuel",fuelTank().litres());
+        if(target()!=null)n.putLong("rocketTarget",target().asLong());
         n.putInt("controls",entityData.get(CONTROLS));n.putInt("payload",load());n.putFloat("rear",rear());
     }
     @Override protected void readAdditionalSaveData(CompoundTag n){
@@ -427,6 +513,7 @@ public final class CometRig extends Entity {
             double norm=Math.sqrt(x*x+y*y+z*z+w*w);
             if(Double.isFinite(norm)&&norm>.01)savedRotation=new ivf.physics.math.Quat(x/norm,y/norm,z/norm,w/norm);
         }
+        entityData.set(TARGET,n.contains("rocketTarget")?java.util.Optional.of(BlockPos.of(n.getLong("rocketTarget"))):java.util.Optional.empty());
         entityData.set(CONTROLS,n.contains("controls")?n.getInt("controls")&255:2);
         entityData.set(LOAD,Mth.clamp(n.getInt("payload"),0,2));
         entityData.set(REAR,getYRot());

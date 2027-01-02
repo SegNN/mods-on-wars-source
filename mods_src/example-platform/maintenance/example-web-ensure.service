@@ -1,0 +1,9 @@
+[Unit]
+Description=Check and recover Example website
+After=docker.service network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/example/maintenance/ensure_web.py
+TimeoutStartSec=90

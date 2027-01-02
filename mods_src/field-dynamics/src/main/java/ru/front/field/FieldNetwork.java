@@ -13,7 +13,7 @@ import ru.front.field.client.FieldClient;
 import ru.front.field.physics.Trauma;
 
 public final class FieldNetwork {
-    private static final String VERSION="6";
+    private static final String VERSION="8";
     private static final SimpleChannel NET=NetworkRegistry.newSimpleChannel(FieldDynamics.key("state"),
             ()->VERSION,VERSION::equals,VERSION::equals);
     private FieldNetwork(){}
@@ -44,12 +44,34 @@ public final class FieldNetwork {
     static void cable(net.minecraft.world.entity.Entity tow,net.minecraft.world.entity.Entity lead){
         NET.send(PacketDistributor.TRACKING_ENTITY.with(()->tow),new Line(tow.getId(),lead==null?-1:lead.getId()));
     }
+    public record MarkerTarget(int entity,java.util.UUID marker){}
+    public static void markerTarget(int vehicle,java.util.UUID marker){NET.sendToServer(new MarkerTarget(vehicle,marker));}
     public record Console(int entity,int action){}
     public static void select(int vehicle,int action){NET.sendToServer(new Console(vehicle,action));}
     static void rig(CometRig entity,CometChassis.Packet packet){
         NET.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(()->entity),packet);
     }
+    public record MapPoint(int entity,net.minecraft.core.BlockPos point){}
+    public static void mapPoint(int entity,net.minecraft.core.BlockPos point){NET.sendToServer(new MapPoint(entity,point));}
+    public record TargetNote(int entity,String message){}
+    public static void targetNote(ServerPlayer p,int entity,String message){NET.send(PacketDistributor.PLAYER.with(()->p),new TargetNote(entity,message));}
     public static void init(){
+        NET.registerMessage(7,TargetNote.class,(m,b)->{b.writeVarInt(m.entity());b.writeUtf(m.message(),512);},
+            b->new TargetNote(b.readVarInt(),b.readUtf(512)),(m,supplier)->{
+                var ctx=supplier.get();ctx.enqueueWork(()->DistExecutor.unsafeRunWhenOn(Dist.CLIENT,()->()->ru.front.field.client.CometConsole.note(m.entity(),m.message())));ctx.setPacketHandled(true);
+            },Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        NET.registerMessage(6,MapPoint.class,(m,b)->{b.writeVarInt(m.entity());b.writeBlockPos(m.point());},
+            b->new MapPoint(b.readVarInt(),b.readBlockPos()),(m,supplier)->{
+                var ctx=supplier.get();ctx.enqueueWork(()->{
+                    var p=ctx.getSender();if(p!=null&&p.serverLevel().getEntity(m.entity()) instanceof CometRig rig)rig.choosePoint(p,m.point());
+                });ctx.setPacketHandled(true);
+            },Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        NET.registerMessage(5,MarkerTarget.class,(m,b)->{b.writeVarInt(m.entity());b.writeUUID(m.marker());},
+            b->new MarkerTarget(b.readVarInt(),b.readUUID()),(m,supplier)->{
+                var ctx=supplier.get();ctx.enqueueWork(()->{
+                    var p=ctx.getSender();if(p!=null&&p.serverLevel().getEntity(m.entity()) instanceof CometRig rig)rig.chooseMarker(p,m.marker());
+                });ctx.setPacketHandled(true);
+            },Optional.of(NetworkDirection.PLAY_TO_SERVER));
         NET.registerMessage(4,CometChassis.Packet.class,(m,b)->{
             b.writeVarInt(m.entity());b.writeUUID(m.uuid());b.writeLong(m.step());b.writeVarInt(m.poses().size());
             for(var p:m.poses()){

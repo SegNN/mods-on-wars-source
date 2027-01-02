@@ -3,8 +3,8 @@ package ru.front.field;
 /** Pure animation curves for the two arcade variants. Units are blocks and game ticks. */
 public final class CometMotion {
     private CometMotion(){}
-    public static final int RAISE=64, FLASH=12, RESET=50;
-    public static final double ROCKET_LENGTH=10.6;
+    public static final int RAISE=64, FLASH=12, RESET=72, CLEARANCE=36;
+    public static final double ROCKET_LENGTH=9.6;
     public static final double WHEEL=.738;
     public static final int AXLES=6;
     public static double axle(int i){
@@ -42,11 +42,28 @@ public final class CometMotion {
         x=Math.max(0,Math.min(x,1));
         return x*x*(3-2*x);
     }
-    public static int duration(boolean heavy){return heavy?124:98;}
-    public static double forward(double t,boolean heavy){
-        return (heavy?78:60)*t*t*(2-t);
+    // Keyframed game animation in block units. This is not a real-world flight model.
+    public static int duration(boolean ignored){return 240;}
+    private static final double[] TIMES={0,.36,.52,.70,1};
+    private static double curve(double t,double[] values){
+        t=Math.max(0,Math.min(1,t));int i=0;
+        while(i<TIMES.length-2&&t>TIMES[i+1])i++;
+        double[] slopes=new double[values.length];
+        for(int j=1;j<values.length-1;j++){
+            double a=(values[j]-values[j-1])/(TIMES[j]-TIMES[j-1]);
+            double b=(values[j+1]-values[j])/(TIMES[j+1]-TIMES[j]);
+            slopes[j]=a*b<=0?0:2*a*b/(a+b);
+        }
+        slopes[values.length-1]=(values[values.length-1]-values[values.length-2])/(1-TIMES[values.length-2]);
+        double h=TIMES[i+1]-TIMES[i],u=(t-TIMES[i])/h;
+        return (2*u*u*u-3*u*u+1)*values[i]+(u*u*u-2*u*u+u)*h*slopes[i]
+            +(-2*u*u*u+3*u*u)*values[i+1]+(u*u*u-u*u)*h*slopes[i+1];
     }
-    public static double up(double t,boolean heavy){
-        return (heavy?50:34)*Math.sin(Math.PI*t)*(.32+.68*ease(3*t))-9*t*t;
+    public static double horizontal(double t){return curve(t,new double[]{0,0,.12,.58,1});}
+    public static double vertical(double t,double destinationHeight){
+        double crest=Math.max(105,destinationHeight+35);
+        return curve(t,new double[]{0,75,crest,crest-10,destinationHeight});
     }
+    public static double forward(double t,boolean ignored){return 120*horizontal(t);}
+    public static double up(double t,boolean ignored){return vertical(t,-9);}
 }

@@ -19,5 +19,6 @@
   "item.fielddynamics.comet": "Oreshnik · missile",
   "item.fielddynamics.aurora": "Oreshnik · missile",
   "key.fielddynamics.console": "Sever console",
-  "entity.fielddynamics.comet_carrier": "Sever"
+  "entity.fielddynamics.comet_carrier": "Sever",
+  "key.fielddynamics.target": "Select missile target with crosshair"
 }

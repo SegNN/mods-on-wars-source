@@ -78,6 +78,10 @@ public final class WinterGround {
    }
 
    public static WinterGround.Footprint footprint(Entity vehicle) {
+      if (vehicle instanceof ru.front.field.CometRig c && c.chassis!=null) {
+         return footprint(c.chassis.car.wheels().stream().map(w->w.definition().hub()).toArray(Vec3[]::new),
+            ru.front.field.CometMotion.WHEEL,VehicleWorld.get(c.level()).physics(),c.chassis.car.chassis());
+      }
       if (vehicle instanceof Bmp2Entity b) {
          PhysicsWorld world = b.assembly().owner().physics();
          WinterGround.Footprint f = footprint(b.wheelHubs(), b.hubRadius(), world, b.rig().hull());
@@ -412,9 +416,9 @@ public final class WinterGround {
    static int contacts(Entity vehicle, WinterGround.Footprint f) {
       try {
          PhysicsWorld world;
-         if (vehicle instanceof HumveeEntity h) {
-            WheeledVehicle car = h.rig().car();
-            world = VehicleWorld.get(h.level()).physics();
+         if (vehicle instanceof HumveeEntity || vehicle instanceof ru.front.field.CometRig) {
+            WheeledVehicle car = vehicle instanceof HumveeEntity h?h.rig().car():((ru.front.field.CometRig)vehicle).chassis.car;
+            world = VehicleWorld.get(vehicle.level()).physics();
             if (f.wheelOwner != car) {
                ArrayList<BodyHandle> bodies = new ArrayList<>();
                ArrayList<Double> radii = new ArrayList<>();
@@ -596,6 +600,9 @@ public final class WinterGround {
    }
 
    private static void wake(Entity vehicle) {
+      if(vehicle instanceof ru.front.field.CometRig c && c.chassis!=null){
+         VehicleWorld.get(c.level()).physics().activate(c.chassis.bodies());return;
+      }
       if (vehicle instanceof Bmp2Entity b) {
          b.assembly().owner().physics().activate(b.rig().bodies());
       } else if (vehicle instanceof HumveeEntity h) {

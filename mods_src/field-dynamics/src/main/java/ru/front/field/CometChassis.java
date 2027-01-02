@@ -96,6 +96,15 @@ public final class CometChassis implements VehicleWorld.Auxiliary {
     public ForgeAssemblyBinding binding(){return binding;}
     public double angle(HingeDefinition hinge){return owner.physics().hingeAngle(hinge.id());}
     public BodyState root(){return owner.physics().state(car.chassis());}
+    private double steeringDemand;
+    public int doorAt(net.minecraft.world.phys.Vec3 world){
+        for(int i=0;i<doors.size();i++){
+            var body=owner.physics().state(doors.get(i).bodyB());
+            var local=body.rotation().conjugate().rotate(ivf.forge.ForgeGeometry.physics(world).subtract(body.position()));
+            if(Math.abs(local.x())<=.14&&Math.abs(local.y())<=.8&&Math.abs(local.z())<=.54)return i;
+        }
+        return -1;
+    }
     public void beforeStep(){
         var p=entity.driver();
         float power=entity.drivePower();
@@ -105,7 +114,10 @@ public final class CometChassis implements VehicleWorld.Auxiliary {
         boolean hold=!towing && (entity.parking() || entity.cycle()!=0 || p==null || !entity.engine()&&Math.abs(speed)<1.5);
         if(p==null){power=0;turn=0;}
         entity.physicsTurn(turn);
-        car.steer(turn*Math.toRadians(21));
+        double requested=turn*Math.toRadians(21);
+        double step=.55*owner.physics().config().fixedStep();
+        steeringDemand+=Math.max(-step,Math.min(step,requested-steeringDemand));
+        car.steer(steeringDemand);
         if(entity.engine()&&!engine.running())engine.start();
         if(!entity.engine()&&engine.running())engine.stop();
         if(entity.reverse()!=engine.reverse()&&Math.abs(speed)<=.5)engine.direction(entity.reverse(),speed);
@@ -129,7 +141,12 @@ public final class CometChassis implements VehicleWorld.Auxiliary {
             owner.physics().setHingeServo(new HingeServo(h,new HingeServoSettings(5000,1800,3000),target));
         }
     }
+    private ivf.forge.vehicle.WinterGround.Footprint winter;
     public void afterTick(List<WorldSnapshot> history){
+        if(ivf.forge.vehicle.WinterGround.due(entity)){
+            if(winter==null)winter=ivf.forge.vehicle.WinterGround.footprint(entity);
+            ivf.forge.vehicle.WinterGround.tick(entity,winter,root(),null,mass);
+        }
         var burn=engine.takeBurn();
         entity.burnFuel(burn);
         var s=root();

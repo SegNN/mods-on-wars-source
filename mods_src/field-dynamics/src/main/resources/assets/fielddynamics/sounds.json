@@ -15,5 +15,21 @@
         "attenuation_distance": 35
       }
     ]
+  },
+  "cab.switch_on": {
+    "sounds": [
+      {
+        "name": "fielddynamics:cab_switch_on",
+        "preload": true
+      }
+    ]
+  },
+  "cab.switch_off": {
+    "sounds": [
+      {
+        "name": "fielddynamics:cab_switch_off",
+        "preload": true
+      }
+    ]
   }
 }

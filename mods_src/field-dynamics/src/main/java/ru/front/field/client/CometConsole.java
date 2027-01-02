@@ -67,6 +67,26 @@ public final class CometConsole extends Screen {
         event.setSwingHand(false);
     }
     private static long nextCabClick;
+    private static CometRig soundCab;
+    private static int[] heardSwitches;
+    private static void cabSwitchSound(boolean on){
+        var sound=net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
+            FieldDynamics.key(on?"cab.switch_on":"cab.switch_off"));
+        Minecraft.getInstance().getSoundManager().play(
+            net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(sound,1,.6f));
+        if(Boolean.getBoolean("comet.qa"))System.out.println("COMETQA switch audio "+(on?"on":"off"));
+    }
+    private static void confirmedSwitchSounds(Minecraft mc){
+        if(mc.player==null||!(mc.player.getVehicle() instanceof CometRig rig)){
+            soundCab=null;heardSwitches=null;return;
+        }
+        int[] values={rig.engine()?1:0,rig.reverse()?1:0,rig.lowRange()?1:0,
+            rig.highBeam()?2:rig.lights()?1:0,rig.parking()?1:0};
+        if(soundCab==rig&&heardSwitches!=null){
+            for(int i=0;i<values.length;i++)if(values[i]!=heardSwitches[i])cabSwitchSound(values[i]!=0);
+        }
+        soundCab=rig;heardSwitches=values;
+    }
     static CometCabin.Control target(){
         var mc=Minecraft.getInstance();
         if(mc.screen!=null||mc.player==null||!(mc.player.getVehicle() instanceof CometRig rig)
@@ -88,8 +108,7 @@ public final class CometConsole extends Screen {
             mc.player.displayClientMessage(Component.literal("Остановитесь для переключения трансмиссии."),true);return;
         }
         if(control==CometCabin.Control.HORN)CometCabin.instruments(rig).pressed=now+180_000_000L;
-        mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
-            net.minecraft.sounds.SoundEvents.LEVER_CLICK,control==CometCabin.Control.BRAKE?.7f:1.15f,.5f));
+        if(control==CometCabin.Control.HORN)cabSwitchSound(true);
         FieldNetwork.select(rig.getId(),control.action);
     }
     @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
@@ -142,6 +161,7 @@ public final class CometConsole extends Screen {
     @SubscribeEvent public static void key(TickEvent.ClientTickEvent e){
         if(e.phase!=TickEvent.Phase.END)return;
         var mc=Minecraft.getInstance();
+        confirmedSwitchSounds(mc);
         if(mc.player!=null&&mc.player.getVehicle() instanceof CometRig rig&&mc.player.tickCount%2==0){
             int input=mc.screen==null?
                 (mc.options.keyUp.isDown()?1:0)|(mc.options.keyDown.isDown()?2:0)|

@@ -40,7 +40,7 @@ public final class CometTrial {
     static void clickTrial(Minecraft mc){
         if(!controlsReady||controlsDone||!(mc.player.getVehicle() instanceof CometRig c)||c.seat(mc.player)!=0)return;
         int phase=cabClock++%20;
-        int n=CAB_SEQUENCE[cabStep];
+        int n=CAB_SEQUENCE[cabStep%CAB_SEQUENCE.length];
         var control=CometCabin.Control.values()[n];
         if(phase==0){
             var root=c.chassis.rendered(c.chassis.car.chassis().id(),mc.getFrameTime());
@@ -53,15 +53,23 @@ public final class CometTrial {
         }
         if(phase==6){
             beforeSwitch=controlValue(c,n);
-            var event=new net.minecraftforge.client.event.InputEvent.MouseButton.Pre(1,1,0);
-            CometConsole.cabMouse(event);
-            if(!event.isCanceled())throw new IllegalStateException("Cab mouse missed "+control);
-            report("physical click "+control);
+            if(cabStep<CAB_SEQUENCE.length){
+                var event=new net.minecraftforge.client.event.InputEvent.MouseButton.Pre(1,1,0);
+                CometConsole.cabMouse(event);
+                if(!event.isCanceled())throw new IllegalStateException("Cab mouse missed "+control);
+                report("physical click "+control);
+            }else{
+                String binding=new String[]{"key.ivf.engine","key.ivf.reverse","key.ivf.range","key.ivf.lights","key.ivf.park"}[n];
+                var mapping=java.util.Arrays.stream(mc.options.keyMappings).filter(k->k.getName().equals(binding)).findFirst().orElseThrow();
+                var key=mapping.getKey();
+                CometConsole.vehicleKey(new net.minecraftforge.client.event.InputEvent.Key(key.getValue(),0,1,0));
+                report("binding "+binding+" key="+key.getValue());
+            }
         }
         if(phase==18){
             if(n!=5&&controlValue(c,n)==beforeSwitch)throw new IllegalStateException("Cab command did not change "+control);
             report("control state "+control+"="+controlValue(c,n));
-            if(++cabStep==CAB_SEQUENCE.length){controlsDone=true;report("physical controls OK");}
+            if(++cabStep==CAB_SEQUENCE.length*2-1){controlsDone=true;report("physical controls OK");}
         }
     }
     static void report(String s){System.out.println("COMETQA "+s);}

@@ -15,6 +15,50 @@ public final class CometCabin {
     private static final Map<CometRig,Motion> MOTION=new WeakHashMap<>();
     private static final class Motion {final HumveeDriverPose.Motion hands=new HumveeDriverPose.Motion(WHEEL);long nanos;}
     public static Vec3 hip(int seat){return new Vec3(seat==0?-.86:.86,1.68,2.453);}
+    // Points on the front surfaces, in the coordinates of the untransformed cab mesh.
+    public enum Control {
+        KEY(.398,2.39,2.742,10), REVERSE(.24,2.39,2.733,17), RANGE(.082,2.39,2.733,18),
+        SELECTOR(.63,2.397,2.756,12), BRAKE(.785,2.397,2.75,11), HORN(.94,2.397,2.774,13);
+        final double x,y,z;
+        public final int action;
+        Control(double x,double y,double z,int action){this.x=x;this.y=y;this.z=z;this.action=action;}
+        public Vec3 center(){return new Vec3(x-.29,y-.21,z+.28);}
+    }
+    private static final Control[] BUTTONS=Control.values();
+    public static Control pick(Vec3 eye,Vec3 look){
+        if(look.z()<.001)return null;
+        double best=1;
+        Control selected=null;
+        for(var c:BUTTONS){
+            var v=c.center().subtract(eye);
+            double t=v.z()/look.z();
+            if(t<0||t>3)continue;
+            double dx=(v.x()-t*look.x())/.072,dy=(v.y()-t*look.y())/.078;
+            double score=dx*dx+dy*dy;
+            if(score<best){best=score;selected=c;}
+        }
+        return selected;
+    }
+    private static final Map<CometRig,Instruments> DIALS=new WeakHashMap<>();
+    static Instruments instruments(CometRig rig){return DIALS.computeIfAbsent(rig,k->new Instruments());}
+    static final class Instruments {
+        double speed,rpm,selector,starter,brake,reverse,range,horn;
+        long pressed,stamp;
+        void sample(CometRig rig,Vec3 velocity){
+            long now=System.nanoTime();
+            double elapsed=stamp==0?1:Math.min(1,(now-stamp)*1e-9);
+            stamp=now;
+            double fast=1-Math.exp(-elapsed*24),slow=1-Math.exp(-elapsed*9);
+            speed+=slow*(Math.hypot(velocity.x(),velocity.z())*3.6-speed);
+            rpm+=slow*((rig.engine()?rig.rpm():0)-rpm);
+            starter+=fast*((rig.engine()?1:0)-starter);
+            selector+=fast*((rig.highBeam()?2:rig.lights()?1:0)-selector);
+            brake+=fast*((rig.parking()?1:0)-brake);
+            reverse+=fast*((rig.reverse()?1:0)-reverse);
+            range+=fast*((rig.lowRange()?1:0)-range);
+            horn+=fast*((now<pressed?1:0)-horn);
+        }
+    }
     public static long poses;
     public static HumveeDriverPose.Pose pose(CometRig rig,AbstractClientPlayer person,float partial){
         poses++;

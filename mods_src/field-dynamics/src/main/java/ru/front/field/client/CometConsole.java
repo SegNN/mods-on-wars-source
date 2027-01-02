@@ -68,18 +68,13 @@ public final class CometConsole extends Screen {
         var look=camera.getLookVector();
         var from=inv.rotate(new ivf.physics.math.Vec3(eye.x,eye.y,eye.z).subtract(state.position()));
         var direction=inv.rotate(new ivf.physics.math.Vec3(look.x(),look.y(),look.z()));
-        if(Math.abs(direction.z())<.001)return;
-        double t=(3.018-from.z())/direction.z();
-        if(t<0||t>3)return;
-        var hit=from.add(direction.multiply(t));
-        int action=-1;
-        if(hit.y()>2.18&&hit.y()<2.40){
-            if(hit.x()>-.18&&hit.x()<.21)action=10;
-            else if(hit.x()>.27&&hit.x()<.51)action=12;
-            else if(hit.x()>.51&&hit.x()<.75)action=11;
-            else if(hit.x()>.75&&hit.x()<1.04)action=13;
-        }
-        if(action>=0){FieldNetwork.select(rig.getId(),action);event.setCanceled(true);event.setSwingHand(false);}
+        if(rig.seat(mc.player)!=0 || event.getHand()!=net.minecraft.world.InteractionHand.MAIN_HAND)return;
+        var control=CometCabin.pick(from,direction);
+        if(control==null)return;
+        if(control==CometCabin.Control.HORN)CometCabin.instruments(rig).pressed=System.nanoTime()+180_000_000L;
+        FieldNetwork.select(rig.getId(),control.action);
+        event.setCanceled(true);
+        event.setSwingHand(false);
     }
     private static final java.util.Map<CometRig,Motor> MOTORS=new java.util.IdentityHashMap<>();
     private static final class Motor extends net.minecraft.client.resources.sounds.AbstractTickableSoundInstance {

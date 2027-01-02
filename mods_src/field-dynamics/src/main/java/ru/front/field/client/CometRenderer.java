@@ -27,6 +27,7 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
     private static final ResourceLocation HAZE=FieldDynamics.key("textures/entity/sever_haze.png");
     private static final ResourceLocation GLOW=FieldDynamics.key("textures/entity/sever_glow.png");
     private static final ResourceLocation BODY=FieldDynamics.key("textures/entity/sever_body.png");
+    private static final ResourceLocation PANEL=FieldDynamics.key("textures/entity/sever_panel.png");
     private static final ResourceLocation OBJ=FieldDynamics.key("models/entity/sever.obj");
     private static Map<String,float[]> parts=Map.of();
 
@@ -154,7 +155,8 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
             }
         }
 
-        void draw(String part){
+        void draw(String part){draw(part,light);}
+        void draw(String part,int illumination){
             // Do not feed a second translucent surface into Oculus in the local cab.
             if((part.equals("windows")||part.startsWith("doorGlass")) && rig!=null){
                 var mc=net.minecraft.client.Minecraft.getInstance();
@@ -162,12 +164,12 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
                     && !ivf.forge.client.BoardingClient.climbs(mc.player))return;
             }
             float[] data=parts.get(part);
-            var out=buffers.getBuffer((part.equals("windows")||part.startsWith("doorGlass"))?Glass.PANE:RenderType.entityCutoutNoCull(BODY));
+            var out=buffers.getBuffer((part.equals("windows")||part.startsWith("doorGlass"))?Glass.PANE:RenderType.entityCutoutNoCull(part.startsWith("dash")?PANEL:BODY));
             var frame=pose.last();
             for(int i=0;i<data.length;i+=8){
                 out.vertex(frame.pose(),data[i],data[i+1],data[i+2]).color(255,255,255,255)
                         .uv(data[i+3],data[i+4]).overlayCoords(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY)
-                        .uv2(light).normal(frame.normal(),data[i+5],data[i+6],data[i+7]).endVertex();
+                        .uv2(illumination).normal(frame.normal(),data[i+5],data[i+6],data[i+7]).endVertex();
             }
         }
         void sprite(ResourceLocation texture,Vec3 center,double radius,int rgb,int alpha,float spin){
@@ -236,6 +238,47 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
             pose.popPose();
         }
 
+        void instrument(String name,double x,double y,double z,double angle,double scale,int illumination){
+            pose.pushPose();
+            pose.translate(x,y,z);
+            pose.mulPose(Axis.ZP.rotationDegrees((float)angle));
+            pose.scale((float)scale,(float)scale,(float)scale);
+            draw(name,illumination);
+            pose.popPose();
+        }
+        void needle(double x,double y,double fraction,double scale,int illumination){
+            instrument("dashNeedle",x,y,2.788,-126+252*Mth.clamp(fraction,0,1),scale,illumination);
+        }
+        void toggle(CometCabin.Control c,double state){
+            pose.pushPose();pose.translate(c.x,c.y,2.79);
+            pose.mulPose(Axis.XP.rotationDegrees((float)(-33+66*state)));
+            draw("dashToggle");
+            pose.popPose();
+        }
+        void dashboard(){
+            var d=CometCabin.instruments(rig);
+            var root=rig.chassis==null?null:body(rig.chassis.car.chassis().id());
+            d.sample(rig,root==null?ivf.physics.math.Vec3.ZERO:root.linearVelocity());
+            int backlit=rig.engine()||rig.lights()?LightTexture.pack(Math.max(8,LightTexture.block(light)),LightTexture.sky(light)):light;
+            draw("dashTrim");
+            draw("dashPrint",backlit);
+            needle(-.414,2.397,d.speed/120,1,backlit);
+            needle(-.726,2.397,d.rpm/4000,1,backlit);
+            needle(1.175,2.404,rig.litres()/295,.80,backlit);
+            var key=CometCabin.Control.KEY;
+            instrument("dashKey",key.x,key.y,2.79,-47+86*d.starter,1,light);
+            toggle(CometCabin.Control.REVERSE,d.reverse);
+            toggle(CometCabin.Control.RANGE,d.range);
+            var selector=CometCabin.Control.SELECTOR;
+            instrument("dashSelector",selector.x,selector.y,2.792,-53+53*d.selector,1,light);
+            var brake=CometCabin.Control.BRAKE;
+            instrument("dashPark",brake.x,brake.y,2.816-.026*d.brake,0,1,light);
+            var horn=CometCabin.Control.HORN;
+            instrument("dashHorn",horn.x,horn.y,2.791+.009*d.horn,0,1,light);
+            if(rig.engine())instrument("dashGreen",horn.x,2.288,2.786,0,1,LightTexture.FULL_BRIGHT);
+            if(rig.parking())instrument("dashRed",brake.x,2.288,2.786,0,1,LightTexture.FULL_BRIGHT);
+            if(rig.lights())instrument(rig.highBeam()?"dashAmber":"dashGreen",selector.x,2.288,2.786,0,1,LightTexture.FULL_BRIGHT);
+        }
         void truck(float roll,float steer,double bounce){
             draw("tractor");
             draw("hull");
@@ -244,6 +287,8 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
                 pose.pushPose();
                 pose.translate(-.29,-.21,.28);
                 draw("cab");
+                if(distanceSq<144)dashboard();
+                else {draw("dashTrim");draw("dashPrint");}
                 pose.pushPose();
                 pose.translate(-.57,2.324,2.621);
                 pose.mulPose(Axis.XP.rotationDegrees(23));

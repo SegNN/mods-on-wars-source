@@ -6,6 +6,8 @@ final class CometCheck {
     private static void require(boolean value,String what){if(!value)throw new AssertionError(what);}
     private static void mesh(){
         var expected=new java.util.HashSet<>(java.util.List.of("tractor","windows","trim","cab","steer",
+                "dashTrim","dashPrint","dashNeedle","dashKey","dashToggle","dashSelector",
+                "dashPark","dashHorn","dashGreen","dashAmber","dashRed",
                 "tire","tread","farwheel","hull","platform","canister","cover","doorLeft","doorRight","doorGlassLeft","doorGlassRight","leg","comet","aurora"));
         try(var in=java.nio.file.Files.newBufferedReader(java.nio.file.Path.of(
                 "src/main/resources/assets/fielddynamics/models/entity/sever.obj"))){

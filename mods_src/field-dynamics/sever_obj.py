@@ -206,11 +206,6 @@ for i in range(-32,1024,32):
     d.line((i,0,i+20,64,i,128),fill='#191b1a',width=12)
     d.line((i+5,0,i+25,64,i+5,128),fill='#5a5a55',width=3)
 finish()
-for i,(title,col) in enumerate([('IGN','#a95f40'),('LAMP','#ac9551'),('PARK','#659384'),('HORN','#727b70')]):
-    start('control_'+title,512+128*(i%3),512+128*(i//3),128,128,[36,39,33])
-    d.rounded_rectangle((7,7,120,120),9,fill=col,outline='#c2bda5',width=3)
-    text(64,65,title,29,'#171c19')
-    finish()
 texture=tex/'sever_body.png'
 image.save(texture)
 texture.with_suffix('.png.mcmeta').write_text('{"texture":{"blur":false,"clamp":true}}\n')
@@ -496,20 +491,6 @@ rib(0,-.858,0,.49,.071,.541,'pine')
 
 # Cab instrument binnacle, steering wheel, seats.
 section('cab')
-box(.29,2.29,3.17,2.638,.171,.54,'black')
-box(-.57,2.397,2.926,1.05,.378,.251,'rubber')
-face(-.57,2.405,2.792,.641,.317,'dash',-1)
-for x in [-.972,-.166]:
-    for j in range(6):box(x,2.31+j*.041,2.789,.124,.019,.036,'steel')
-    for j in range(3):box(x-.048+j*.048,2.267,2.778,.028,.023,.039,['red','amber','cool'][j])
-box(.23,2.406,2.944,.549,.419,.298,'black')
-face(.23,2.407,2.79,.523,.365,'lcd',-1)
-box(.887,2.381,2.989,.71,.253,.269,'rubber')
-for j in range(7):
-    x=.624+j*.091
-    box(x,2.382,2.836,.068,.117,.077,'iron')
-    box(x,2.411,2.789,.046,.026,.037,'cool' if j%3 else 'amber')
-    roundbar((x,2.35,2.816),(x,2.336,2.774),.013,'steel',6)
 roundbar((-.57,2.30,2.841),(-.57,2.324,2.621),.055,'iron')
 for s in [-1,1]:
     box(.29+s*.86,1.759,2.214,.671,.203,.682,'seat')
@@ -523,10 +504,11 @@ roundbar((0,2.023,2.392),(.031,2.235,2.351),.022,'steel')
 roundbar((.031,2.221,2.351),(.031,2.296,2.351),.043,'rubber')
 box(.29,2.839,3.149,.307,.124,.048,'black')
 face(.29,2.84,3.122,.275,.093,'mirror',-1)
-# Four dedicated controls on the dashboard.
-for x,title,col in [(.29,'IGN','red'),(.69,'LAMP','amber'),(.97,'PARK','cool'),(1.25,'HORN','black')]:
-    box(x,2.494,2.79,.179,.171,.09,'iron')
-    face(x,2.494,2.738,.145,.134,'control_'+title,-1)
+for s in (-1,1):
+    beam((-.57+s*.051,2.284,2.714),(-.57+s*.226,2.343,2.707),.012,.013,'steel')
+    beam((-.57+s*.197,2.335,2.707),(-.57+s*.271,2.361,2.702),.025,.021,'rubber')
+from sever_cabin import build as build_cabin
+build_cabin(tex,tiles,section,poly,box,face,roundbar,beam,pipe)
 section('steer')
 def revolve(axis,profile,n,mat,origin=V([0,0,0]),smooth=True):
     u,v,d=basis(axis)
@@ -567,7 +549,15 @@ revolve(Z,[(.018*m.sin(t),.204+.018*m.cos(t)) for t in np.linspace(0,m.tau,9)],3
 for side in [-1,1]:
     beam((0,0,0),(side*.199,.049,-.003),.028,.036,'iron')
     beam((side*.016,-.024,0),(side*.077,-.19,0),.025,.031,'iron')
-roundbar((0,0,-.041),(0,0,.03),.078,'black',14)
+revolve(Z,[(-.043,.061),(-.039,.074),(-.025,.082),(.017,.082),(.031,.063)],32,'rubber')
+roundbar((0,0,-.041),(0,0,.03),.066,'black',24)
+for s in (-1,1):
+    for j in range(3):roundbar((s*(.093+j*.025),.022+j*.006,-.022),(s*(.093+j*.025),.022+j*.006,-.016),.005,'steel',8)
+    for i in range(7):
+        a=.33+i*.088
+        pt=V((s*.201*m.cos(a),.201*m.sin(a),0))
+        v=V((-s*m.sin(a),m.cos(a),0))
+        roundbar(pt-.001*v,pt+.001*v,.020,'iron',10)
 face(0,0,-.042,.124,.041,'badge',-1)
 
 # Isolated wheel, origin on axle. Outer side faces +X.

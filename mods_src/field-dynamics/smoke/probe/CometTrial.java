@@ -51,6 +51,8 @@ public final class CometTrial {
             joined=true;
             if(mc.screen!=null && mc.screen.getClass().getName().startsWith("com.flpv.") && tick>2)mc.setScreen(null);
             if(ivf.forge.vehicle.TowRopes.clientFirst()!=null)hookSelected=true;
+            // Keep the inspection camera seated even if Shift is down when the test window gains focus.
+            if(mc.player.getVehicle() instanceof CometRig)mc.options.keyShift.setDown(false);
             if(heldTurn!=0){
                 mc.options.keyLeft.setDown(heldTurn<0);
                 mc.options.keyRight.setDown(heldTurn>0);
@@ -66,6 +68,16 @@ public final class CometTrial {
                     double angle=vehicle.steeringWheel(mc.getFrameTime());
                     report(name+" angle="+Math.toDegrees(angle));
                     if(Math.abs(angle)<Math.PI*2)report("FAIL cab wheel did not complete a turn, turn="+vehicle.turn());
+                }
+                if(name.equals("cab")&&mc.player.getVehicle() instanceof CometRig truck){
+                    var root=truck.chassis.rendered(truck.chassis.car.chassis().id(),mc.getFrameTime());
+                    var eye=root.rotation().conjugate().rotate(ivf.forge.ForgeGeometry.physics(mc.gameRenderer.getMainCamera().getPosition()).subtract(root.position()));
+                    for(var button:CometCabin.Control.values()){
+                        var dir=button.center().subtract(eye).normalized();
+                        if(CometCabin.pick(eye,dir)!=button)throw new IllegalStateException("Cab click missed "+button);
+                        report("dashboard "+button+" id="+button.action);
+                    }
+                    if(CometCabin.pick(eye,ivf.physics.math.Vec3.Z)!=null)throw new IllegalStateException("Unintended control");
                 }
                 if(name.equals("passenger")&&mc.player.getVehicle() instanceof CometRig c){
                     if(c.seat(mc.player)!=1)throw new IllegalStateException("Passenger seat");
@@ -83,7 +95,22 @@ public final class CometTrial {
                     mc.gameRenderer.pick(1);
                     report(name+" ray "+mc.player.getEyePosition()+" "+mc.hitResult.getType()+" at="+mc.hitResult.getLocation());
                 }
-                if(name.startsWith("hook")){
+                if(name.startsWith("inspect")){
+                    mc.options.hideGui=true;
+                    if(!(mc.player.getVehicle() instanceof CometRig seated)){
+                        report("FAIL dismounted before "+name);
+                        done=true;
+                        return;
+                    }
+                    float yaw=seated.getYRot()+(name.equals("inspect-panel")?13:name.equals("inspect-center")?-48:0);
+                    mc.player.setYRot(yaw);
+                    mc.player.setYHeadRot(yaw);
+                    mc.player.setXRot(name.equals("inspect-driver")?6:15);
+                    mc.player.yRotO=yaw;
+                    mc.player.xRotO=mc.player.getXRot();
+                    report(name+" climbing="+ivf.forge.client.BoardingClient.climbs(mc.player));
+                }
+                else if(name.startsWith("hook")){
                     if(!(mc.hitResult instanceof EntityHitResult hit && hit.getEntity() instanceof CometRig))
                         {report("FAIL hook not picked "+mc.hitResult);return;}
                     report("hook picked="+hit.getEntity().getId());
@@ -244,7 +271,11 @@ public final class CometTrial {
         if(tick==325)frames.add("left");
         if(tick==386)frames.add("steering-left");
         if(tick==394)frames.add("right");
+        if(tick==431)frames.add("inspect-driver");
         if(tick==455)frames.add("steering-right");
+        if(tick==463)frames.add("inspect-center");
+        if(tick==485)frames.add("console");
+        if(tick==495)frames.add("inspect-driver");
         if(tick==463)frames.add("center");
         if(tick==319){
             if(rig.position().subtract(new Vec3(.5,rig.getY(),.5)).horizontalDistance()<.1)throw new IllegalStateException("Drive did not move");
@@ -326,8 +357,11 @@ public final class CometTrial {
             p.teleportTo(w,rig.getX()+3.6,-60,rig.getZ()+2.85,90,0);
         }
         if(tick==912)frames.add("enter");
-        if(tick==985)frames.add("passenger");
-        if(tick>=1000&&passengerSeen){report("end");done=true;}
-        if(tick==1060)throw new IllegalStateException("Passenger not boarded");
+        if(tick==1050)frames.add("inspect");
+        if(tick==1080)frames.add("passenger");
+        if(tick==1085)frames.add("inspect-panel");
+        if(tick==1115)frames.add("panel");
+        if(tick>=1140&&passengerSeen){report("end");done=true;}
+        if(tick==1190)throw new IllegalStateException("Passenger not boarded");
     }
 }

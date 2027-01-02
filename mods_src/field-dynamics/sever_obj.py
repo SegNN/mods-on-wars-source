@@ -697,6 +697,65 @@ for name in ['tractor','windows','trim']:
             groups[label].append(f)
         else:keep.append(f)
     groups[name]=keep
+# Door hardware is authored directly in the articulated groups. Inner fittings
+# extend into the cab, so the spatial extraction above must not classify them.
+def door_pad(s,x,y,z,h,w,depth,r,mat):
+    rings=[]
+    for xx,rr in [(x,r),(x-s*depth,r*.8)]:
+        pts=[]
+        for cy,cz,angle in [(y+h/2-r,z+w/2-r,0),(y-h/2+r,z+w/2-r,90),
+                            (y-h/2+r,z-w/2+r,180),(y+h/2-r,z-w/2+r,270)]:
+            for i in range(5):
+                t=m.radians(angle+i*22.5)
+                pts.append((xx,cy+rr*m.cos(t),cz+rr*m.sin(t)))
+        rings.append(pts)
+    poly(rings[1],mat,normal=-s*X)
+    for i in range(len(rings[0])):
+        j=(i+1)%len(rings[0])
+        poly([rings[0][i],rings[0][j],rings[1][j],rings[1][i]],mat)
+
+for s in (-1,1):
+    section('doorLeft' if s<0 else 'doorRight')
+    # Layered padded card, lower pressed-metal protection and screw bosses.
+    door_pad(s,s*1.548,1.614,2.833,.805,.856,.033,.055,'rubber')
+    door_pad(s,s*1.512,1.626,2.833,.745,.794,.012,.048,'seat')
+    door_pad(s,s*1.495,1.378,2.833,.186,.738,.008,.025,'black')
+    for z in [2.523+i*.052 for i in range(13)]:
+        box(s*1.481,1.373,z,.009,.127,.008,'rubber')
+    for y in (1.29,1.92):
+        for z in (2.49,3.18):
+            roundbar((s*1.491,y,z),(s*1.477,y,z),.012,'steel',10)
+            box(s*1.475,y,z,.002,.003,.012,'black')
+    # Rounded elbow rest on two brackets, recessed grab handle and release.
+    for z in (2.66,3.03):
+        beam((s*1.495,1.655,z),(s*1.395,1.704,z),.031,.037,'iron')
+    door_pad(s,s*1.49,1.733,2.837,.077,.494,.119,.024,'rubber')
+    for z in (2.663,3.014):
+        roundbar((s*1.481,1.808,z),(s*1.414,1.808,z),.018,'steel',12)
+    pipe([(s*1.413,1.808,2.663),(s*1.392,1.808,2.687),
+          (s*1.392,1.808,2.99),(s*1.413,1.808,3.014)],.014,'black',12)
+    door_pad(s,s*1.49,1.915,2.545,.083,.162,.012,.018,'black')
+    beam((s*1.466,1.919,2.491),(s*1.452,1.919,2.599),.013,.018,'steel')
+    # Window winder with spindle, angled crank and rotating grip.
+    roundbar((s*1.485,1.858,3.145),(s*1.445,1.858,3.145),.032,'black',20)
+    beam((s*1.437,1.858,3.145),(s*1.433,1.791,3.097),.016,.015,'steel')
+    roundbar((s*1.431,1.791,3.097),(s*1.397,1.791,3.097),.018,'rubber',16)
+    # Sealing bead and drain holes along the leaf rather than the fixed jamb.
+    pipe([(s*1.535,1.225,2.408),(s*1.535,1.205,2.44),
+          (s*1.535,1.205,3.224),(s*1.535,1.232,3.256),
+          (s*1.535,1.96,3.256)],.009,'rubber',8)
+    for z in (2.58,2.92,3.14):box(s*1.611,1.197,z,.003,.011,.033,'black')
+    # Exposed hinge leaves, pin collars and screw heads on the exterior.
+    for y in (1.39,1.998):
+        box(s*1.612,y,3.281,.023,.104,.074,'olive')
+        roundbar((s*1.632,y-.06,3.318),(s*1.632,y+.06,3.318),.024,'steel',16)
+        for yy in (y-.046,y+.046):
+            roundbar((s*1.632,yy-.007,3.318),(s*1.632,yy+.007,3.318),.028,'iron',16)
+        for yy in (y-.031,y+.031):bolt(s*1.623,yy,3.273,.007)
+    # Recessed exterior latch and key barrel.
+    for z in (2.417,2.519):bolt(s*1.628,1.839,z,.006)
+    roundbar((s*1.612,1.782,2.47),(s*1.627,1.782,2.47),.017,'steel',16)
+    box(s*1.63,1.782,2.47,.002,.018,.003,'black')
 with (model/'sever.obj').open('w',encoding='ascii',newline='\n') as f:
     for prefix,tab in (('v',P),('vt',T),('vn',N)):
         for values in tab:

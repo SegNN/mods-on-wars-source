@@ -59,22 +59,65 @@ public final class CometConsole extends Screen {
                 return;
             }
         }
-        if(!(mc.player.getVehicle() instanceof CometRig rig)||rig.chassis==null)return;
-        var state=rig.chassis.rendered(rig.chassis.car.chassis().id(),mc.getFrameTime());
-        var inv=state.rotation().conjugate();
-        var camera=mc.gameRenderer.getMainCamera();
-        if(camera.isDetached()||ivf.forge.client.BoardingClient.climbs(mc.player))return;
-        var eye=camera.getPosition();
-        var look=camera.getLookVector();
-        var from=inv.rotate(new ivf.physics.math.Vec3(eye.x,eye.y,eye.z).subtract(state.position()));
-        var direction=inv.rotate(new ivf.physics.math.Vec3(look.x(),look.y(),look.z()));
-        if(rig.seat(mc.player)!=0 || event.getHand()!=net.minecraft.world.InteractionHand.MAIN_HAND)return;
-        var control=CometCabin.pick(from,direction);
+        if(event.getHand()!=net.minecraft.world.InteractionHand.MAIN_HAND)return;
+        var control=target();
         if(control==null)return;
-        if(control==CometCabin.Control.HORN)CometCabin.instruments(rig).pressed=System.nanoTime()+180_000_000L;
-        FieldNetwork.select(rig.getId(),control.action);
+        activate((CometRig)mc.player.getVehicle(),control);
         event.setCanceled(true);
         event.setSwingHand(false);
+    }
+    private static long nextCabClick;
+    static CometCabin.Control target(){
+        var mc=Minecraft.getInstance();
+        if(mc.screen!=null||mc.player==null||!(mc.player.getVehicle() instanceof CometRig rig)
+            ||rig.chassis==null||rig.seat(mc.player)!=0)return null;
+        var camera=mc.gameRenderer.getMainCamera();
+        if(camera.isDetached()||ivf.forge.client.BoardingClient.climbs(mc.player))return null;
+        var state=rig.chassis.rendered(rig.chassis.car.chassis().id(),mc.getFrameTime());
+        var inv=state.rotation().conjugate();
+        var eye=camera.getPosition();var look=camera.getLookVector();
+        return CometCabin.pick(inv.rotate(new ivf.physics.math.Vec3(eye.x,eye.y,eye.z).subtract(state.position())),
+            inv.rotate(new ivf.physics.math.Vec3(look.x(),look.y(),look.z())));
+    }
+    private static void activate(CometRig rig,CometCabin.Control control){
+        long now=System.nanoTime();
+        if(now<nextCabClick)return;
+        nextCabClick=now+180_000_000L;
+        var mc=Minecraft.getInstance();
+        if((control==CometCabin.Control.REVERSE||control==CometCabin.Control.RANGE)&&rig.chassis.root().linearVelocity().length()>.5){
+            mc.player.displayClientMessage(Component.literal("Остановитесь для переключения трансмиссии."),true);return;
+        }
+        if(control==CometCabin.Control.HORN)CometCabin.instruments(rig).pressed=now+180_000_000L;
+        mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+            net.minecraft.sounds.SoundEvents.LEVER_CLICK,control==CometCabin.Control.BRAKE?.7f:1.15f,.5f));
+        FieldNetwork.select(rig.getId(),control.action);
+    }
+    @SubscribeEvent(priority=net.minecraftforge.eventbus.api.EventPriority.HIGHEST)
+    public static void cabMouse(InputEvent.MouseButton.Pre event){
+        if(event.getButton()!=GLFW.GLFW_MOUSE_BUTTON_RIGHT||event.getAction()!=GLFW.GLFW_PRESS)return;
+        var control=target();
+        if(control==null)return;
+        event.setCanceled(true);
+        activate((CometRig)Minecraft.getInstance().player.getVehicle(),control);
+    }
+    @SubscribeEvent public static void cabHint(RenderGuiEvent.Post event){
+        var mc=Minecraft.getInstance();
+        if(mc.options.hideGui)return;
+        var c=target();if(c==null)return;
+        var rig=(CometRig)mc.player.getVehicle();
+        String label=switch(c){
+            case KEY -> "Зажигание · "+(rig.engine()?"ВКЛ":"ВЫКЛ");
+            case REVERSE -> "Направление · "+(rig.reverse()?"Назад":"Вперёд");
+            case RANGE -> "Диапазон · "+(rig.lowRange()?"Пониженный":"Обычный");
+            case SELECTOR -> "Фары · "+(rig.highBeam()?"Дальний":rig.lights()?"Ближний":"ВЫКЛ");
+            case BRAKE -> "Стояночный тормоз · "+(rig.parking()?"ВКЛ":"ВЫКЛ");
+            case HORN -> "Звуковой сигнал";
+        };
+        var gui=event.getGuiGraphics();
+        int x=mc.getWindow().getGuiScaledWidth()/2,y=mc.getWindow().getGuiScaledHeight()/2+17;
+        String text=label+"  [ПКМ]";int w=mc.font.width(text);
+        gui.fill(x-w/2-5,y-3,x+w/2+5,y+12,0xbb141714);
+        gui.drawString(mc.font,text,x-w/2,y,0xffeee6ce,true);
     }
     private static final java.util.Map<CometRig,Motor> MOTORS=new java.util.IdentityHashMap<>();
     private static final class Motor extends net.minecraft.client.resources.sounds.AbstractTickableSoundInstance {

@@ -31,6 +31,39 @@ public final class CometTrial {
     static double fuelBefore;
     static volatile boolean passengerSeen,hookSelected;
     static int hookWait;
+    static volatile boolean controlsReady,controlsDone;
+    static int cabClock,cabStep,beforeSwitch;
+    static final int[] CAB_SEQUENCE={0,0,1,1,2,2,3,3,3,4,4,5};
+    static int controlValue(CometRig c,int n){return switch(n){
+        case 0 -> c.engine()?1:0;case 1 -> c.reverse()?1:0;case 2 -> c.lowRange()?1:0;
+        case 3 -> c.highBeam()?2:c.lights()?1:0;case 4 -> c.parking()?1:0;default -> 0;};}
+    static void clickTrial(Minecraft mc){
+        if(!controlsReady||controlsDone||!(mc.player.getVehicle() instanceof CometRig c)||c.seat(mc.player)!=0)return;
+        int phase=cabClock++%20;
+        int n=CAB_SEQUENCE[cabStep];
+        var control=CometCabin.Control.values()[n];
+        if(phase==0){
+            var root=c.chassis.rendered(c.chassis.car.chassis().id(),mc.getFrameTime());
+            var target=root.worldPoint(control.center());
+            var eye=mc.gameRenderer.getMainCamera().getPosition();
+            double dx=target.x()-eye.x,dy=target.y()-eye.y,dz=target.z()-eye.z;
+            float yaw=(float)Math.toDegrees(Math.atan2(-dx,dz)),pitch=(float)-Math.toDegrees(Math.atan2(dy,Math.hypot(dx,dz)));
+            mc.player.setYRot(yaw);mc.player.yRotO=yaw;mc.player.setYHeadRot(yaw);
+            mc.player.setXRot(pitch);mc.player.xRotO=pitch;
+        }
+        if(phase==6){
+            beforeSwitch=controlValue(c,n);
+            var event=new net.minecraftforge.client.event.InputEvent.MouseButton.Pre(1,1,0);
+            CometConsole.cabMouse(event);
+            if(!event.isCanceled())throw new IllegalStateException("Cab mouse missed "+control);
+            report("physical click "+control);
+        }
+        if(phase==18){
+            if(n!=5&&controlValue(c,n)==beforeSwitch)throw new IllegalStateException("Cab command did not change "+control);
+            report("control state "+control+"="+controlValue(c,n));
+            if(++cabStep==CAB_SEQUENCE.length){controlsDone=true;report("physical controls OK");}
+        }
+    }
     static void report(String s){System.out.println("COMETQA "+s);}
     @SubscribeEvent public static void client(TickEvent.ClientTickEvent e){
         if(!Boolean.getBoolean("comet.qa")||e.phase!=TickEvent.Phase.END)return;
@@ -57,6 +90,7 @@ public final class CometTrial {
                 mc.options.keyLeft.setDown(heldTurn<0);
                 mc.options.keyRight.setDown(heldTurn>0);
             }
+            clickTrial(mc);
             String name=frames.poll();
             if(name!=null){
                 if(name.equals("cab")||name.startsWith("steering-")||name.equals("night"))
@@ -361,7 +395,13 @@ public final class CometTrial {
         if(tick==1080)frames.add("passenger");
         if(tick==1085)frames.add("inspect-panel");
         if(tick==1115)frames.add("panel");
-        if(tick>=1140&&passengerSeen){report("end");done=true;}
-        if(tick==1190)throw new IllegalStateException("Passenger not boarded");
+        if(tick==1140&&passengerSeen){
+            p.stopRiding();
+            p.teleportTo(w,rig.getX()-3.3,-60,rig.getZ()+2.8,-90,0);
+            rig.interact(p,InteractionHand.MAIN_HAND);
+        }
+        if(tick==1270)controlsReady=true;
+        if(controlsDone){report("end");done=true;}
+        if(tick==1850)throw new IllegalStateException("Control trial incomplete");
     }
 }

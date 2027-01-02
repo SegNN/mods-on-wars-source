@@ -33,19 +33,8 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
 
     // IVF projects headlights against scene depth after rendering the vehicle.
     // Leave the road depth intact behind the transparent panes.
-    private static final class Glass extends RenderType {
-        private Glass(){
-            super("sever_glass",com.mojang.blaze3d.vertex.DefaultVertexFormat.NEW_ENTITY,
-                com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS,256,false,true,()->{},()->{});
-        }
-        static final RenderType PANE=create("sever_pane",com.mojang.blaze3d.vertex.DefaultVertexFormat.NEW_ENTITY,
-            com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS,256,false,true,
-            CompositeState.builder().setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_SHADER)
-                .setTextureState(new TextureStateShard(BODY,false,false))
-                .setTransparencyState(TRANSLUCENT_TRANSPARENCY).setLightmapState(LIGHTMAP)
-                .setOverlayState(OVERLAY).setCullState(NO_CULL).setWriteMaskState(COLOR_WRITE)
-                .createCompositeState(false));
-    }
+    // Use the standard translucent entity layer so Oculus can classify the glass.
+    private static final RenderType PANE=RenderType.entityTranslucentCull(BODY);
 
     // Parse once on resource reload. Pair adjacent triangles sharing an edge and its UVs.
     private static Map<String,float[]> bake(){
@@ -157,14 +146,8 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
 
         void draw(String part){draw(part,light);}
         void draw(String part,int illumination){
-            // Do not feed a second translucent surface into Oculus in the local cab.
-            if((part.equals("windows")||part.startsWith("doorGlass")) && rig!=null){
-                var mc=net.minecraft.client.Minecraft.getInstance();
-                if(mc.player!=null&&mc.player.getVehicle()==rig&&mc.options.getCameraType().isFirstPerson()
-                    && !ivf.forge.client.BoardingClient.climbs(mc.player))return;
-            }
             float[] data=parts.get(part);
-            var out=buffers.getBuffer((part.equals("windows")||part.startsWith("doorGlass"))?Glass.PANE:RenderType.entityCutoutNoCull(part.startsWith("dash")?PANEL:BODY));
+            var out=buffers.getBuffer((part.equals("windows")||part.startsWith("doorGlass"))?PANE:RenderType.entityCutoutNoCull(part.startsWith("dash")?PANEL:BODY));
             var frame=pose.last();
             for(int i=0;i<data.length;i+=8){
                 out.vertex(frame.pose(),data[i],data[i+1],data[i+2]).color(255,255,255,255)

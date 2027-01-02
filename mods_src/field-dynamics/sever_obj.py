@@ -83,9 +83,9 @@ finish()
 # Glass, lamps and stamped metal.
 start('glass',0,768,512,256,[0,0,0])
 for j in range(256):
-    d.line((0,j,511,j),fill=(23,32,28,int(66+53*m.exp(-j/60))))
+    d.line((0,j,511,j),fill=(176,194,188,int(18+12*m.exp(-j/60))))
 for i in [20,293]:
-    d.polygon([(i,0),(i+30,0),(i-95,255),(i-128,255)],fill=(92,107,105,41))
+    d.polygon([(i,0),(i+30,0),(i-95,255),(i-128,255)],fill=(208,222,215,34))
 finish()
 start('grate',512,768,384,256,[54,59,57])
 for i in range(-256,700,17):
@@ -492,11 +492,46 @@ rib(0,-.858,0,.49,.071,.541,'pine')
 # Cab instrument binnacle, steering wheel, seats.
 section('cab')
 roundbar((-.57,2.30,2.841),(-.57,2.324,2.621),.055,'iron')
+def seat_cushion(x,y,z,w,h,d,r,mat,lean=0):
+    rings=[]
+    for yy,ww,dd,rr in [(y-h/2,w-.025,d-.025,r*.8),(y-h/2+.025,w,d,r),
+                         (y+h/2-.025,w,d,r),(y+h/2,w-.035,d-.035,r*.7)]:
+        pts=[]
+        for cx,cz,startangle in [(x+ww/2-rr,z+dd/2-rr,0),(x-ww/2+rr,z+dd/2-rr,90),
+                                 (x-ww/2+rr,z-dd/2+rr,180),(x+ww/2-rr,z-dd/2+rr,270)]:
+            for i in range(5):
+                t=m.radians(startangle+i*22.5)
+                pts.append((cx+rr*m.cos(t),yy,cz+rr*m.sin(t)-lean*(yy-y)))
+        rings.append(pts)
+    poly(rings[0],mat,normal=-Y);poly(rings[-1],mat,normal=Y)
+    for a,b in zip(rings,rings[1:]):
+        for i in range(20):j=(i+1)%20;poly([a[i],a[j],b[j],b[i]],mat)
+
 for s in [-1,1]:
-    box(.29+s*.86,1.759,2.214,.671,.203,.682,'seat')
-    beam((.29+s*.86,1.829,2.016),(.29+s*.86,2.531,1.969),.654,.146,'seat')
-    box(.29+s*.86,2.614,1.965,.426,.246,.158,'rubber')
-    for k in range(5):box(.29+s*.86,1.985+k*.093,2.093-k*.007,.477,.044,.057,'pine')
+    sx=.29+s*.86
+    # Suspension pedestal, adjustable rails and separate upholstered bolsters.
+    box(sx,1.482,2.18,.40,.16,.43,'iron')
+    for side in (-1,1):
+        box(sx+side*.225,1.563,2.20,.048,.045,.58,'steel')
+        box(sx+side*.245,1.592,2.20,.065,.028,.60,'black')
+        seat_cushion(sx+side*.278,1.779,2.215,.137,.195,.631,.046,'rubber')
+        seat_cushion(sx+side*.268,2.19,1.99,.123,.66,.171,.035,'rubber',.10)
+    seat_cushion(sx,1.745,2.216,.478,.172,.661,.073,'seat')
+    seat_cushion(sx,2.183,2.002,.448,.655,.134,.043,'seat',.10)
+    for side in (-1,1):
+        roundbar((sx+side*.13,2.464,1.96),(sx+side*.13,2.609,1.96),.012,'steel',12)
+    seat_cushion(sx,2.615,1.96,.417,.212,.177,.054,'rubber')
+    # Fine upholstery seams replace the old hard horizontal bars.
+    for side in (-1,1):
+        xx=sx+side*.193
+        pipe([(xx,1.83,1.99),(xx,1.834,2.24),(xx,1.824,2.47)],.0022,'sand',5)
+        pipe([(xx,1.924,2.099),(xx,2.196,2.069),(xx,2.462,2.041)],.0022,'sand',5)
+    for yy in (2.065,2.245):
+        roundbar((sx,yy,2.073),(sx,yy,2.081),.007,'rubber',8)
+    box(sx-s*.326,1.77,2.21,.038,.058,.075,'black')
+    box(sx-s*.326,1.803,2.21,.027,.008,.047,'red')
+    pipe([(sx+.205,1.581,2.43),(sx+.205,1.61,2.54),(sx+.125,1.61,2.54)],.011,'steel',10)
+    roundbar((sx+.125,1.61,2.54),(sx+.055,1.61,2.54),.017,'rubber',12)
     box(.29+s*1.394,2.83,2.05,.085,.05,.329,'pine')
     box(.29+s*.9,2.912,3.27,.838,.085,.09,'rubber')
 box(.01,1.83,2.29,.284,.45,.97,'pine')

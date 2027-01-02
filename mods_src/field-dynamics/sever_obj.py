@@ -162,7 +162,7 @@ for i in range(12):
     rivet(*xy(226),6);rivet(*xy(110),9)
 finish(True)
 # Unwrapped fuselage panel with markings on both sides.
-for j,title in enumerate(['КОМЕТА','АВРОРА']):
+for j,title in enumerate(['ОРЕШНИК','ОРЕШНИК']):
     start('livery'+str(j),1536,1024+j*256,512,256,[216,213,196] if j==0 else [161,151,117],False)
     for y in (64,192):
         ink='#364749'
@@ -690,36 +690,40 @@ skin([(.206,.938),(.268,.935),(.337,.918),(.406,.89),(1.382,.329),(1.461,.272),
       (1.515,.2),(1.548,.126),(1.567,.055),(1.571,.001)],'coat')
 roundbar((0,0,.012),(0,0,.035),.919,'pine',48)
 
-# Both skins share a continuous lathed profile. The tip follows a half ellipse.
-for name,r,length,body,accent in [('comet',.406,5.,'ivory','cool'),('aurora',.51,5.6,'sand','amber')]:
-    section(name)
-    n=64
-    def band(a,b,mat,extra=0):
-        revolve(Z,[(a,r+extra),(b,r+extra)],n,mat)
-    revolve(Z,[(0,r*.78),(.04,r*.85),(.115,r*.9),(.18,r*.97),(.25,r)],n,'iron')
-    poly([(r*.78*m.cos(a),r*.78*m.sin(a),0) for a in np.linspace(0,-m.tau,n,endpoint=False)],'black')
-    z=length-1.42
-    a=.25
-    for b,col in [(.29,'steel'),(.34,accent),(.42,'iron'),(.48,body),(.492,'pine'),(1.13,body),
-                  (1.15,'steel'),(1.185,'pine'),(1.216,accent),(z-.34,'livery0' if name=='comet' else 'livery1'),(z-.298,'iron'),
-                  (z-.28,body),(z-.19,accent),(z-.17,'iron'),(z,body)]:
-        band(a,b,col)
-        a=b
-    # Analytic normals keep the tangent continuous at the joint and at the pole.
-    def arc(i,j):
-        t=i*m.pi/40
-        u=m.tau*j/n
-        ray=X*m.cos(u)+Y*m.sin(u)
-        return (Z*(z+1.42*m.sin(t))+ray*r*m.cos(t),
-                unit(ray*(1.42*m.cos(t))+Z*r*m.sin(t)),(.5+.496*(1-i/20)*m.cos(u),.5+.496*(1-i/20)*m.sin(u)))
-    for i in range(20):
-        for j in range(n):
-            row=[arc(i,j),arc(i,j+1),arc(i+1,j+1)]
-            if i<19:row.append(arc(i+1,j))
-            p,ns,uv=zip(*row)
-            poly(p,body,uv,ns)
-    for t in (1.17,z-.319):
-        revolve(Z,[(t-.017,r-.002),(t-.013,r+.004),(t+.013,r+.004),(t+.017,r-.002)],n,'steel')
+# Artistic Oreshnik reconstruction fitted to the existing game canister.
+# Block units below are modelling proportions, not measured weapon dimensions.
+section('comet')
+n=96
+r=.72
+revolve(Z,[(0,.49),(.08,.51),(.24,.62),(.37,.70),(.48,r),(.63,r)],n,'iron')
+poly([(.49*m.cos(a),.49*m.sin(a),0) for a in np.linspace(0,-m.tau,n,endpoint=False)],'black')
+for a,b,rr,mat in [(.63,3.78,.72,'ivory'),(3.78,3.82,.72,'steel'),
+                       (3.82,3.91,.714,'pine'),(3.91,7.61,.704,'ivory'),
+                       (7.61,7.65,.704,'steel'),(7.65,7.74,.698,'pine'),
+                       (7.74,8.35,.684,'livery0')]:
+    revolve(Z,[(a,rr),(b,rr)],n,mat)
+# A tangent-continuous rounded fairing, with a closed pole.
+profile=[(8.35,.684)]
+for i in range(1,29):
+    t=i*m.pi/56
+    profile.append((8.35+2.25*m.sin(t),max(.001,.684*m.cos(t))))
+revolve(Z,profile,n,'ivory')
+roundbar((0,0,10.598),(0,0,10.6),.001,'ivory',12)
+# Fine section seams and mounting pads, kept below the tube's inner radius.
+for zz,rr in [(1.02,.72),(3.8,.72),(7.63,.704),(8.35,.684)]:
+    revolve(Z,[(zz-.018,rr),(zz-.012,rr+.007),(zz+.012,rr+.007),(zz+.018,rr)],n,'steel')
+for zz,rr in [(1.08,.72),(3.74,.72),(7.56,.704)]:
+    for i in range(12):
+        t=i*m.tau/12
+        a=V((rr*m.cos(t),rr*m.sin(t),zz))
+        roundbar(a,a+V((m.cos(t),m.sin(t),0))*.008,.009,'steel',8)
+for side in (-1,1):
+    # Low-profile external conduit, with short saddles and a rounded terminal.
+    pipe([(side*.710,.08,.72),(side*.724,.08,.80),(side*.724,.08,3.60),
+          (side*.703,.08,3.75),(side*.703,.08,7.40),(side*.683,.08,7.52)],.014,'pine',10)
+    for zz in (1.2,2.4,3.5,4.8,6.1,7.2):
+        rr=.72 if zz<3.8 else .704
+        box(side*rr,.08,zz,.033,.048,.045,'iron')
 # Move door panels and glazing to articulated meshes without altering UVs.
 positions={i:p for p,i in P.items()}
 for name in ['tractor','windows','trim']:

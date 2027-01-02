@@ -201,7 +201,7 @@ public final class CometRenderer extends EntityRenderer<CometRig>{
                 tint(ring(t,r,a),ring(t,s,b),ring(u,s,b),ring(u,r,a),color,255,glow);
             }
         }
-        void shell(boolean heavy){draw(heavy?"aurora":"comet");}
+        void shell(boolean heavy){draw("comet");}
 
         void wheel(double x,double z,float roll,float turn,double bounce){
             pose.pushPose();

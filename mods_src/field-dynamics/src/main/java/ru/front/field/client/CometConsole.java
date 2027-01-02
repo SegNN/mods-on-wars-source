@@ -156,7 +156,7 @@ public final class CometConsole extends Screen {
         }
     }
     private final CometRig rig;
-    private Button start,swap,a,b;
+    private Button start,swap,a;
     public CometConsole(CometRig rig){super(Component.translatable("key.fielddynamics.console"));this.rig=rig;}
     @SubscribeEvent public static void key(TickEvent.ClientTickEvent e){
         if(e.phase!=TickEvent.Phase.END)return;
@@ -187,7 +187,7 @@ public final class CometConsole extends Screen {
         if(n<0)return "Отмена · складывание";
         if(n>=CometMotion.RAISE+CometMotion.FLASH)return "Возврат платформы";
         if(n>0)return "Подъём · "+Math.min(100,n*100/CometMotion.RAISE)+"%";
-        return r.load()==0?"Платформа свободна":r.load()==1?"Комета":"Аврора";
+        return r.load()==0?"Платформа свободна":"Орешник";
     }
     private static final class Switch extends Button {
         private final boolean main;
@@ -213,7 +213,7 @@ public final class CometConsole extends Screen {
         }));
     }
     @Override protected void init(){
-        a=control("Комета",-110,-5,107,1);b=control("Аврора",3,-5,107,2);
+        a=control("Установить «Орешник»",-110,-5,220,1);
         swap=control("Снять ракету",-110,-5,220,4);
         start=control("Пуск",-110,22,220,-1);
         tick();
@@ -222,8 +222,8 @@ public final class CometConsole extends Screen {
     @Override public void tick(){
         if(minecraft.player==null||minecraft.player.getVehicle()!=rig||!rig.isAlive()){onClose();return;}
         int n=rig.cycle();boolean empty=rig.load()==0;
-        a.visible=b.visible=empty;swap.visible=!empty;
-        a.active=b.active=swap.active=n==0;
+        a.visible=empty;swap.visible=!empty;
+        a.active=swap.active=n==0;
         start.active=!empty&&n>=0&&n<CometMotion.RAISE+CometMotion.FLASH;
         start.setMessage(Component.literal(n>0&&start.active?"Отмена":"Пуск"));
     }

@@ -137,7 +137,7 @@ public final class CometRig extends Entity {
         entityData.define(FUEL,0);entityData.define(PASSENGER,java.util.Optional.empty());entityData.define(DRIVER,java.util.Optional.empty());entityData.define(RPM,0f);entityData.define(GEAR,1);entityData.define(CONTROLS,2);entityData.define(CYCLE,0);entityData.define(LOAD,1);entityData.define(REAR,0f);entityData.define(TURN,0f);
     }
     public int cycle(){return entityData.get(CYCLE);}
-    public int load(){return entityData.get(LOAD);}
+    public int load(){return entityData.get(LOAD)>0?1:0;}
     public float rear(){return getYRot();}
     public float turn(){return entityData.get(TURN);}
     public static Vec3 dir(float yaw){return Vec3.directionFromRotation(0,yaw);}
@@ -345,19 +345,19 @@ public final class CometRig extends Entity {
         if(cycle()!=0)return;
         if(action==1||action==2){
             if(load()!=0){notice(p,"На платформе уже есть ракета.");return;}
-            Item item=(action==1?FieldDynamics.COMET:FieldDynamics.AURORA).get();
+            Item item=FieldDynamics.COMET.get();
             if(!p.isCreative()){
-                ItemStack stack=p.getInventory().items.stream().filter(s->s.is(item)).findFirst().orElse(ItemStack.EMPTY);
+                ItemStack stack=p.getInventory().items.stream().filter(s->s.is(item)||s.is(FieldDynamics.AURORA.get())).findFirst().orElse(ItemStack.EMPTY);
                 if(stack.isEmpty()){notice(p,"Нет выбранной ракеты в инвентаре.");return;}
                 stack.shrink(1);
             }
-            entityData.set(LOAD,action);playSound(SoundEvents.IRON_TRAPDOOR_CLOSE,1,.62f);
+            entityData.set(LOAD,1);playSound(SoundEvents.IRON_TRAPDOOR_CLOSE,1,.62f);
         }else if(action==3 && load()!=0){
             String reason=blocked();
             if(!reason.isEmpty()){notice(p,reason);return;}
             entityData.set(CYCLE,1);playSound(SoundEvents.PISTON_EXTEND,1,.55f);
         }else if(action==4 && load()!=0){
-            if(!p.isCreative())p.getInventory().placeItemBackInInventory(new ItemStack((load()==1?FieldDynamics.COMET:FieldDynamics.AURORA).get()));
+            if(!p.isCreative())p.getInventory().placeItemBackInInventory(new ItemStack(FieldDynamics.COMET.get()));
             entityData.set(LOAD,0);playSound(SoundEvents.IRON_TRAPDOOR_OPEN,1,.75f);
         }
     }

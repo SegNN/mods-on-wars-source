@@ -4,6 +4,7 @@ package ru.front.field;
 public final class CometMotion {
     private CometMotion(){}
     public static final int RAISE=64, FLASH=12, RESET=50;
+    public static final double ROCKET_LENGTH=10.6;
     public static final double WHEEL=.738;
     public static final int AXLES=6;
     public static double axle(int i){

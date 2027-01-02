@@ -29,12 +29,12 @@ public final class CometFlight extends Entity implements net.minecraftforge.enti
     public Vec3 wake(int age){return wake[age];}
     public int wakeSize(){return wake.length;}
     public CometFlight(EntityType<? extends CometFlight> t,Level w){super(t,w);noPhysics=true;}
-    public boolean heavy(){return entityData.get(HEAVY);}
+    public boolean heavy(){return false;}
     @Override protected void defineSynchedData(){entityData.define(HEAVY,false);}
     public static boolean start(ServerLevel w,CometRig rig,Player player){
         CometFlight f=FieldDynamics.FLIGHT.get().create(w);
         if(f==null)return false;
-        f.entityData.set(HEAVY,rig.load()==2);
+        f.entityData.set(HEAVY,false);
         f.owner=player;f.forward=CometRig.dir(rig.rear());
         f.origin=rig.pedestal().subtract(f.forward.scale(.82));
         f.moveTo(f.origin.x,f.origin.y,f.origin.z,rig.rear(),-90);
@@ -58,7 +58,7 @@ public final class CometFlight extends Entity implements net.minecraftforge.enti
     public Vec3 mouth(){return mouth;}
     public Vec3 visual(Vec3 actual,double age){
         if(mouth==null||age>=36)return actual;
-        double length=heavy()?5.6:5;
+        double length=ROCKET_LENGTH;
         double u=Math.max(0,age/EXIT);
         double rise=(length+.35)*(u*u-1);
         if(u>1)rise=(length+.35)*2*(u-1);
@@ -79,7 +79,7 @@ public final class CometFlight extends Entity implements net.minecraftforge.enti
         Vec3 next=frame(tickCount);
         Vec3 delta=next.subtract(position());
         setXRot((float)-Math.toDegrees(Math.atan2(delta.y,delta.horizontalDistance())));
-        Vec3 tip=next.add(delta.normalize().scale(heavy()?5.6:5));
+        Vec3 tip=next.add(delta.normalize().scale(ROCKET_LENGTH));
         if(!w.hasChunksAt(blockPosition(),BlockPos.containing(tip))||!w.getWorldBorder().isWithinBounds(BlockPos.containing(tip))
             ||w.isOutsideBuildHeight(BlockPos.containing(next))){discard();return;}
         var hit=w.clip(new ClipContext(position(),tip,ClipContext.Block.COLLIDER,ClipContext.Fluid.ANY,this));

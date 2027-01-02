@@ -343,6 +343,7 @@ public final class CometTrial {
             report("reload at "+rig.position()+" "+rig.blocked());
             rig.command(p,2);
         }
+        if(tick==566&&rig.load()!=1)throw new IllegalStateException("Legacy action must load the single rocket");
         if(tick==580)rig.command(p,3);
         if(tick==644)frames.add("hide");
         if(tick==658){

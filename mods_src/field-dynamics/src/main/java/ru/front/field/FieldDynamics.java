@@ -85,7 +85,7 @@ public final class FieldDynamics {
     private void tabs(BuildCreativeModeTabContentsEvent event) {
         String tab=event.getTabKey().location().toString();
         if(tab.equals("ivf:vehicles")||tab.equals("fullfud:fullfud_tab")||event.getTabKey()==CreativeModeTabs.COMBAT){
-            event.accept(CARRIER.get());event.accept(COMET.get());event.accept(AURORA.get());
+            event.accept(CARRIER.get());event.accept(COMET.get());
         }
         if(event.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES){event.accept(TOOLS.get());event.accept(CABLE.get());event.accept(WHEEL.get());event.accept(LINK.get());}
         if(event.getTabKey()==CreativeModeTabs.COMBAT){

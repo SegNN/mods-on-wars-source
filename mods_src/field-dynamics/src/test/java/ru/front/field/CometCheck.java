@@ -8,7 +8,7 @@ final class CometCheck {
         var expected=new java.util.HashSet<>(java.util.List.of("tractor","windows","trim","cab","steer",
                 "dashTrim","dashPrint","dashNeedle","dashKey","dashToggle","dashSelector",
                 "dashPark","dashHorn","dashGreen","dashAmber","dashRed",
-                "tire","tread","farwheel","hull","platform","canister","cover","doorLeft","doorRight","doorGlassLeft","doorGlassRight","leg","comet","aurora"));
+                "tire","tread","farwheel","hull","platform","canister","cover","doorLeft","doorRight","doorGlassLeft","doorGlassRight","leg","comet"));
         try(var in=java.nio.file.Files.newBufferedReader(java.nio.file.Path.of(
                 "src/main/resources/assets/fielddynamics/models/entity/sever.obj"))){
             var obj=new ivf.render.model.ObjParser().parse(in,"sever.obj");
@@ -24,15 +24,19 @@ final class CometCheck {
                 for(var v:part.vertices()){
                     require(v.u()>0 && v.u()<1 && v.v()>0 && v.v()<1,"UV outside atlas");
                     require(Math.abs(v.normal().length()-1)<1e-5,"bad normal");
-                    if((part.name().equals("aurora")||part.name().equals("comet")) && v.position().z()==.48){
+                    if((part.name().equals("aurora")||part.name().equals("comet")) && v.position().z()==.63){
                         var p=v.position();
                         double r=Math.hypot(p.x(),p.y());
-                        require(Math.abs(r-(part.name().equals("aurora")?.51:.406))<.00001,"round section");
+                        require(Math.abs(r-.72)<.00001,"round section");
                         require((v.normal().x()*p.x()+v.normal().y()*p.y())/r>.99999,"smooth normals");
                         ring.add(Math.atan2(p.x(),p.y()));
                     }
                 }
-                if(part.name().equals("aurora")||part.name().equals("comet"))require(ring.size()>=64,"round profile");
+                if(part.name().equals("comet")){
+                    require(ring.size()>=96,"round profile");
+                    require(Math.abs(part.bounds().max().z()-ROCKET_LENGTH)<.002,"rocket length");
+                    require(part.bounds().max().x()<.80 && part.bounds().min().x()>-.80,"canister clearance");
+                }
             }
             require(expected.isEmpty(),"missing parts "+expected);
         }catch(java.io.IOException e){throw new AssertionError(e);}
